@@ -1,5 +1,17 @@
 #!/usr/bin/env bash
 # scripts/run-test.sh <test-file> <fps|realtime> [timeout-seconds]
+# Project path from GODOT_PROJECT (default: game).
+#
+# New in Assignment 9, from the assignment's version of the wrapper: the
+# project comes from GODOT_PROJECT, so the same script runs the game, the
+# starter and the solution:
+#   scripts/run-test.sh <test> 60
+#   GODOT_PROJECT=teach/solution scripts/run-test.sh <check> 60
+#   GODOT_PROJECT=teach/starter scripts/run-test.sh <check> 60
+# The default is game, not the course's godot (see below), and the log name
+# starts with the project folder's name, as in the assignment's version:
+# logs/game_<test>_60fps.log, logs/solution_<check>_60fps.log. Everything else
+# below is Assignment 7's wrapper unchanged.
 #
 # The course's Assignment 6 wrapper as assignment-6/ adapted it, carried into
 # Assignment 7. The four changes from assignment-6 stay:
@@ -28,12 +40,14 @@
 # When one of these fails the run, the wrapper prints the lines it matched.
 # Unchanged from the course: the realtime mode (no --fixed-fps, for tests that
 # wait on audio), the optional timeout (120 s by default; status 124 means the
-# test hung), the log name logs/<test>_<fps>fps.log or logs/<test>_realtime.log,
+# test hung), the log name logs/<project>_<test>_<fps>fps.log or
+# logs/<project>_<test>_realtime.log (before Assignment 9, without <project>_),
 # and that exit code 0 does not mean no errors.
 set -o pipefail
 cd "$(dirname "$0")/.." || exit 2
-if [ $# -lt 2 ] || [ $# -gt 3 ] || [ ! -f "game/tests/$1" ]; then
-	echo "usage: scripts/run-test.sh <test-file in game/tests/> <fps|realtime> [timeout-seconds]" >&2
+project="${GODOT_PROJECT:-game}"
+if [ $# -lt 2 ] || [ $# -gt 3 ] || [ ! -f "$project/tests/$1" ]; then
+	echo "usage: [GODOT_PROJECT=<project>] scripts/run-test.sh <test-file in $project/tests/> <fps|realtime> [timeout-seconds]" >&2
 	exit 2
 fi
 godot=${GODOT:-$(command -v godot || echo /Applications/Godot.app/Contents/MacOS/Godot)}
@@ -48,8 +62,8 @@ else
 	run_args=(--script "res://tests/$1")
 fi
 mkdir -p logs
-log="logs/$(basename "${1%.*}")_${tag}.log"
-timeout "${3:-120}" "$godot" --headless "${fps_args[@]}" --path game "${run_args[@]}" 2>&1 | tee "$log"
+log="logs/$(basename "$project")_$(basename "${1%.*}")_${tag}.log"
+timeout "${3:-120}" "$godot" --headless "${fps_args[@]}" --path "$project" "${run_args[@]}" 2>&1 | tee "$log"
 status=$?
 errors="SHADER ERROR|SCRIPT ERROR|Cannot open file|Failed loading resource|Resource file not found|Parse Error|Error loading resource|Failed to load script|couldn't resolve track"
 if grep -qE "$errors" "$log"; then

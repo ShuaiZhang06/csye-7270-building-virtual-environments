@@ -1,0 +1,58 @@
+# TEST-REPORT — Assignment 9: the sand scorpion's state machine, and teaching it
+
+The text's "Use It": "Open the game in the Godot editor and run it. Record actual results in TEST-REPORT.md, with the source revision, Godot version and renderer."
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) runs the headless tests and drafts this report from their logs. The human checks are mine. Each is recorded only after I have done it, in my own words, with Claude's translation beside them, marked as a translation. A row that says "not done yet" has not been done.
+
+## The run
+
+- **Godot:** 4.7.2.stable.official.ed1daf0bf.
+- **Renderer:** GL Compatibility (`game/project.godot:16`, `:95-96`).
+- **OS and machine:** macOS 15.1 (24B83), Apple M3.
+- **Source revision:** given with each table below.
+
+## Baseline
+
+Every earlier test, run through `scripts/run-test.sh` in the mode `CLAUDE.md` gives it. Claude ran them on 2026-12-07, before any change to the game.
+
+- **Source revision:** `game/` as committed in `d0b12ee0`, which is `assignment-7/game` at `a8` (`7104c57d`). The wrapper is the one committed with these logs, which already has the assignment's `GODOT_PROJECT`, so the logs are named `logs/game_<test>_<mode>.log`.
+- Every run exited 0.
+- No log contains any of the wrapper's error lines (`SCRIPT ERROR`, `SHADER ERROR`, `Parse Error`, resource-load lines).
+- Every count equals Assignment 7's (`CLAUDE.md`, "Tests").
+
+| Test | Mode | Before the change | After the change |
+|---|---|---|---|
+| `test_rudy_clips.tscn` | 60 | 51 PASS (`logs/game_test_rudy_clips_60fps.log:56`) | not run yet |
+| `test_rudy_states.tscn` | 60 | 99 PASS (`logs/game_test_rudy_states_60fps.log:7125`) | not run yet |
+| `test_rudy_edges.tscn` | 60 | 108 PASS (`logs/game_test_rudy_edges_60fps.log:6679`) | not run yet |
+| `test_rudy_edges.tscn` | 30 | 66 PASS (`logs/game_test_rudy_edges_30fps.log:734`) | not run yet |
+| `test_rudy_pin.tscn` | 60 | 20 PASS (`logs/game_test_rudy_pin_60fps.log:980`) | not run yet |
+| `checks.tscn` | 60 | 141 PASS, 0 FAIL (`logs/game_checks_60fps.log`) | not run yet |
+| `invulnerable_tint_checks.tscn` | 30, 60, 144 | 15 PASS each | not run yet |
+| `test_slash_sparks_config.gd` | 60 | 108 checks, then a summary PASS | not run yet |
+| `test_slash_sparks_state.tscn` | 60 | 14 PASS | not run yet |
+| `test_run_dust_config.gd` | 60 and realtime | 61 checks, then a summary PASS, in each mode | not run yet |
+| `test_run_dust_state.tscn` | 60 | 14 PASS | not run yet |
+
+**What went wrong first.** Claude's first attempt at this run exited 2 on all 14 runs within 0 seconds, so no test ran. The cause: the loop was written for bash but ran in zsh, which does not split `"test_rudy_clips.tscn 60"` into two words, so the wrapper got one argument and printed its usage line. The exit codes showed it. Claude reran the loop under `bash`, and those are the runs above.
+
+## Technique behaviour
+
+Not run yet: the scorpion does not exist.
+
+## Price
+
+Not measured yet.
+
+## Exercise checks
+
+Not run yet: `teach/` does not exist.
+
+## Human checks
+
+| Check | Result |
+|---|---|
+| Debug visualization, toggled in play | not done yet |
+| In play, every scenario, several times | not done yet |
+| Fresh-clone walkthrough of the tutorial | not done yet |
+| Tryout | not done yet |
