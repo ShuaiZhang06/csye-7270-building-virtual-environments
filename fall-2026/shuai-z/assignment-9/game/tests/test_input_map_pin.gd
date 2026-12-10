@@ -1,14 +1,16 @@
 extends SceneTree
-## Pin: the game's input map as it is before the scorpion change (Assignment 9,
-## step 1 of the accepted plan, sessions/plan-2-review.md). Run from the
+## Pin: the game's input map (Assignment 9; the accepted plan,
+## sessions/plan-2-review.md). Written in step 1, before the scorpion change;
+## re-pinned in step 3 for the two actions step 2b added. Run from the
 ## assignment folder:
 ##   scripts/run-test.sh test_input_map_pin.gd 60
 ##
 ## It reads InputMap only, so it needs no game class and runs as --script.
-## P1 the nine actions keep their exact keys; P2 there are exactly these nine
-## non-ui_ actions; P3 no action uses F3; P4 D and the right arrow belong to
-## move_right only. Step 2b adds toggle_ai_debug (F3) and go_on (D, right
-## arrow), so P2, P3 and P4 are expected to fail there, and step 3 re-pins them.
+## P1 the nine earlier actions keep their exact keys; P2 there are exactly
+## these nine and the two new ones, toggle_ai_debug (F3) and go_on (D, the
+## right arrow); P3 F3 belongs to toggle_ai_debug only; P4 D and the right
+## arrow belong to move_right and go_on only. Step 1 pinned P2-P4 without the
+## new actions; they failed in step 2b as planned and were re-pinned in step 3.
 ## Prints one PASS/FAIL line per check, then a RESULT line; quits 1 on a failure.
 
 const PINNED := {
@@ -21,6 +23,11 @@ const PINNED := {
 	"pause": ["Escape"],
 	"mute_music": ["M"],
 	"mute_sfx": ["N"],
+}
+## Added in step 2b (CHANGE-BRIEF.md 4.3: the input map gains exactly these two).
+const ADDED := {
+	"toggle_ai_debug": ["F3"],
+	"go_on": ["D", "Right"],
 }
 
 var _failures := 0
@@ -49,27 +56,43 @@ func _init() -> void:
 			"%d actions compared" % PINNED.size() if wrong.is_empty() else "; ".join(wrong),
 			"an existing action's keys changed; the brief allows no change to existing actions (section 4.3)")
 
-	# P2: exactly the nine pinned actions, no more.
+	# P2: exactly the nine earlier actions and the two added ones, with their keys.
 	var extra: Array[String] = []
 	for action in actions:
-		if not PINNED.has(action):
+		if not PINNED.has(action) and not ADDED.has(action):
 			extra.append(action)
-	_check("P2", extra.is_empty() and actions.size() == PINNED.size(), "exactly the nine pinned actions exist",
-			"%d actions%s" % [actions.size(), "" if extra.is_empty() else ", not pinned: %s" % ", ".join(extra)],
-			"the input map gained an action; if it is the change's own, re-pin it in its own step")
+	var added_wrong: Array[String] = []
+	for action in ADDED:
+		if not InputMap.has_action(action):
+			added_wrong.append("%s missing" % action)
+			continue
+		var keys := _keys_of(action)
+		var want: Array = ADDED[action].duplicate()
+		keys.sort()
+		want.sort()
+		if keys != want:
+			added_wrong.append("%s has %s, pinned %s" % [action, keys, want])
+	_check("P2", extra.is_empty() and added_wrong.is_empty() and actions.size() == PINNED.size() + ADDED.size(),
+			"exactly the nine earlier actions and toggle_ai_debug and go_on exist, with their keys",
+			"%d actions%s%s" % [actions.size(), "" if extra.is_empty() else ", not pinned: %s" % ", ".join(extra),
+				"" if added_wrong.is_empty() else "; " + "; ".join(added_wrong)],
+			"the brief adds exactly toggle_ai_debug on F3 and go_on on D and the right arrow (section 4.3)")
 
 	# P3: F3 is free.
 	var on_f3 := _actions_with("F3", actions)
-	_check("P3", on_f3.is_empty(), "no action uses F3",
+	_check("P3", on_f3 == ["toggle_ai_debug"], "F3 belongs to toggle_ai_debug only",
 			"on F3: %s" % ("none" if on_f3.is_empty() else ", ".join(on_f3)),
-			"F3 is now bound; the brief reserves it for toggle_ai_debug (R12)")
+			"F3 is the debug view's key and nothing else's (R12)")
 
 	# P4: D and the right arrow belong to move_right only.
 	var on_d := _actions_with("D", actions)
 	var on_right := _actions_with("Right", actions)
-	_check("P4", on_d == ["move_right"] and on_right == ["move_right"], "D and the right arrow belong to move_right only",
+	on_d.sort()
+	on_right.sort()
+	_check("P4", on_d == ["go_on", "move_right"] and on_right == ["go_on", "move_right"],
+			"D and the right arrow belong to move_right and go_on only",
 			"on D: %s; on Right: %s" % [", ".join(on_d), ", ".join(on_right)],
-			"D or the right arrow now does a second thing; check it cannot fire in play (brief F10, R13)")
+			"D and the right arrow move Rudy and, on Level 1's card only, go on (R13); nothing else may use them")
 
 	print("RESULT %s: %d checks, %d failed" % ["PASS" if _failures == 0 else "FAIL", _checks, _failures])
 	quit(1 if _failures > 0 else 0)

@@ -82,6 +82,15 @@ My words (2026-12-10):
 
 **Enter: left for the Final Project, as I said.** Nothing changes in this assignment. *Claude's note:* Enter replaying Level 1 is pinned by an earlier test (`checks.gd:425`) and by L3, the assignment keeps earlier tests unchanged, and the brief kept Enter as it was (R13). Making Enter go on to the next level changes `checks.gd:425`, L3 and R13.4 on purpose, so in the Final Project it needs its own pin, change and re-pin.
 
+**Step 3, the re-pin** (2026-12-10, at `28495071` plus the re-pin). Only the five checks 2b made fail were changed: P2, P3 and P4 now expect `toggle_ai_debug` on F3 and `go_on` on D and →; L1 expects the card's three lines; L2 now asserts that D on Level 1's card goes on to the stretch, and runs after L3 on a second card. P1, L3, L4 and L5 keep their assertions (`evidence/step-3-repin/repin.diff`). After it, every test was rerun at 60 fps (edges also at 30, tint at 30, 60 and 144, dust also realtime):
+- `test_input_map_pin.gd` 4 PASS and `test_level_flow_pin.tscn` 5 PASS, exit 0;
+- R13 8 PASS, R14 5 PASS;
+- the 14 baseline runs exit 0 at their counts. Only lines outside the counts differ from 2b's logs: the camera-shake offset in `checks` (random, and any value passes) and the leak lines printed at exit.
+
+The re-pinned pins were also run on the game as it was before 2b (`e007b36e`): they fail on exactly P2, P3, P4, L1 and L2, and P1, L3, L4 and L5 pass, so the new expectations still test the 2b change (`evidence/step-3-repin/README.md`). Nothing went wrong first in this step.
+
+**Human check for step 3:** none needed. It changes only two tests.
+
 ## Price
 
 Not measured yet.

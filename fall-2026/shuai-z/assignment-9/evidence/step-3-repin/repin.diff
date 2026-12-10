@@ -1,0 +1,230 @@
+diff --git a/fall-2026/shuai-z/assignment-9/game/tests/test_input_map_pin.gd b/fall-2026/shuai-z/assignment-9/game/tests/test_input_map_pin.gd
+index 83edc577a..7f845c86b 100644
+--- a/fall-2026/shuai-z/assignment-9/game/tests/test_input_map_pin.gd
++++ b/fall-2026/shuai-z/assignment-9/game/tests/test_input_map_pin.gd
+@@ -1,14 +1,16 @@
+ extends SceneTree
+-## Pin: the game's input map as it is before the scorpion change (Assignment 9,
+-## step 1 of the accepted plan, sessions/plan-2-review.md). Run from the
++## Pin: the game's input map (Assignment 9; the accepted plan,
++## sessions/plan-2-review.md). Written in step 1, before the scorpion change;
++## re-pinned in step 3 for the two actions step 2b added. Run from the
+ ## assignment folder:
+ ##   scripts/run-test.sh test_input_map_pin.gd 60
+ ##
+ ## It reads InputMap only, so it needs no game class and runs as --script.
+-## P1 the nine actions keep their exact keys; P2 there are exactly these nine
+-## non-ui_ actions; P3 no action uses F3; P4 D and the right arrow belong to
+-## move_right only. Step 2b adds toggle_ai_debug (F3) and go_on (D, right
+-## arrow), so P2, P3 and P4 are expected to fail there, and step 3 re-pins them.
++## P1 the nine earlier actions keep their exact keys; P2 there are exactly
++## these nine and the two new ones, toggle_ai_debug (F3) and go_on (D, the
++## right arrow); P3 F3 belongs to toggle_ai_debug only; P4 D and the right
++## arrow belong to move_right and go_on only. Step 1 pinned P2-P4 without the
++## new actions; they failed in step 2b as planned and were re-pinned in step 3.
+ ## Prints one PASS/FAIL line per check, then a RESULT line; quits 1 on a failure.
+ 
+ const PINNED := {
+@@ -22,6 +24,11 @@ const PINNED := {
+ 	"mute_music": ["M"],
+ 	"mute_sfx": ["N"],
+ }
++## Added in step 2b (CHANGE-BRIEF.md 4.3: the input map gains exactly these two).
++const ADDED := {
++	"toggle_ai_debug": ["F3"],
++	"go_on": ["D", "Right"],
++}
+ 
+ var _failures := 0
+ var _checks := 0
+@@ -49,27 +56,43 @@ func _init() -> void:
+ 			"%d actions compared" % PINNED.size() if wrong.is_empty() else "; ".join(wrong),
+ 			"an existing action's keys changed; the brief allows no change to existing actions (section 4.3)")
+ 
+-	# P2: exactly the nine pinned actions, no more.
++	# P2: exactly the nine earlier actions and the two added ones, with their keys.
+ 	var extra: Array[String] = []
+ 	for action in actions:
+-		if not PINNED.has(action):
++		if not PINNED.has(action) and not ADDED.has(action):
+ 			extra.append(action)
+-	_check("P2", extra.is_empty() and actions.size() == PINNED.size(), "exactly the nine pinned actions exist",
+-			"%d actions%s" % [actions.size(), "" if extra.is_empty() else ", not pinned: %s" % ", ".join(extra)],
+-			"the input map gained an action; if it is the change's own, re-pin it in its own step")
++	var added_wrong: Array[String] = []
++	for action in ADDED:
++		if not InputMap.has_action(action):
++			added_wrong.append("%s missing" % action)
++			continue
++		var keys := _keys_of(action)
++		var want: Array = ADDED[action].duplicate()
++		keys.sort()
++		want.sort()
++		if keys != want:
++			added_wrong.append("%s has %s, pinned %s" % [action, keys, want])
++	_check("P2", extra.is_empty() and added_wrong.is_empty() and actions.size() == PINNED.size() + ADDED.size(),
++			"exactly the nine earlier actions and toggle_ai_debug and go_on exist, with their keys",
++			"%d actions%s%s" % [actions.size(), "" if extra.is_empty() else ", not pinned: %s" % ", ".join(extra),
++				"" if added_wrong.is_empty() else "; " + "; ".join(added_wrong)],
++			"the brief adds exactly toggle_ai_debug on F3 and go_on on D and the right arrow (section 4.3)")
+ 
+ 	# P3: F3 is free.
+ 	var on_f3 := _actions_with("F3", actions)
+-	_check("P3", on_f3.is_empty(), "no action uses F3",
++	_check("P3", on_f3 == ["toggle_ai_debug"], "F3 belongs to toggle_ai_debug only",
+ 			"on F3: %s" % ("none" if on_f3.is_empty() else ", ".join(on_f3)),
+-			"F3 is now bound; the brief reserves it for toggle_ai_debug (R12)")
++			"F3 is the debug view's key and nothing else's (R12)")
+ 
+ 	# P4: D and the right arrow belong to move_right only.
+ 	var on_d := _actions_with("D", actions)
+ 	var on_right := _actions_with("Right", actions)
+-	_check("P4", on_d == ["move_right"] and on_right == ["move_right"], "D and the right arrow belong to move_right only",
++	on_d.sort()
++	on_right.sort()
++	_check("P4", on_d == ["go_on", "move_right"] and on_right == ["go_on", "move_right"],
++			"D and the right arrow belong to move_right and go_on only",
+ 			"on D: %s; on Right: %s" % [", ".join(on_d), ", ".join(on_right)],
+-			"D or the right arrow now does a second thing; check it cannot fire in play (brief F10, R13)")
++			"D and the right arrow move Rudy and, on Level 1's card only, go on (R13); nothing else may use them")
+ 
+ 	print("RESULT %s: %d checks, %d failed" % ["PASS" if _failures == 0 else "FAIL", _checks, _failures])
+ 	quit(1 if _failures > 0 else 0)
+diff --git a/fall-2026/shuai-z/assignment-9/game/tests/test_level_flow_pin.gd b/fall-2026/shuai-z/assignment-9/game/tests/test_level_flow_pin.gd
+index 44b44a4fd..44ff36251 100644
+--- a/fall-2026/shuai-z/assignment-9/game/tests/test_level_flow_pin.gd
++++ b/fall-2026/shuai-z/assignment-9/game/tests/test_level_flow_pin.gd
+@@ -1,6 +1,7 @@
+ extends Node
+-## Pin: Level 1's flow around the end card, as it is before the scorpion change
+-## (Assignment 9, step 1 of the accepted plan, sessions/plan-2-review.md). Run
++## Pin: Level 1's flow around the end card (Assignment 9; the accepted plan,
++## sessions/plan-2-review.md). Written in step 1, before the scorpion change;
++## L1 and L2 re-pinned in step 3 for the go_on line and key step 2b added. Run
+ ## from the assignment folder:
+ ##   scripts/run-test.sh test_level_flow_pin.tscn 60
+ ##
+@@ -10,15 +11,17 @@ extends Node
+ ## (evidence/step-0-probe/README.md, fact 1). This node is a sibling and
+ ## survives the reload.
+ ##
+-## L1 the end card's lines are exactly "Level complete" and "Press Enter to
+-##    play again";
+-## L2 D and the right arrow on the card do nothing: same Main, card still up;
++## L1 Level 1's end card shows exactly "Level complete", "Press Enter to play
++##    again" and "Press → to go on to the dunes";
++## L2 a fresh press of D on Level 1's card goes on to the desert stretch, in
++##    play (R13.6 and R13.8 cover the right arrow and D in full);
+ ## L3 Enter on the card plays Level 1 again: a new Main, in play, no title,
+ ##    3 hearts, no gear;
+ ## L4 D during play changes no level;
+ ## L5 D on the title changes no level.
+-## Step 2b adds a go_on line and lets D and the right arrow go on from Level 1's
+-## card, so L1 and L2 are expected to fail there, and step 3 re-pins them.
++## Step 1 pinned L1 as two lines and L2 as "D and the right arrow on the card
++## do nothing". Both failed in step 2b as planned and were re-pinned in step 3.
++## Since D now leaves Level 1, L2 runs after L3, on a second card.
+ ##
+ ## Rules this test keeps:
+ ## - Rudy is driven only by InputEventKey events for the project's physical
+@@ -31,7 +34,8 @@ extends Node
+ 
+ const MAIN_SCENE := "res://app/main.tscn"
+ const LEVEL_1 := "res://content/level_1/level_1.tscn"
+-const PINNED_LINES := ["Level complete", "Press Enter to play again"]
++const PINNED_LINES := ["Level complete", "Press Enter to play again", "Press → to go on to the dunes"]
++const DUNES := "res://content/dunes/dunes.tscn"
+ const NEAR_PORTAL := Vector2(6900, 840) ## on Segment3, 300 px left of the portal (level_1.tscn)
+ 
+ var _failures := 0
+@@ -79,40 +83,14 @@ func _ready() -> void:
+ 
+ 	# To the teleport circle.
+ 	await _wait(10)
+-	_rudy(main).global_position = NEAR_PORTAL
+-	print("FIXTURE: Rudy placed at %s, 300 px left of the teleport circle, to reach the end card" % NEAR_PORTAL)
+-	_key(KEY_D, true)
+-	var reached := await _until(func() -> bool: return main.state == Main.State.COMPLETE, 120)
+-	_key(KEY_D, false)
+-	if not reached:
+-		_abort("setup: Rudy did not reach the teleport circle (x %.1f)" % _rudy(main).global_position.x)
+-		return
+-	if not await _until(func() -> bool: return _hud(main).is_showing_end_card(), 300):
+-		_abort("setup: the end card did not show")
++	if not await _reach_card(main):
+ 		return
+-	await _wait(2)
+ 
+ 	# L1: the card's lines.
+ 	var lines := _card_lines(main)
+-	_check("L1", lines == PINNED_LINES, "the end card shows exactly its two lines",
++	_check("L1", lines == PINNED_LINES, "Level 1's end card shows exactly its three lines",
+ 			"lines %s" % [lines],
+-			"the end card's text changed; the brief allows one added line (section 4.3), re-pinned in its own step")
+-
+-	# L2: D and the right arrow on the card.
+-	await _taps(KEY_D, 3)
+-	await _taps(KEY_RIGHT, 3)
+-	await _hold(KEY_D, 30)
+-	await _wait(10)
+-	var still := _same(id)
+-	_check("L2", still and main.state == Main.State.COMPLETE and _hud(main).is_showing_end_card()
+-			and _rudy(main).mode == Rudy.Mode.CELEBRATING,
+-			"D and the right arrow on the card do nothing",
+-			("same Main true, state %s, end card %s, Rudy %s" % [Main.State.keys()[main.state], _hud(main).is_showing_end_card(),
+-				Rudy.Mode.keys()[_rudy(main).mode]]) if still else "same Main false: the scene was replaced",
+-			"only Enter acts on the end card")
+-	if not still:
+-		_finish()
+-		return
++			"Level 1's card has its two lines and the go_on line (CHANGE-BRIEF.md 4.3, R13), nothing else")
+ 
+ 	# L3: Enter plays Level 1 again.
+ 	await _taps(KEY_ENTER, 1)
+@@ -131,9 +109,46 @@ func _ready() -> void:
+ 				Main.State.keys()[fresh.state], _hud(fresh).is_showing_title(), Rudy.Mode.keys()[r.mode], r.hearts,
+ 				Rudy.Gear.keys()[r.gear]],
+ 			"after Enter the level starts again in play, with full hearts and no gear")
++
++	# L2: on a second card, a fresh press of D goes on to the stretch.
++	if not await _reach_card(fresh):
++		return
++	id = fresh.get_instance_id()
++	await _taps(KEY_D, 1)
++	if not await _until(func() -> bool: return not _same(id), 30):
++		_check("L2", false, "a fresh press of D on Level 1's card goes on to the desert stretch, in play",
++				"same Main after 30 frames: D did nothing on the card", "D is go_on on Level 1's card (R13)")
++		_finish()
++		return
++	await _wait(3)
++	var next: Main = get_tree().current_scene
++	_check("L2", next.get_child(0).scene_file_path == DUNES and next.state == Main.State.PLAYING
++			and not _hud(next).is_showing_title(),
++			"a fresh press of D on Level 1's card goes on to the desert stretch, in play",
++			"new Main, level %s, state %s, title %s" % [next.get_child(0).scene_file_path, Main.State.keys()[next.state],
++				_hud(next).is_showing_title()],
++			"D is go_on on Level 1's card (R13)")
+ 	_finish()
+ 
+ 
++## A fixture carries Rudy near the circle; D held walks him in; then waits for
++## the end card.
++func _reach_card(main: Main) -> bool:
++	_rudy(main).global_position = NEAR_PORTAL
++	print("FIXTURE: Rudy placed at %s, 300 px left of the teleport circle, to reach the end card" % NEAR_PORTAL)
++	_key(KEY_D, true)
++	var reached := await _until(func() -> bool: return main.state == Main.State.COMPLETE, 120)
++	_key(KEY_D, false)
++	if not reached:
++		_abort("setup: Rudy did not reach the teleport circle (x %.1f)" % _rudy(main).global_position.x)
++		return false
++	if not await _until(func() -> bool: return _hud(main).is_showing_end_card(), 300):
++		_abort("setup: the end card did not show")
++		return false
++	await _wait(2)
++	return true
++
++
+ # --- Reading ---
+ 
+ func _rudy(main: Node) -> Rudy:
