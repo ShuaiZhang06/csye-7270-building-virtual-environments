@@ -1,0 +1,106 @@
+extends "res://tests/scorpion_rule_test.gd"
+## R14 (CHANGE-BRIEF.md section 4.2): the desert stretch runs Main's level
+## flow. A fall brings Rudy back to its start, or to its waystone once it is
+## lit; its teleport circle shows the end card; Enter there plays the stretch
+## again, from its start. Written in step 2a, with no scorpions yet; step 4
+## adds a defeat by a scorpion (sessions/plan-2-review.md).
+##   scripts/run-test.sh test_scorpion_r14_flow.tscn 60
+##
+## The stretch is started straight into play, as go_on will start it (R13).
+## Rudy is moved between the checks by fixtures, each printed; every move after
+## a fixture is input.
+
+const START := Vector2(300, 840) ## dunes.tscn StartPoint
+const BEFORE_GAP := Vector2(4000, 840) ## 100 px left of the gap (4100 to 4300)
+const BEFORE_WAYSTONE := Vector2(2150, 840) ## right of the sword (2000), left of the waystone (2300)
+const AFTER_GAP := Vector2(4500, 840) ## past the gap, left of the circle (4800)
+const TWO_LINES := ["Level complete", "Press Enter to play again"]
+
+
+func _ready() -> void:
+	await start_main(DUNES, false)
+
+	# R14.1 The stretch starts in play at its start.
+	var r := rudy()
+	check("R14.1", level_file() == DUNES and main.state == Main.State.PLAYING and not hud().is_showing_title()
+			and r.mode == Rudy.Mode.PLAY and r.global_position.distance_to(START) < 1.0 and r.hearts == 3
+			and r.gear == Rudy.Gear.NONE,
+			"the stretch starts in play, at its start, with 3 hearts and no gear",
+			"level %s, state %s, title %s, Rudy %s at %s, hearts %d, gear %s" % [level_file(), state_name(),
+				hud().is_showing_title(), mode_name(), r.global_position, r.hearts, Rudy.Gear.keys()[r.gear]],
+			"Main must run the level level_path names, with its StartPoint")
+	if level_file() != DUNES:
+		abort("Main is not running the stretch, so the other R14 checks cannot run")
+		return
+
+	# R14.2 A fall before the waystone is lit: back at the start.
+	place(BEFORE_GAP, "100 px left of the gap, the waystone still dark")
+	if not await _fall():
+		return
+	r = rudy()
+	check("R14.2", main.checkpoint_name == "start" and r.global_position.distance_to(START) < 2.0 and r.hearts == 2,
+			"a fall in the gap before the waystone is lit brings Rudy back to the start",
+			"checkpoint %s, Rudy at %s, hearts %d" % [main.checkpoint_name, r.global_position, r.hearts],
+			"after a fall with hearts left, Rudy gets up at the start while the waystone is dark")
+
+	# R14.3 Light the waystone, then fall: back at the waystone.
+	place(BEFORE_WAYSTONE, "150 px left of the waystone")
+	if not await hold_until(KEY_D, func() -> bool: return main.checkpoint_name == "waystone", 90):
+		abort("walking right past the waystone did not light it (Rudy at %s)" % rudy().global_position)
+		return
+	await wait(10)
+	var spawn: Vector2 = (main.get_child(0).get_node("Waystone") as Waystone).spawn_point.global_position
+	place(BEFORE_GAP, "100 px left of the gap, the waystone lit")
+	if not await _fall():
+		return
+	r = rudy()
+	check("R14.3", main.checkpoint_name == "waystone" and r.global_position.distance_to(spawn) < 2.0 and r.hearts == 1,
+			"a fall in the gap after the waystone is lit brings Rudy back to the waystone",
+			"checkpoint %s, Rudy at %s, waystone spawn %s, hearts %d" % [main.checkpoint_name, r.global_position, spawn,
+				r.hearts],
+			"after a fall with hearts left, Rudy gets up at the lit waystone")
+
+	# R14.4 The teleport circle shows the end card.
+	place(AFTER_GAP, "past the gap, 300 px left of the teleport circle")
+	if not await hold_until(KEY_D, func() -> bool: return main.state == Main.State.COMPLETE, 120):
+		abort("Rudy did not reach the teleport circle (at %s)" % rudy().global_position)
+		return
+	if not await until(func() -> bool: return hud().is_showing_end_card(), 300):
+		abort("the end card did not show")
+		return
+	await wait(2)
+	check("R14.4", main.state == Main.State.COMPLETE and rudy().mode == Rudy.Mode.CELEBRATING
+			and card_lines() == TWO_LINES,
+			"the teleport circle shows the end card, with its two lines",
+			"state %s, Rudy %s, lines %s" % [state_name(), mode_name(), card_lines()],
+			"the stretch's circle ends it as Level 1's does; its card offers no go_on line (R13)")
+
+	# R14.5 Enter plays the stretch again, from its start.
+	var id := main.get_instance_id()
+	await taps(KEY_ENTER, 1)
+	if not await follow_reload(id, 30):
+		check("R14.5", false, "Enter on the card plays the stretch again", "same Main after 30 frames: no reload",
+				"Enter on the end card must reload the scene")
+		finish()
+		return
+	r = rudy()
+	check("R14.5", level_file() == DUNES and main.state == Main.State.PLAYING and not hud().is_showing_title()
+			and r.global_position.distance_to(START) < 1.0 and r.hearts == 3 and r.gear == Rudy.Gear.NONE
+			and main.checkpoint_name == "start",
+			"Enter on the card plays the stretch again, from its start",
+			"level %s, state %s, title %s, Rudy at %s, hearts %d, gear %s, checkpoint %s" % [level_file(), state_name(),
+				hud().is_showing_title(), r.global_position, r.hearts, Rudy.Gear.keys()[r.gear], main.checkpoint_name],
+			"level_path must survive the reload, so the same level starts again")
+	finish()
+
+
+## Walks right into the gap and waits for Main to bring Rudy back.
+func _fall() -> bool:
+	if not await hold_until(KEY_D, func() -> bool: return main.state == Main.State.DYING, 120):
+		abort("Rudy did not fall into the gap (at %s, state %s)" % [rudy().global_position, state_name()])
+		return false
+	if not await until(func() -> bool: return main.state == Main.State.PLAYING and rudy().mode == Rudy.Mode.PLAY, 300):
+		abort("Rudy did not get back up after the fall (state %s, Rudy %s)" % [state_name(), mode_name()])
+		return false
+	await wait(2)
+	return true

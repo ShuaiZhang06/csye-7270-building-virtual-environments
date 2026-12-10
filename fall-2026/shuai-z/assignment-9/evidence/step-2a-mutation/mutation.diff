@@ -1,0 +1,11 @@
+--- game/app/main.gd	2026-12-10 18:14:37
++++ mutated/app/main.gd	2026-12-10 18:15:55
+@@ -75,7 +75,7 @@
+ ## StartPoint, Bounds/Right, Enemies, Waystone, Portal and SwordPickup.
+ func _take_level() -> Node2D:
+ 	var level_1: Node2D = $Level1
+-	if level_path == "":
++	if true: # MUTATION: level_path ignored
+ 		return level_1
+ 	remove_child(level_1)
+ 	level_1.queue_free()

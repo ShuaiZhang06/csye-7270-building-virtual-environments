@@ -1,7 +1,9 @@
 class_name Main
 extends Node2D
-## Runs Level 1. It places Rudy, keeps the camera on him, and runs the level's
-## states (CHANGE-BRIEF.md, STORYBOARD.md panels 1 and 4–7):
+## Runs Level 1, or the level `level_path` names (Assignment 9: the desert
+## stretch, CHANGE-BRIEF.md section 1). It places Rudy, keeps the camera on
+## him, and runs the level's states (CHANGE-BRIEF.md, STORYBOARD.md panels 1
+## and 4–7):
 ## - TITLE: the game opens on the start of the level with the title on top
 ##   (UI-TITLE) and Rudy idle, out of the player's control; the hearts are
 ##   hidden. Enter fades the title out and the hearts in, and play starts on the
@@ -47,6 +49,9 @@ const SHAKE_TIME := 0.2 ## s the camera shakes on a hit
 const SHAKE_PX := 8.0
 
 static var title_shown := false ## once the title has shown, a restart goes straight to play
+## "" runs the scene's own Level1; otherwise, the level scene to run in its
+## place. It survives a restart, so Enter on the end card plays it again.
+static var level_path := ""
 
 var state := State.PLAYING
 var checkpoint_name := "start"
@@ -55,13 +60,29 @@ var _checkpoint: Vector2
 var _end_card_shown := false
 var _shake_left := 0.0
 
-@onready var _level: Node2D = $Level1
+@onready var _level: Node2D = _take_level()
 @onready var _rudy: Rudy = $Rudy
 @onready var _camera: Camera2D = $Camera
 @onready var _hud: Hud = $Hud
-@onready var _waystone: Waystone = $Level1/Waystone
-@onready var _portal: Portal = $Level1/Portal
-@onready var _pickup: SwordPickup = $Level1/SwordPickup
+@onready var _waystone: Waystone = _level.get_node("Waystone")
+@onready var _portal: Portal = _level.get_node("Portal")
+@onready var _pickup: SwordPickup = _level.get_node("SwordPickup")
+
+
+## The level to run: Level1 as the scene has it, or, when `level_path` is set,
+## that scene in Level1's place, first among Main's children, so it is drawn
+## and ticks before Rudy, as Level1 does. Every level has the nodes Main reads:
+## StartPoint, Bounds/Right, Enemies, Waystone, Portal and SwordPickup.
+func _take_level() -> Node2D:
+	var level_1: Node2D = $Level1
+	if level_path == "":
+		return level_1
+	remove_child(level_1)
+	level_1.queue_free()
+	var level: Node2D = (load(level_path) as PackedScene).instantiate()
+	add_child(level)
+	move_child(level, 0)
+	return level
 
 
 func _ready() -> void:

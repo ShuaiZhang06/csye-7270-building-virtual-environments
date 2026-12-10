@@ -51,7 +51,17 @@ The 14 baseline runs were rerun with the pins in place: every run exited 0 at it
 
 ## Technique behaviour
 
-Not run yet: the scorpion does not exist.
+Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4). The scorpion does not exist yet; the rows fill in step by step.
+
+| Rule | Test | Step | Mode | Result | Can it fail? |
+|---|---|---|---|---|---|
+| R14 the stretch's level flow (falls, waystone, circle, replay) | `test_scorpion_r14_flow.tscn` | 2a, at `032df244` + 2a | 60 | R14.1-R14.5 PASS, exit 0, 439 frames (`logs/game_test_scorpion_r14_flow_60fps.log`) | Yes: with Main ignoring `level_path` (a scratch copy), R14.1 FAILs with the level it found, and the test stops there, exit 1 (`evidence/step-2a-mutation/`) |
+
+**What went wrong first (2a).** The first mutated run of R14 failed R14.1 and R14.2 as it should, then hit `SCRIPT ERROR: Invalid access to property or key 'spawn_point' on a base object of type 'Nil'`: the test looked up `Dunes/Waystone` by name, which Level 1 does not have, and the error stopped the test's coroutine, so it never quit and ran into the 120 s timeout. Claude changed the test to stop with a setup FAIL once R14.1 shows the stretch is not running, and to find the waystone through the level Main runs. The rerun on the mutated copy exits 1 after two frames; on the real game R14 still passes.
+
+After step 2a, both pins and the 14 baseline runs were rerun: every run exited 0 at its count (pins 4 and 5). `checks.tscn`'s `res://` path check now counts 106 paths (the stretch and the R14 test add three); it passes.
+
+**Human check for 2a:** none yet. The stretch cannot be reached in play until step 2b adds `go_on`.
 
 ## Price
 
