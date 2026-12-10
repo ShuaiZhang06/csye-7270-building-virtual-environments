@@ -1,6 +1,6 @@
 # CLAUDE.md — Assignment 9 (walker-rudy, 2D: the sand scorpion's state machine, and teaching it)
 
-A scoped Claude Code session drafted this file from `sessions/prompt-1.txt` on 2026-12-10. I review it.
+A scoped Claude Code session drafted this file from `sessions/prompt-1.txt` on 2026-12-10. I review it; the draft is committed unedited (`3768f252`) and my review apart from it. Claude Code made the review's corrections and its checks in our conversation the same day (`evidence/claude-md-review-probe/README.md`), and I approved them.
 
 ## Project context
 
@@ -9,7 +9,7 @@ A scoped Claude Code session drafted this file from `sessions/prompt-1.txt` on 2
 - **Renderer:** GL Compatibility on desktop and mobile (`game/project.godot:95-96`).
 - **Physics:** 60 ticks/s, Godot's default: `game/project.godot` has no `[physics]` section (`game/project.godot:1-97`); measured in Assignment 7 (`../assignment-7/evidence/brief-probe/logs/slash_ticks_60fps_frame.log:3`).
 - **Viewport** 1920 × 1080, `canvas_items` stretch, 1280 × 720 window (`game/project.godot:25-29`).
-- **Input map today:** `move_left` A/←, `move_right` D/→, `jump` Space/W/↑, `toggle_debug`, `restart` Enter/keypad Enter, `slash` J/X, `pause` Esc, `mute_music` M, `mute_sfx` N (`game/project.godot:31-83`). F9 is read in code (`game/app/vsync_debug.gd:15`).
+- **Input map today:** `move_left` A/←, `move_right` D/→, `jump` Space/W/↑, `toggle_debug` F1, `restart` Enter/keypad Enter, `slash` J/X, `pause` Esc, `mute_music` M, `mute_sfx` N (`game/project.godot:31-83`; decoded by `logs/probe_claude_md_review.log:4-12`). F9 is read in code (`game/app/vsync_debug.gd:15`), the only key read outside the map. F3 (`KEY_F3`, 4194334), the brief's key for `toggle_ai_debug`, is free (`logs/probe_claude_md_review.log:15-16`).
 - **Rudy's state machine:** `game/content/rudy/rudy.gd`. `enum Mode` (`rudy.gd:41-49`), `var mode` (`:83`); `_pick_clip()` (`:296`) returns a clip name each physics tick, played through `RudyLook.play_clip()` (`:241`). The sword's hitbox is `_swing()` (`:246-258`), which defeats only a `Goblin` (`:253`).
 - **Rudy's public API the scorpion may use:** `mode` (`rudy.gd:83`), `take_hit(from)` (`:133`), `bounce()` (`:164`), and his position. The goblin uses them the same way (`game/content/goblin/goblin.gd:57-60`).
 - **Main runs one level:** `$Level1` and its waystone, portal and pickup are `@onready` paths (`game/app/main.gd:58-64`). After a death it calls `reset()` on every child of the level's `Enemies` (`main.gd:129-130`).
@@ -22,7 +22,7 @@ A scoped Claude Code session drafted this file from `sessions/prompt-1.txt` on 2
 - `GODOT_PROJECT` defaults to `game` (`:48`). A number runs `--fixed-fps <n>`; `realtime` runs without it (`:54-58`). Timeout 120 s by default; status 124 means a hang (`:66`).
 - A `.tscn` runs as the scene; a `.gd` runs with `--script` (`:59-63`). Tests that load Rudy are scenes, because a `--script` run cannot compile code naming the `Sfx` autoload (`../assignment-7/evidence/brief-probe/README.md:5`).
 - The log is `logs/<project folder's basename>_<test>_<fps>fps.log` or `_realtime.log`, e.g. `logs/game_checks_60fps.log`, `logs/solution_test_e1_emerge_60fps.log` (`:65`).
-- Exit 0 is not enough: the run fails on `SHADER ERROR`, `SCRIPT ERROR`, the resource-load lines and `couldn't resolve track` (`:68-73`). Every baseline log ends with `ERROR: N resources still in use at exit`, which the wrapper does not match (e.g. `logs/game_checks_60fps.log:147`).
+- Exit 0 is not enough: the run fails on `SHADER ERROR`, `SCRIPT ERROR`, the resource-load lines and `couldn't resolve track` (`:68-73`). Ten of the fourteen baseline logs end with `ERROR: N resources still in use at exit` and its `at:` line (e.g. `logs/game_checks_60fps.log:147`); the clips log and the three config logs (`test_slash_sparks_config`, `test_run_dust_config` at 60 and realtime) do not. The wrapper does not match that line.
 
 **The game: earlier tests, the baseline** (run 2026-12-07 on `d0b12ee0`; `TEST-REPORT.md:14-35`). Each must keep its count with 0 FAIL.
 ```bash
@@ -83,7 +83,7 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
 
 ## Godot 4 names
 
-- Use Godot 4 class, property and method names for 4.7.2, never Godot 3 names: `loop_mode`, not `loop`; `speed_scale`, not `playback_speed`; `AnimatedSprite2D` with `sprite_frames`, not `AnimatedSprite`/`frames`/`playing` (`../assignment-7/evidence/brief-probe/README.md`); `Area2D` with `monitorable`/`monitoring`; `PhysicsShapeQueryParameters2D` and `intersect_shape()`, as the goblin uses them (`goblin.gd:36`, `:58`); `RandomNumberGenerator` with `seed`.
+- Use Godot 4 class, property and method names for 4.7.2, never Godot 3 names: `loop_mode`, not `loop`; `speed_scale`, not `playback_speed`; `AnimatedSprite2D` with `sprite_frames`, not `AnimatedSprite`/`frames`/`playing` (`../assignment-7/evidence/brief-probe/README.md`); `Area2D` with `monitorable`/`monitoring`; `PhysicsShapeQueryParameters2D` and `intersect_shape()`, as the goblin uses them (`goblin.gd:36`, `:58`); for the ground-ahead probe, `PhysicsRayQueryParameters2D.create(from, to)` and `PhysicsDirectSpaceState2D.intersect_ray()`, both present on 4.7.2 (`logs/probe_claude_md_review.log:17-20`); `RandomNumberGenerator` with `seed`, which repeats its draws (`:21`).
 - `callback_mode_process`: physics is 0 (`../assignment-7/evidence/brief-probe/logs/anim_clock_physics_60fps.log:3`).
 - Key times and `Animation.step` are 32-bit floats: compare with `is_equal_approx` or a tolerance (`../assignment-7/logs/probe_headless_facts_60fps.log:12-17`).
 - If you are unsure a class, property or method exists in 4.7.2, say so, then check it (`ClassDB`, or load and read back) instead of guessing.
@@ -100,8 +100,5 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
 
 ## Unconfirmed
 
-- The brief cites `game/app/main.gd:57-63` for the hard-coded `$Level1`; the lines are `main.gd:58-64`.
 - `go_on` on → and D: both keys already belong to `move_right` (`game/project.godot:41-42`). The brief expects this (F10, R13); how `go_on` is kept from firing in play is for step 2's plan.
-- That F3 is free: no `F3` binding appears in the input map or in `game/**/*.gd`; I did not run Godot to decode `toggle_debug`'s keycode `4194332` (`project.godot:54`), which the brief says is F1.
-- `PhysicsRayQueryParameters2D` and `intersect_ray()` for the ground probe: Godot 4 names, not checked on 4.7.2 in this folder.
 - The import command and the Assignment 7 evidence live in `../assignment-7/`, not in this folder. I confirmed the files exist and `README.md:24`, but did not reread every cited line.

@@ -358,3 +358,10 @@ All of these are predictions, to be compared later with the tryout and with the 
    真实学习者的试做能展示他们是否理解这些规则，以及能否用检查输出定位问题。例如，我会请试做 E2 的同学先预测 Rudy 停在 350 px 时会发生什么，再解释为什么同一个距离在埋伏和追击两种状态下会产生不同结果。沙面波纹和现身动作能否让人及时察觉危险，则需要在窗口中实际游玩判断。
 
    </details>
+
+## Revision 2 — 2026-12-10, from the review of the Step 1 CLAUDE.md draft
+
+*Claude Code wrote this revision at my request during the review; I approved it. Revision 1 above stays as it was committed (`d18faf00`).*
+
+- **A line reference.** Section 1 ("What this costs") and section 4.3 ("Main runs one level") cite `game/app/main.gd:57-63` for Main's hard-coded `$Level1` and its waystone, portal and pickup. The lines are **`main.gd:58-64`**: line 57 is blank, and `@onready var _level: Node2D = $Level1` is line 58. The Step 1 session found it (`sessions/session-1-answer.md`), and Claude Code checked it against the file. Nothing else in those sections changes.
+- **R12's key, now checked.** R12 proposed F3 for `toggle_ai_debug` because F1 and F9 are taken. A probe confirms it on Godot 4.7.2: `toggle_debug` is bound only to F1, no input action uses F3, and the only key read outside the input map is F9 (`evidence/claude-md-review-probe/README.md`, `logs/probe_claude_md_review.log:7`, `:13-16`). R12 itself does not change.

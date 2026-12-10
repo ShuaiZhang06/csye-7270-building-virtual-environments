@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Godot 4.7.2-stable (official)
+INPUT move_left: A (65), Left (4194319)
+INPUT move_right: D (68), Right (4194321)
+INPUT jump: Space (32), W (87), Up (4194320)
+INPUT toggle_debug: F1 (4194332)
+INPUT restart: Enter (4194309), Kp Enter (4194310)
+INPUT slash: J (74), X (88)
+INPUT pause: Escape (4194305)
+INPUT mute_music: M (77)
+INPUT mute_sfx: N (78)
+PASS  keycode 4194332 is F1 (expected F1)
+PASS  toggle_debug is bound to ["F1"] (expected [F1])
+PASS  KEY_F3 is 4194334
+PASS  no input action uses F3 (found: [])
+PASS  class PhysicsRayQueryParameters2D exists
+PASS  PhysicsRayQueryParameters2D.create() exists
+PASS  PhysicsDirectSpaceState2D.intersect_ray() exists
+PASS  create(from, to) sets from and to
+PASS  RandomNumberGenerator with seed 7 repeats its draws
+RESULT PASS: 0 failed
