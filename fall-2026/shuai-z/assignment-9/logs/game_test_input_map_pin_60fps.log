@@ -10,8 +10,10 @@ INPUT MAP (non-ui_ actions, as read):
   pause: Escape
   mute_music: M
   mute_sfx: N
+  toggle_ai_debug: F3
+  go_on: D, Right
 PASS  P1 the nine actions keep their keys  (9 actions compared)
-PASS  P2 exactly the nine pinned actions exist  (9 actions)
-PASS  P3 no action uses F3  (on F3: none)
-PASS  P4 D and the right arrow belong to move_right only  (on D: move_right; on Right: move_right)
-RESULT PASS: 4 checks, 0 failed
+FAIL  P2 exactly the nine pinned actions exist  (11 actions, not pinned: toggle_ai_debug, go_on) - the input map gained an action; if it is the change's own, re-pin it in its own step
+FAIL  P3 no action uses F3  (on F3: toggle_ai_debug) - F3 is now bound; the brief reserves it for toggle_ai_debug (R12)
+FAIL  P4 D and the right arrow belong to move_right only  (on D: move_right, go_on; on Right: move_right, go_on) - D or the right arrow now does a second thing; check it cannot fire in play (brief F10, R13)
+RESULT FAIL: 4 checks, 3 failed

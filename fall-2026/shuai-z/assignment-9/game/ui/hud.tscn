@@ -183,3 +183,13 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 32
 text = "Press Enter to play again"
 horizontal_alignment = 1
+
+[node name="GoOn" type="Label" parent="EndCard/Lines"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.16078432, 0.05882353, 0.050980393, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Press → to go on to the dunes"
+horizontal_alignment = 1

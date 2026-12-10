@@ -978,7 +978,7 @@ PASS  I7 jump read on swing tick 12: takes off on that tick, the swing keeps the
 PASS  I8 a slash press without the sword: no swing, no sound, hitbox never live  (press read: true, gear 0, swing: false, live: false, sounds 0)
 PASS  I9 the states of the scripted run, consecutive ticks collapsed, are the 33 of the baseline log, in order  (33 states, the same as the baseline's)
 RESULT PASS: 20 checks, 0 failed, 953 ticks
-WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 18 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

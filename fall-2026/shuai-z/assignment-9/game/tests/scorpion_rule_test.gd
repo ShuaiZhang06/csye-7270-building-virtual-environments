@@ -104,6 +104,16 @@ func taps(code: Key, n: int) -> void:
 		await wait(3)
 
 
+## A press read on the next frame, with its release sent on that frame, so the
+## key is up again from the frame after (evidence/step-0-probe/README.md,
+## fact 6). For a press that reloads the scene: a longer tap would still hold
+## the key in the new scene's first frames.
+func press_once(code: Key) -> void:
+	key(code, true)
+	await wait(1)
+	key(code, false)
+
+
 ## Holds a key until cond holds or limit frames pass; releases it either way.
 func hold_until(code: Key, cond: Callable, limit: int) -> bool:
 	key(code, true)

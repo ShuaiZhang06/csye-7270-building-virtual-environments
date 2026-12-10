@@ -10,7 +10,7 @@ FIXTURE: Rudy placed at (4500.0, 840.0), past the gap, 300 px left of the telepo
 PASS  R14.4 the teleport circle shows the end card, with its two lines  (state COMPLETE, Rudy CELEBRATING, lines ["Level complete", "Press Enter to play again"])
 PASS  R14.5 Enter on the card plays the stretch again, from its start  (level res://content/dunes/dunes.tscn, state PLAYING, title false, Rudy at (300.0, 840.0), hearts 3, gear NONE, checkpoint start)
 RESULT PASS: 5 checks, 0 failed, 439 frames
-WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

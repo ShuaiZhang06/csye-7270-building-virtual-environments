@@ -55,6 +55,7 @@ Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4).
 
 | Rule | Test | Step | Mode | Result | Can it fail? |
 |---|---|---|---|---|---|
+| R13 go_on: on Level 1's card only, on a fresh press; Enter unchanged | `test_scorpion_r13_go_on.tscn` | 2b | 60 | R13.1-R13.8 PASS, exit 0, 969 frames (`logs/game_test_scorpion_r13_go_on_60fps.log`) | Yes: go_on read while held fails R13.5; go_on on every card fails R13.7; each exit 1 (`evidence/step-2b-mutations/`) |
 | R14 the stretch's level flow (falls, waystone, circle, replay) | `test_scorpion_r14_flow.tscn` | 2a, at `032df244` + 2a | 60 | R14.1-R14.5 PASS, exit 0, 439 frames (`logs/game_test_scorpion_r14_flow_60fps.log`) | Yes: with Main ignoring `level_path` (a scratch copy), R14.1 FAILs with the level it found, and the test stops there, exit 1 (`evidence/step-2a-mutation/`) |
 
 **What went wrong first (2a).** The first mutated run of R14 failed R14.1 and R14.2 as it should, then hit `SCRIPT ERROR: Invalid access to property or key 'spawn_point' on a base object of type 'Nil'`: the test looked up `Dunes/Waystone` by name, which Level 1 does not have, and the error stopped the test's coroutine, so it never quit and ran into the 120 s timeout. Claude changed the test to stop with a setup FAIL once R14.1 shows the stretch is not running, and to find the waystone through the level Main runs. The rerun on the mutated copy exits 1 after two frames; on the real game R14 still passes.
@@ -62,6 +63,24 @@ Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4).
 After step 2a, both pins and the 14 baseline runs were rerun: every run exited 0 at its count (pins 4 and 5). `checks.tscn`'s `res://` path check now counts 106 paths (the stretch and the R14 test add three); it passes.
 
 **Human check for 2a:** none yet. The stretch cannot be reached in play until step 2b adds `go_on`.
+
+**Step 2b** (`go_on`, the end card's line, `toggle_ai_debug` and `go_on` in the input map). After it, every test was rerun:
+- the pins fail exactly as the plan expects: `test_input_map_pin.gd` P2, P3, P4 FAIL, P1 PASS; `test_level_flow_pin.tscn` L1, L2 FAIL, L4, L5 PASS (L3 is not reached once L2 has replaced the scene). Step 3 re-pins those five, and only those;
+- R13 8 PASS, R14 5 PASS;
+- the 14 baseline runs exit 0 at their counts.
+
+**What went wrong first (2b).**
+- R13's first run failed R13.6 and R13.8: Rudy stood at x 306.2, not at the stretch's start, 300. The test's tap held → for 3 frames, the stretch loaded after the first, and → (also `move_right`) was still down for two ticks in it. The game was right; the test's input was not. The test now releases the key on the frame the stretch loads (`press_once`, from probe fact 6), and checks the start to within 1 px as before. A player who keeps → down will run off from the start, which is harmless.
+- R13 crashed on both mutations instead of failing (`evidence/step-2b-mutations/README.md`). Fixed as described there.
+
+**Human check for 2b (HUMAN CHECK).** Done by me on 2026-12-10, about 18:28-18:32, in a window (`godot --path game`, three runs; the console printed no error lines, only macOS input-method notices), on step 2b's working tree on top of `e007b36e`, before its commit. Claude asked me to look at four things: whether the line "Press → to go on to the dunes" reads (the default font, Open Sans SemiBold, has no → glyph, so in a window Godot must take it from a system font), whether → and D go on, whether Enter still replays, and whether D in play does nothing to the level.
+
+My words (2026-12-10):
+> 我试玩过了，你让我看的这几点，我都看了，没有发现问题。只不过有一点，就是正常来说，按 Enter 键应该是进入下一关吧。就我认为，一般游戏按 Enter 都是进入下一关，而不是重新玩当前关卡。当然，这个可以放到 Final Project 里面再改。
+
+*Claude's translation:* "I played it. I looked at each of the points you asked me to check and found no problems. There's just one thing: normally, pressing Enter should take you to the next level, shouldn't it? In my view, in most games Enter goes on to the next level rather than replaying the current one. Of course, this can be changed later in the Final Project."
+
+**Enter: left for the Final Project, as I said.** Nothing changes in this assignment. *Claude's note:* Enter replaying Level 1 is pinned by an earlier test (`checks.gd:425`) and by L3, the assignment keeps earlier tests unchanged, and the brief kept Enter as it was (R13). Making Enter go on to the next level changes `checks.gd:425`, L3 and R13.4 on purpose, so in the Final Project it needs its own pin, change and re-pin.
 
 ## Price
 

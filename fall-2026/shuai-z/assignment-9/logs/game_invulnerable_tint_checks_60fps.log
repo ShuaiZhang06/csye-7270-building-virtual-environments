@@ -18,7 +18,3 @@ PASS  A12 while paused tint_amount holds, with "Paused" showing; it resumes from
 PASS  A13 a reload in mid-window: the old hearts were tinted, the new hearts have their own material, at 0.0 before their first frame and on it  (old 0.54166666666667; new before its first frame unset (unset means the shader's default, 0.0); on its first frame 0.0)
 PASS  A4 after play, tint_color and tint_strength are still unset on both materials, or at the shader's defaults  (old <null>, <null>; new <null>, <null>)
 all checks passed
-WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 3 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

@@ -19,7 +19,9 @@ extends Node2D
 ##   waystone is dark;
 ## - COMPLETE: entered once, on the teleport circle. Input stops, Rudy
 ##   celebrates, the light rises, the camera pulls back, and the screen fades to
-##   the end card, where Enter plays the level again from the opening.
+##   the end card, where Enter plays the level again from the opening. On
+##   Level 1's card only, go_on (the right arrow or D) starts the desert
+##   stretch instead, in play (Assignment 9, R13).
 ## The camera follows Rudy sideways only, so the ground stays at the same height
 ## on screen and a fall drops him out of the frame. It shakes briefly on a hit.
 ##
@@ -47,6 +49,7 @@ const END_ZOOM := Vector2(0.8, 0.8)
 const ZOOM_TIME := 1.5
 const SHAKE_TIME := 0.2 ## s the camera shakes on a hit
 const SHAKE_PX := 8.0
+const DUNES := "res://content/dunes/dunes.tscn" ## the desert stretch, after Level 1 (Assignment 9)
 
 static var title_shown := false ## once the title has shown, a restart goes straight to play
 ## "" runs the scene's own Level1; otherwise, the level scene to run in its
@@ -120,6 +123,13 @@ func _process(delta: float) -> void:
 		_start_play()
 	if _end_card_shown and Input.is_action_just_pressed(&"restart"):
 		_end_card_shown = false
+		_restart()
+	# go_on shares the right arrow and D with move_right. It is read only on
+	# Level 1's end card, and only as a fresh press there: a key held from play
+	# into the card does not count (CHANGE-BRIEF.md F10, R13).
+	elif _end_card_shown and level_path == "" and Input.is_action_just_pressed(&"go_on"):
+		_end_card_shown = false
+		level_path = DUNES
 		_restart()
 
 
@@ -214,7 +224,7 @@ func _on_portal_reached() -> void:
 	create_tween().tween_property(_camera, "zoom", END_ZOOM, ZOOM_TIME).set_trans(Tween.TRANS_SINE)
 	await get_tree().create_timer(CELEBRATE_TIME).timeout
 	await _hud.fade_to(1.0, FADE_TIME)
-	_hud.show_end_card(FADE_TIME) # Enter works from its first frame
+	_hud.show_end_card(FADE_TIME, level_path == "") # Enter works from its first frame; go_on only after Level 1
 	_end_card_shown = true
 
 

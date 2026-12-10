@@ -732,7 +732,7 @@ ANOMALY (measured, kept) E1 @30 fps, offset second [E1-second], swing M: a J pre
   tick   373 E1-second     st   28 a   PLAY        slash      pos 0.0167 clk  0.0333 CHAR-SWORD-SLASH spr 0 rig 1 grip  -67.50 face  1 look  1 rigx  1 hb +50.0 dis 1 v(    0.0,    0.0) floor 1 gear 1 hp 3 x  2493.3 burst+0 in J-
   tick   374 E1-second     st   29 b   PLAY        slash      pos 0.0333 clk  0.0500 CHAR-SWORD-SLASH spr 0 rig 1 grip  -60.00 face  1 look  1 rigx  1 hb +50.0 dis 0 v(    0.0,    0.0) floor 1 gear 1 hp 3 x  2493.3 burst+1 in -
 RESULT PASS: 66 checks, 0 failed, 642 ticks, 30 fps
-WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 21 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 5 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

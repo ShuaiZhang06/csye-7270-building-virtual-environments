@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  R13.1 D and the right arrow on the title change no level  (same Main true, state TITLE, level res://content/level_1/level_1.tscn)
+PASS  R13.2 D in play, tapped and held, changes no level  (same Main true, state PLAYING, level res://content/level_1/level_1.tscn, Rudy at x 724.7)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+PASS  R13.3 Level 1's end card shows the go_on line under its two lines  (lines ["Level complete", "Press Enter to play again", "Press → to go on to the dunes"])
+PASS  R13.4 Enter on Level 1's card still plays Level 1 again  (level res://content/level_1/level_1.tscn, state PLAYING, title false, hearts 3)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's circle; D stays held into the card
+PASS  R13.5 D held from play into the card does not go on  (same Main true, end card true, 30 frames after it showed with D still held)
+PASS  R13.6 the right arrow on Level 1's card starts the stretch in play, 3 hearts, no gear  (level res://content/dunes/dunes.tscn, state PLAYING, title false, Rudy PLAY at (300.0, 840.0), hearts 3, gear NONE)
+FIXTURE: Rudy placed at (4500.0, 840.0), 300 px left of the stretch's teleport circle
+FAIL  R13.7 the stretch's card has no go_on line, and the right arrow and D do nothing there  (lines ["Level complete", "Press Enter to play again"], same Main false: the scene was replaced) - go_on is only for Level 1's card
+RESULT FAIL: 7 checks, 1 failed, 792 frames
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

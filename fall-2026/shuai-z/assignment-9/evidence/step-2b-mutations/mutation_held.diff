@@ -1,0 +1,11 @@
+--- game/app/main.gd	2026-12-10 18:20:51
++++ mutated/app/main.gd	2026-12-10 18:22:25
+@@ -127,7 +127,7 @@
+ 	# go_on shares the right arrow and D with move_right. It is read only on
+ 	# Level 1's end card, and only as a fresh press there: a key held from play
+ 	# into the card does not count (CHANGE-BRIEF.md F10, R13).
+-	elif _end_card_shown and level_path == "" and Input.is_action_just_pressed(&"go_on"):
++	elif _end_card_shown and level_path == "" and Input.is_action_pressed(&"go_on"): # MUTATION: held, not just pressed
+ 		_end_card_shown = false
+ 		level_path = DUNES
+ 		_restart()

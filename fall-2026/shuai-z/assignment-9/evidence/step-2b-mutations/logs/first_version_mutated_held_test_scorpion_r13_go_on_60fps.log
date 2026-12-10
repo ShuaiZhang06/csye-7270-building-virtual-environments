@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  R13.1 D and the right arrow on the title change no level  (same Main true, state TITLE, level res://content/level_1/level_1.tscn)
+PASS  R13.2 D in play, tapped and held, changes no level  (same Main true, state PLAYING, level res://content/level_1/level_1.tscn, Rudy at x 724.7)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+PASS  R13.3 Level 1's end card shows the go_on line under its two lines  (lines ["Level complete", "Press Enter to play again", "Press → to go on to the dunes"])
+PASS  R13.4 Enter on Level 1's card still plays Level 1 again  (level res://content/level_1/level_1.tscn, state PLAYING, title false, hearts 3)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's circle; D stays held into the card
+SCRIPT ERROR: Cannot call method 'get_node' on a previously freed instance.
+          at: hud (res://tests/scorpion_rule_test.gd:60)
+          GDScript backtrace (most recent call first):
+              [0] hud (res://tests/scorpion_rule_test.gd:60)
+              [1] _ready (res://tests/test_scorpion_r13_go_on.gd:83)
+              [2] wait (res://tests/scorpion_rule_test.gd:133)
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_showing_end_card' in base 'Nil'.
+          at: _ready (res://tests/test_scorpion_r13_go_on.gd:83)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://tests/test_scorpion_r13_go_on.gd:83)
+              [1] wait (res://tests/scorpion_rule_test.gd:133)

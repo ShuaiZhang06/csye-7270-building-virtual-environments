@@ -18,6 +18,7 @@ var _status := ""
 @onready var _debug: Label = $Debug
 @onready var _fade: ColorRect = $Fade
 @onready var _end_card: Control = $EndCard
+@onready var _go_on: Label = $EndCard/Lines/GoOn
 @onready var _title: Control = $Title
 @onready var _paused: Control = $Paused
 
@@ -67,8 +68,10 @@ func is_showing_title() -> bool:
 	return _title.visible
 
 
-## Shows the end card, fading it in over `duration`.
-func show_end_card(duration: float) -> void:
+## Shows the end card, fading it in over `duration`. With `offer_go_on`, it
+## also shows "Press → to go on to the dunes" (Assignment 9, R13).
+func show_end_card(duration: float, offer_go_on := false) -> void:
+	_go_on.visible = offer_go_on
 	_end_card.modulate.a = 0.0
 	_end_card.visible = true
 	create_tween().tween_property(_end_card, "modulate:a", 1.0, duration)
