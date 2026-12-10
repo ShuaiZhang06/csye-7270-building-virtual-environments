@@ -34,6 +34,8 @@ Every earlier test, run through `scripts/run-test.sh` in the mode `CLAUDE.md` gi
 | `test_run_dust_config.gd` | 60 and realtime | 61 checks, then a summary PASS, in each mode | not run yet |
 | `test_run_dust_state.tscn` | 60 | 14 PASS | not run yet |
 
+**Rerun at step 0** (2026-12-10, at `1b5f1faf`; `game/` unchanged since `d0b12ee0`). Claude reran all 14 runs before any game change, as step 0 of the accepted plan (`sessions/plan-2-review.md`). Every run exited 0 with the counts above, and the logs were overwritten. Two differ from the first run only in lines that are not counts: the random camera-shake offset on a `PASS` line (`logs/game_checks_60fps.log:59`) and the ObjectDB leak warnings in `checks` and `states` (`evidence/step-0-probe/README.md`).
+
 **What went wrong first.** Claude's first attempt at this run exited 2 on all 14 runs within 0 seconds, so no test ran. The cause: the loop was written for bash but ran in zsh, which does not split `"test_rudy_clips.tscn 60"` into two words, so the wrapper got one argument and printed its usage line. The exit codes showed it. Claude reran the loop under `bash`, and those are the runs above.
 
 ## Technique behaviour

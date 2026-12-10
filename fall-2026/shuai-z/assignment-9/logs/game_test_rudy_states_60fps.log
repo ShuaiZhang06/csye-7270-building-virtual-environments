@@ -7123,7 +7123,7 @@ NOT REACHED  hurt -> fall: this level cannot produce it, for hurt -> rise's reas
 measured for hurt -> rise and hurt -> fall: ticks in HURT per hit [21]; ticks in the air from each hit, longest 14: S2 t80 from run: 12; S2 t233 from fall: 11; S6 t574 from slash: 12; S9 t41 from rise: 11; S9 t113 from idle: 12; S10 t15 from run: 12; S10 t87 from idle: 12; S11 t15 from run: 12; S11 t87 from idle: 12; S12 t81 from sword_run: 12; S13 t213 from sword_idle: 12; S14 t213 from sword_rise: 14; S15 t212 from sword_fall: 14
 == ANOMALIES ==
 RESULT PASS: 99 checks, 0 failed, 6933 ticks
-WARNING: 22 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 24 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 7 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

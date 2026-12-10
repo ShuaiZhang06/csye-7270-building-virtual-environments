@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Godot 4.7.2-stable (official), physics ticks/s 60
+FACT 2: before: state = 1
+FACT 2: after o.state = 5: state reads 1, _state is 1
+FACT 2: after o.set("state", 7): state reads 1, _state is 1
+FACT 3: monitorable true from the start: monitorable is true; an areas query on the Enemy layer finds it (1 hits)
+FACT 3: monitorable false from the start: monitorable is false; an areas query on the Enemy layer finds it (1 hits)
+FACT 3: monitorable turned off with set_deferred after entering the tree: monitorable is false; an areas query on the Enemy layer finds it (1 hits)
+FACT 4: ray down at -0.5 px from the block's right edge: hit at y 840.00
+FACT 4: ray down at +0.5 px from the block's right edge: miss
+FACT 5: CanvasItem.draw_string exists: true
+FACT 5: CanvasItem.draw_arc exists: true
+FACT 5: CanvasItem.draw_line exists: true
+FACT 5: CanvasItem.queue_redraw exists: true
+FACT 5: draw_string(font, pos, text, alignment, width, font_size, modulate, justification_flags, direction, orientation, oversampling)
+FACT 5: ThemeDB.fallback_font is ():<FontFile#-9223372014356528282>
+FACT 5: headless, _draw() ran with those calls: true
+FACT 6: Enter (restart) sent with Input.parse_input_event in _ready's coroutine, after process frame 11
+FACT 6: immediately after sending: is_action_just_pressed = false, is_action_pressed = false
+FACT 6: right after parse_input_event, same call: just_pressed = false, pressed = false
+FACT 6: frame +1 _process: just_pressed = false, pressed = false
+FACT 6: frame +1 _physics_process: just_pressed = true, pressed = true
+FACT 6: frame +2 _process: just_pressed = true, pressed = true
+FACT 6: frame +2 _physics_process: just_pressed = false, pressed = true
+FACT 6: frame +3 _process: just_pressed = false, pressed = true
+FACT 6: frame +3 _physics_process: just_pressed = false, pressed = true
+FACT 6: frame +4 _process: just_pressed = false, pressed = true
+FACT 1: current_scene assigned to an added Main: true
+FACT 1: reload_current_scene() returned OK
+FACT 1: frame +1: current_scene Main (new instance: true), old Main valid: false, this probe in tree: true, root children: Sfx, Music, ProbeScorpionApi, Main
+FACT 1: frame +2: current_scene Main (new instance: true), old Main valid: false, this probe in tree: true, root children: Sfx, Music, ProbeScorpionApi, Main
+FACT 1: frame +3: current_scene Main (new instance: true), old Main valid: false, this probe in tree: true, root children: Sfx, Music, ProbeScorpionApi, Main
+PROBE DONE
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
