@@ -1,0 +1,65 @@
+You are working in my game repository (Godot 4.7.2, GDScript, project in
+game/). This folder, fall-2026/shuai-z/assignment-9/ in my course
+repository, plays the part of the repository root. Do not change any
+file except CLAUDE.md in this folder.
+
+Read CLAUDE.md, AGENTS.md if it exists, CHANGE-BRIEF.md, TEST-REPORT.md,
+game/project.godot, scripts/run-test.sh, the logs in logs/, and the test
+scripts in game/tests/.
+
+CLAUDE.md is still Assignment 7's. Revise it for this assignment,
+keeping it under 120 lines, in this order:
+1. If AGENTS.md exists, the first line stays exactly: @AGENTS.md
+2. A line near the top saying that a scoped Claude Code session drafted
+   this file from sessions/prompt-1.txt on 2026-12-10, and that I
+   review it.
+3. "Project context": update it for this change. Give the Godot
+   version, the renderer, and the exact check commands for the game,
+   the starter and the solution, all through scripts/run-test.sh, each
+   with a file reference:
+   - the game: every earlier test in its mode, with its baseline count
+     from logs/, and the scorpion rule tests the brief plans;
+   - the starter and the solution: with GODOT_PROJECT=teach/starter and
+     GODOT_PROJECT=teach/solution, the three checks the brief names in
+     section 3, and what each must do on each project.
+   The scorpion, its tests and teach/ do not exist yet. Say so for
+   each, and give the brief section that names it as its file
+   reference, instead of a line in a file that does not exist. Give a
+   file reference for every fact. Do not guess.
+4. "Current change": a heading followed by exactly this line:
+   @CHANGE-BRIEF.md
+5. "Ownership": keep the rule that every file in game/shaders/ is
+   written by hand by me and is never edited by an agent. Add: the
+   tutorial's prose (teach/TUTORIAL.md) and the learning objectives
+   (CHANGE-BRIEF.md, section 3) are mine, and agents do not edit them;
+   the same holds for the other parts of CHANGE-BRIEF.md that the brief
+   marks as mine. Keep: git is read-only for agents, and commits are
+   mine.
+6. "One authority": keep the Assignment 7 rules that still hold, and add
+   the scorpion as the brief describes it (section 4.1): its own script
+   alone decides its state, and it reaches Rudy only through his public
+   methods.
+7. "Godot 4 names": use Godot 4 class and property names for the pinned
+   version, never Godot 3 names. If you are unsure a class, property or
+   method exists in this version, say so instead of guessing.
+8. "Out of scope": what this change must not touch, in your own words,
+   consistent with the brief's boundaries and known touch points
+   (section 4.3).
+9. "Unconfirmed": anything you could not confirm from the files.
+
+Where this folder differs from what the list above assumes:
+- The wrapper already has the assignment's GODOT_PROJECT (commit
+  3eaded29). Log names now start with the project folder's name, for
+  example logs/game_checks_60fps.log; the current CLAUDE.md cites the
+  old names.
+- In CHANGE-BRIEF.md, sections 2, 3, 6 and 7 and answer 4 in section 9
+  are mine, written in Chinese, each with an English translation; the
+  Chinese original is the authority.
+- Git is read-only for you.
+
+Do not run Godot and do not edit any other file. Stop after CLAUDE.md.
+
+When you finish, reply with the file's line count, what you changed
+from the old CLAUDE.md and why, and each fact you could not confirm.
+
+Write the file and your answer in English.
