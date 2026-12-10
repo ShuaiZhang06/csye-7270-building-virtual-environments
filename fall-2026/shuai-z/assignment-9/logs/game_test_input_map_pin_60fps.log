@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INPUT MAP (non-ui_ actions, as read):
+  move_left: A, Left
+  move_right: D, Right
+  jump: Space, W, Up
+  toggle_debug: F1
+  restart: Enter, Kp Enter
+  slash: J, X
+  pause: Escape
+  mute_music: M
+  mute_sfx: N
+PASS  P1 the nine actions keep their keys  (9 actions compared)
+PASS  P2 exactly the nine pinned actions exist  (9 actions)
+PASS  P3 no action uses F3  (on F3: none)
+PASS  P4 D and the right arrow belong to move_right only  (on D: move_right; on Right: move_right)
+RESULT PASS: 4 checks, 0 failed

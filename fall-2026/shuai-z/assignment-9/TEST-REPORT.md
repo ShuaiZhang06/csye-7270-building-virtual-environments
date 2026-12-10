@@ -38,6 +38,17 @@ Every earlier test, run through `scripts/run-test.sh` in the mode `CLAUDE.md` gi
 
 **What went wrong first.** Claude's first attempt at this run exited 2 on all 14 runs within 0 seconds, so no test ran. The cause: the loop was written for bash but ran in zsh, which does not split `"test_rudy_clips.tscn 60"` into two words, so the wrapper got one argument and printed its usage line. The exit codes showed it. Claude reran the loop under `bash`, and those are the runs above.
 
+## Pins before the change (step 1)
+
+The assignment: if the technique changes behaviour the game already has, "pin that behaviour first … and keep the change and the re-pin apart". The scorpion is new, but the change touches the input map and Level 1's end card, and no earlier test pinned either (`sessions/session-2-answer.md`, 1.2). Claude wrote two pins on 2026-12-10, at `8201ad96`; `game/` was otherwise unchanged.
+
+| Test | Mode | Result on the unchanged game | On a copy changed as step 2b will change it |
+|---|---|---|---|
+| `test_input_map_pin.gd` | 60 | P1-P4 PASS, exit 0 (`logs/game_test_input_map_pin_60fps.log`) | P2, P3, P4 FAIL, P1 PASS, exit 1 (`evidence/step-1-pin-mutations/`) |
+| `test_level_flow_pin.tscn` | 60 | L1-L5 PASS, exit 0, 390 frames (`logs/game_test_level_flow_pin_60fps.log`) | L1, L2 FAIL, L4, L5 PASS, L3 not reached, exit 1 (`evidence/step-1-pin-mutations/`) |
+
+The 14 baseline runs were rerun with the pins in place: every run exited 0 at its count. One count-like line moved: `checks.tscn`'s check that every `res://` path exists now counts 103 paths instead of 102, because the new pin scene names its script (`logs/game_checks_60fps.log`); it still passes.
+
 ## Technique behaviour
 
 Not run yet: the scorpion does not exist.
