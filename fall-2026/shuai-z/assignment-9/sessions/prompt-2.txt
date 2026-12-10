@@ -1,0 +1,45 @@
+Read CLAUDE.md first. The implementation specification in
+CHANGE-BRIEF.md is the contract for this change.
+
+Inspect first and change nothing. Tell me, with file and line
+references, where the character or system my technique replaces lives
+now, what decides its behaviour today, and which tests cover it.
+
+Then propose the smallest plan: the nodes and scripts you would add,
+how the AI reads game state without writing it, the debug
+visualization and the input action that toggles it, and one headless
+test per observable rule. The tests drive the game through the real
+loop: input with Input.parse_input_event where the player is involved,
+seeded RandomNumberGenerator instances, and the time step pinned. They
+never call the AI's decision function directly. Say which rule each
+assertion covers and which rules only a human can check. Do not edit
+yet.
+
+After I approve a step, implement only that step, run every check
+through ./scripts/run-test.sh, show the real output, and list what
+still needs a human at a screen. Use Godot 4 API for the version in
+CLAUDE.md; if you are unsure something exists, say so instead of
+guessing. Do not commit.
+
+Additions for this project:
+- The scorpion replaces nothing that exists; it is new (CHANGE-BRIEF.md
+  section 1). So also tell me what the change touches that already
+  exists: Main's level loading, the end card, the input map and
+  rudy.gd's sword. The assignment says to pin behaviour the change
+  alters before changing it, and to keep the change and the re-pin
+  apart. Say for each touch point which existing test already pins it,
+  and whether a new pin is needed first.
+- The rules are R1-R14 in CHANGE-BRIEF.md section 4.2, with the
+  evidence split in 4.4. Tests are scenes (.tscn), because rudy.gd
+  names the Sfx autoload (CLAUDE.md).
+- Settle the open item in CLAUDE.md "Unconfirmed": how go_on, on the
+  right arrow and D like move_right, is kept from firing in play.
+- Include the cost script the assignment describes: an empty-scene
+  baseline, 60 warm-up frames, then 300 timed frames, three repeats in
+  three fresh processes, all at --fixed-fps 60, with 8 scorpions all
+  CHASING and the debug view off (section 4.5).
+- Split the plan into small steps I can approve one at a time, and say
+  what each step's check prints when it passes and when it fails.
+- This plan is for the technique in the game only. teach/ is a later
+  step.
+- Write your answer in English.
