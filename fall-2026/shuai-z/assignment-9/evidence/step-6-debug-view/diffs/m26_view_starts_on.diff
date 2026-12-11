@@ -1,0 +1,9 @@
+--- game/content/scorpion/scorpion.tscn	2026-12-11 16:21:38
++++ game/content/scorpion/scorpion.tscn	2026-12-11 16:25:21
+@@ -55,6 +55,5 @@
+ 
+ [node name="AiDebug" type="Node2D" parent="."]
+ process_mode = 3
+-visible = false
+ z_index = 100
+ script = ExtResource("2_debug")

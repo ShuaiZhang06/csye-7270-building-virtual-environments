@@ -1,0 +1,10 @@
+--- game/content/scorpion/scorpion_debug.gd	2026-12-11 16:25:10
++++ game/content/scorpion/scorpion_debug.gd	2026-12-11 16:25:21
+@@ -38,6 +38,7 @@
+ 
+ func _process(_delta: float) -> void:
+ 	if visible:
++		_scorpion.out_ticks = 0
+ 		queue_redraw()
+ 
+ 

@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  R14.1 the stretch starts in play, at its start, with 3 hearts and no gear  (level res://content/dunes/dunes.tscn, state PLAYING, title false, Rudy PLAY at (300.0, 840.0), hearts 3, gear NONE)
+FIXTURE: Rudy placed at (4000.0, 840.0), 100 px left of the gap, the waystone still dark
+PASS  R14.2 a fall in the gap before the waystone is lit brings Rudy back to the start  (checkpoint start, Rudy at (300.0, 840.0), hearts 2)
+FIXTURE: Rudy placed at (2150.0, 840.0), 150 px left of the waystone
+FIXTURE: Rudy placed at (4000.0, 840.0), 100 px left of the gap, the waystone lit
+PASS  R14.3 a fall in the gap after the waystone is lit brings Rudy back to the waystone  (checkpoint waystone, Rudy at (2420.0, 840.0), waystone spawn (2420.0, 840.0), hearts 1)
+FIXTURE: Rudy placed at (4500.0, 840.0), past the gap, 300 px left of the teleport circle
+PASS  R14.4 the teleport circle shows the end card, with its two lines  (state COMPLETE, Rudy CELEBRATING, lines ["Level complete", "Press Enter to play again"])
+PASS  R14.5 Enter on the card plays the stretch again, from its start  (level res://content/dunes/dunes.tscn, state PLAYING, title false, Rudy at (300.0, 840.0), hearts 3, gear NONE, checkpoint start)
+PASS  R14.6 defeated by scorpion A before the waystone, Rudy starts over at the start, and every scorpion is back, BURIED  (Rudy DEFEATED after 3 hits, A had chased to x 1000; then checkpoint start, Rudy at (300.0, 840.0), hearts 3; ScorpionA BURIED at 1300, ScorpionB BURIED at 2900, ScorpionC BURIED at 3200, ScorpionD BURIED at 3850)
+RESULT PASS: 6 checks, 0 failed, 839 frames
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

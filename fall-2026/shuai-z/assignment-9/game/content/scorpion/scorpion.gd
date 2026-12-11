@@ -86,11 +86,25 @@ var state: State:
 
 var facing := 1 ## 1 faces right, -1 faces left; written only by this script
 
+## Read-only, for the debug view: where it started (its territory's centre),
+## whether Rudy was in play on its last tick, and its ticks in its state.
+var start_x: float:
+	get:
+		return _start_x
+var rudy_in_play: bool:
+	get:
+		return _rudy_in_play
+var ticks_in_state: int:
+	get:
+		return _ticks_in_state
+
 # What the last tick sensed and probed, kept for the debug view (step 6).
 var sensed_distance := INF ## px from its feet to Rudy's
+var sensed_rudy_at := Vector2.ZERO ## Rudy's feet, global, as the last tick sensed them
 var probe_from := Vector2.ZERO
 var probe_to := Vector2.ZERO
 var probe_hit := false ## whether the ground ray found ground ahead
+var probe_fresh := false ## whether the last tick cast the ray (a chase step was due)
 ## This chase's give-up time, in ticks, and how many ticks in a row Rudy has
 ## been beyond LOSE_RADIUS in it. Written only by _enter() and _decide(); the
 ## debug view shows them, and tests work the give-up tick out from the seed.
@@ -160,6 +174,7 @@ func reset() -> void:
 
 func _sense(delta: float) -> void:
 	sensed_distance = global_position.distance_to(_rudy.global_position)
+	sensed_rudy_at = _rudy.global_position
 	_rudy_in_play = _rudy.can_be_touched()
 	_touch = _feel_for_rudy(delta) if _rudy_in_play else Touch.NONE
 
@@ -255,6 +270,7 @@ func _act(delta: float) -> void:
 ## (R15), and it is taken only if the ground ray finds ground under its front
 ## after the step (R5). Either way, where it cannot go it waits, facing Rudy.
 func _chase(delta: float) -> void:
+	probe_fresh = false
 	_face_rudy()
 	var dx := _rudy.global_position.x - global_position.x
 	var to_x := position.x + signf(dx) * minf(SPEED * delta, absf(dx))
@@ -275,6 +291,7 @@ func _ground_ahead(x: float) -> bool:
 	_ground_query.from = probe_from
 	_ground_query.to = probe_to
 	probe_hit = not get_world_2d().direct_space_state.intersect_ray(_ground_query).is_empty()
+	probe_fresh = true
 	return probe_hit
 
 

@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INPUT: A held until Rudy is left of x 680
+PASS  R15.1 chasing a Rudy who ran left past its territory, A never goes below x 1000 (its start 1300 - 300)  (lowest x 1000.00, x when Rudy had stopped 1000.00, Rudy at x 650.0)
+PASS  R15.2 at its territory's edge A stops and waits, CHASING and facing Rudy, for 60 ticks  (60 of 60 ticks at x 1000, 350.0 px from Rudy, hearts 3 -> 3)
+FIXTURE: Rudy placed at (3080.0, 840.0), between B (2900) and C (3200), within 250 px of both
+INPUT: D held until Rudy is right of x 3550
+PASS  R15.3 chasing the same Rudy, B stops at x 3200 and C at x 3500, each at its own territory's edge, and waits 60 ticks  (B at x 3200.00 CHASING, C at x 3500.00 CHASING, 300.0 px apart, 60 of 60 ticks waiting; Rudy at x 3574.7, hearts 3 -> 3, D BURIED)
+RESULT PASS: 3 checks, 0 failed, 396 frames
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

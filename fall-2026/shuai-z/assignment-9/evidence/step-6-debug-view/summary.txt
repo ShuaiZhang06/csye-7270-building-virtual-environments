@@ -1,0 +1,14 @@
+m25_view_resets_timer          | RESULT FAIL: 3 checks, 1 failed, 1822 frames | SCRIPT ERROR lines 0
+      FAIL  R12.2 with the view on, every tick is the same as with it off: Rudy, and each scorpion's state, x and facing  (900 ticks off, 900 on, first difference at tick 286:
+        off: 286 rudy 422.515 839.924 PLAY 2 | ScorpionA BURROWING 1000.000 -1 | ScorpionB BURIED 2900.000 1 | ScorpionC BURIED 3200.000 1 | ScorpionD BURIED 3850.000 1
+        on:  286 rudy 422.515 839.924 PLAY 2 | ScorpionA CHASING 1000.000 -1 | ScorpionB BURIED 2900.000 1 | ScorpionC BURIED 3200.000 1 | ScorpionD BURIED 3850.000 1; states seen ["BURIED", "EMERGING", "CHASING", "BURROWING"]) - the view may only read the scorpion's fields: it must not change them, make a query, or be read by t
+m26_view_starts_on             | RESULT FAIL: 1 checks, 2 failed, 922 frames | SCRIPT ERROR lines 0
+      FAIL  R12.1 the four views start hidden; each F3 shows or hides all four, in play and while paused  (views shown: 4 at start, 0 after F3, 4 after F3 again, 0 after F3 while paused, 4 after F3 again; paused true) - every AiDebug starts with visible = false and flips its own visible on toggle_ai_debug, without marking the ev
+      FAIL  setup: F3 did not show the four views (0 shown)
+m27_toggle_marked_handled      | RESULT FAIL: 1 checks, 2 failed, 922 frames | SCRIPT ERROR lines 0
+      FAIL  R12.1 the four views start hidden; each F3 shows or hides all four, in play and while paused  (views shown: 0 at start, 1 after F3, 0 after F3 again, 1 after F3 while paused, 0 after F3 again; paused true) - every AiDebug starts with visible = false and flips its own visible on toggle_ai_debug, without marking the ev
+      FAIL  setup: F3 did not show the four views (1 shown)
+m28_view_stops_when_paused     | RESULT FAIL: 3 checks, 1 failed, 1822 frames | SCRIPT ERROR lines 0
+      FAIL  R12.1 the four views start hidden; each F3 shows or hides all four, in play and while paused  (views shown: 0 at start, 4 after F3, 0 after F3 again, 0 after F3 while paused, 0 after F3 again; paused true) - every AiDebug starts with visible = false and flips its own visible on toggle_ai_debug, without marking the ev
+m29_label_shows_start_state    | RESULT FAIL: 3 checks, 1 failed, 1822 frames | SCRIPT ERROR lines 0
+      FAIL  R12.3 with the view on, each view's first line names its scorpion's state on every tick  (3600 scorpion-ticks read, first wrong at tick 84, ScorpionA EMERGING, label "BURIED 1/24") - label() must read the scorpion's state as it is now, not a copy kept from an earlier tick or its start state

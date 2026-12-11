@@ -15,7 +15,3 @@ FIXTURE: Main.level_path set back to "" and the scene reloaded, as a new start o
 FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
 PASS  R13.8 D on Level 1's card starts the stretch in play, 3 hearts, no gear  (level res://content/dunes/dunes.tscn, state PLAYING, title false, Rudy PLAY at (300.0, 840.0), hearts 3, gear NONE)
 RESULT PASS: 9 checks, 0 failed, 969 frames
-WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 3 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

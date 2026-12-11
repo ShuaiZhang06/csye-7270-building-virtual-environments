@@ -51,7 +51,7 @@ The 14 baseline runs were rerun with the pins in place: every run exited 0 at it
 
 ## Technique behaviour
 
-Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4; R15 in Revision 3). The rows fill in step by step: the scorpion exists from step 4a; R6, R7, R8, R10 came in 4b; the cut came in step 5 (R4.7, R8.4, R9.3); R12 comes in step 6.
+Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4; R15 in Revision 3). The rows fill in step by step: the scorpion exists from step 4a; R6, R7, R8, R10 came in 4b; the cut came in step 5 (R4.7, R8.4, R9.3); R12 in step 6.
 
 | Rule | Test | Step | Mode | Result | Can it fail? |
 |---|---|---|---|---|---|
@@ -66,6 +66,7 @@ Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4; 
 | R9 defeated: squashed 24 ticks, then hidden; one stomp sound; later hits ignored, a stomp or a cut | `test_scorpion_r09_defeated.tscn` | 4a; R9.3 in 5 | 60 | R9.1-R9.3 PASS, exit 0, 412 frames (`logs/game_test_scorpion_r09_defeated_60fps.log`): squashed on 24 ticks, hidden from tick 24, stomp +1; a second fall (fixture, 200 px above) does nothing; R9.3: B cut, then a second swing on its 16th squash tick: still squashed on 24 ticks, hidden from tick 24, slash +2 | Yes: re-entering DEFEATED on a stomp fails R9.1 (m8); re-entering it on a cut fails R9.3, not hidden within 40 ticks (m24); with no cut landing, R9.3 stops at its setup line (m21, m22) |
 | R10 reset: after a death every scorpion is at its start, BURIED, visible, its RNG reseeded | `test_scorpion_r10_reset.tscn` | 4b | 60 | R10.1, R10.2 PASS, exit 0, 652 frames: after A chased Rudy to x 1000 and hit him 3 times, A-D BURIED at 1300, 2900, 3200, 3850; A's next chase burrows on t0 + 76, its first draw, not + 90, its second | Yes: no reseed in reset() fails R10.2, t0 + 90 (m15) |
 | R11 pause: nothing advances while paused | `test_scorpion_r11_pause.tscn` | 4a | 60 | R11.1-R11.3 PASS: 60 paused ticks frozen while EMERGING; 24 unpaused EMERGING ticks (11 before, 13 after); 60 frozen while CHASING, then a step of 4.333 px | Yes: ticking while paused fails all three (m9); 23 ticks fails R11.2 (m3) |
+| R12 debug view: F3 shows or hides every scorpion's view; off at start; turning it on changes no decision | `test_scorpion_r12_debug.tscn` | 6 | 60 | R12.1-R12.3 PASS, exit 0, 1822 frames (`logs/game_test_scorpion_r12_debug_60fps.log`): views shown 0, 4, 0 by F3 in play and 4, 0 while paused; a 900-tick scripted run with the view off and on, the same on every tick (SHA-1 `a0d5c72c…` both); every label names its state on 3600 of 3600 scorpion-ticks. Fixture: Rudy placed between D and the gap. And with every view on, the fourteen other rule tests pass with the same measured lines (`evidence/step-6-debug-view/view-on/`) | Yes: a view that resets the give-up count fails R12.2 at tick 286 (m25); starting on (m26), marking F3 handled (m27) and stopping while paused (m28) fail R12.1; a label from the start state fails R12.3 (m29) (`evidence/step-6-debug-view/`) |
 | R13 go_on: on Level 1's card only, on a fresh press; Enter unchanged | `test_scorpion_r13_go_on.tscn` | 2b; R13.9 in 4a | 60 | R13.1-R13.9 PASS, exit 0, 969 frames (`logs/game_test_scorpion_r13_go_on_60fps.log`); R13.9: A, B, C, D BURIED at 1300, 2900, 3200, 3850 | Yes: go_on read while held fails R13.5; go_on on every card fails R13.7; each exit 1 (`evidence/step-2b-mutations/`) |
 | R14 the stretch's level flow (falls, waystone, circle, replay; a defeat by a scorpion) | `test_scorpion_r14_flow.tscn` | 2a, at `032df244` + 2a; R14.6 in 4a | 60 | R14.1-R14.6 PASS, exit 0, 839 frames (`logs/game_test_scorpion_r14_flow_60fps.log`); R14.6: defeated after 3 hits by A (which had chased to x 965 in 4a, and to its territory's edge, x 1000, since R15), Rudy back at the start with 3 hearts, all four scorpions BURIED at their places | Yes: with Main ignoring `level_path` (a scratch copy), R14.1 FAILs with the level it found, and the test stops there, exit 1 (`evidence/step-2a-mutation/`) |
 | R15 territory: never beyond its start x ± 300; at the edge it waits, CHASING, facing Rudy; each scorpion's own | `test_scorpion_r15_territory.tscn` | R15, after the 4a playtest | 60 | R15.1-R15.3 PASS, exit 0, 396 frames (`logs/game_test_scorpion_r15_territory_60fps.log`): A's lowest x 1000.00 with Rudy at 650.0; A waits at 1000 for 60 of 60 ticks, CHASING, facing him, 350.0 px away; B stops at 3200.00 and C at 3500.00, 300.0 px apart, 60 of 60 ticks, Rudy at 3574.7, D still BURIED. Fixture: Rudy placed between B and C | Yes: no territory fails R15.1-R15.3 (m10); the edge checked before the step fails R15.1-R15.3 (m11); each exit 1 (`evidence/r15-territory/`) |
@@ -214,6 +215,32 @@ Across the baseline and the earlier scorpion logs, the only lines that changed a
 
 *Claude's reading:* I played step 5 and reported no problem with the cut. I did not comment on each point separately, so this records that I played it and accepted it, not a finding on each point. The two differences from the plan above (`CutShape`, and B with a placed Rudy in the three new parts) were accepted with the commit.
 
+**Step 6, the debug view** (2026-12-11, at `ed00bb74` plus step 6). `game/content/scorpion/scorpion_debug.gd` on a new `AiDebug` node in `scorpion.tscn`, off at start, flipped by `toggle_ai_debug` (F3), running while paused. It draws the state's name (with 1/24 to 24/24 for the timed states), Rudy's distance and whether he is in play, the 250 px and 450 px circles (the one that matters bright), the territory bar, and in CHASING the line to Rudy, the give-up count and this tick's ground ray (green on ground, red over a gap). `scorpion.gd` gains five read-only fields for it (`start_x`, `rudy_in_play`, `ticks_in_state`, `sensed_rudy_at`, `probe_fresh`); nothing it decides reads them. Details in `evidence/step-6-debug-view/README.md`.
+
+Then, after a headless import:
+- the fifteen rule tests (R1-R15) PASS, exit 0; the fourteen from before keep their results;
+- with every view on (a scratch copy), the fourteen pass with the same measured lines as with them off;
+- both pins PASS (4, 5); the 14 baseline runs exit 0 at their counts; `checks`' res:// path check counts 123 paths (the view's script and the R12 test add two) and passes;
+- five mutations, each failing its R12 assertion, exit 1, no `SCRIPT ERROR`.
+
+**What went wrong first (6).**
+- The first view counted a timed state's ticks from 0, `EMERGING 0/24` to `23/24`: the off-by-one of the brief's learner challenge 1, in the tool meant to help with it. It now counts 1 to 24, as the scorpion's emerge animation does.
+- The first R12 aborted the view-on run when it did not reach the gap, so m25 (a view that resets the give-up count) stopped at a setup line instead of failing R12.2. Now only the view-off reference run may abort, and m25 fails R12.2 with the first differing tick.
+
+**Differences from the plan, for my decision.**
+- The plan's getters were `give_up_ticks_left`, `probe_from`, `probe_to` and `probe_hit`. The view reads `give_up_ticks` and `out_ticks` (public since 4b) and the probe fields, plus the five above; `probe_fresh` is new, so a ray that was not cast this tick is not drawn.
+- Not in the plan, added for learner challenges 1 and 4: the tick count of the timed states, and the territory bar (Revision 3 asked for the territory).
+- R12.2's scripted run is one run through S1 and S2 (A's chase and give-up, then D at the gap), not the plan's "R2/R3/R4's sequence and R5's sequence"; and the brief's "the rule tests pass with the view on" is met by the view-on copy rather than by a flag in each test.
+- A defeated scorpion's view hides when the scorpion hides after its squash.
+
+**Human check for step 6 (HUMAN CHECK).** Done by me on 2026-12-11, in a window started about 17:45 (`godot --path game` at `ed00bb74` plus the uncommitted step 6, then → on Level 1's card and F3). The terminal shows only the macOS input-method lines, no Godot errors. Claude had asked me to look at: on A, the wake circle bright while buried, `EMERGING 1/24` to `24/24`, the lose circle and the count rising beyond 450 px and back to 0 when Rudy returns, then BURROWING where it gave up; on D, the ray red at the gap's edge; on B or C, the territory bar where it stops; whether the view is readable over the game; and F3 while paused. My words, given with "commit":
+
+> 看过了，提交
+
+*Claude's translation:* "I've looked at it. Commit."
+
+*Claude's reading:* I looked at the view in play and reported no problem. I did not comment on each point separately, so this records that I looked and accepted it, not a finding on each point. The differences from the plan above were accepted with the commit.
+
 ## Price
 
 Not measured yet.
@@ -226,7 +253,7 @@ Not run yet: `teach/` does not exist.
 
 | Check | Result |
 |---|---|
-| Debug visualization, toggled in play | not done yet |
+| Debug visualization, toggled in play | Looked at by me in a window on 2026-12-11 (step 6, above): no problem reported; not judged point by point |
 | In play, every scenario, several times | not done yet |
 | Fresh-clone walkthrough of the tutorial | not done yet |
 | Tryout | not done yet |

@@ -1,0 +1,11 @@
+--- game/content/scorpion/scorpion_debug.gd	2026-12-11 16:25:10
++++ game/content/scorpion/scorpion_debug.gd	2026-12-11 16:25:21
+@@ -45,7 +45,7 @@
+ ## names its state.
+ func label() -> PackedStringArray:
+ 	var s := _scorpion
+-	var st: String = Scorpion.State.keys()[s.state]
++	var st: String = Scorpion.State.keys()[s.start_state]
+ 	match s.state:
+ 		Scorpion.State.EMERGING:
+ 			st += " %d/%d" % [s.ticks_in_state + 1, Scorpion.EMERGE_TICKS]
