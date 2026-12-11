@@ -226,6 +226,33 @@ func stomp_by_jumping(s: Scorpion) -> bool:
 	return ok
 
 
+## Step 5's cuts. A fixture left of the sword, then input: Rudy walks right,
+## picks the sword up and wakes B, and stands facing right. Returns whether B
+## woke while he held the sword.
+func sword_and_wake_b() -> bool:
+	var b := scorpion("ScorpionB")
+	place(Vector2(1900, GROUND_Y), "left of the sword (2000), 600 px right of scorpion A, out of its reach")
+	if not await wake_by_walking(b, 240):
+		return false
+	return rudy().gear == Rudy.Gear.SWORD
+
+
+## One swing by input: waits until the scorpion is CHASING within `near` px in
+## x of a standing Rudy, then one fresh press of J. Returns the x distance at
+## the press, or -1.0 if it never came that close within `limit` ticks.
+func swing_when_near(s: Scorpion, near: float, limit: int) -> float:
+	var ready_to_swing := func() -> bool:
+		var r := rudy()
+		return s.state == Scorpion.State.CHASING and r.mode == Rudy.Mode.PLAY and r.is_on_floor() \
+				and absf(s.global_position.x - r.global_position.x) <= near
+	if not await until(ready_to_swing, limit):
+		return -1.0
+	var dx := absf(s.global_position.x - rudy().global_position.x)
+	print("INPUT: J, with %s %.1f px away in x" % [s.name, dx])
+	await press_once(KEY_J)
+	return dx
+
+
 func place(at: Vector2, why: String) -> void:
 	rudy().global_position = at
 	print("FIXTURE: Rudy placed at %s, %s" % [at, why])

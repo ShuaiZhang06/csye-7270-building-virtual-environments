@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INPUT: A held until A burrows
+FIXTURE: Rudy placed at (1030.0, 690.0), 150 px above A and 30 px to its right, on its first BURROWING tick
+PASS  R8.1 A burrows for exactly 24 ticks without moving, then is BURIED where it gave up  (BURROWING on 24 ticks, then BURIED; x 1000.00 before, 1000.00 while burrowing, 1000.00 buried)
+PASS  R8.2 Rudy falling onto a burrowing A takes no hit, makes no stomp and does not bounce  (his feet in its box on 12 ticks, hearts 3 -> 3, hurt +0, stomp +0, bounced false)
+PASS  R8.3 buried again, with Rudy in play within 250 px, A is EMERGING on the next tick  (BURIED, then EMERGING, Rudy 30.0 px away, Rudy PLAY)
+FIXTURE: Rudy placed at (1900.0, 840.0), left of the sword (2000), 600 px right of scorpion A, out of its reach
+INPUT: A held until Rudy is left of x 2100
+FIXTURE: Rudy placed at (2690.0, 840.0), 90 px right of the burrowing B, facing it, on its first BURROWING tick
+INPUT: J at once
+PASS  R8.4 a swing at a burrowing B, 90 px away, does nothing: it burrows on to its 24th tick and is BURIED  (BURROWING on 24 ticks, then BURIED, squash shown false, slash +1, hurt +0, B at x 2600.0)
+RESULT PASS: 4 checks, 0 failed, 518 frames
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

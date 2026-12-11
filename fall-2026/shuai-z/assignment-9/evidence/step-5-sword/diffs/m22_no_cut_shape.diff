@@ -1,0 +1,13 @@
+--- game/content/scorpion/scorpion.tscn	2026-12-11 16:09:45
++++ game/content/scorpion/scorpion.tscn	2026-12-11 16:12:47
+@@ -18,10 +18,6 @@
+ position = Vector2(0, -18)
+ shape = SubResource("RectangleShape2D_box")
+ 
+-[node name="CutShape" type="CollisionShape2D" parent="."]
+-position = Vector2(0, -33)
+-shape = SubResource("RectangleShape2D_cut")
+-
+ [node name="Ripple" type="Line2D" parent="."]
+ points = PackedVector2Array(-36, -2, -24, -6, -12, -2, 0, -6, 12, -2, 24, -6, 36, -2)
+ width = 4.0

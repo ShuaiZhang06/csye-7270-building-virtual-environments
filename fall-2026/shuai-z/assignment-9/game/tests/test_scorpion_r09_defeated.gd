@@ -1,12 +1,17 @@
 extends "res://tests/scorpion_rule_test.gd"
 ## R9 (CHANGE-BRIEF.md section 4.2): DEFEATED, it shows squashed for 24 ticks
 ## (0.4 s), then hides. It ignores every later hit, and its stomp plays one
-## stomp sound. The cut after a defeat comes with step 5.
+## stomp sound; a cut after the defeat changes nothing (step 5).
 ##   scripts/run-test.sh test_scorpion_r09_defeated.tscn 60
 ##
 ## Rudy wakes scorpion A by walking, then stomps it by jumping straight up as
 ## it comes within 150 px. Once he has landed, he is placed 200 px above its
 ## spot (a fixture) and falls onto it again.
+##
+## Part 2 (step 5): from a fixture left of the sword, Rudy picks it up, wakes B
+## and cuts it once it chases within 100 px. 16 ticks into its squash, after
+## his first swing has ended, he swings again over the defeated B: it stays
+## DEFEATED and hides on the same tick, 24, as without the second cut (R9.3).
 
 
 func _ready() -> void:
@@ -56,4 +61,44 @@ func _ready() -> void:
 				sfx(&"stomp") - stomp0, lowest_vy, hearts0, rudy().hearts, sfx(&"hurt") - hurt0, states.keys(),
 				rudy().is_on_floor()],
 			"DEFEATED has no way out but reset(), and only CHASING reacts to a touch")
+	await _cut_twice()
+	if aborted:
+		return
 	finish()
+
+
+func _cut_twice() -> void:
+	await fresh_main(DUNES, false)
+	var b := scorpion("ScorpionB")
+	if not await sword_and_wake_b():
+		abort("Rudy did not wake B with the sword (B %s, gear %s)" % [s_name(b), Rudy.Gear.keys()[rudy().gear]])
+		return
+	var slash0 := sfx(&"slash")
+	var stomp0 := sfx(&"stomp")
+	var hurt0 := sfx(&"hurt")
+	if await swing_when_near(b, 100.0, 120) < 0.0 \
+			or not await until(func() -> bool: return b.state == Scorpion.State.DEFEATED, 30):
+		abort("the first swing did not defeat B (B %s, %.1f px away)" % [s_name(b), dist(b)])
+		return
+	# This sample is its first DEFEATED tick. The second swing: J on sample 16.
+	print("INPUT: J again on the 16th tick of B's squash")
+	var squashed := 0
+	var hidden_at := -1
+	var states := {}
+	for i in 40:
+		if i == 16:
+			key(KEY_J, true)
+		elif i == 17:
+			key(KEY_J, false)
+		states[s_name(b)] = true
+		if b.visible and b.get_node("Look/Squash").visible and not b.get_node("Look/Body").visible:
+			squashed += 1
+		elif not b.visible and hidden_at < 0:
+			hidden_at = i
+		await wait(1)
+	check("R9.3", squashed == SQUASH_TICKS and hidden_at == SQUASH_TICKS and states.keys() == ["DEFEATED"]
+			and sfx(&"slash") == slash0 + 2 and sfx(&"stomp") == stomp0 and sfx(&"hurt") == hurt0,
+			"a second swing over the cut B changes nothing: it hides on tick 24 of its squash, still DEFEATED",
+			"squashed on %d ticks, %s, states seen %s, slash +%d, stomp +%d, hurt +%d" % [squashed,
+				"hidden from tick %d" % hidden_at if hidden_at >= 0 else "not hidden within 40 ticks", states.keys(), sfx(&"slash") - slash0, sfx(&"stomp") - stomp0, sfx(&"hurt") - hurt0],
+			"a cut counts only in CHASING: DEFEATED must not enter DEFEATED again, which would restart its squash")

@@ -11,7 +11,12 @@ extends "res://tests/scorpion_rule_test.gd"
 ## burrows for exactly 24 ticks without moving, then is BURIED at that x
 ## (R8.1). Rudy is standing on it, in play, so on the next tick it is EMERGING
 ## again (R8.3).
-## The sword's cut on a burrowing scorpion comes with step 5.
+##
+## Part 2 (step 5): from a fixture left of the sword, Rudy picks it up, wakes B
+## and runs left until it gives up at its territory's edge. On its first
+## BURROWING tick he is placed 90 px to its right, facing it, standing (a
+## fixture), and swings once: B burrows on to its 24th tick and is BURIED,
+## never DEFEATED (R8.4). R4.7 cuts a chasing B from about the same distance.
 
 const DROP := 150.0 ## px above the scorpion's feet where Rudy is placed
 const OFFSET := 30.0 ## px to its right, still over its box (half width 36, his radius 20)
@@ -84,4 +89,51 @@ func _ready() -> void:
 			"buried again, with Rudy in play within 250 px, A is EMERGING on the next tick",
 			"%s, then %s, Rudy %.1f px away, Rudy %s" % [after, s_name(a), dist(a), mode_name()],
 			"after BURROWING it is an ordinary BURIED scorpion: the wake rule (R2) applies from its next tick")
+	await _cut_while_burrowing()
+	if aborted:
+		return
 	finish()
+
+
+func _cut_while_burrowing() -> void:
+	await fresh_main(DUNES, false)
+	var b := scorpion("ScorpionB")
+	if not await sword_and_wake_b():
+		abort("Rudy did not wake B with the sword (B %s, gear %s)" % [s_name(b), Rudy.Gear.keys()[rudy().gear]])
+		return
+	print("INPUT: A held until Rudy is left of x 2100")
+	if not await hold_until(KEY_A, func() -> bool: return rudy().global_position.x <= 2100.0, 120):
+		abort("Rudy did not run left past x 2100 (at %.1f)" % rudy().global_position.x)
+		return
+	if not await until(func() -> bool: return b.state == Scorpion.State.BURROWING, 240):
+		abort("B did not give up and burrow (B %s, %.1f px away)" % [s_name(b), dist(b)])
+		return
+	var bx := b.global_position.x
+	place(Vector2(bx + 90.0, GROUND_Y), "90 px right of the burrowing B, facing it, on its first BURROWING tick")
+	if rudy().facing != -1:
+		abort("Rudy does not face B (facing %d)" % rudy().facing)
+		return
+	var slash0 := sfx(&"slash")
+	var hurt0 := sfx(&"hurt")
+	print("INPUT: J at once")
+	key(KEY_J, true)
+	var burrowing := 1 # the tick seen above
+	var after := ""
+	var squash := false
+	for i in 40:
+		if i == 1:
+			key(KEY_J, false)
+		await wait(1)
+		squash = squash or b.get_node("Look/Squash").visible
+		if b.state == Scorpion.State.BURROWING:
+			burrowing += 1
+		else:
+			after = s_name(b)
+			break
+	key(KEY_J, false)
+	check("R8.4", burrowing == BURROW_TICKS and after == "BURIED" and not squash and sfx(&"slash") == slash0 + 1
+			and sfx(&"hurt") == hurt0,
+			"a swing at a burrowing B, 90 px away, does nothing: it burrows on to its 24th tick and is BURIED",
+			"BURROWING on %d ticks, then %s, squash shown %s, slash +%d, hurt +%d, B at x %.1f" % [burrowing, after,
+				squash, sfx(&"slash") - slash0, sfx(&"hurt") - hurt0, b.global_position.x],
+			"a cut counts only in CHASING: while it burrows it is harmless and untouchable")

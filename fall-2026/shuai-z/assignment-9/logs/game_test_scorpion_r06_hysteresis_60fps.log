@@ -9,3 +9,7 @@ PASS  R6.1 with Rudy between 250 and 450 px for 2 s, a chasing A stays CHASING o
 FIXTURE: Rudy placed at (950.0, 840.0), 350 px left of the buried A, in play
 PASS  R6.2 with Rudy standing 350 px away in play for 2 s, a buried A stays BURIED  (BURIED on 120 of 120 ticks, Rudy 350.0 to 350.0 px away, Rudy PLAY)
 RESULT PASS: 2 checks, 0 failed, 395 frames
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

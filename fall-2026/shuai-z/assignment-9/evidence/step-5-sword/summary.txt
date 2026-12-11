@@ -1,0 +1,18 @@
+m21_no_slash_elif        test_scorpion_r04_chase      | RESULT FAIL: 7 checks, 1 failed, 835 frames | SCRIPT ERROR lines 0
+      FAIL  R4.7 one swing of the sword at a chasing B, 99 px away, defeats it: no stomp, no hit, the sword kept  (B CHASING still not after 30 ticks after the press, slash +1, stomp +0, hurt +1, hearts 3 -> 3, gear NONE) - Rudy's swing must call defeat(&"slash") on a Scorpion as on a Goblin, and its live box must reach the scor
+m21_no_slash_elif        test_scorpion_r08_burrow     | RESULT PASS: 4 checks, 0 failed, 518 frames | SCRIPT ERROR lines 0
+m21_no_slash_elif        test_scorpion_r09_defeated   | RESULT FAIL: 2 checks, 1 failed, 399 frames | SCRIPT ERROR lines 0
+      FAIL  setup: the first swing did not defeat B (B CHASING, 24.2 px away)
+m22_no_cut_shape         test_scorpion_r04_chase      | RESULT FAIL: 7 checks, 1 failed, 835 frames | SCRIPT ERROR lines 0
+      FAIL  R4.7 one swing of the sword at a chasing B, 99 px away, defeats it: no stomp, no hit, the sword kept  (B CHASING still not after 30 ticks after the press, slash +1, stomp +0, hurt +1, hearts 3 -> 3, gear NONE) - Rudy's swing must call defeat(&"slash") on a Scorpion as on a Goblin, and its live box must reach the scor
+m22_no_cut_shape         test_scorpion_r08_burrow     | RESULT PASS: 4 checks, 0 failed, 518 frames | SCRIPT ERROR lines 0
+m22_no_cut_shape         test_scorpion_r09_defeated   | RESULT FAIL: 2 checks, 1 failed, 399 frames | SCRIPT ERROR lines 0
+      FAIL  setup: the first swing did not defeat B (B CHASING, 24.2 px away)
+m23_cut_in_any_state     test_scorpion_r04_chase      | RESULT PASS: 7 checks, 0 failed, 808 frames | SCRIPT ERROR lines 0
+m23_cut_in_any_state     test_scorpion_r08_burrow     | RESULT FAIL: 4 checks, 1 failed, 498 frames | SCRIPT ERROR lines 0
+      FAIL  R8.4 a swing at a burrowing B, 90 px away, does nothing: it burrows on to its 24th tick and is BURIED  (BURROWING on 4 ticks, then DEFEATED, squash shown true, slash +1, hurt +0, B at x 2600.0) - a cut counts only in CHASING: while it burrows it is harmless and untouchable
+m23_cut_in_any_state     test_scorpion_r09_defeated   | RESULT PASS: 3 checks, 0 failed, 412 frames | SCRIPT ERROR lines 0
+m24_defeated_recut       test_scorpion_r04_chase      | RESULT PASS: 7 checks, 0 failed, 808 frames | SCRIPT ERROR lines 0
+m24_defeated_recut       test_scorpion_r08_burrow     | RESULT PASS: 4 checks, 0 failed, 518 frames | SCRIPT ERROR lines 0
+m24_defeated_recut       test_scorpion_r09_defeated   | RESULT FAIL: 3 checks, 1 failed, 412 frames | SCRIPT ERROR lines 0
+      FAIL  R9.3 a second swing over the cut B changes nothing: it hides on tick 24 of its squash, still DEFEATED  (squashed on 40 ticks, not hidden within 40 ticks, states seen ["DEFEATED"], slash +2, stomp +0, hurt +0) - a cut counts only in CHASING: DEFEATED must not enter DEFEATED again, which would restart its squash

@@ -1,0 +1,12 @@
+--- game/content/scorpion/scorpion.gd	2026-12-11 16:09:45
++++ game/content/scorpion/scorpion.gd	2026-12-11 16:12:47
+@@ -203,7 +203,8 @@
+ 			if _ticks_in_state >= BURROW_TICKS:
+ 				_enter(State.BURIED)
+ 		State.DEFEATED:
+-			pass # it stays defeated until reset()
++			if _cut:
++				_enter(State.DEFEATED)
+ 
+ 
+ ## Sets up the state it enters: its timer, what shows, and anything that

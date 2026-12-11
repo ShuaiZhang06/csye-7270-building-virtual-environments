@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_box"]
 size = Vector2(72, 36)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cut"]
+size = Vector2(72, 66)
+
 [node name="Scorpion" type="Area2D"]
 collision_layer = 4
 collision_mask = 2
@@ -14,6 +17,10 @@ script = ExtResource("1_scorpion")
 [node name="Shape" type="CollisionShape2D" parent="."]
 position = Vector2(0, -18)
 shape = SubResource("RectangleShape2D_box")
+
+[node name="CutShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -33)
+shape = SubResource("RectangleShape2D_cut")
 
 [node name="Ripple" type="Line2D" parent="."]
 points = PackedVector2Array(-36, -2, -24, -6, -12, -2, 0, -6, 12, -2, 24, -6, 36, -2)

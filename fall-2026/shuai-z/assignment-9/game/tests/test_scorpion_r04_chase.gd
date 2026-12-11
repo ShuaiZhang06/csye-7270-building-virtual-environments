@@ -2,7 +2,7 @@ extends "res://tests/scorpion_rule_test.gd"
 ## R4 (CHANGE-BRIEF.md section 4.2): in CHASING it faces Rudy and moves along x
 ## toward him at 260 px/s, slower than his 560, so he can escape. A touch costs
 ## him a hit (his gear if he has it, otherwise a heart); a stomp from above
-## defeats it and bounces him. The sword's cut comes with step 5.
+## defeats it and bounces him; one live sword cut defeats it (step 5).
 ##   scripts/run-test.sh test_scorpion_r04_chase.tscn 60
 ##
 ## Four parts, each on a fresh stretch, Rudy moved by input:
@@ -15,6 +15,9 @@ extends "res://tests/scorpion_rule_test.gd"
 ##    a stomp (R4.4).
 ## 4. From a fixture left of the sword, Rudy walks right, picks it up and wakes
 ##    B; B catches him with gear (R4.5).
+## 5. (step 5) The same start; once B chases within 100 px of him, Rudy swings
+##    once with J: B is DEFEATED, with no stomp, no hit, and his sword kept
+##    (R4.7).
 ##
 ## Until R15 (CHANGE-BRIEF.md, Revision 3) part 1 also ran R4.2, between R4.1
 ## and R4.3: Rudy ran left about 200 px before he stopped, and A followed him
@@ -36,6 +39,9 @@ func _ready() -> void:
 	if aborted:
 		return
 	await _touch_with_gear()
+	if aborted:
+		return
+	await _cut()
 	if aborted:
 		return
 	finish()
@@ -173,3 +179,33 @@ func _touch_with_gear() -> void:
 			"gear %s, hearts %d -> %d, hurt +%d, B %s, scorpion C %s" % [Rudy.Gear.keys()[r.gear], hearts0, r.hearts,
 				sfx(&"hurt") - hurt0, s_name(b), s_name(scorpion("ScorpionC"))],
 			"take_hit() takes his gear first; the scorpion only calls it")
+
+
+func _cut() -> void:
+	await fresh_main(DUNES, false)
+	var b := scorpion("ScorpionB")
+	if not await sword_and_wake_b():
+		abort("Rudy did not wake B with the sword (B %s, gear %s)" % [s_name(b), Rudy.Gear.keys()[rudy().gear]])
+		return
+	var hearts0 := rudy().hearts
+	var hurt0 := sfx(&"hurt")
+	var stomp0 := sfx(&"stomp")
+	var slash0 := sfx(&"slash")
+	var dx := await swing_when_near(b, 100.0, 120)
+	if dx < 0.0:
+		abort("B did not chase within 100 px of Rudy (B %s, %.1f px away)" % [s_name(b), dist(b)])
+		return
+	var ticks := 0
+	for i in 30:
+		if b.state == Scorpion.State.DEFEATED:
+			break
+		await wait(1)
+		ticks += 1
+	var r := rudy()
+	check("R4.7", b.state == Scorpion.State.DEFEATED and sfx(&"slash") == slash0 + 1 and sfx(&"stomp") == stomp0
+			and sfx(&"hurt") == hurt0 and r.hearts == hearts0 and r.gear == Rudy.Gear.SWORD,
+			"one swing of the sword at a chasing B, %.0f px away, defeats it: no stomp, no hit, the sword kept" % dx,
+			"B %s %s ticks after the press, slash +%d, stomp +%d, hurt +%d, hearts %d -> %d, gear %s" % [s_name(b),
+				str(ticks) if b.state == Scorpion.State.DEFEATED else "still not after 30", sfx(&"slash") - slash0,
+				sfx(&"stomp") - stomp0, sfx(&"hurt") - hurt0, hearts0, r.hearts, Rudy.Gear.keys()[r.gear]],
+			"Rudy's swing must call defeat(&\"slash\") on a Scorpion as on a Goblin, and its live box must reach the scorpion's shape")

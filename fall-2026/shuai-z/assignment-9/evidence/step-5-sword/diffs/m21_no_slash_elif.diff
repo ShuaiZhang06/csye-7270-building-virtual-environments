@@ -1,0 +1,11 @@
+--- game/content/rudy/rudy.gd	2026-12-11 16:08:38
++++ game/content/rudy/rudy.gd	2026-12-11 16:12:47
+@@ -253,8 +253,6 @@
+ 		for contact in get_world_2d().direct_space_state.intersect_shape(_slash_query, 8):
+ 			if contact.collider is Goblin:
+ 				(contact.collider as Goblin).defeat(&"slash")
+-			elif contact.collider is Scorpion:
+-				(contact.collider as Scorpion).defeat(&"slash")
+ 	if is_slashing():
+ 		_slash_clock += delta
+ 		if _slash_clock >= slash_time:

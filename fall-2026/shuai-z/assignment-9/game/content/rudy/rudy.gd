@@ -241,7 +241,8 @@ func _physics_process(delta: float) -> void:
 	_look.play_clip(_pick_clip(), new_swing)
 
 
-## Moves the swing on and, while its hitbox is live, defeats every goblin in it.
+## Moves the swing on and, while its hitbox is live, defeats every goblin and
+## scorpion in it (a scorpion counts the cut only while it is chasing).
 ## It asks the physics space directly, so the cut lands on the tick it reaches.
 func _swing(delta: float) -> void:
 	_sword_box.position.x = slash_reach * facing
@@ -252,6 +253,8 @@ func _swing(delta: float) -> void:
 		for contact in get_world_2d().direct_space_state.intersect_shape(_slash_query, 8):
 			if contact.collider is Goblin:
 				(contact.collider as Goblin).defeat(&"slash")
+			elif contact.collider is Scorpion:
+				(contact.collider as Scorpion).defeat(&"slash")
 	if is_slashing():
 		_slash_clock += delta
 		if _slash_clock >= slash_time:

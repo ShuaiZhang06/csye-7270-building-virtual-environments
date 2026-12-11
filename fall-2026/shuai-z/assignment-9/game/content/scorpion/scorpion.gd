@@ -34,6 +34,12 @@ extends Area2D
 ## It chases only inside it, so scorpions that start apart do not end up on top
 ## of one another (R15, CHANGE-BRIEF.md Revision 3).
 ##
+## Two shapes on its area. Shape, its 36 px body, is what touches Rudy and
+## what he stomps: _feel_for_rudy() queries that shape alone. CutShape, 66 px
+## tall like the drawn scorpion with its tail, is what Rudy's sword finds: his
+## sword box starts 41 px above his feet, so it passes over a 36 px body on
+## the same ground (step 5). The area has no other use for CutShape.
+##
 ## Art: greybox shapes, facing right, mirrored when it faces left. The origin
 ## is at its feet, on the ground line.
 
