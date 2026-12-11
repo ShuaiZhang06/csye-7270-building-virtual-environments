@@ -365,3 +365,42 @@ All of these are predictions, to be compared later with the tryout and with the 
 
 - **A line reference.** Section 1 ("What this costs") and section 4.3 ("Main runs one level") cite `game/app/main.gd:57-63` for Main's hard-coded `$Level1` and its waystone, portal and pickup. The lines are **`main.gd:58-64`**: line 57 is blank, and `@onready var _level: Node2D = $Level1` is line 58. The Step 1 session found it (`sessions/session-1-answer.md`), and Claude Code checked it against the file. Nothing else in those sections changes.
 - **R12's key, now checked.** R12 proposed F3 for `toggle_ai_debug` because F1 and F9 are taken. A probe confirms it on Godot 4.7.2: `toggle_debug` is bound only to F1, no input action uses F3, and the only key read outside the input map is F9 (`evidence/claude-md-review-probe/README.md`, `logs/probe_claude_md_review.log:7`, `:13-16`). R12 itself does not change.
+
+## Revision 3 — 2026-12-11, after my playtest of step 4a
+
+*Claude Code drafted this revision at my request, from my playtest and my decision; I approved it. Revisions 1 and 2 above stay as committed.*
+
+**What I saw.** On 2026-12-11 I played step 4a (`847bf5c8`) in a window. Scorpions B, C and D all chased Rudy to the gap's edge and stopped there on top of one another, and after I jumped back they kept moving together as one (my words are in `TEST-REPORT.md`, "Human check for 4a"). No rule kept scorpions apart: they share a speed, and R5 stops each one where its front reaches the edge, so they end at the same x. The give-up of 4b would not part them either, since each burrows where it is (R8).
+
+**What I decided.** I proposed limiting each scorpion's range around where it starts. Claude proposed that it stop at the edge of that range and wait, as it does at a ledge, instead of turning and walking home, which would need a sixth state. I accepted that on 2026-12-11 ("按你的建议做"), with a radius of 300 px. Walking home can come in the final project.
+
+**New rule.**
+
+| ID | Rule | Values |
+|---|---|---|
+| R15 | Territory: a scorpion never chases beyond its territory, its start x ± the territory radius. At the edge of its territory it stops and waits in CHASING, facing Rudy, as at a ledge (R5); the give-up of R7 then applies as anywhere. Every scorpion's territory is its own | 300 px (proposed by Claude, accepted by me): more than the 250 px sense radius, so it can always reach the spot where it sensed Rudy, and less than the 450 px lose radius |
+
+**Evidence for R15.**
+
+| Rule | Evidence | How |
+|---|---|---|
+| R15 | headless + eyes | `test_scorpion_r15_territory.tscn`. (1) Rudy wakes A and runs left past A's territory: A never goes below x 1000, stops there, still CHASING and facing him, for 60 ticks. (2) Rudy, placed between B and C (a fixture), wakes both and runs right past C: B stops at 3200 and C at 3500, 300 px apart, each inside its own territory on every tick. In a window: my 4a case again, the run to the gap and the jump back |
+
+**Tests this changes.** R4's part 1 ran R4.2 between R4.1 and R4.3: Rudy ran left about 200 px, and A followed him past x 1000. With A's territory ending at 1000, A never reaches him there, so R4.2 moves to a part of its own; no assertion changes. R14.6 is unchanged: A still defeats Rudy from its edge.
+
+**A new predicted failure.**
+
+| ID | Prediction | The check that catches it |
+|---|---|---|
+| F11 | The territory is checked against the position before the step, so a scorpion at its edge creeps past it by one step on every tick | R15: its x never leaves start ± 300 |
+
+**What R15 does not do.** B's territory (2600 to 3200) and C's (2900 to 3500) overlap by 300 px. While Rudy is in that overlap, both can reach him and overlap there; they part as soon as he leaves it. Keeping scorpions apart everywhere would need a separation rule, which this revision does not add.
+
+**R12.** The debug view (step 6) also draws each scorpion's territory.
+
+**The teaching projects.** My learning objectives and exercises (sections 3 and 6) do not change: R15 is a rule of the game's scorpion. Whether the territory appears in `teach/`, for example as the tutorial's challenge, is mine to decide when I write the tutorial.
+
+**Shape changes from step 4a**, accepted with its commit (`847bf5c8`; `TEST-REPORT.md`, "Differences from the plan"):
+- `_enter()` does not set `monitorable`: an area query finds an area whether or not it is monitorable (`evidence/step-0-probe/README.md`, fact 3). What keeps a scorpion harmless and untouchable outside CHASING is its state.
+- The scorpion senses a touch on every tick, and only CHASING acts on it, so a stomp, like every other transition, happens in `_decide()`.
+- Its stomp margin is 4 px, not the goblin's 14. With 14, the hop of a knockback counted as a stomp on the 36 px scorpion (found by R14.6, checked by R4.6).
