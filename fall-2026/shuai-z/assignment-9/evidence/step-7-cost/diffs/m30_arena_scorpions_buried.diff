@@ -1,0 +1,45 @@
+--- game/tests/cost_scorpions_arena.tscn	2026-12-11 18:46:21
++++ game/tests/cost_scorpions_arena.tscn	2026-12-11 18:47:33
+@@ -47,42 +47,34 @@
+ 
+ [node name="Scorpion1" parent="Enemies" instance=ExtResource("1_scorpion")]
+ position = Vector2(760, 840)
+-start_state = 2
+ rng_seed = 760
+ 
+ [node name="Scorpion2" parent="Enemies" instance=ExtResource("1_scorpion")]
+ position = Vector2(790, 840)
+-start_state = 2
+ rng_seed = 790
+ 
+ [node name="Scorpion3" parent="Enemies" instance=ExtResource("1_scorpion")]
+ position = Vector2(820, 840)
+-start_state = 2
+ rng_seed = 820
+ 
+ [node name="Scorpion4" parent="Enemies" instance=ExtResource("1_scorpion")]
+ position = Vector2(850, 840)
+-start_state = 2
+ rng_seed = 850
+ 
+ [node name="Scorpion5" parent="Enemies" instance=ExtResource("1_scorpion")]
+ position = Vector2(1550, 840)
+-start_state = 2
+ rng_seed = 1550
+ 
+ [node name="Scorpion6" parent="Enemies" instance=ExtResource("1_scorpion")]
+ position = Vector2(1580, 840)
+-start_state = 2
+ rng_seed = 1580
+ 
+ [node name="Scorpion7" parent="Enemies" instance=ExtResource("1_scorpion")]
+ position = Vector2(1610, 840)
+-start_state = 2
+ rng_seed = 1610
+ 
+ [node name="Scorpion8" parent="Enemies" instance=ExtResource("1_scorpion")]
+ position = Vector2(1640, 840)
+-start_state = 2
+ rng_seed = 1640
+ 
+ [node name="Rudy" parent="." instance=ExtResource("2_rudy")]

@@ -243,7 +243,23 @@ Then, after a headless import:
 
 ## Price
 
-Not measured yet.
+Measured in step 7 (2026-12-11, at `5754d322` plus step 7) with `game/tests/cost_scorpions.gd`, the Assignment 6 cost-script method: an empty-scene baseline; 60 warm-up frames, then 300 timed whole frames per case; 5 rounds per process; three fresh processes, all at `--fixed-fps 60`, headless (dummy renderer), Apple M3. The arena (`game/tests/cost_scorpions_arena.tscn`) holds the most scorpions the design allows in one level, 8, all CHASING within 450 px of Rudy and stopped at pit edges, so each runs its touch query and its ground ray on every tick; the debug views are off. Details: `evidence/step-7-cost/README.md`.
+
+| Process | Empty scene (ms/frame) | Arena, no scorpions | Arena, 8 scorpions CHASING | Per scorpion (mean) | Upper bound from round means | Budget 0.05 ms |
+|---|---|---|---|---|---|---|
+| 1 | 0.0036 | 0.0423 | 0.0771 | 0.0044 | 0.0047 | PASS |
+| 2 | 0.0034 | 0.0443 | 0.0779 | 0.0042 | 0.0046 | PASS |
+| 3 | 0.0035 | 0.0437 | 0.0775 | 0.0042 | 0.0047 | PASS |
+
+- Logs: `evidence/step-7-cost/processes/process_1.log` to `process_3.log`; the wrapper's own log, `logs/game_cost_scorpions_60fps.log`, is process 3.
+- Worst case held in all three: CHASING on 12000 of 12000 scorpion-frames, ground ray cast on 12000 of 12000, Rudy in play with 3 hearts on 1500 of 1500 frames.
+- In all three the arena_0 − empty and arena_8 − arena_0 round-mean ranges are apart; the empty scene (0.0034-0.0036 ms) matches Assignment 6's 0.0038 ms on this machine.
+- **Result:** about 0.0043 ms per scorpion per frame, at most 0.0047, under a tenth of the budget. All 8 cost about 0.034 ms, 0.2 % of a 16.67 ms frame.
+- **Can it fail?** With the arena's scorpions left BURIED the script prints `FAIL worst case not held`, exit 1 (m30). A 3000-step loop in `_decide()` raises it to 0.0424 ms and still passes (m31); 5000 steps give 0.0688 ms and `FAIL budget`, exit 1 (m32).
+- **Not measured:** drawing (headless, view off), other machines, more than 8 scorpions.
+- **What went wrong first:** the script's first run stopped on a parse error (`Array.max()` returns a Variant, so `:=` could not infer `worst`); typed as `float`.
+
+After adding the arena and the script, all 31 test runs were rerun: every one exits 0 at its count; `checks`' res:// path check counts 124 paths (the cost script names the arena, one new path) and passes.
 
 ## Exercise checks
 

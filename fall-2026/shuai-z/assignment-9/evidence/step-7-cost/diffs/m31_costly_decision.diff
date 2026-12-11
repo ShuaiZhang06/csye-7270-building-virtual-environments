@@ -1,0 +1,12 @@
+--- game/content/scorpion/scorpion.gd	2026-12-11 16:21:32
++++ game/content/scorpion/scorpion.gd	2026-12-11 18:47:33
+@@ -201,6 +201,9 @@
+ ## keeps the give-up timer: one more tick while Rudy is beyond LOSE_RADIUS,
+ ## back to zero as soon as he is within it (R7).
+ func _decide() -> void:
++	var waste := 0
++	for i in 3000:
++		waste += i
+ 	match _state:
+ 		State.BURIED:
+ 			if _rudy_in_play and sensed_distance <= SENSE_RADIUS:

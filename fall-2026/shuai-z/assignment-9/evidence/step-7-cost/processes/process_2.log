@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Rendering method: gl_compatibility
+Video adapter: 
+Command line: --script res://tests/cost_scorpions.gd
+Physics ticks per second: 60
+Headless Godot uses a dummy renderer, so drawing is not measured.
+5 rounds; each case per round: 60 warm-up frames, then 300 timed frames.
+round 1 of 5 done
+round 2 of 5 done
+round 3 of 5 done
+round 4 of 5 done
+round 5 of 5 done
+
+Per frame, over 1500 timed frames in 5 rounds:
+  Empty scene                              mean 0.0034 ms, sd 0.0006, median 0.0030, p95 0.0040, max 0.0150; round means 0.0032-0.0035 ms
+  Arena, no scorpions, Rudy idle           mean 0.0443 ms, sd 0.0142, median 0.0410, p95 0.0720, max 0.1100; round means 0.0421-0.0520 ms
+  Arena, 8 scorpions CHASING, view off     mean 0.0779 ms, sd 0.0126, median 0.0750, p95 0.1030, max 0.1330; round means 0.0772-0.0792 ms
+
+What arena_8 did on its timed frames (all rounds):
+  scorpions in the arena: 8; debug views shown: 0
+  CHASING on 12000 of 12000 scorpion-frames; ground ray cast on 12000 of 12000
+  Rudy in play with 3 hearts on 1500 of 1500 frames
+
+Differences of the mean, with the round means' ranges:
+  arena_0  - empty    +0.0409 ms  (round-mean ranges apart)
+  arena_8  - arena_0  +0.0336 ms  (round-mean ranges apart)
+
+Per scorpion: 0.0042 ms per frame (mean difference / 8); at most 0.0046 ms from the round means (highest arena_8 - lowest arena_0) / 8
+PASS  budget: 0.0042 ms per scorpion per frame (at most 0.0046) <= 0.05 ms, at 8 scorpions CHASING, view off

@@ -1,0 +1,18 @@
+m30_arena_scorpions_buried   exit 1 | SCRIPT ERROR lines 0
+        Arena, no scorpions, Rudy idle           mean 0.0424 ms, sd 0.0126, median 0.0400, p95 0.0670, max 0.1000; round means 0.0397-0.0477 ms
+        Arena, 8 scorpions CHASING, view off     mean 0.0587 ms, sd 0.0103, median 0.0570, p95 0.0780, max 0.1080; round means 0.0570-0.0607 ms
+        CHASING on 0 of 12000 scorpion-frames; ground ray cast on 0 of 12000
+      Per scorpion: 0.0020 ms per frame (mean difference / 8); at most 0.0026 ms from the round means (highest arena_8 - lowest arena_0) / 8
+      FAIL  worst case not held: the scorpions were not all CHASING and casting their ray on every timed frame, or Rudy left play, or a view was on; the timing does not count
+m31_costly_decision          exit 0 | SCRIPT ERROR lines 0
+        Arena, no scorpions, Rudy idle           mean 0.0438 ms, sd 0.0137, median 0.0410, p95 0.0700, max 0.1070; round means 0.0413-0.0510 ms
+        Arena, 8 scorpions CHASING, view off     mean 0.3833 ms, sd 0.0119, median 0.3830, p95 0.4030, max 0.4550; round means 0.3800-0.3852 ms
+        CHASING on 12000 of 12000 scorpion-frames; ground ray cast on 12000 of 12000
+      Per scorpion: 0.0424 ms per frame (mean difference / 8); at most 0.0430 ms from the round means (highest arena_8 - lowest arena_0) / 8
+      PASS  budget: 0.0424 ms per scorpion per frame (at most 0.0430) <= 0.05 ms, at 8 scorpions CHASING, view off
+m32_costlier_decision        exit 1 | SCRIPT ERROR lines 0
+        Arena, no scorpions, Rudy idle           mean 0.0435 ms, sd 0.0129, median 0.0410, p95 0.0680, max 0.1080; round means 0.0415-0.0464 ms
+        Arena, 8 scorpions CHASING, view off     mean 0.5894 ms, sd 0.0159, median 0.5880, p95 0.6170, max 0.7060; round means 0.5867-0.5915 ms
+        CHASING on 12000 of 12000 scorpion-frames; ground ray cast on 12000 of 12000
+      Per scorpion: 0.0682 ms per frame (mean difference / 8); at most 0.0688 ms from the round means (highest arena_8 - lowest arena_0) / 8
+      FAIL  budget: at most 0.0688 ms per scorpion per frame > 0.05 ms (mean 0.0682)

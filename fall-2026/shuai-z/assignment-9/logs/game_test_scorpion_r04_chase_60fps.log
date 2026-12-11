@@ -12,7 +12,7 @@ FIXTURE: Rudy placed at (1900.0, 840.0), left of the sword (2000), 600 px right 
 INPUT: J, with ScorpionB 99.0 px away in x
 PASS  R4.7 one swing of the sword at a chasing B, 99 px away, defeats it: no stomp, no hit, the sword kept  (B DEFEATED 3 ticks after the press, slash +1, stomp +0, hurt +0, hearts 3 -> 3, gear SWORD)
 RESULT PASS: 7 checks, 0 failed, 808 frames
-WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
-ERROR: 5 resources still in use at exit (run with --verbose for details).
+ERROR: 7 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
