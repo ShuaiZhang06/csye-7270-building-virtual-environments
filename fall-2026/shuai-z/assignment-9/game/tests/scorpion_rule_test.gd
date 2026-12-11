@@ -13,17 +13,32 @@ extends Node
 ##   keys, sent with Input.parse_input_event. A placement of Rudy is a fixture,
 ##   and place() prints "FIXTURE:".
 ## - It reads only Main's public state, the HUD's is_showing_* methods and the
-##   end card's labels, Rudy's position, mode, hearts and gear, and (from
-##   step 4) each scorpion's state and position. It never calls a decision
-##   function and never sets a state.
+##   end card's labels, Rudy's position, velocity, mode, hearts and gear,
+##   Sfx's play counts, and (from step 4a) each scorpion's state, position and
+##   facing, and (R1, R9 only) whether its Ripple, Body and Squash show. It
+##   never calls a decision function and never sets a state.
 ## - One PASS/FAIL line per assertion, with what it measured; on a FAIL, a hint.
 ##   Then a RESULT line, and exit 1 on any failure.
 
 const MAIN_SCENE := "res://app/main.tscn"
 const DUNES := "res://content/dunes/dunes.tscn"
 const LEVEL_1 := "res://content/level_1/level_1.tscn"
+## Where dunes.tscn puts the scorpions (CHANGE-BRIEF.md section 1, the layout).
+const SCORPION_STARTS := {"ScorpionA": 1300.0, "ScorpionB": 2900.0, "ScorpionC": 3200.0, "ScorpionD": 3850.0}
+const GROUND_Y := 840.0 ## the stretch's ground line, where every scorpion's feet are
+
+# The rules' numbers, from CHANGE-BRIEF.md section 4.2. They are written here
+# and never read from scorpion.gd: a test that took its expected value from the
+# code under test followed a broken value and passed (step 4a, mutation m3 in
+# evidence/step-4a-mutations/README.md).
+const WAKE_RADIUS := 250.0 ## R2: px
+const EMERGE_TICKS := 24 ## R3: 0.4 s at 60 ticks/s
+const CHASE_STEP := 260.0 / 60.0 ## R4: 260 px/s, in px per tick
+const LEDGE_SLACK := 10.0 ## R5: its front stops within this many px of the edge
+const SQUASH_TICKS := 24 ## R9: 0.4 s
 
 var main: Main
+var aborted := false ## a setup step failed; a test with several parts stops after the current one
 var _failures := 0
 var _checks := 0
 var _frames := 0
@@ -39,6 +54,15 @@ func start_main(level_path: String, with_title: bool) -> void:
 	await get_tree().process_frame
 	get_tree().current_scene = main
 	await wait(2)
+
+
+## Frees the running Main and starts a new one: a fresh stretch for the next
+## part of a test. Sfx's counts carry on, so compare them as differences.
+func fresh_main(level_path: String, with_title: bool) -> void:
+	if main != null and is_instance_valid(main):
+		main.queue_free()
+		await wait(1)
+	await start_main(level_path, with_title)
 
 
 ## After a reload: the new Main.
@@ -77,6 +101,42 @@ func card_lines() -> Array[String]:
 		if child is Label and child.visible:
 			out.append(child.text)
 	return out
+
+
+## A scorpion of the running level, by its node name in dunes.tscn.
+func scorpion(node_name: String) -> Scorpion:
+	return main.get_child(0).get_node("Enemies/" + node_name)
+
+
+func scorpions() -> Array[Scorpion]:
+	var out: Array[Scorpion] = []
+	for child in main.get_child(0).get_node("Enemies").get_children():
+		out.append(child as Scorpion)
+	return out
+
+
+func s_name(s: Scorpion) -> String:
+	return Scorpion.State.keys()[s.state]
+
+
+## Its box as the scene builds it, from its Shape's rectangle: what Rudy
+## actually collides with.
+func box_half_width(s: Scorpion) -> float:
+	return ((s.get_node("Shape") as CollisionShape2D).shape as RectangleShape2D).size.x / 2.0
+
+
+func box_top(s: Scorpion) -> float:
+	var shape := s.get_node("Shape") as CollisionShape2D
+	return shape.global_position.y - (shape.shape as RectangleShape2D).size.y / 2.0
+
+
+## Feet to feet, as the scorpion measures it.
+func dist(s: Scorpion) -> float:
+	return s.global_position.distance_to(rudy().global_position)
+
+
+func sfx(id: StringName) -> int:
+	return Sfx.count(id)
 
 
 func state_name() -> String:
@@ -122,6 +182,29 @@ func hold_until(code: Key, cond: Callable, limit: int) -> bool:
 	return ok
 
 
+## Walks Rudy right until the scorpion leaves BURIED; on the sample where it
+## does, D is released.
+func wake_by_walking(s: Scorpion, limit: int) -> bool:
+	return await hold_until(KEY_D, func() -> bool: return s.state != Scorpion.State.BURIED, limit)
+
+
+## A stomp by input: waits for the chasing scorpion to come within 150 px of a
+## standing Rudy, then jumps straight up, so it walks under him while he falls.
+## Returns whether it was DEFEATED within 60 ticks of the jump.
+func stomp_by_jumping(s: Scorpion) -> bool:
+	var ready_to_jump := func() -> bool:
+		var r := rudy()
+		return s.state == Scorpion.State.CHASING and r.mode == Rudy.Mode.PLAY and r.is_on_floor() \
+				and absf(r.velocity.x) < 1.0 and absf(s.global_position.x - r.global_position.x) <= 150.0
+	if not await until(ready_to_jump, 240):
+		return false
+	print("INPUT: Space, with the scorpion %.1f px away in x" % absf(s.global_position.x - rudy().global_position.x))
+	key(KEY_SPACE, true)
+	var ok := await until(func() -> bool: return s.state == Scorpion.State.DEFEATED, 60)
+	key(KEY_SPACE, false)
+	return ok
+
+
 func place(at: Vector2, why: String) -> void:
 	rudy().global_position = at
 	print("FIXTURE: Rudy placed at %s, %s" % [at, why])
@@ -154,6 +237,7 @@ func check(id: String, ok: bool, what: String, measured: String, hint: String) -
 
 ## A setup step that did not happen: the remaining checks cannot run.
 func abort(why: String) -> void:
+	aborted = true
 	_failures += 1
 	print("FAIL  setup: %s" % why)
 	finish()

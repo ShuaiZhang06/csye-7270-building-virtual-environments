@@ -1,0 +1,12 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m8_defeated_reacts_again)
+@@ -166,7 +166,8 @@
+ 			if _ticks_in_state >= BURROW_TICKS:
+ 				_enter(State.BURIED)
+ 		State.DEFEATED:
+-			pass # it stays defeated until reset()
++			if _touch == Touch.STOMP:
++				_enter(State.DEFEATED)
+ 
+ 
+ ## Sets up the state it enters: its timer, what shows, and anything that

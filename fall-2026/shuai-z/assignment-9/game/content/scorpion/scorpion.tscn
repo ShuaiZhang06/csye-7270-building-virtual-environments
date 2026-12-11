@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/scorpion/scorpion.gd" id="1_scorpion"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_box"]
+size = Vector2(72, 36)
+
+[node name="Scorpion" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+script = ExtResource("1_scorpion")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_box")
+
+[node name="Ripple" type="Line2D" parent="."]
+points = PackedVector2Array(-36, -2, -24, -6, -12, -2, 0, -6, 12, -2, 24, -6, 36, -2)
+width = 4.0
+default_color = Color(0.55, 0.4, 0.2, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Look" type="Node2D" parent="."]
+
+[node name="Body" type="Node2D" parent="Look"]
+visible = false
+
+[node name="Tail" type="Polygon2D" parent="Look/Body"]
+color = Color(0.36, 0.17, 0.1, 1)
+polygon = PackedVector2Array(-24, -18, -38, -28, -44, -48, -36, -64, -20, -66, -14, -58, -28, -54, -32, -42, -16, -24)
+
+[node name="Shell" type="Polygon2D" parent="Look/Body"]
+color = Color(0.42, 0.2, 0.12, 1)
+polygon = PackedVector2Array(-32, 0, 30, 0, 36, -10, 28, -24, -22, -26, -34, -12)
+
+[node name="Claw" type="Polygon2D" parent="Look/Body"]
+color = Color(0.36, 0.17, 0.1, 1)
+polygon = PackedVector2Array(28, -6, 46, -12, 52, -24, 42, -22, 38, -16, 30, -16)
+
+[node name="Squash" type="Polygon2D" parent="Look"]
+visible = false
+color = Color(0.36, 0.17, 0.1, 1)
+polygon = PackedVector2Array(-40, 0, 40, 0, 34, -8, -34, -8)

@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL  R11.1 paused while EMERGING, A's state and position hold still on every paused tick  (paused for 60 ticks, unchanged on 13) - the scorpion ticks in _physics_process, which a paused tree skips; nothing of it may run while paused
+FAIL  R11.2 the pause does not count toward emerging: EMERGING on exactly 24 unpaused ticks, then CHASING  (EMERGING on 11 unpaused ticks (11 before the pause, 0 after), then CHASING) - count the timer in physics ticks the scorpion actually ran, not in frames or wall time
+FAIL  R11.3 paused while CHASING, A's x holds still for 60 ticks, and it steps on once play resumes  (paused for 60 ticks, unchanged on 1, then a step of -7.610 px) - a chase that moves while paused is reading another clock than the physics tick
+RESULT FAIL: 3 checks, 3 failed, 228 frames
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

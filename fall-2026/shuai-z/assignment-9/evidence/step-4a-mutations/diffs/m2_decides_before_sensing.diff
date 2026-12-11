@@ -1,0 +1,12 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m2_decides_before_sensing)
+@@ -99,8 +99,8 @@
+ 	if _rudy == null:
+ 		return
+ 	_ticks_in_state += 1
+-	_sense(delta)
+ 	_decide()
++	_sense(delta)
+ 	_cut = false
+ 	_act(delta)
+ 

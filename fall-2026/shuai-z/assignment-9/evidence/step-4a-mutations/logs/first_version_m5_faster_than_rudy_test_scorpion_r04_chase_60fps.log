@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL  R4.1 chasing a Rudy who stands still, A steps 260/60 px toward him every tick and faces him  (16 of 20 ticks good, |step| 10.000 to 10.000 px (expected 10.000 +- 1), 30.6 px away at the end; first miss at tick 17: step -10.000, toward -1, facing -1, CHASING) - in CHASING, face Rudy, then move SPEED * delta along x toward him
+FAIL  setup: Rudy did not reach full speed running left
+RESULT FAIL: 1 checks, 2 failed, 160 frames
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

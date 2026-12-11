@@ -3,8 +3,9 @@ extends "res://tests/scorpion_rule_test.gd"
 ## Level 1 again, and go_on (the right arrow or D) starts the desert stretch in
 ## play, with full hearts and no gear. go_on does nothing anywhere else: on the
 ## title, in play (where D also runs), or on the stretch's own card; and a key
-## held from play into the card does not count (F10). Written in step 2b; step 4
-## adds "every scorpion BURIED" on arrival (sessions/plan-2-review.md).
+## held from play into the card does not count (F10). Written in step 2b; step
+## 4a added R13.9, "four scorpions, every one BURIED" on arrival
+## (sessions/plan-2-review.md). R13.9 runs right after R13.6.
 ##   scripts/run-test.sh test_scorpion_r13_go_on.tscn 60
 ##
 ## It starts the game as a player does, on Level 1's title. Fixtures, each
@@ -100,6 +101,19 @@ func _ready() -> void:
 		finish()
 		return
 	_check_arrival("R13.6", "the right arrow on Level 1's card starts the stretch in play, 3 hearts, no gear")
+
+	# R13.9 (step 4a) The stretch arrives with its four scorpions, each BURIED where the layout puts it.
+	var found := []
+	var all_buried := true
+	for s in scorpions():
+		found.append("%s %s at %.0f" % [s.name, s_name(s), s.global_position.x])
+		all_buried = all_buried and s.state == Scorpion.State.BURIED and s.visible \
+				and is_equal_approx(s.global_position.x, SCORPION_STARTS.get(String(s.name), -1.0)) \
+				and is_equal_approx(s.global_position.y, GROUND_Y)
+	check("R13.9", found.size() == SCORPION_STARTS.size() and all_buried,
+			"go_on's stretch has its four scorpions, every one BURIED at its place",
+			", ".join(found),
+			"dunes.tscn places A, B, C and D on the ground line, and every scorpion starts BURIED")
 
 	# R13.7 The stretch's own card has no go_on line, and go_on does nothing there.
 	if not await _to_card(NEAR_PORTAL_DUNES, "the stretch"):

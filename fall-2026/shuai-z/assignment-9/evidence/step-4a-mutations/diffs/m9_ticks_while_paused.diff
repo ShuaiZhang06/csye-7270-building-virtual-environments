@@ -1,0 +1,10 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m9_ticks_while_paused)
+@@ -86,6 +86,7 @@
+ 
+ 
+ func _ready() -> void:
++	process_mode = Node.PROCESS_MODE_ALWAYS
+ 	_start_x = position.x
+ 	_rudy = _find_rudy()
+ 	_touch_query.shape = _box.shape

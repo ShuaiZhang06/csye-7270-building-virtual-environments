@@ -1,0 +1,11 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m3_emerges_in_23)
+@@ -31,7 +31,7 @@
+ enum Touch { NONE, SIDE, STOMP } ## what the sensor felt of Rudy this tick
+ 
+ const SENSE_RADIUS := 250.0 ## px: Rudy in play this close wakes it (R2; GDD S-04)
+-const EMERGE_TICKS := 24 ## 0.4 s at 60 ticks/s, the tell (R3)
++const EMERGE_TICKS := 23 ## 0.4 s at 60 ticks/s, the tell (R3)
+ const BURROW_TICKS := 24 ## 0.4 s back into the sand (R8)
+ const SQUASH_TICKS := 24 ## 0.4 s squashed before it disappears (R9), like goblin.gd SQUASH_TIME
+ const SPEED := 260.0 ## px/s along x while chasing (R4); Rudy runs at 560

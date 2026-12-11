@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: Rudy placed at (1300.0, 580.0), 260 px above scorpion A, on its first EMERGING tick
+PASS  R3.1 EMERGING lasts exactly 24 ticks, then A is CHASING  (EMERGING on 24 ticks, then CHASING)
+PASS  R3.2 while EMERGING it is harmless, with Rudy standing on its spot  (Rudy's feet in its box on 7 ticks; hearts, hurt and stomp unchanged)
+PASS  R3.3 a fall onto it while EMERGING is no stomp: no stomp sound and no bounce  (stomp +0, Rudy's lowest velocity.y 0.0)
+PASS  R3.4 on its first CHASING tick, Rudy still on its spot takes one hit  (CHASING; hearts 3 -> 2, hurt +1, Rudy HURT)
+RESULT PASS: 4 checks, 0 failed, 110 frames
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

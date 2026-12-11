@@ -8,12 +8,13 @@ PASS  R13.4 Enter on Level 1's card still plays Level 1 again  (level res://cont
 FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's circle; D stays held into the card
 PASS  R13.5 D held from play into the card does not go on  (same Main true, end card true, 30 frames after it showed with D still held)
 PASS  R13.6 the right arrow on Level 1's card starts the stretch in play, 3 hearts, no gear  (level res://content/dunes/dunes.tscn, state PLAYING, title false, Rudy PLAY at (300.0, 840.0), hearts 3, gear NONE)
+PASS  R13.9 go_on's stretch has its four scorpions, every one BURIED at its place  (ScorpionA BURIED at 1300, ScorpionB BURIED at 2900, ScorpionC BURIED at 3200, ScorpionD BURIED at 3850)
 FIXTURE: Rudy placed at (4500.0, 840.0), 300 px left of the stretch's teleport circle
 PASS  R13.7 the stretch's card has no go_on line, and the right arrow and D do nothing there  (lines ["Level complete", "Press Enter to play again"], same Main true, end card true)
 FIXTURE: Main.level_path set back to "" and the scene reloaded, as a new start of the game would
 FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
 PASS  R13.8 D on Level 1's card starts the stretch in play, 3 hearts, no gear  (level res://content/dunes/dunes.tscn, state PLAYING, title false, Rudy PLAY at (300.0, 840.0), hearts 3, gear NONE)
-RESULT PASS: 8 checks, 0 failed, 969 frames
+RESULT PASS: 9 checks, 0 failed, 969 frames
 WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 3 resources still in use at exit (run with --verbose for details).

@@ -1,0 +1,11 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m4_hurts_while_emerging)
+@@ -200,6 +200,8 @@
+ 	match _state:
+ 		State.EMERGING:
+ 			_body.scale.y = float(_ticks_in_state + 1) / EMERGE_TICKS
++			if _touch == Touch.SIDE:
++				_rudy.take_hit(global_position)
+ 		State.CHASING:
+ 			_chase(delta)
+ 			if _touch == Touch.SIDE:

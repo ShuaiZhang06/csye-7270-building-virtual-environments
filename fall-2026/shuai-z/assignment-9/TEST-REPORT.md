@@ -51,12 +51,19 @@ The 14 baseline runs were rerun with the pins in place: every run exited 0 at it
 
 ## Technique behaviour
 
-Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4). The scorpion does not exist yet; the rows fill in step by step.
+Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4). The rows fill in step by step: the scorpion exists from step 4a; R6, R7, R8, R10 come in 4b, the cut in step 5 and R12 in step 6.
 
 | Rule | Test | Step | Mode | Result | Can it fail? |
 |---|---|---|---|---|---|
-| R13 go_on: on Level 1's card only, on a fresh press; Enter unchanged | `test_scorpion_r13_go_on.tscn` | 2b | 60 | R13.1-R13.8 PASS, exit 0, 969 frames (`logs/game_test_scorpion_r13_go_on_60fps.log`) | Yes: go_on read while held fails R13.5; go_on on every card fails R13.7; each exit 1 (`evidence/step-2b-mutations/`) |
-| R14 the stretch's level flow (falls, waystone, circle, replay) | `test_scorpion_r14_flow.tscn` | 2a, at `032df244` + 2a | 60 | R14.1-R14.5 PASS, exit 0, 439 frames (`logs/game_test_scorpion_r14_flow_60fps.log`) | Yes: with Main ignoring `level_path` (a scratch copy), R14.1 FAILs with the level it found, and the test stops there, exit 1 (`evidence/step-2a-mutation/`) |
+| R1 buried: harmless, untouchable, its ripple shows | `test_scorpion_r01_buried.tscn` | 4a | 60 | R1.1-R1.3 PASS, exit 0, 125 frames (`logs/game_test_scorpion_r01_buried_60fps.log`). Fixture: the title over the stretch; it prints that a stomp or cut on a buried scorpion cannot happen in play | Yes: waking for a Rudy not in play fails R1.1-R1.3 (`evidence/step-4a-mutations/`, m1) |
+| R2 wake: EMERGING on the first tick Rudy, in play, is within 250 px | `test_scorpion_r02_wake.tscn` | 4a | 60 | R2.1-R2.3 PASS: Rudy 258.0 px at tick 82, 248.7 px at tick 83; A BURIED at 83, EMERGING at 84 | Yes: deciding before sensing fails R2.2 (m2) |
+| R3 emerge: 24 ticks, harmless and untouchable, then CHASING | `test_scorpion_r03_emerge.tscn` | 4a | 60 | R3.1-R3.4 PASS: 24 EMERGING ticks; Rudy's feet in its box on 7 of them, no hit, no stomp, no bounce; hit on the first CHASING tick | Yes: 23 ticks fails R3.1 (m3); a hit while emerging fails R3.2, R3.3 (m4) |
+| R4 chase: 260 px/s toward Rudy, facing him; a touch costs a heart or the gear; a stomp defeats it and bounces him (the cut: step 5) | `test_scorpion_r04_chase.tscn` | 4a | 60 | R4.1-R4.6 PASS, 579 frames: steps of 4.333 px on 20 of 20 ticks; Rudy running away gains on 20 of 20; heart 3 -> 2; gear lost, hearts 3; stomp +1 and velocity.y -533.3; R4.6: the knockback hop (soles up to y 816.6, A's top 804.0) is no stomp | Yes: SPEED 600 fails R4.1 (m5); the goblin's 14 px stomp margin fails R4.6 (m7) |
+| R5 ledge (S2): its front never passes the edge; it stops within 10 px and waits facing Rudy | `test_scorpion_r05_ledge.tscn` | 4a | 60 | R5.1, R5.2 PASS: furthest front x 4098.33 (edge 4100), y always 840; stopped 1.67 px from the edge, still and facing Rudy on 60 of 60 ticks. Fixture: Rudy placed 150 px right of D | Yes: no ground probe fails R5.1 (front to x 4510) and R5.2 (m6) |
+| R9 defeated: squashed 24 ticks, then hidden; one stomp sound; later hits ignored (the cut: step 5) | `test_scorpion_r09_defeated.tscn` | 4a | 60 | R9.1, R9.2 PASS: squashed on 24 ticks, hidden from tick 24, stomp +1; a second fall (fixture, 200 px above) does nothing | Yes: re-entering DEFEATED on a stomp fails R9.1 (m8) |
+| R11 pause: nothing advances while paused | `test_scorpion_r11_pause.tscn` | 4a | 60 | R11.1-R11.3 PASS: 60 paused ticks frozen while EMERGING; 24 unpaused EMERGING ticks (11 before, 13 after); 60 frozen while CHASING, then a step of 4.333 px | Yes: ticking while paused fails all three (m9); 23 ticks fails R11.2 (m3) |
+| R13 go_on: on Level 1's card only, on a fresh press; Enter unchanged | `test_scorpion_r13_go_on.tscn` | 2b; R13.9 in 4a | 60 | R13.1-R13.9 PASS, exit 0, 969 frames (`logs/game_test_scorpion_r13_go_on_60fps.log`); R13.9: A, B, C, D BURIED at 1300, 2900, 3200, 3850 | Yes: go_on read while held fails R13.5; go_on on every card fails R13.7; each exit 1 (`evidence/step-2b-mutations/`) |
+| R14 the stretch's level flow (falls, waystone, circle, replay; a defeat by a scorpion) | `test_scorpion_r14_flow.tscn` | 2a, at `032df244` + 2a; R14.6 in 4a | 60 | R14.1-R14.6 PASS, exit 0, 839 frames (`logs/game_test_scorpion_r14_flow_60fps.log`); R14.6: defeated after 3 hits by A (which had chased to x 965), Rudy back at the start with 3 hearts, all four scorpions BURIED at their places | Yes: with Main ignoring `level_path` (a scratch copy), R14.1 FAILs with the level it found, and the test stops there, exit 1 (`evidence/step-2a-mutation/`) |
 
 **What went wrong first (2a).** The first mutated run of R14 failed R14.1 and R14.2 as it should, then hit `SCRIPT ERROR: Invalid access to property or key 'spawn_point' on a base object of type 'Nil'`: the test looked up `Dunes/Waystone` by name, which Level 1 does not have, and the error stopped the test's coroutine, so it never quit and ran into the 120 s timeout. Claude changed the test to stop with a setup FAIL once R14.1 shows the stretch is not running, and to find the waystone through the level Main runs. The rerun on the mutated copy exits 1 after two frames; on the real game R14 still passes.
 
@@ -90,6 +97,42 @@ My words (2026-12-10):
 The re-pinned pins were also run on the game as it was before 2b (`e007b36e`): they fail on exactly P2, P3, P4, L1 and L2, and P1, L3, L4 and L5 pass, so the new expectations still test the 2b change (`evidence/step-3-repin/README.md`). Nothing went wrong first in this step.
 
 **Human check for step 3:** none needed. It changes only two tests.
+
+**Step 4a, the machine, part 1** (2026-12-10, at `4a6b0770` plus 4a). New: `game/content/scorpion/scorpion.gd` and `scorpion.tscn` (greybox), scorpions A-D placed in `dunes.tscn` as the brief's layout says, seven rule tests (`test_scorpion_r01_buried` to `r11_pause`), R13.9 and R14.6, and helpers in `scorpion_rule_test.gd`. Every transition is in `_decide()`; CHASING does not give up yet (4b). After it, every test was rerun:
+- the seven rule tests, R13 (9) and R14 (6) PASS, exit 0;
+- both pins PASS (4, 5);
+- the 14 baseline runs exit 0 at their counts. `checks`' res:// path check now counts 116 paths (the new files) and passes.
+
+Every 4a rule test also fails on a scorpion broken on purpose (nine mutations, each exit 1 on an assertion, `evidence/step-4a-mutations/README.md`).
+
+**What went wrong first (4a).**
+- **A knockback could stomp the scorpion (a game fault, found by R14.6).** R14.6's first run never got its defeat: after the first hit, scorpion A was DEFEATED by a stomp. A trace in a scratch copy showed why. The hit's knockback lifts Rudy 23 px, so his soles reach y 816.6, 12.6 px below A's top (804); A follows him, and as he comes down inside its box, the goblin's stomp test (soles at most 14 px below the top before his last move) called it a stomp. On the 118 px goblin a 14 px margin is small; on the 36 px scorpion it let every hit give Rudy a free kill. Claude set the scorpion's `STOMP_MARGIN` to 4 px (the goblin is unchanged) and added R4.6, which watches the hop land and fails with 14 px (`m7`). R14.6 then passed.
+- **Tests that read their expected values from the code (Claude's mistake, found by a mutation).** In the first mutation round, `m3` (EMERGE_TICKS 23) passed R3 and R11, because those tests compared with `Scorpion.EMERGE_TICKS`; R2, R4, R9 and R11 read `SENSE_RADIUS`, `SPEED` and `SQUASH_TICKS` the same way. The tests now hold the brief's numbers themselves, and the box's size comes from the scene. Details in `evidence/step-4a-mutations/README.md`.
+- R5 reported a scorpion that never stopped as a "setup" line, not as its assertion. It now fails R5.1 and R5.2 with how far the front went.
+
+**Differences from the plan, for my decision.**
+- The plan had no touch query outside CHASING (`sessions/session-2-answer.md` 2.1). Here the scorpion senses the touch on every tick, and only CHASING acts on it (`_decide()` for a stomp, `_act()` for a hit). This keeps every transition, the stomp's included, in `_decide()`. R1, R3, R9 and the mutations `m4` and `m8` check the guard.
+- The brief's shape (4.1) has `_enter()` set `monitorable`. The scorpion leaves it alone: probe fact 3 showed that an area query finds an area whether or not it is monitorable, and no node in the game detects enemies by overlap.
+- BURROWING is in the machine (its timer and its way back to BURIED), but nothing reaches it until 4b adds giving up. `defeat(&"slash")` records a cut, which counts at its next decision if it is still CHASING; nothing calls it until step 5.
+
+**Human check for 4a (HUMAN CHECK).** Done by me on 2026-12-11, about 15:19, in a window (`godot --path game`, then → on Level 1's card). The terminal shows only the macOS input-method lines, no errors. What I wrote afterwards, word for word:
+
+> 试玩过了，沙面波纹能让人看出"下面埋着东西"，现身来得及当作预警；
+> 追击公平、能逃掉，但是我认为角色也能用剑攻击沙蝎，而不是只能通过踩来攻击沙蝎，你觉得呢？
+> 沙蝎的确都停在坑边了，但是几只沙蝎都重叠在一起了，之后我再跳回去后，这几只沙蝎就一直重叠在一起行动，我觉得这不合理，我认为需要限制每只沙蝎能行动的范围，就是以他的初始位置为原点，在距离原点一定范围内，那只沙蝎会追着主角，超出范围他就掉头了，你觉得呢？
+> 灰盒图形在沙漠段里看起来还行，能看出是在沙漠，能识别出不同对象。
+
+*Claude's translation:* "I played it. The ripple in the sand shows that something is buried there, and the emerge comes in time to work as a warning. The chase is fair and I can escape it, but I think Rudy should also be able to attack a scorpion with the sword, not only by stomping on it; what do you think? The scorpions did all stop at the gap's edge, but several of them overlapped, and after I jumped back they kept moving together, overlapped. I don't think that is reasonable. I think each scorpion's range should be limited: with its starting position as the origin, within a certain distance of it the scorpion chases Rudy, and beyond that it turns back. What do you think? The greybox shapes look fine in the stretch: you can tell it is a desert and tell the objects apart."
+
+| Point | Result |
+|---|---|
+| The ripple reads as "something is buried here"; the emerge is a tell in time (R1, R3) | Yes |
+| The chase is fair and escapable (R4) | Yes |
+| The sword | It passes through a scorpion in 4a: only a goblin is cut (`rudy.gd:253`). The cut is R4's and step 5's (`sessions/plan-2-review.md`) |
+| D at the gap's edge (R5) | Every scorpion stopped there, but **B, C and D stacked into one at the edge and then moved together, overlapped**. An observation, not a rule failure: no rule keeps scorpions apart. It leads to a revision (below) |
+| The greybox | Fine: the desert and each object can be told apart |
+
+*Claude's note on the stacking.* B, C and D each woke as Rudy ran past and chased him at the same 260 px/s. All three stop where their front reaches the edge (R5), so they end at the same x. From there they share an x and a speed, so they move as one. The give-up of 4b would not separate them: each would burrow where it is (R8), all at the same spot, and wake together again.
 
 ## Price
 

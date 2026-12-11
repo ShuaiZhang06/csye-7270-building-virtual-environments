@@ -1,0 +1,11 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m7_goblin_stomp_margin)
+@@ -43,7 +43,7 @@
+ ## On this 36 px scorpion, 14 px let the hop of a knockback count as a stomp:
+ ## the hop lifts his soles to 12.6 px below its top, never above it, and the
+ ## scorpion, following him, was under him as he came down (step 4a, R14.6).
+-const STOMP_MARGIN := 4.0
++const STOMP_MARGIN := 14.0
+ const PROBE_REACH := 10.0 ## px above and below its feet that the ground ray spans
+ const WORLD_LAYER := 1
+ const PLAYER_LAYER := 2

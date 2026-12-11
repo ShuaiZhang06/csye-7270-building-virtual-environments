@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://content/level_1/waystone.tscn" id="1_waystone"]
 [ext_resource type="PackedScene" path="res://content/level_1/portal.tscn" id="2_portal"]
 [ext_resource type="PackedScene" path="res://content/sword_pickup/sword_pickup.tscn" id="3_pickup"]
+[ext_resource type="PackedScene" path="res://content/scorpion/scorpion.tscn" id="4_scorpion"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_west"]
 size = Vector2(4100, 240)
@@ -65,6 +66,18 @@ color = Color(0.82, 0.66, 0.4, 1)
 [node name="Hazards" type="Node2D" parent="."]
 
 [node name="Enemies" type="Node2D" parent="."]
+
+[node name="ScorpionA" parent="Enemies" instance=ExtResource("4_scorpion")]
+position = Vector2(1300, 840)
+
+[node name="ScorpionB" parent="Enemies" instance=ExtResource("4_scorpion")]
+position = Vector2(2900, 840)
+
+[node name="ScorpionC" parent="Enemies" instance=ExtResource("4_scorpion")]
+position = Vector2(3200, 840)
+
+[node name="ScorpionD" parent="Enemies" instance=ExtResource("4_scorpion")]
+position = Vector2(3850, 840)
 
 [node name="SwordPickup" parent="." instance=ExtResource("3_pickup")]
 position = Vector2(2000, 840)

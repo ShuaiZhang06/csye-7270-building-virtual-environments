@@ -1,0 +1,27 @@
+m1_wakes_on_title            r01_buried   exit 1 | RESULT FAIL: 3 checks, 3 failed, 133 frames
+      FAIL  R1.1 with Rudy on its spot while the title shows, A stays BURIED and nothing hurts anyone  (BURIED on 0 of 120 ticks, title true, Rudy WAITING 0.0 px away, hearts 3 -> 3, hurt +0, stomp +0, Space and J pressed) - a bur
+      FAIL  R1.2 while BURIED, its ripple shows and its body is hidden  (ripple shown on 24, body hidden on 0 of 120 ticks) - _enter(BURIED) shows the Ripple and hides Body and Squash
+      FAIL  R1.3 once play starts, A wakes on the first tick it sees Rudy in play, 0 px away  (Rudy in play from sample -1 after Enter; A then ) - BURIED -> EMERGING needs both conditions on the same tick: Rudy in play, and within
+m2_decides_before_sensing    r02_wake     exit 1 | RESULT FAIL: 3 checks, 1 failed, 89 frames
+      FAIL  R2.2 A turns EMERGING on the tick after the first sample with Rudy within 250 px  (Rudy 258.0 px away at tick 82 and 248.7 px at tick 83; A BURIED at 83, BURIED at 84) - it decides on the distance it sensed this tick, 
+m3_emerges_in_23             r03_emerge   exit 0 | RESULT PASS: 4 checks, 0 failed, 109 frames
+m3_emerges_in_23             r11_pause    exit 0 | RESULT PASS: 3 checks, 0 failed, 240 frames
+m4_hurts_while_emerging      r03_emerge   exit 1 | RESULT FAIL: 4 checks, 2 failed, 110 frames
+      FAIL  R3.2 while EMERGING it is harmless, with Rudy standing on its spot  (Rudy's feet in its box on 4 ticks; on EMERGING tick 20: hearts 2, hurt +1, stomp +0) - only a CHASING scorpion hurts Rudy; the touch it senses must n
+      FAIL  R3.3 a fall onto it while EMERGING is no stomp: no stomp sound and no bounce  (stomp +0, Rudy's lowest velocity.y -400.0) - only a CHASING scorpion can be stomped
+m5_faster_than_rudy          r04_chase    exit 1 | RESULT FAIL: 1 checks, 2 failed, 160 frames
+      FAIL  R4.1 chasing a Rudy who stands still, A steps 260/60 px toward him every tick and faces him  (16 of 20 ticks good, |step| 10.000 to 10.000 px (expected 10.000 +- 1), 30.6 px away at the end; first miss at tick 17: step
+      FAIL  setup: Rudy did not reach full speed running left
+m6_no_ground_probe           r05_ledge    exit 1 | RESULT FAIL: 0 checks, 1 failed, 170 frames
+      FAIL  setup: D did not stop within 120 ticks (state CHASING, x 4474.01)
+m7_goblin_stomp_margin       r04_chase    exit 1 | RESULT FAIL: 6 checks, 1 failed, 579 frames
+      FAIL  R4.6 Rudy's knockback hop, landing by the A that follows him, is no stomp: A keeps chasing  (his soles rose to y 780.6 (A's top 804.0), within A's width on 8 of 60 ticks, A ["CHASING", "DEFEATED"], stomp +1) - a stomp 
+m7_goblin_stomp_margin       r14_flow     exit 1 | RESULT FAIL: 5 checks, 1 failed, 1423 frames
+      FAIL  setup: A did not defeat Rudy (hearts 2, A DEFEATED, 114.7 px away)
+m8_defeated_reacts_again     r09_defeated exit 1 | RESULT FAIL: 1 checks, 2 failed, 327 frames
+      FAIL  R9.1 stomped, A shows squashed for 24 ticks, then hides, still DEFEATED, after one stomp sound  (squashed on 40 ticks, hidden from tick -1, DEFEATED, stomp +3) - _enter(DEFEATED) shows the squash; DEFEATED's action hid
+      FAIL  setup: Rudy did not land after the bounce
+m9_ticks_while_paused        r11_pause    exit 1 | RESULT FAIL: 3 checks, 3 failed, 228 frames
+      FAIL  R11.1 paused while EMERGING, A's state and position hold still on every paused tick  (paused for 60 ticks, unchanged on 13) - the scorpion ticks in _physics_process, which a paused tree skips; nothing of it may run whi
+      FAIL  R11.2 the pause does not count toward emerging: EMERGING on exactly 24 unpaused ticks, then CHASING  (EMERGING on 11 unpaused ticks (11 before the pause, 0 after), then CHASING) - count the timer in physics ticks the s
+      FAIL  R11.3 paused while CHASING, A's x holds still for 60 ticks, and it steps on once play resumes  (paused for 60 ticks, unchanged on 1, then a step of -7.610 px) - a chase that moves while paused is reading another clock 

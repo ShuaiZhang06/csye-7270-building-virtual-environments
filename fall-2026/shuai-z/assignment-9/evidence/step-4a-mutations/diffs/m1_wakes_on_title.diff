@@ -1,0 +1,11 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m1_wakes_on_title)
+@@ -154,7 +154,7 @@
+ func _decide() -> void:
+ 	match _state:
+ 		State.BURIED:
+-			if _rudy_in_play and sensed_distance <= SENSE_RADIUS:
++			if sensed_distance <= SENSE_RADIUS:
+ 				_enter(State.EMERGING)
+ 		State.EMERGING:
+ 			if _ticks_in_state >= EMERGE_TICKS:

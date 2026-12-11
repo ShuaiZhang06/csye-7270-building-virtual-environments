@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  R11.1 paused while EMERGING, A's state and position hold still on every paused tick  (paused for 60 ticks, unchanged on 60)
+PASS  R11.2 the pause does not count toward emerging: EMERGING on exactly 24 unpaused ticks, then CHASING  (EMERGING on 24 unpaused ticks (11 before the pause, 13 after), then CHASING)
+PASS  R11.3 paused while CHASING, A's x holds still for 60 ticks, and it steps on once play resumes  (paused for 60 ticks, unchanged on 60, then a step of -4.333 px)
+RESULT PASS: 3 checks, 0 failed, 241 frames
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

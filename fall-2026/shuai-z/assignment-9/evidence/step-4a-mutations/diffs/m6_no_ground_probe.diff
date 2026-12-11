@@ -1,0 +1,12 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m6_no_ground_probe)
+@@ -219,8 +219,7 @@
+ 	var step := signf(dx) * minf(SPEED * delta, absf(dx))
+ 	if step == 0.0:
+ 		return
+-	if _ground_ahead(global_position.x + step + signf(step) * HALF_WIDTH):
+-		position.x += step
++	position.x += step
+ 
+ 
+ ## Casts a short ray down through the ground line at x: true if it hits the

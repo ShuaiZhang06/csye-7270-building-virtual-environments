@@ -1,0 +1,11 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m5_faster_than_rudy)
+@@ -34,7 +34,7 @@
+ const EMERGE_TICKS := 24 ## 0.4 s at 60 ticks/s, the tell (R3)
+ const BURROW_TICKS := 24 ## 0.4 s back into the sand (R8)
+ const SQUASH_TICKS := 24 ## 0.4 s squashed before it disappears (R9), like goblin.gd SQUASH_TIME
+-const SPEED := 260.0 ## px/s along x while chasing (R4); Rudy runs at 560
++const SPEED := 600.0 ## px/s along x while chasing (R4); Rudy runs at 560
+ const FACE_DEADZONE := 2.0 ## px: with Rudy closer than this in x, it keeps its facing
+ const HALF_WIDTH := 36.0 ## px: half its box's width, so its front is this far ahead of its origin
+ const HEIGHT := 36.0 ## px: its box's height; a stomp lands on its top

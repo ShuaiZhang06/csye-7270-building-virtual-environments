@@ -2,8 +2,9 @@ extends "res://tests/scorpion_rule_test.gd"
 ## R14 (CHANGE-BRIEF.md section 4.2): the desert stretch runs Main's level
 ## flow. A fall brings Rudy back to its start, or to its waystone once it is
 ## lit; its teleport circle shows the end card; Enter there plays the stretch
-## again, from its start. Written in step 2a, with no scorpions yet; step 4
-## adds a defeat by a scorpion (sessions/plan-2-review.md).
+## again, from its start. Written in step 2a, with no scorpions yet; step 4a
+## added R14.6, a defeat by a scorpion before the waystone
+## (sessions/plan-2-review.md).
 ##   scripts/run-test.sh test_scorpion_r14_flow.tscn 60
 ##
 ## The stretch is started straight into play, as go_on will start it (R13).
@@ -91,6 +92,37 @@ func _ready() -> void:
 			"level %s, state %s, title %s, Rudy at %s, hearts %d, gear %s, checkpoint %s" % [level_file(), state_name(),
 				hud().is_showing_title(), r.global_position, r.hearts, Rudy.Gear.keys()[r.gear], main.checkpoint_name],
 			"level_path must survive the reload, so the same level starts again")
+
+	# R14.6 (step 4a) Defeated by scorpion A before the waystone: back at the
+	# start with 3 hearts, and every scorpion back where it started, BURIED.
+	var a := scorpion("ScorpionA")
+	var hurt0 := sfx(&"hurt")
+	if not await wake_by_walking(a, 240):
+		abort("A did not wake while Rudy walked right (state %s)" % s_name(a))
+		return
+	if not await until(func() -> bool: return main.state == Main.State.DYING, 900):
+		abort("A did not defeat Rudy (hearts %d, A %s, %.1f px away)" % [rudy().hearts, s_name(a), dist(a)])
+		return
+	var cause := mode_name()
+	var hits := sfx(&"hurt") - hurt0
+	var chased_to := a.global_position.x
+	if not await until(func() -> bool: return main.state == Main.State.PLAYING and rudy().mode == Rudy.Mode.PLAY, 300):
+		abort("Rudy did not get back up after the defeat (state %s, Rudy %s)" % [state_name(), mode_name()])
+		return
+	await wait(2)
+	r = rudy()
+	var back := []
+	var all_back := true
+	for s in scorpions():
+		back.append("%s %s at %.0f" % [s.name, s_name(s), s.global_position.x])
+		all_back = all_back and s.state == Scorpion.State.BURIED and s.visible \
+				and is_equal_approx(s.global_position.x, SCORPION_STARTS.get(String(s.name), -1.0))
+	check("R14.6", cause == "DEFEATED" and hits == 3 and main.checkpoint_name == "start"
+			and r.global_position.distance_to(START) < 2.0 and r.hearts == 3 and all_back and back.size() == 4,
+			"defeated by scorpion A before the waystone, Rudy starts over at the start, and every scorpion is back, BURIED",
+			"Rudy %s after %d hits, A had chased to x %.0f; then checkpoint %s, Rudy at %s, hearts %d; %s" % [cause, hits,
+				chased_to, main.checkpoint_name, r.global_position, r.hearts, ", ".join(back)],
+			"Main calls reset() on every child of the level's Enemies after a death: start x, start state, visible")
 	finish()
 
 
