@@ -1,15 +1,15 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 PASS  R4.1 chasing a Rudy who stands still, A steps 260/60 px toward him every tick and faces him  (20 of 20 ticks good, |step| 4.333 to 4.333 px (expected 4.333 +- 1), 125.0 px away at the end)
-PASS  R4.2 Rudy running away at 560 px/s gains on A, which follows facing left  (distance grew on 20 of 20 ticks, 101.3 -> 201.3 px; A CHASING, facing -1)
 PASS  R4.3 A catches a standing Rudy without gear: one heart, one hurt sound, and he is knocked back  (hearts 3 -> 2, hurt +1, gear NONE, Rudy HURT, A CHASING)
 PASS  R4.6 Rudy's knockback hop, landing by the A that follows him, is no stomp: A keeps chasing  (his soles rose to y 816.6 (A's top 804.0), within A's width on 60 of 60 ticks, A ["CHASING"], stomp +0)
+PASS  R4.2 Rudy running away at 560 px/s gains on A, which follows facing left  (distance grew on 20 of 20 ticks, 188.0 -> 288.0 px; A CHASING at x 1152.7, facing -1)
 INPUT: Space, with the scorpion 146.7 px away in x
 PASS  R4.4 Rudy jumps and comes down on a chasing A: it is DEFEATED, one stomp sound, and he bounces  (A DEFEATED, stomp +1, Rudy's velocity.y -533.3 on that tick, hearts 3 -> 3, hurt +0)
 FIXTURE: Rudy placed at (1900.0, 840.0), left of the sword (2000), 600 px right of scorpion A, out of its reach
 PASS  R4.5 B catches Rudy with the sword: he loses his gear, not a heart  (gear NONE, hearts 3 -> 3, hurt +1, B CHASING, scorpion C BURIED)
-RESULT PASS: 6 checks, 0 failed, 579 frames
-WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+RESULT PASS: 6 checks, 0 failed, 667 frames
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 6 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

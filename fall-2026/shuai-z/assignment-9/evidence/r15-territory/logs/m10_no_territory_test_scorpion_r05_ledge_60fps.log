@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: Rudy placed at (4000.0, 840.0), between scorpion D and the gap, 150 px from D
+INPUT: Space at x 4032.7
+PASS  R5.1 on every tick, D's front stays at or before the edge and its feet on the ground line  (furthest front x 4098.33 (edge 4100), y always 840, over 134 ticks)
+PASS  R5.2 D stops within 10 px of the edge and waits there, CHASING and facing Rudy across the gap  (stopped; front 1.67 px from the edge, still on 60 and facing Rudy on 60 of 60 ticks, Rudy 385.7 px away at x 4448.0)
+RESULT PASS: 2 checks, 0 failed, 136 frames
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

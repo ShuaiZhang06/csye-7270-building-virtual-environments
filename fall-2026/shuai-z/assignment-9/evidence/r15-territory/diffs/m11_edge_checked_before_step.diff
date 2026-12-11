@@ -1,0 +1,12 @@
+--- a/game/content/scorpion/scorpion.gd
++++ b/game/content/scorpion/scorpion.gd
+@@ -224,7 +224,8 @@
+ 	_face_rudy()
+ 	var dx := _rudy.global_position.x - global_position.x
+ 	var to_x := position.x + signf(dx) * minf(SPEED * delta, absf(dx))
+-	to_x = clampf(to_x, _start_x - TERRITORY, _start_x + TERRITORY)
++	if absf(position.x - _start_x) > TERRITORY:
++		return
+ 	var step := to_x - position.x
+ 	if step == 0.0:
+ 		return

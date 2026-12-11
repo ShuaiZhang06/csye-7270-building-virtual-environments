@@ -24,6 +24,10 @@ extends Area2D
 ## does. It never writes to Rudy: it reads his position, velocity and mode, and
 ## calls take_hit() and bounce(), his public API.
 ##
+## Each scorpion has a territory, TERRITORY px either side of where it starts.
+## It chases only inside it, so scorpions that start apart do not end up on top
+## of one another (R15, CHANGE-BRIEF.md Revision 3).
+##
 ## Art: greybox shapes, facing right, mirrored when it faces left. The origin
 ## is at its feet, on the ground line.
 
@@ -35,6 +39,7 @@ const EMERGE_TICKS := 24 ## 0.4 s at 60 ticks/s, the tell (R3)
 const BURROW_TICKS := 24 ## 0.4 s back into the sand (R8)
 const SQUASH_TICKS := 24 ## 0.4 s squashed before it disappears (R9), like goblin.gd SQUASH_TIME
 const SPEED := 260.0 ## px/s along x while chasing (R4); Rudy runs at 560
+const TERRITORY := 300.0 ## px either side of where it starts: it never chases beyond (R15)
 const FACE_DEADZONE := 2.0 ## px: with Rudy closer than this in x, it keeps its facing
 const HALF_WIDTH := 36.0 ## px: half its box's width, so its front is this far ahead of its origin
 const HEIGHT := 36.0 ## px: its box's height; a stomp lands on its top
@@ -211,16 +216,20 @@ func _act(delta: float) -> void:
 				visible = false
 
 
-## Toward Rudy along x at SPEED, never past him, and never off the ground: it
-## steps only if the ground ray finds ground under its front after the step.
+## Toward Rudy along x at SPEED, never past him, never out of its territory
+## and never off the ground. The step is cut short at the territory's edge
+## (R15), and it is taken only if the ground ray finds ground under its front
+## after the step (R5). Either way, where it cannot go it waits, facing Rudy.
 func _chase(delta: float) -> void:
 	_face_rudy()
 	var dx := _rudy.global_position.x - global_position.x
-	var step := signf(dx) * minf(SPEED * delta, absf(dx))
+	var to_x := position.x + signf(dx) * minf(SPEED * delta, absf(dx))
+	to_x = clampf(to_x, _start_x - TERRITORY, _start_x + TERRITORY)
+	var step := to_x - position.x
 	if step == 0.0:
 		return
 	if _ground_ahead(global_position.x + step + signf(step) * HALF_WIDTH):
-		position.x += step
+		position.x = to_x
 
 
 ## Casts a short ray down through the ground line at x: true if it hits the

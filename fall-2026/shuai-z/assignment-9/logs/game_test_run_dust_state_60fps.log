@@ -15,7 +15,3 @@ PASS  D4 on every tick the condition holds, the emitter is at Rudy + (0, -4) wit
 PASS  D11 on every recorded tick, emitting == (condition and visible in the tree); amount 40 and amount_ratio 1.0 throughout  (380 ticks, 0 mismatches, 0 with another amount or ratio, 13 distinct speeds)
 PASS  D12 RunDust's parent is DustTrail, DustTrail comes before Rudy in Main, and neither Rudy nor Look is its ancestor  (parent DustTrail, DustTrail index 1, Rudy index 2)
 all checks passed
-WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

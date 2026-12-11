@@ -5,21 +5,31 @@ extends "res://tests/scorpion_rule_test.gd"
 ## defeats it and bounces him. The sword's cut comes with step 5.
 ##   scripts/run-test.sh test_scorpion_r04_chase.tscn 60
 ##
-## Three parts, each on a fresh stretch, Rudy moved by input:
-## 1. Rudy wakes A by walking and stands still; A chases (R4.1), Rudy runs away
-##    (R4.2), stops, and A catches him without gear (R4.3). The hit's knockback
-##    hop lands him back by A, which follows him: that is no stomp (R4.6,
-##    added in step 4a after R14.6 found it).
-## 2. Rudy wakes A, waits for it to come within 150 px, and jumps straight up:
+## Four parts, each on a fresh stretch, Rudy moved by input:
+## 1. Rudy wakes A by walking and stands still; A chases (R4.1) and catches
+##    him without gear (R4.3). The hit's knockback hop lands him back by A,
+##    which follows him: that is no stomp (R4.6, added in step 4a after R14.6
+##    found it).
+## 2. Rudy wakes A and, once it chases, runs away left (R4.2).
+## 3. Rudy wakes A, waits for it to come within 150 px, and jumps straight up:
 ##    a stomp (R4.4).
-## 3. From a fixture left of the sword, Rudy walks right, picks it up and wakes
+## 4. From a fixture left of the sword, Rudy walks right, picks it up and wakes
 ##    B; B catches him with gear (R4.5).
+##
+## Until R15 (CHANGE-BRIEF.md, Revision 3) part 1 also ran R4.2, between R4.1
+## and R4.3: Rudy ran left about 200 px before he stopped, and A followed him
+## to below x 1000. A's territory now ends at x 1000, so R4.2 has a part of its
+## own, where A starts the chase at 1300 and is still far from its edge while
+## Rudy runs. No assertion changed.
 
 const MEASURED := 20
 
 
 func _ready() -> void:
 	await _chase_and_touch()
+	if aborted:
+		return
+	await _run_away()
 	if aborted:
 		return
 	await _stomp()
@@ -64,29 +74,7 @@ func _chase_and_touch() -> void:
 				good, MEASURED, lo, hi, CHASE_STEP, dist(a), bad],
 			"in CHASING, face Rudy, then move SPEED * delta along x toward him")
 
-	# R4.2 Rudy runs away left: once he is at full speed, the distance grows every tick.
-	key(KEY_A, true)
-	if not await until(func() -> bool: return rudy().velocity.x <= -rudy().run_speed + 1.0, 30):
-		key(KEY_A, false)
-		abort("Rudy did not reach full speed running left")
-		return
-	var grows := 0
-	var d_prev := dist(a)
-	var d_first := d_prev
-	for i in MEASURED:
-		await wait(1)
-		var d := dist(a)
-		if d > d_prev and a.state == Scorpion.State.CHASING and a.facing == -1:
-			grows += 1
-		d_prev = d
-	key(KEY_A, false)
-	check("R4.2", grows == MEASURED,
-			"Rudy running away at 560 px/s gains on A, which follows facing left",
-			"distance grew on %d of %d ticks, %.1f -> %.1f px; A %s, facing %d" % [grows, MEASURED, d_first, d_prev,
-				s_name(a), a.facing],
-			"it must chase slower than Rudy runs (260 < 560 px/s), so he can escape")
-
-	# R4.3 Rudy stops; A catches him: a heart, as the goblin's touch costs.
+	# R4.3 Rudy still stands; A catches him: a heart, as the goblin's touch costs.
 	var hearts0 := rudy().hearts
 	var hurt0 := sfx(&"hurt")
 	var caught := await until(func() -> bool: return rudy().hearts != hearts0, 300)
@@ -115,6 +103,36 @@ func _chase_and_touch() -> void:
 			"his soles rose to y %.1f (A's top %.1f), within A's width on %d of 60 ticks, A %s, stomp +%d" % [highest,
 				box_top(a), near, states.keys(), sfx(&"stomp") - stomp0],
 			"a stomp needs his soles above its top before his last move (STOMP_MARGIN); a hop from inside its box is not one")
+
+
+func _run_away() -> void:
+	await fresh_main(DUNES, false)
+	var a := scorpion("ScorpionA")
+	if not await wake_by_walking(a, 240) or not await until(func() -> bool: return a.state == Scorpion.State.CHASING, 40):
+		abort("A did not wake and start chasing (state %s, %.1f px away)" % [s_name(a), dist(a)])
+		return
+
+	# R4.2 Rudy runs away left: once he is at full speed, the distance grows every tick.
+	key(KEY_A, true)
+	if not await until(func() -> bool: return rudy().velocity.x <= -rudy().run_speed + 1.0, 30):
+		key(KEY_A, false)
+		abort("Rudy did not reach full speed running left")
+		return
+	var grows := 0
+	var d_prev := dist(a)
+	var d_first := d_prev
+	for i in MEASURED:
+		await wait(1)
+		var d := dist(a)
+		if d > d_prev and a.state == Scorpion.State.CHASING and a.facing == -1:
+			grows += 1
+		d_prev = d
+	key(KEY_A, false)
+	check("R4.2", grows == MEASURED,
+			"Rudy running away at 560 px/s gains on A, which follows facing left",
+			"distance grew on %d of %d ticks, %.1f -> %.1f px; A %s at x %.1f, facing %d" % [grows, MEASURED, d_first,
+				d_prev, s_name(a), a.global_position.x, a.facing],
+			"it must chase slower than Rudy runs (260 < 560 px/s), so he can escape")
 
 
 func _stomp() -> void:
