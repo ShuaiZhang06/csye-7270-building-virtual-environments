@@ -1,0 +1,11 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m12_one_radius)
+@@ -188,7 +188,7 @@
+ 			if _ticks_in_state >= EMERGE_TICKS:
+ 				_enter(State.CHASING)
+ 		State.CHASING:
+-			out_ticks = out_ticks + 1 if sensed_distance > LOSE_RADIUS else 0
++			out_ticks = out_ticks + 1 if sensed_distance > SENSE_RADIUS else 0
+ 			if _touch == Touch.STOMP or _cut:
+ 				_enter(State.DEFEATED)
+ 			elif out_ticks >= give_up_ticks:

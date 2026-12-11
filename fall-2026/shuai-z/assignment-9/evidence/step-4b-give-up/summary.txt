@@ -1,0 +1,25 @@
+m12_one_radius             test_scorpion_r06_hysteresis exit 1 | RESULT FAIL: 2 checks, 1 failed, 395 frames | SCRIPT ERROR lines 0
+      FAIL  R6.1 with Rudy between 250 and 450 px for 2 s, a chasing A stays CHASING on every tick  (CHASING on 59 of 120 ticks, Rudy 322.0 to 378.3 px away; BURROWING at tick 60, 373.3 px away) - a chase ends only when Rudy is beyond the lose ra
+m13_timer_paused           test_scorpion_r07_give_up    exit 1 | RESULT FAIL: 3 checks, 2 failed, 730 frames | SCRIPT ERROR lines 0
+      FAIL  R7.2 out for 47 ticks, back within 450 px, then out again from t0': A burrows on exactly t0' + N, not before  (N 76; out 47 ticks, within 450 px for 22 ticks, t0' 135, BURROWING at 164 (t0' + 29)) - when Rudy comes back within 450 px,
+      FAIL  R7.3 B and C, seeded differently, each burrow on its own t0 + N, on different ticks  (B: seed 2900, N 90, t0 110, BURROWING at 200 (t0 + 90) at x 2600.0; C: seed 3200, N 70, t0 63, BURROWING at 123 (t0 + 60) at x 2900.0; Rudy at x 209
+m14_randomized             test_scorpion_r07_give_up    exit 1 | RESULT FAIL: 3 checks, 3 failed, 768 frames | SCRIPT ERROR lines 0
+      FAIL  R7.1 with Rudy beyond 450 px from t0, A chases until it burrows on exactly t0 + N (N from its seed)  (seed 1300 gives N 76; t0 66, BURROWING at 143 (t0 + 77), A at x 1000.0, 980.0 px away) - count ticks while Rudy is beyond the lose r
+      FAIL  R7.2 out for 47 ticks, back within 450 px, then out again from t0': A burrows on exactly t0' + N, not before  (N 76; out 47 ticks, within 450 px for 22 ticks, t0' 135, BURROWING at 223 (t0' + 88)) - when Rudy comes back within 450 px,
+      FAIL  R7.3 B and C, seeded differently, each burrow on its own t0 + N, on different ticks  (B: seed 2900, N 90, t0 110, BURROWING at 178 (t0 + 68) at x 2600.0; C: seed 3200, N 70, t0 63, BURROWING at 153 (t0 + 90) at x 2900.0; Rudy at x 209
+m15_no_reseed_on_reset     test_scorpion_r10_reset      exit 1 | RESULT FAIL: 2 checks, 1 failed, 666 frames | SCRIPT ERROR lines 0
+      FAIL  R10.2 after the reset, A's next chase gives up on its first draw again (76 ticks), not its second (90)  (t0 66, BURROWING at 156 (t0 + 90)) - reset() must seed the scorpion's RNG again with rng_seed, so every life replays the same dra
+m16_shared_rng             test_scorpion_r07_give_up    exit 1 | RESULT FAIL: 3 checks, 3 failed, 748 frames | SCRIPT ERROR lines 0
+      FAIL  R7.1 with Rudy beyond 450 px from t0, A chases until it burrows on exactly t0 + N (N from its seed)  (seed 1300 gives N 76; t0 66, BURROWING at 137 (t0 + 71), A at x 1000.0, 980.0 px away) - count ticks while Rudy is beyond the lose r
+      FAIL  R7.2 out for 47 ticks, back within 450 px, then out again from t0': A burrows on exactly t0' + N, not before  (N 76; out 47 ticks, within 450 px for 22 ticks, t0' 135, BURROWING at 206 (t0' + 71)) - when Rudy comes back within 450 px,
+      FAIL  R7.3 B and C, seeded differently, each burrow on its own t0 + N, on different ticks  (B: seed 2900, N 90, t0 110, BURROWING at 181 (t0 + 71) at x 2600.0; C: seed 3200, N 70, t0 63, BURROWING at 126 (t0 + 63) at x 2900.0; Rudy at x 209
+m17_burrow_hurts           test_scorpion_r08_burrow     exit 1 | RESULT FAIL: 3 checks, 2 failed, 277 frames | SCRIPT ERROR lines 0
+      FAIL  R8.2 Rudy falling onto a burrowing A takes no hit, makes no stomp and does not bounce  (his feet in its box on 9 ticks, hearts 3 -> 2, hurt +1, stomp +0, bounced true) - only a CHASING scorpion hurts Rudy or can be stomped; outside CH
+      FAIL  R8.3 buried again, with Rudy in play within 250 px, A is EMERGING on the next tick  (BURIED, then EMERGING, Rudy 77.5 px away, Rudy HURT) - after BURROWING it is an ordinary BURIED scorpion: the wake rule (R2) applies from its next ti
+m18_burrow_keeps_chasing   test_scorpion_r08_burrow     exit 1 | RESULT FAIL: 3 checks, 1 failed, 277 frames | SCRIPT ERROR lines 0
+      FAIL  R8.1 A burrows for exactly 24 ticks without moving, then is BURIED where it gave up  (BURROWING on 24 ticks, then BURIED; x 1000.00 before, 1000.00 while burrowing, 1030.00 buried, it moved) - BURROWING counts its own 24 ticks and mov
+m19_buried_at_start        test_scorpion_r08_burrow     exit 1 | RESULT FAIL: 3 checks, 2 failed, 277 frames | SCRIPT ERROR lines 0
+      FAIL  R8.1 A burrows for exactly 24 ticks without moving, then is BURIED where it gave up  (BURROWING on 24 ticks, then BURIED; x 1000.00 before, 1000.00 while burrowing, 1300.00 buried, it moved) - BURROWING counts its own 24 ticks and mov
+      FAIL  R8.3 buried again, with Rudy in play within 250 px, A is EMERGING on the next tick  (BURIED, then BURIED, Rudy 270.0 px away, Rudy PLAY) - after BURROWING it is an ordinary BURIED scorpion: the wake rule (R2) applies from its next tic
+m20_burrows_in_23          test_scorpion_r08_burrow     exit 1 | RESULT FAIL: 3 checks, 1 failed, 276 frames | SCRIPT ERROR lines 0
+      FAIL  R8.1 A burrows for exactly 24 ticks without moving, then is BURIED where it gave up  (BURROWING on 23 ticks, then BURIED; x 1000.00 before, 1000.00 while burrowing, 1000.00 buried) - BURROWING counts its own 24 ticks and moves nothing

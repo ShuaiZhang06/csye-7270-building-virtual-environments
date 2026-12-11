@@ -69,15 +69,19 @@ color = Color(0.82, 0.66, 0.4, 1)
 
 [node name="ScorpionA" parent="Enemies" instance=ExtResource("4_scorpion")]
 position = Vector2(1300, 840)
+rng_seed = 1300
 
 [node name="ScorpionB" parent="Enemies" instance=ExtResource("4_scorpion")]
 position = Vector2(2900, 840)
+rng_seed = 2900
 
 [node name="ScorpionC" parent="Enemies" instance=ExtResource("4_scorpion")]
 position = Vector2(3200, 840)
+rng_seed = 3200
 
 [node name="ScorpionD" parent="Enemies" instance=ExtResource("4_scorpion")]
 position = Vector2(3850, 840)
+rng_seed = 3850
 
 [node name="SwordPickup" parent="." instance=ExtResource("3_pickup")]
 position = Vector2(2000, 840)

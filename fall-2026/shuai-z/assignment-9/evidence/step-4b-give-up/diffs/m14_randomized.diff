@@ -1,0 +1,11 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m14_randomized)
+@@ -116,7 +116,7 @@
+ 	_touch_query.collision_mask = PLAYER_LAYER
+ 	_touch_query.collide_with_areas = false
+ 	_ground_query.collision_mask = WORLD_LAYER
+-	_rng.seed = rng_seed
++	_rng.randomize()
+ 	_enter(start_state)
+ 
+ 

@@ -24,6 +24,12 @@ extends Area2D
 ## does. It never writes to Rudy: it reads his position, velocity and mode, and
 ## calls take_hit() and bounce(), his public API.
 ##
+## A chase ends when Rudy has stayed farther than LOSE_RADIUS for its give-up
+## time: it burrows where it is, and from there it can wake again. The give-up
+## time is drawn on each entry to CHASING from the scorpion's own
+## RandomNumberGenerator, seeded from rng_seed in _ready() and reset(), so it
+## repeats from run to run and differs between scorpions (R6-R8, R10).
+##
 ## Each scorpion has a territory, TERRITORY px either side of where it starts.
 ## It chases only inside it, so scorpions that start apart do not end up on top
 ## of one another (R15, CHANGE-BRIEF.md Revision 3).
@@ -40,6 +46,9 @@ const BURROW_TICKS := 24 ## 0.4 s back into the sand (R8)
 const SQUASH_TICKS := 24 ## 0.4 s squashed before it disappears (R9), like goblin.gd SQUASH_TIME
 const SPEED := 260.0 ## px/s along x while chasing (R4); Rudy runs at 560
 const TERRITORY := 300.0 ## px either side of where it starts: it never chases beyond (R15)
+const LOSE_RADIUS := 450.0 ## px: a chase goes on while Rudy is no farther than this (R6, R7)
+const GIVE_UP_BASE := 1.0 ## s beyond LOSE_RADIUS before it gives up, before the random part (R7)
+const GIVE_UP_SPREAD := 0.5 ## s: the most the random part adds, drawn on each entry to CHASING (R7)
 const FACE_DEADZONE := 2.0 ## px: with Rudy closer than this in x, it keeps its facing
 const HALF_WIDTH := 36.0 ## px: half its box's width, so its front is this far ahead of its origin
 const HEIGHT := 36.0 ## px: its box's height; a stomp lands on its top
@@ -58,6 +67,10 @@ const PLAYER_LAYER := 2
 ## the cost arena start some in CHASING.
 @export var start_state := State.BURIED
 
+## Seeds its own RandomNumberGenerator in _ready() and in reset(). Set in the
+## scene: each scorpion in the stretch has its own (its start x).
+@export var rng_seed := 0
+
 ## Read-only: tests and the debug view read it; only _enter() changes it.
 var state: State:
 	get:
@@ -72,6 +85,11 @@ var sensed_distance := INF ## px from its feet to Rudy's
 var probe_from := Vector2.ZERO
 var probe_to := Vector2.ZERO
 var probe_hit := false ## whether the ground ray found ground ahead
+## This chase's give-up time, in ticks, and how many ticks in a row Rudy has
+## been beyond LOSE_RADIUS in it. Written only by _enter() and _decide(); the
+## debug view shows them, and tests work the give-up tick out from the seed.
+var give_up_ticks := 0
+var out_ticks := 0
 
 var _state := State.BURIED
 var _ticks_in_state := 0 ## physics ticks since it entered its state; 0 on the tick it entered
@@ -80,6 +98,7 @@ var _rudy: Rudy
 var _rudy_in_play := false
 var _touch := Touch.NONE
 var _cut := false ## the sword hit it since its last tick
+var _rng := RandomNumberGenerator.new() ## its own; never randomize()d
 var _touch_query := PhysicsShapeQueryParameters2D.new()
 var _ground_query := PhysicsRayQueryParameters2D.new()
 
@@ -97,6 +116,7 @@ func _ready() -> void:
 	_touch_query.collision_mask = PLAYER_LAYER
 	_touch_query.collide_with_areas = false
 	_ground_query.collision_mask = WORLD_LAYER
+	_rng.seed = rng_seed
 	_enter(start_state)
 
 
@@ -118,9 +138,10 @@ func defeat(cause: StringName) -> void:
 
 
 ## After Rudy dies, Main calls this on every enemy: back where it started, in
-## its start state, visible again.
+## its start state, visible again, its RNG reseeded so its draws repeat (R10).
 func reset() -> void:
 	position.x = _start_x
+	_rng.seed = rng_seed
 	facing = 1
 	_look.scale.x = facing
 	_cut = false
@@ -155,7 +176,9 @@ func _feel_for_rudy(delta: float) -> Touch:
 # --- Decide ---
 
 ## Every change of state is here, and only here. It reads what _sense() found
-## and how long it has been in its state; it moves nothing.
+## and how long it has been in its state; it moves nothing. In CHASING it also
+## keeps the give-up timer: one more tick while Rudy is beyond LOSE_RADIUS,
+## back to zero as soon as he is within it (R7).
 func _decide() -> void:
 	match _state:
 		State.BURIED:
@@ -165,8 +188,11 @@ func _decide() -> void:
 			if _ticks_in_state >= EMERGE_TICKS:
 				_enter(State.CHASING)
 		State.CHASING:
+			out_ticks = out_ticks + 1 if sensed_distance > LOSE_RADIUS else 0
 			if _touch == Touch.STOMP or _cut:
 				_enter(State.DEFEATED)
+			elif out_ticks >= give_up_ticks:
+				_enter(State.BURROWING)
 		State.BURROWING:
 			if _ticks_in_state >= BURROW_TICKS:
 				_enter(State.BURIED)
@@ -189,6 +215,8 @@ func _enter(next: State) -> void:
 		State.CHASING:
 			_body.scale.y = 1.0
 			_show(false, true, false)
+			give_up_ticks = ceili((GIVE_UP_BASE + _rng.randf_range(0.0, GIVE_UP_SPREAD)) * Engine.physics_ticks_per_second)
+			out_ticks = 0
 		State.BURROWING:
 			_show(true, true, false)
 		State.DEFEATED:

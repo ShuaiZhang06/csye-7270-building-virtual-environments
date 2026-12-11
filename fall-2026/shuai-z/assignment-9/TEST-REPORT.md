@@ -51,7 +51,7 @@ The 14 baseline runs were rerun with the pins in place: every run exited 0 at it
 
 ## Technique behaviour
 
-Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4; R15 in Revision 3). The rows fill in step by step: the scorpion exists from step 4a; R6, R7, R8, R10 come in 4b, the cut in step 5 and R12 in step 6.
+Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4; R15 in Revision 3). The rows fill in step by step: the scorpion exists from step 4a; R6, R7, R8, R10 came in 4b; the cut comes in step 5 and R12 in step 6.
 
 | Rule | Test | Step | Mode | Result | Can it fail? |
 |---|---|---|---|---|---|
@@ -60,7 +60,11 @@ Each observable rule's test, in the mode it ran in (`CHANGE-BRIEF.md` 4.2, 4.4; 
 | R3 emerge: 24 ticks, harmless and untouchable, then CHASING | `test_scorpion_r03_emerge.tscn` | 4a | 60 | R3.1-R3.4 PASS: 24 EMERGING ticks; Rudy's feet in its box on 7 of them, no hit, no stomp, no bounce; hit on the first CHASING tick | Yes: 23 ticks fails R3.1 (m3); a hit while emerging fails R3.2, R3.3 (m4) |
 | R4 chase: 260 px/s toward Rudy, facing him; a touch costs a heart or the gear; a stomp defeats it and bounces him (the cut: step 5) | `test_scorpion_r04_chase.tscn` | 4a; R4.2 in a part of its own since R15 | 60 | R4.1-R4.6 PASS, 667 frames: steps of 4.333 px on 20 of 20 ticks; heart 3 -> 2; R4.6: the knockback hop (soles up to y 816.6, A's top 804.0) is no stomp; R4.2: Rudy running away gains on 20 of 20 (A at x 1152.7, inside its territory); stomp +1 and velocity.y -533.3; gear lost, hearts 3 | Yes: SPEED 600 fails R4.1 and R4.2 (m5); the goblin's 14 px stomp margin fails R4.6 (m7); both rerun on the territory scorpion (`evidence/r15-territory/`) |
 | R5 ledge (S2): its front never passes the edge; it stops within 10 px and waits facing Rudy | `test_scorpion_r05_ledge.tscn` | 4a | 60 | R5.1, R5.2 PASS: furthest front x 4098.33 (edge 4100), y always 840; stopped 1.67 px from the edge, still and facing Rudy on 60 of 60 ticks. Fixture: Rudy placed 150 px right of D | Yes: no ground probe fails R5.1 (front to x 4510) and R5.2 (m6) |
+| R6 hysteresis: between 250 and 450 px a chase goes on; the same distance does not wake a buried one | `test_scorpion_r06_hysteresis.tscn` | 4b | 60 | R6.1, R6.2 PASS, exit 0, 395 frames (`logs/game_test_scorpion_r06_hysteresis_60fps.log`): A CHASING on 120 of 120 ticks with Rudy kept 322.0 to 378.3 px away by input (A at its territory's edge, x 1000, from tick 30); a buried A with Rudy placed 350 px away (fixture) BURIED on 120 of 120 | Yes: giving up on the 250 px radius fails R6.1, BURROWING on tick 60 (m12) |
+| R7 give up: BURROWING once Rudy has stayed beyond 450 px for 1.0 s + 0-0.5 s from its own seeded RNG; coming back resets the timer | `test_scorpion_r07_give_up.tscn` | 4b | 60, three fresh processes | R7.1-R7.3 PASS, exit 0, 777 frames: A (seed 1300, N 76) burrows on t0 + 76; out 47 ticks, back 22, out again: t0' + 76; B (seed 2900, N 90) on its t0 + 90 and C (seed 3200, N 70) on its t0 + 70, 67 ticks apart. The three processes' `TICKS:` lines are identical (`evidence/step-4b-give-up/r07-three-processes/`). Fixture: Rudy placed between B and C | Yes: the timer paused instead of reset fails R7.2 and R7.3 (m13); randomize() fails R7.1-R7.3 (m14); one RNG for all fails R7.1-R7.3 (m16) |
+| R8 burrow: 24 ticks, harmless and untouchable, then BURIED where it is; R2 applies again | `test_scorpion_r08_burrow.tscn` | 4b | 60 | R8.1-R8.3 PASS, exit 0, 277 frames: BURROWING on 24 ticks at x 1000.00, then BURIED at 1000.00; Rudy placed 150 px above it and 30 px right (fixture) has his feet in its box on 12 ticks: hearts 3, hurt +0, stomp +0, no bounce; EMERGING on the next tick | Yes: hurting while burrowing fails R8.2 (m17); chasing while burrowing fails R8.1, buried at 1030 (m18); buried back at the start fails R8.1, R8.3 (m19); 23 ticks fails R8.1 (m20) |
 | R9 defeated: squashed 24 ticks, then hidden; one stomp sound; later hits ignored (the cut: step 5) | `test_scorpion_r09_defeated.tscn` | 4a | 60 | R9.1, R9.2 PASS: squashed on 24 ticks, hidden from tick 24, stomp +1; a second fall (fixture, 200 px above) does nothing | Yes: re-entering DEFEATED on a stomp fails R9.1 (m8) |
+| R10 reset: after a death every scorpion is at its start, BURIED, visible, its RNG reseeded | `test_scorpion_r10_reset.tscn` | 4b | 60 | R10.1, R10.2 PASS, exit 0, 652 frames: after A chased Rudy to x 1000 and hit him 3 times, A-D BURIED at 1300, 2900, 3200, 3850; A's next chase burrows on t0 + 76, its first draw, not + 90, its second | Yes: no reseed in reset() fails R10.2, t0 + 90 (m15) |
 | R11 pause: nothing advances while paused | `test_scorpion_r11_pause.tscn` | 4a | 60 | R11.1-R11.3 PASS: 60 paused ticks frozen while EMERGING; 24 unpaused EMERGING ticks (11 before, 13 after); 60 frozen while CHASING, then a step of 4.333 px | Yes: ticking while paused fails all three (m9); 23 ticks fails R11.2 (m3) |
 | R13 go_on: on Level 1's card only, on a fresh press; Enter unchanged | `test_scorpion_r13_go_on.tscn` | 2b; R13.9 in 4a | 60 | R13.1-R13.9 PASS, exit 0, 969 frames (`logs/game_test_scorpion_r13_go_on_60fps.log`); R13.9: A, B, C, D BURIED at 1300, 2900, 3200, 3850 | Yes: go_on read while held fails R13.5; go_on on every card fails R13.7; each exit 1 (`evidence/step-2b-mutations/`) |
 | R14 the stretch's level flow (falls, waystone, circle, replay; a defeat by a scorpion) | `test_scorpion_r14_flow.tscn` | 2a, at `032df244` + 2a; R14.6 in 4a | 60 | R14.1-R14.6 PASS, exit 0, 839 frames (`logs/game_test_scorpion_r14_flow_60fps.log`); R14.6: defeated after 3 hits by A (which had chased to x 965 in 4a, and to its territory's edge, x 1000, since R15), Rudy back at the start with 3 hearts, all four scorpions BURIED at their places | Yes: with Main ignoring `level_path` (a scratch copy), R14.1 FAILs with the level it found, and the test stops there, exit 1 (`evidence/step-2a-mutation/`) |
@@ -147,7 +151,41 @@ Every 4a rule test also fails on a scorpion broken on purpose (nine mutations, e
 - The first rerun of `m5` and `m7` applied their diffs with the wrong `patch -p` level, skipped the hunks, and ran unmutated copies that "passed". Claude saw the "patch failed" lines, deleted those logs and reran with the changes checked by `diff`.
 - F11 predicted a scorpion would creep past its edge by a step on every tick; m11 shows one step past it, then a stop. R15.1 catches it either way.
 
-**Still to do for R15 (HUMAN CHECK).** My 4a case again in a window: run past B, C and D to the gap, jump it, and come back. Expected: D waits at the edge; B and C stop at their own edges (3200, 3500) and no longer move as one. Where Rudy stands between 2900 and 3200, B and C can still meet him at the same spot (Revision 3, "What R15 does not do").
+**Human check for R15 (HUMAN CHECK).** Done by me on 2026-12-11, about 15:47, in a window (`godot --path game` at `8dd6508a`, then → on Level 1's card). The terminal shows only the macOS input-method lines (one of them "error messaging the mach port for IMKCFRunLoopWakeUpReliable", from the input method, not the game), no Godot errors. I replayed my 4a case: past B, C and D to the gap, over it and back. What I wrote afterwards, word for word:
+
+> 玩过了，没问题，开始4b
+
+*Claude's translation:* "I played it, no problems. Start 4b."
+
+*Claude's reading:* my 4a case, replayed, showed no problem; the stacking I reported for 4a did not come back. The exact stopping points (D at the edge, B at 3200, C at 3500) are R15's headless measurement, not something judged by eye.
+
+**Step 4b, the machine, part 2** (2026-12-11, at `8dd6508a` plus 4b). `scorpion.gd` gains the end of a chase: `LOSE_RADIUS` 450; on each entry to CHASING it draws `give_up_ticks = ceil((1.0 + randf_range(0, 0.5)) * 60)` from its own `RandomNumberGenerator`, seeded from an exported `rng_seed` in `_ready()` and in `reset()`; in CHASING, `_decide()` counts `out_ticks` while Rudy is beyond 450 px, sets it back to zero when he is within, and enters BURROWING when it reaches `give_up_ticks`. BURROWING was already in the machine. `dunes.tscn` gives each scorpion its start x as its seed (1300, 2900, 3200, 3850; first draws 76, 90, 70, 71). Four new rule tests: R6, R7, R8, R10; the base gained the brief's numbers for them and `expected_give_up(seed, k)`, which works the draw out from the seed itself. After it, every test was rerun:
+- the fourteen rule tests (R1-R11, R13-R15) PASS, exit 0; the ten from before keep their results;
+- both pins PASS (4, 5); the 14 baseline runs exit 0 at their counts; `checks`' res:// path check counts 121 paths and passes;
+- R7 three times, in three processes: identical `TICKS:` lines;
+- nine mutations, each failing its rule's test on assertions, exit 1 (`evidence/step-4b-give-up/README.md`).
+
+**What went wrong first (4b).** All three were the tests', not the scorpion's (details in `evidence/step-4b-give-up/README.md`):
+- R7.3 first sent Rudy right past D, which surfaced under him and hit him; the assertion still passed. He now escapes left, over B while it emerges, and the test aborts if he is hit.
+- R7.3 then failed (C on t0 + 91, not + 70): mid-jump Rudy was beyond 450 px of C and back within it on landing, and C rightly started its count again. The test's t0 is now the first tick of the unbroken stretch out.
+- R8.1 placed Rudy straight above a scorpion stopped at its territory's edge, where one that kept chasing would not have moved either. He is placed 30 px inside now, and the "keeps chasing" mutation fails.
+
+**Differences from the plan, for my decision.**
+- R6.1: the plan parked Rudy across the gap from D. Here A chases, and Rudy keeps it 322 to 378 px away by running and stopping, which needs no jump. A reaches its territory's edge 30 ticks into the 120, so most of the window is a scorpion waiting, not moving.
+- R7's second part runs on a fresh stretch, not "after a reset": the reseed after a death is R10's own check.
+- The seeds are the scorpions' start x, proposed by Claude: B's and C's first draws are 20 ticks apart (the plan asked for at least 2), and A's first two differ (76, 90), which R10.2 needs.
+- `give_up_ticks` and `out_ticks` are public variables for the debug view (step 6); no test reads them.
+
+**Human check for 4b (HUMAN CHECK).** Done by me on 2026-12-11, about 16:02, in a window (`godot --path game` at `8dd6508a` plus the uncommitted 4b work, then → on Level 1's card). The terminal shows only the macOS input-method lines, no Godot errors. The two points Claude asked me to look at: does a scorpion's giving up look right (it burrows where it is, and its ripple shows it there), and does the give-up time, 1 to 1.5 s, feel fair when Rudy runs away? What I wrote afterwards, word for word:
+
+> 试玩过了，你让我看的两点看过了，没问题。
+
+*Claude's translation:* "I played it. I looked at the two points you asked me to, and there is no problem."
+
+| Point | Result |
+|---|---|
+| A scorpion that gives up burrows where it is, and its ripple shows it there (R8) | Yes |
+| The give-up time, 1 to 1.5 s beyond 450 px, feels fair when Rudy runs away (R7) | Yes |
 
 ## Price
 

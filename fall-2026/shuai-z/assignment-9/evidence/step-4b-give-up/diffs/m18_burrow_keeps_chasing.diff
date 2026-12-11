@@ -1,0 +1,10 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m18_burrow_keeps_chasing)
+@@ -239,6 +239,7 @@
+ 				_rudy.take_hit(global_position)
+ 		State.BURROWING:
+ 			_body.scale.y = 1.0 - float(_ticks_in_state + 1) / BURROW_TICKS
++			_chase(delta)
+ 		State.DEFEATED:
+ 			if _ticks_in_state >= SQUASH_TICKS:
+ 				visible = false

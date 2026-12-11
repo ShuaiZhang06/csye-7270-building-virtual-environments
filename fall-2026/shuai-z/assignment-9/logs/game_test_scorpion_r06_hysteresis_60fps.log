@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INPUT: A held while A is closer than 330 px, released once it is farther than 370 px
+DISTANCE: tick 30, 373.3 px, A CHASING at x 1000.0
+DISTANCE: tick 60, 373.3 px, A CHASING at x 1000.0
+DISTANCE: tick 90, 373.3 px, A CHASING at x 1000.0
+DISTANCE: tick 120, 373.3 px, A CHASING at x 1000.0
+PASS  R6.1 with Rudy between 250 and 450 px for 2 s, a chasing A stays CHASING on every tick  (CHASING on 120 of 120 ticks, Rudy 322.0 to 378.3 px away)
+FIXTURE: Rudy placed at (950.0, 840.0), 350 px left of the buried A, in play
+PASS  R6.2 with Rudy standing 350 px away in play for 2 s, a buried A stays BURIED  (BURIED on 120 of 120 ticks, Rudy 350.0 to 350.0 px away, Rudy PLAY)
+RESULT PASS: 2 checks, 0 failed, 395 frames

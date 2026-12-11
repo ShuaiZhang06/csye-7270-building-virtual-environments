@@ -1,0 +1,11 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m17_burrow_hurts)
+@@ -239,6 +239,8 @@
+ 				_rudy.take_hit(global_position)
+ 		State.BURROWING:
+ 			_body.scale.y = 1.0 - float(_ticks_in_state + 1) / BURROW_TICKS
++			if _touch == Touch.SIDE:
++				_rudy.take_hit(global_position)
+ 		State.DEFEATED:
+ 			if _ticks_in_state >= SQUASH_TICKS:
+ 				visible = false

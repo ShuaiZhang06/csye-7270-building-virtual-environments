@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  R10.1 after A chased Rudy to x 1000 and defeated him, every scorpion is back at its start, BURIED and visible  (3 hits; ScorpionA BURIED at 1300, ScorpionB BURIED at 2900, ScorpionC BURIED at 3200, ScorpionD BURIED at 3850)
+INPUT: A held from A's first CHASING tick after the respawn until it burrows
+TICKS: R10.2 A seed 1300, first draw 76, second 90, t0 66, BURROWING at 156
+FAIL  R10.2 after the reset, A's next chase gives up on its first draw again (76 ticks), not its second (90)  (t0 66, BURROWING at 156 (t0 + 90)) - reset() must seed the scorpion's RNG again with rng_seed, so every life replays the same draws
+RESULT FAIL: 2 checks, 1 failed, 666 frames
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

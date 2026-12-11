@@ -15,8 +15,10 @@ extends Node
 ## - It reads only Main's public state, the HUD's is_showing_* methods and the
 ##   end card's labels, Rudy's position, velocity, mode, hearts and gear,
 ##   Sfx's play counts, and (from step 4a) each scorpion's state, position and
-##   facing, and (R1, R9 only) whether its Ripple, Body and Squash show. It
-##   never calls a decision function and never sets a state.
+##   facing, and (R1, R9 only) whether its Ripple, Body and Squash show; and
+##   (from step 4b) its exported rng_seed, a scene setting, from which the test
+##   works out the give-up tick itself. It never calls a decision function and
+##   never sets a state.
 ## - One PASS/FAIL line per assertion, with what it measured; on a FAIL, a hint.
 ##   Then a RESULT line, and exit 1 on any failure.
 
@@ -36,6 +38,11 @@ const EMERGE_TICKS := 24 ## R3: 0.4 s at 60 ticks/s
 const CHASE_STEP := 260.0 / 60.0 ## R4: 260 px/s, in px per tick
 const LEDGE_SLACK := 10.0 ## R5: its front stops within this many px of the edge
 const SQUASH_TICKS := 24 ## R9: 0.4 s
+const LOSE_RADIUS := 450.0 ## R6, R7: px
+const BURROW_TICKS := 24 ## R8: 0.4 s
+const GIVE_UP_S := 1.0 ## R7: s beyond LOSE_RADIUS, before the random part
+const GIVE_UP_SPREAD_S := 0.5 ## R7: s, the most the random part adds
+const TICKS_PER_S := 60
 
 var main: Main
 var aborted := false ## a setup step failed; a test with several parts stops after the current one
@@ -172,6 +179,20 @@ func press_once(code: Key) -> void:
 	key(code, true)
 	await wait(1)
 	key(code, false)
+
+
+## R7: the give-up time, in ticks, of a scorpion's k-th chase since it was
+## seeded (k from 1). Worked out here from the brief: 1.0 s plus 0-0.5 s, drawn
+## once per chase from a RandomNumberGenerator seeded with the scorpion's
+## rng_seed, in whole ticks rounded up (the accepted plan,
+## sessions/session-2-answer.md, "The machine").
+func expected_give_up(seed: int, k: int) -> int:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed
+	var n := 0
+	for i in k:
+		n = ceili((GIVE_UP_S + rng.randf_range(0.0, GIVE_UP_SPREAD_S)) * TICKS_PER_S)
+	return n
 
 
 ## Holds a key until cond holds or limit frames pass; releases it either way.

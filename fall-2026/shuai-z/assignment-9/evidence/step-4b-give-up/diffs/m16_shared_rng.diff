@@ -1,0 +1,12 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m16_shared_rng)
+@@ -98,7 +98,8 @@
+ var _rudy_in_play := false
+ var _touch := Touch.NONE
+ var _cut := false ## the sword hit it since its last tick
+-var _rng := RandomNumberGenerator.new() ## its own; never randomize()d
++static var _shared_rng := RandomNumberGenerator.new()
++var _rng: RandomNumberGenerator = _shared_rng
+ var _touch_query := PhysicsShapeQueryParameters2D.new()
+ var _ground_query := PhysicsRayQueryParameters2D.new()
+ 

@@ -1,0 +1,10 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m15_no_reseed_on_reset)
+@@ -141,7 +141,6 @@
+ ## its start state, visible again, its RNG reseeded so its draws repeat (R10).
+ func reset() -> void:
+ 	position.x = _start_x
+-	_rng.seed = rng_seed
+ 	facing = 1
+ 	_look.scale.x = facing
+ 	_cut = false

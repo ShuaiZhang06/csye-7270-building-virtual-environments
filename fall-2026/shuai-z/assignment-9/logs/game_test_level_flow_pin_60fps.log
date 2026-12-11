@@ -8,7 +8,7 @@ PASS  L3 Enter on the card plays Level 1 again  (new Main, Level 1 true, state P
 FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of the teleport circle, to reach the end card
 PASS  L2 a fresh press of D on Level 1's card goes on to the desert stretch, in play  (new Main, level res://content/dunes/dunes.tscn, state PLAYING, title false)
 RESULT PASS: 5 checks, 0 failed, 492 frames
-WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 3 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

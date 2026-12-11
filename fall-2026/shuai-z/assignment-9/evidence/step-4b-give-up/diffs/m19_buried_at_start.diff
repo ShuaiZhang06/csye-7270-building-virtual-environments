@@ -1,0 +1,10 @@
+--- game/content/scorpion/scorpion.gd
++++ game/content/scorpion/scorpion.gd (m19_buried_at_start)
+@@ -207,6 +207,7 @@
+ 	_ticks_in_state = 0
+ 	match next:
+ 		State.BURIED:
++			position.x = _start_x
+ 			_show(true, false, false)
+ 		State.EMERGING:
+ 			_face_rudy()

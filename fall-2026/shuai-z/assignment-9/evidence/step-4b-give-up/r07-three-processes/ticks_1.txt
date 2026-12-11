@@ -1,0 +1,3 @@
+TICKS: R7.1 A seed 1300, N 76, t0 66, BURROWING at 142, frame 252
+TICKS: R7.2 A seed 1300, N 76, out 47 ticks, in 22 ticks, t0' 135, BURROWING at 211, frame 574
+TICKS: R7.3 B seed 2900 N 90 t0 110 BURROWING at 200; C seed 3200 N 70 t0 63 BURROWING at 133; frame 777
