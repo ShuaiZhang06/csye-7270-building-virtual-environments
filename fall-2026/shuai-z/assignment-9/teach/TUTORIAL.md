@@ -80,6 +80,16 @@ The starter already has this loop, the scenes, and the F3 overlay. Edit `teach/s
 > "$GODOT" --headless --path teach/solution --import
 > ```
 
+> [!NOTE]
+> *Note added by Claude Code, after the fresh-clone walkthrough.* Every run of a check writes the same file again (`logs/starter_test_e1_emerge_60fps.log` for E1 on the starter), so the run after your edit replaces the failing log from before it, and the repository tracks those three starter logs. To keep the failure, copy its log after the first run and before you edit:
+>
+> ```bash
+> mkdir -p logs/before
+> cp logs/starter_test_e1_emerge_60fps.log logs/before/
+> ```
+>
+> Likewise for E2 and E3. The committed log also stays in Git: `git show HEAD:./logs/starter_test_e1_emerge_60fps.log`.
+
 ## E1 — Wake and emerge
 
 **Objective.** Use Rudy’s play mode, distance, and the physics tick to move the scorpion from BURIED through EMERGING into CHASING.

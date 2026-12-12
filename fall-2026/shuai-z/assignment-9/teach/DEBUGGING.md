@@ -1,6 +1,6 @@
 # Debugging the sand scorpion
 
-*Claude Code drafted this guide on 2026-12-11 at my request, from the project's record: [`TEST-REPORT.md`](../TEST-REPORT.md), the evidence folders under [`evidence/`](../evidence/) and the brief. I review it. Every entry in part A happened while the game and the teaching projects were built. Part B shows what the exercise checks print for wrong answers written on purpose. Part C is for the tryout and the fresh-clone walkthrough, which have not happened yet.*
+*Claude Code drafted this guide on 2026-12-11 at my request, from the project's record: [`TEST-REPORT.md`](../TEST-REPORT.md), the evidence folders under [`evidence/`](../evidence/) and the brief. I review it. Every entry in part A happened while the game and the teaching projects were built. Part B shows what the exercise checks print for wrong answers written on purpose. Part C is what the fresh-clone walkthrough and the tryout turned up.*
 
 Find the symptom that looks like yours. Each entry gives the symptom, what showed it (a check's output or an observation, and where it is recorded), the cause and the fix. "Game" means the full game in `game/`; "teach" means the projects in `teach/`. The links point outside `teach/`, so open them on GitHub: the tutorial's sparse checkout holds only `teach/` and `scripts/`.
 
@@ -154,4 +154,14 @@ Each row's log is in [`evidence/step-3-exercises/mutations/`](../evidence/step-3
 
 ## C. From the tryout and the fresh-clone walkthrough
 
-None yet. Entries will be added here after they happen, with what the person tried, what the check printed and their own words.
+**C1. A rerun replaced the failing log** (teach, my fresh-clone walkthrough, 2026-12-11)
+- **Symptom.** After an edit, the rerun of a check wrote over the starter's failing log of the same name, and the repository tracks the three starter logs.
+- **What showed it.** My walkthrough of the tutorial from a fresh clone ([`TEST-REPORT.md`](../TEST-REPORT.md), "Fresh-clone walkthrough"). Claude reproduced it in a fresh sparse clone: `logs/` is not checked out, the first run creates the log, and every later run writes the same file (`scripts/run-test.sh:66`).
+- **Fix.** A note before E1 in the tutorial: copy the log after the first run and before the edit. The committed copy also stays in Git.
+
+**C2. The F3 view showed no position** (teach, my fresh-clone walkthrough, 2026-12-11)
+- **Symptom.** The challenge asks where the scorpions stop (x = 1000 and x = 1300), and E3 asks to inspect the ray's x, but the view showed only the state, Rudy's distance and the give-up time.
+- **What showed it.** My walkthrough ([`TEST-REPORT.md`](../TEST-REPORT.md), "Fresh-clone walkthrough"); the view's `label()` had no x.
+- **Fix.** The view shows `x …, front …` in every state and, in CHASING, `ray x …, ground` or `gap`, in both projects (`teach/*/scorpion/scorpion_debug.gd`). Over the gap on the solution it reads `x 963.0, front 999.0` and `ray x 1003.3, gap`. The six exercise logs did not change.
+
+**The tryout** (a classmate, E1, 2026-12-11) turned up no failure: by my account, my classmate was not stuck, and E1 passed 3 of 3 ([`TEST-REPORT.md`](../TEST-REPORT.md), "Tryout").

@@ -6,12 +6,14 @@ extends Node2D
 ##
 ## It draws, around its scorpion:
 ## - the state's name, with which of its ticks this is for the timed states
-##   (EMERGING 1/24 on the first, 24/24 on the last), and Rudy's distance and
-##   whether he is in play;
+##   (EMERGING 1/24 on the first, 24/24 on the last), Rudy's distance and
+##   whether he is in play, and where it is: its origin's x and its front's x
+##   (x 963.0, front 999.0);
 ## - the 250 px wake circle and the 450 px lose circle, the one that matters
 ##   in the current state drawn bright;
 ## - in CHASING: a line to Rudy, the give-up count (out 0.42 / 1.17 s), and
-##   the ground ray of this tick, green on ground and red over a gap.
+##   the ground ray of this tick, green on ground and red over a gap, with its
+##   x (ray x 1039.3, ground).
 ##
 ## It only reads the scorpion's public fields, from the scorpion's own last
 ## tick; it never makes a query and never writes anything. The scorpion never
@@ -50,9 +52,13 @@ func label() -> PackedStringArray:
 			st += " %d/%d" % [s.ticks_in_state + 1, Scorpion.BURROW_TICKS]
 	var lines := PackedStringArray([st])
 	lines.append("Rudy %.0f px%s" % [s.sensed_distance, "" if s.rudy_in_play else ", not in play"])
+	var x := s.global_position.x
+	lines.append("x %.1f, front %.1f" % [x, x + s.facing * Scorpion.HALF_WIDTH])
 	if s.state == Scorpion.State.CHASING:
 		var tps := float(Engine.physics_ticks_per_second)
 		lines.append("out %.2f / %.2f s" % [s.out_ticks / tps, s.give_up_ticks / tps])
+		if s.probe_fresh:
+			lines.append("ray x %.1f, %s" % [s.probe_from.x, "ground" if s.probe_hit else "gap"])
 	return lines
 
 

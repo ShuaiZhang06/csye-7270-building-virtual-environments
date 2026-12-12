@@ -291,11 +291,51 @@ GODOT_PROJECT=teach/starter  scripts/run-test.sh test_e1_emerge.tscn 60
 
 *Claude's reading:* I looked at both projects and reported no problem. I did not comment on each point separately, so this records that I looked and accepted them, not a finding on each point. The terminal shows only the two runs of the E1 scene; whether I also opened the E2 and E3 scenes in the editor is not recorded. The design choices listed in `evidence/step-3-exercises/README.md` (the starter's TODO wording, Rudy before the scorpion in the teaching scenes, E3 in three assertions, E2's 30 ticks out and seed 600, which hints are my plan's words) were accepted with the commit.
 
+## Fresh-clone walkthrough (HUMAN CHECK)
+
+Done by me on 2026-12-11, after the branch was pushed (GitHub's tip `4411fc90`): I followed `teach/TUTORIAL.md`, as committed in `17c5b42d`, from a fresh clone. What I reported, in Chinese:
+
+> TUTORIAL.md第 162 行，我走一遍后发现：重跑会覆盖同名日志，而三份 starter 日志已被 Git 跟踪。想保留修改前的失败证据，需要先复制日志。
+> 第 168–173 行，我走一遍后发现：F3 能看状态、距离和计时，但不显示蝎子的世界坐标。
+
+*Claude's translation:* "Line 162 of TUTORIAL.md: walking through it, I found that rerunning overwrites the log of the same name, and the three starter logs are already tracked by Git. To keep the failure evidence from before an edit, you have to copy the log first. Lines 168-173: walking through it, I found that F3 shows the state, the distance and the timing, but does not show the scorpion's world coordinates."
+
+**Where it broke.**
+1. **Line 162** ("The wrapper saves its output under `logs/`"). *Claude's check*, in a fresh sparse clone made with the tutorial's own commands on 2026-12-11 at about 20:55: `logs/` is not checked out; the first run of E1 on the starter creates `logs/starter_test_e1_emerge_60fps.log`, which matches the committed log, so `git status` shows no change; every later run writes the same file again (`scripts/run-test.sh:66`, `tee "$log"`). After an edit, the starter's failing log is replaced by the new run's, and only Git's copy of it is left.
+2. **Lines 168-173** (the challenge: "check their positions in the running scene", "Their origins should stop at x = 1000 and x = 1300"). *Claude's check:* the F3 view's text is the state, Rudy's distance and, while chasing, the give-up time (`label()` in `teach/*/scorpion/scorpion_debug.gd`); it shows no x. The same gap affects line 156, which asks the learner to "inspect the ray's x position".
+
+**Changes made in response** (2026-12-11; Claude Code made them after I said "按你的修法改", "change it the way you proposed"):
+1. *Line 162.* A Claude note in the tutorial, placed before E1, where the loop of running, editing and rerunning starts (by line 162 the edits are done): copy the starter's log after the first run and before the edit (`mkdir -p logs/before`, `cp logs/starter_test_e1_emerge_60fps.log logs/before/`), and the committed copy stays in Git (`git show HEAD:./logs/starter_test_e1_emerge_60fps.log`). Both commands were tried in the fresh clone. The tutorial's own words did not change: outside the notes, its 1548 words are my draft's, in the same order.
+2. *Lines 168-173, and line 156.* The F3 view in both teaching projects now shows `x …, front …` in every state and, in CHASING, `ray x …, ground` or `gap` (`teach/*/scorpion/scorpion_debug.gd`, still one identical file in both). A headless probe of the gap scene, with Rudy placed across the gap at x 1500 (a fixture), printed at tick 50 on the solution `CHASING | Rudy 537 px | x 963.0, front 999.0 | out 0.82 / 1.40 s | ray x 1003.3, gap`, and on the starter `x 1032.3, front 1068.3`, with no ray line. No check reads the view: all six exercise runs were repeated (the solution 3/3 PASS each; the starter E1 2, E2 1 and E3 2 FAIL, exit 1), and their six logs are byte for byte the committed ones. The game's own view did not change.
+
+Not checked yet: the new text, seen in a window (HUMAN CHECK).
+
+## Tryout (HUMAN CHECK)
+
+As I reported it on 2026-12-11, in Chinese:
+
+> 日期：2026 年 12 月 11 日
+> 练习：E1 — Wake and emerge
+>
+> 卡住的地方：没卡住，E1 的代码说明足够清楚，我按教程填了TODO。
+>
+> 测试打印了什么：命令打印蝎子在第 96 tick 进入 EMERGING，第 120 tick 进入 CHASING，末行是 RESULT PASS: 3 checks, 0 failed。
+
+*Claude's translation:* "Date: 11 December 2026. Exercise: E1 — Wake and emerge. Where they got stuck: they did not get stuck; E1's explanation of the code was clear enough, and I filled in the TODO following the tutorial. What the check printed: the command printed that the scorpion entered EMERGING on tick 96 and CHASING on tick 120, and the last line was RESULT PASS: 3 checks, 0 failed."
+
+*Claude's note:* those ticks and that last line are what the solution's E1 check prints (`logs/solution_test_e1_emerge_60fps.log:17-19`).
+
+**Who, and whose words** (my answer of 2026-12-11, in Chinese: "试做的人是我同学；是我的转述。", *Claude's translation:* "The person who tried it is my classmate; it is my paraphrase."):
+- The person is a classmate of mine.
+- "没卡住，E1 的代码说明足够清楚，我按教程填了TODO" is my paraphrase of what happened, not my classmate's own words. Their own words are not recorded.
+
+**Change made in response:** none yet. The tryout found nowhere to get stuck. The tutorial changes of 2026-12-11 answer my fresh-clone walkthrough (above), not the tryout.
+
 ## Human checks
 
 | Check | Result |
 |---|---|
 | Debug visualization, toggled in play | Looked at by me in a window on 2026-12-11 (step 6, above): no problem reported; not judged point by point |
 | In play, every scenario, several times | not done yet |
-| Fresh-clone walkthrough of the tutorial | not done yet |
-| Tryout | not done yet |
+| Fresh-clone walkthrough of the tutorial | Done by me on 2026-12-11 (above): two places where it broke, lines 162 and 168-173; both changed the same day; the view's new text not yet seen in a window |
+| Tryout | 2026-12-11, a classmate, E1 from the starter (above): not stuck, check PASS 3/3; recorded in my paraphrase, their own words not recorded; no change made in response yet |
