@@ -111,7 +111,7 @@ The Assignment 6 cost-script method (`game/tests/cost_scorpions.gd`): an empty-s
 - **At its territory's edge it waits; it does not walk home.** Walking home would be a sixth state, left for the final project.
 - **One part of R1 cannot happen in play.** Rudy in play always wakes a scorpion before he reaches it, so "a buried scorpion cannot be stomped or cut" is tested with the title shown over the stretch, a printed fixture.
 - **The art is greybox.** The sword's cut box (`CutShape`) reaches above the 36 px body to where the sword passes, so its top front is empty air in the drawing; the greybox tail is at the back.
-- **Human checks still open:** "in play, every scenario, several times" is not done yet, and the F3 view's new `x …` and `ray x …` lines have been seen only in a headless probe (TEST-REPORT, "Human checks").
+- **What the human checks leave open:** I played the game several times in a window and reported no problem, without recording which scenarios each run covered (TEST-REPORT, "In play, every scenario").
 
 ## 3. Predicted learner challenges against what happened
 

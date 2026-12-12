@@ -252,10 +252,19 @@ What I tried, what I expected, what happened, how I checked it, what I did about
 - **Checked (Claude):** no home path, temporary path, user name, e-mail address, key or token is left in the copies; the only remaining IDs are per-event `uuid`, `hook_id` and tool-use IDs; the hook events have empty output; every line parses as JSON.
 - **Human / AI:** I asked; Claude adapted the script, ran it and checked the copies.
 
+## 2026-12-11 — The in-play check, and the F3 view's position text
+
+*Written on 2026-12-11, the same evening.*
+
+- **Attempt (me):** I ran the game several times in a window. What I wrote: "我人工跑了几遍游戏，玩了一会儿没有发现问题，所以那个人工检查我已经完成了。" (Claude's translation: "I ran the game by hand several times and played for a while without finding a problem, so I have done that human check.")
+- **Checked (Claude):** the terminal shows `godot --path game` at about 21:38, after the earlier step checks, with no Godot error; the game's source has not changed since step 6. I did not say which scenarios I played, so `TEST-REPORT.md` records the check without claiming each scenario.
+- **The F3 view's position text,** added after my walkthrough: "F3 坐标文字。我试完之后看过了，没有问题。" (Claude's translation: "The F3 coordinate text: I looked at it after trying it out; no problem.") The terminal shows I opened the starter's gap scene at about 21:12, after the lines were added.
+- **Expected / learned:** none recorded.
+- **Human / AI:** I played and looked; Claude recorded it.
+
 ## Open questions and what is not done
 
-- **The technique in every scenario, several times, in play** (a human check the assignment asks for) is not done yet.
-- **The F3 view's new position lines** have been seen only in a headless probe, not in a window.
+- **Which scenarios my in-play runs covered** is not recorded.
 - **Nobody has answered E1's prediction question,** so whether it brings out the off-by-one is a prediction.
 - **E2 and E3 still give away the fixes** for my challenges 3 and 4. A learner following them will probably pass without meeting either mistake; untested.
 - **The film** is not made yet.

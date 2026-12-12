@@ -308,7 +308,11 @@ Done by me on 2026-12-11, after the branch was pushed (GitHub's tip `4411fc90`):
 1. *Line 162.* A Claude note in the tutorial, placed before E1, where the loop of running, editing and rerunning starts (by line 162 the edits are done): copy the starter's log after the first run and before the edit (`mkdir -p logs/before`, `cp logs/starter_test_e1_emerge_60fps.log logs/before/`), and the committed copy stays in Git (`git show HEAD:./logs/starter_test_e1_emerge_60fps.log`). Both commands were tried in the fresh clone. The tutorial's own words did not change: outside the notes, its 1548 words are my draft's, in the same order.
 2. *Lines 168-173, and line 156.* The F3 view in both teaching projects now shows `x …, front …` in every state and, in CHASING, `ray x …, ground` or `gap` (`teach/*/scorpion/scorpion_debug.gd`, still one identical file in both). A headless probe of the gap scene, with Rudy placed across the gap at x 1500 (a fixture), printed at tick 50 on the solution `CHASING | Rudy 537 px | x 963.0, front 999.0 | out 0.82 / 1.40 s | ray x 1003.3, gap`, and on the starter `x 1032.3, front 1068.3`, with no ray line. No check reads the view: all six exercise runs were repeated (the solution 3/3 PASS each; the starter E1 2, E2 1 and E3 2 FAIL, exit 1), and their six logs are byte for byte the committed ones. The game's own view did not change.
 
-Not checked yet: the new text, seen in a window (HUMAN CHECK).
+**The new text, seen in a window (HUMAN CHECK).** The terminal shows that I opened the starter's gap scene in a window at about 21:12 (`godot --path teach/starter res://scenes/e3_gap.tscn`), after the view gained these lines (`b224093e`, about 21:04), with no Godot error. What I wrote afterwards, in Chinese:
+
+> F3 坐标文字。我试完之后看过了，没有问题。
+
+*Claude's translation:* "The F3 coordinate text: I looked at it after trying it out; no problem." I did not say which lines I read, so this records the view as looked at and accepted, not judged line by line.
 
 ## Tryout (HUMAN CHECK)
 
@@ -341,11 +345,22 @@ As I reported it on 2026-12-11, in Chinese:
 
 *Claude's note:* its answer is tick 121. That wrong comparison, run on purpose as m41, printed "EMERGING on ticks 96-120 (25 ticks), then CHASING on tick 121" (`evidence/step-3-exercises/mutations/m41_test_e1_emerge_60fps.log`; `teach/DEBUGGING.md`, B1). Nobody has answered the question yet. The other tutorial changes of 2026-12-11 answer my fresh-clone walkthrough (above), not the tryout.
 
+## In play, every scenario (HUMAN CHECK)
+
+Done by me on 2026-12-11. What I wrote afterwards, in Chinese:
+
+> 我人工跑了几遍游戏，玩了一会儿没有发现问题，所以那个人工检查我已经完成了。
+
+*Claude's translation:* "I ran the game by hand several times and played for a while without finding a problem, so I have done that human check."
+
+- **The runs.** The terminal shows the game started in a window (`godot --path game`) at about 15:19, 15:47, 16:02, 16:17 and 17:45, each recorded with its step above, and once more at about 21:38. The game's source last changed at `5754d322` (step 6), so every run from 17:45 on played the game as submitted. No run printed a Godot error; the only other lines are macOS's input-method messages.
+- **What it covers.** I reported no problem. I did not record which scenarios each run covered or what I looked at in each, so this record does not say S1 to S4 were each played several times; the step checks above say what I looked at then.
+
 ## Human checks
 
 | Check | Result |
 |---|---|
 | Debug visualization, toggled in play | Looked at by me in a window on 2026-12-11 (step 6, above): no problem reported; not judged point by point |
-| In play, every scenario, several times | not done yet |
-| Fresh-clone walkthrough of the tutorial | Done by me on 2026-12-11 (above): two places where it broke, lines 162 and 168-173; both changed the same day; the view's new text not yet seen in a window |
+| In play, every scenario, several times | Done by me on 2026-12-11 (above): several runs, no problem reported; which scenarios each run covered is not recorded |
+| Fresh-clone walkthrough of the tutorial | Done by me on 2026-12-11 (above): two places where it broke, lines 162 and 168-173; both changed the same day; the view's new text looked at by me in a window afterwards, no problem reported |
 | Tryout | 2026-12-11, a classmate, E1 from the starter (above): not stuck, check PASS 3/3; their words, as I relayed them: no problems found, the code is clear, it can be done step by step; in response, a prediction question in E1 (`teach/TUTORIAL.md:108`) |

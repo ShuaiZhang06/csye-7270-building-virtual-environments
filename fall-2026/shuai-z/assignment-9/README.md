@@ -123,7 +123,7 @@ Start with [teach/TUTORIAL.md](teach/TUTORIAL.md). A learner's clone needs only 
 - **One rule cannot happen in play.** Rudy wakes a buried scorpion before he can reach it, so "a buried scorpion cannot be stomped or cut" is tested with the title shown over the stretch, a printed fixture.
 - **Greybox art.** The scorpion and the stretch are shapes. The sword's cut box reaches above the body, so its top front is empty air in the drawing.
 - **Enter on Level 1's end card plays Level 1 again.** I would rather it went on to the next level; that is left for the final project.
-- **Human checks not done yet:** the technique in every scenario, several times, in play; the F3 view's position lines seen in a window. The tryout covered one exercise, E1, so what [teach/REPORT.md](teach/REPORT.md) says about E2, E3 and the challenge is predicted.
+- **The human checks have limits.** I played the game several times in a window and found no problem, but did not record which scenarios each run covered. The tryout covered one exercise, E1, so what [teach/REPORT.md](teach/REPORT.md) says about E2, E3 and the challenge is predicted.
 
 ## Files
 
