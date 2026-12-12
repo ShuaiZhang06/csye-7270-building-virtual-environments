@@ -1,6 +1,6 @@
 # CLAUDE.md — Assignment 9 (walker-rudy, 2D: the sand scorpion's state machine, and teaching it)
 
-A scoped Claude Code session drafted this file from `sessions/prompt-1.txt` on 2026-12-10. I review it; the draft is committed unedited (`3768f252`) and my review apart from it. Claude Code made the review's corrections and its checks in our conversation the same day (`evidence/claude-md-review-probe/README.md`), and I approved them. On 2026-12-11, after step 7 (`cb462ddb`), Claude Code brought the project context, the test list, "One authority" and "Unconfirmed" up to date with the game as built, at my request. "Ownership" did not change.
+A scoped Claude Code session drafted this file from `sessions/prompt-1.txt` on 2026-12-10. I review it; the draft is committed unedited (`3768f252`) and my review apart from it. Claude Code made the review's corrections and its checks in our conversation the same day (`evidence/claude-md-review-probe/README.md`), and I approved them. On 2026-12-11, after step 7 (`cb462ddb`), Claude Code brought the project context, the test list, "One authority" and "Unconfirmed" up to date with the game as built, at my request. After assignment Step 3 (`a394b269`), it rewrote "The teaching projects" and "Unconfirmed" to match `teach/` as built, also at my request. "Ownership" did not change either time.
 
 ## Project context
 
@@ -51,17 +51,21 @@ scripts/run-test.sh cost_scorpions.gd 60 300           # PASS budget: about 0.00
 ```
 Each rule test's mutations, which make it fail on purpose, are in `evidence/step-*/` and `evidence/r15-territory/`; a test that cannot fail tests nothing.
 
-**The teaching projects.** `teach/starter/` and `teach/solution/` do not exist yet (`CHANGE-BRIEF.md` section 5). Each will be a standalone Godot project with the same three checks in its own `tests/` (sections 3, 5, 6):
+**The teaching projects** (`evidence/step-3-exercises/README.md`; `TEST-REPORT.md`, "Exercise checks"). `teach/solution/` and `teach/starter/` are standalone Godot 4.7 projects, GL Compatibility, 60 ticks/s. Import each once in a fresh clone: `godot --headless --path teach/solution --import`, likewise `teach/starter`.
 ```bash
-GODOT_PROJECT=teach/starter  scripts/run-test.sh test_e1_emerge.tscn 60    # likewise test_e2_give_up.tscn, test_e3_ledge.tscn
-GODOT_PROJECT=teach/solution scripts/run-test.sh test_e1_emerge.tscn 60    # likewise test_e2_give_up.tscn, test_e3_ledge.tscn
+GODOT_PROJECT=teach/solution scripts/run-test.sh test_e1_emerge.tscn 60   # 3 PASS; likewise test_e2_give_up.tscn 3, test_e3_ledge.tscn 3
+GODOT_PROJECT=teach/starter  scripts/run-test.sh test_e1_emerge.tscn 60   # exit 1 on an assertion; likewise e2, e3 (below)
 ```
-- On **the solution**, all three pass (section 6).
-- On **the starter**, each fails on its exercise's behaviour assertion, not on an error line (section 6):
-  - E1 (O1): BURIED on the title; EMERGING on the first tick Rudy is in play and within 250 px; CHASING 24 ticks later.
-  - E2 (O2): its first two assertions pass (keeps chasing between 250 and 450 px for 2 s; a second time out of range counts from zero); the third fails, still `CHASING` on the tick the seed predicts. With the timer not reset, the second fails (section 6, "added 2026-12-10").
-  - E3 (O3): the placeholder probe always reports ground, so the gap scene's assertion (x does not pass the edge, y stays on the ground line) fails.
-- They carry only what the technique needs: greybox shapes, a greybox stand-in for Rudy on the game's keys and modes (Rudy's generated art is not shared), the scorpion and its debug view, one scene per scenario (section 5).
+- On **the solution** every check passes, 3 PASS each (`logs/solution_test_e*_60fps.log`).
+- On **the starter** every check fails on an assertion, never on an error line (`logs/starter_test_e*_60fps.log`):
+  - E1 (O1): E1.1 passes; E1.2 fails (Rudy within 250 px, the scorpion still BURIED); E1.3 fails (never EMERGING).
+  - E2 (O2): E2.1 and E2.2 pass; E2.3 fails (still CHASING at the seed's give-up time, 88 ticks for seed 600), as section 6 says.
+  - E3 (O3): E3.1 passes (flat ground); E3.2 fails (the front passes the gap's edge); E3.3 fails.
+- **What differs.** The two projects differ only in `project.godot`'s name and description and in `scorpion/scorpion.gd`; `diff -r --exclude=.godot teach/solution teach/starter` shows nothing else. The learner's parts are the `BURIED` and `EMERGING` branches of `_decide()` (E1), its `CHASING` branch (E2), and `_chase()` with `_ground_ahead()` (E3) (`teach/starter/scorpion/scorpion.gd:120-127`, `:168-189`). Never put solution code in the starter to make a check behave.
+- **What they hold**, greybox only, no generated art: the teaching scorpion (`teach/*/scorpion/scorpion.gd`: BURIED, EMERGING, CHASING, BURROWING, with the game's numbers; no touch, stomp, sword or territory) and its F3 debug view; `StandIn` (`teach/*/stand_in/stand_in.gd`), a stand-in for Rudy named `Rudy`, on the game's keys and Rudy's run and jump numbers, with modes `WAITING` and `PLAY` and `is_in_play()`; `GroundBlock` (`teach/*/world/ground_block.gd`); one scene per scenario, `scenes/e1_wake.tscn`, `e2_give_up.tscn`, `e3_flat.tscn`, `e3_gap.tscn`. Enter is the action `start` there.
+- **The checks** are the same files in both `tests/`. Each extends `teach/*/tests/exercise_check.gd`: it runs its scene at 60 fps, moves Rudy only by key events, prints `FIXTURE:` for every placement, takes its numbers from the brief, and prints one PASS/FAIL line per assertion with a `HINT:` line on a FAIL. Section 6's failure messages are E1.2's, E2.2's and E3.2's hints.
+- **Unlike the game**, Rudy comes before the scorpion in every teaching scene, so it senses him on the same tick; each check aborts if a scene puts the scorpion first (`teach/*/tests/exercise_check.gd:60`).
+- Their mutations, m40-m51, are in `evidence/step-3-exercises/mutations/`; among them is one for each of the four predicted learner challenges (section 7).
 
 ## Current change
 
@@ -116,4 +120,5 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
 ## Unconfirmed
 
 - The import command and the Assignment 7 evidence live in `../assignment-7/`, not in this folder. I confirmed the files exist and `README.md:24`, but did not reread every cited line.
-- `teach/` does not exist yet, so the starter and solution commands above have not been run.
+- The record of the teaching projects in a window covers only their main scene, `e1_wake.tscn` (`TEST-REPORT.md`, "Exercise checks"); `e2_give_up.tscn`, `e3_flat.tscn` and `e3_gap.tscn` are recorded only from headless runs, inside the checks.
+- `teach/TUTORIAL.md`, `teach/DEBUGGING.md`, `teach/REPORT.md` and a licence for `teach/` do not exist yet. The starter's TODO comments point to `teach/TUTORIAL.md`.
