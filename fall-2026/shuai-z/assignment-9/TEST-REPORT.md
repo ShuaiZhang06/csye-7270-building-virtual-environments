@@ -327,9 +327,19 @@ As I reported it on 2026-12-11, in Chinese:
 
 **Who, and whose words** (my answer of 2026-12-11, in Chinese: "试做的人是我同学；是我的转述。", *Claude's translation:* "The person who tried it is my classmate; it is my paraphrase."):
 - The person is a classmate of mine.
-- "没卡住，E1 的代码说明足够清楚，我按教程填了TODO" is my paraphrase of what happened, not my classmate's own words. Their own words are not recorded.
+- "没卡住，E1 的代码说明足够清楚，我按教程填了TODO" is my paraphrase of what happened, not my classmate's own words.
 
-**Change made in response:** none yet. The tryout found nowhere to get stuck. The tutorial changes of 2026-12-11 answer my fresh-clone walkthrough (above), not the tryout.
+**My classmate's own words**, as I relayed them later on 2026-12-11, in Chinese:
+
+> 同学说的原话就是没发现问题，代码清晰，按教程可以一步步完成。
+
+*Claude's translation:* "My classmate's actual words were: no problems found; the code is clear; following the tutorial, it can be done step by step."
+
+**Change made in response** (2026-12-11). My classmate found no problem and said the tutorial could be followed step by step. E1 spells out each step, so the off-by-one of my predicted learner challenge 1 had no chance to show, and the tryout did not test it. So I added one prediction question to E1, between its table and its check command (`teach/TUTORIAL.md:108`). I wrote it in English, and Claude Code put it into the file word for word at my request:
+
+> **Predict before running the check.** If the scorpion enters `EMERGING` on tick 96 and you write `_ticks_in_state > EMERGE_TICKS` instead of `_ticks_in_state >= EMERGE_TICKS`, on which tick will it first enter `CHASING`?
+
+*Claude's note:* its answer is tick 121. That wrong comparison, run on purpose as m41, printed "EMERGING on ticks 96-120 (25 ticks), then CHASING on tick 121" (`evidence/step-3-exercises/mutations/m41_test_e1_emerge_60fps.log`; `teach/DEBUGGING.md`, B1). Nobody has answered the question yet. The other tutorial changes of 2026-12-11 answer my fresh-clone walkthrough (above), not the tryout.
 
 ## Human checks
 
@@ -338,4 +348,4 @@ As I reported it on 2026-12-11, in Chinese:
 | Debug visualization, toggled in play | Looked at by me in a window on 2026-12-11 (step 6, above): no problem reported; not judged point by point |
 | In play, every scenario, several times | not done yet |
 | Fresh-clone walkthrough of the tutorial | Done by me on 2026-12-11 (above): two places where it broke, lines 162 and 168-173; both changed the same day; the view's new text not yet seen in a window |
-| Tryout | 2026-12-11, a classmate, E1 from the starter (above): not stuck, check PASS 3/3; recorded in my paraphrase, their own words not recorded; no change made in response yet |
+| Tryout | 2026-12-11, a classmate, E1 from the starter (above): not stuck, check PASS 3/3; their words, as I relayed them: no problems found, the code is clear, it can be done step by step; in response, a prediction question in E1 (`teach/TUTORIAL.md:108`) |

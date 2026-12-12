@@ -105,6 +105,8 @@ In `_decide()`, fill in the BURIED and EMERGING cases.
 | t + 23 | EMERGING | EMERGING 24/24 |
 | t + 24 | CHASING | CHASING |
 
+**Predict before running the check.** If the scorpion enters `EMERGING` on tick 96 and you write `_ticks_in_state > EMERGE_TICKS` instead of `_ticks_in_state >= EMERGE_TICKS`, on which tick will it first enter `CHASING`?
+
 ```bash
 GODOT_PROJECT=teach/starter scripts/run-test.sh test_e1_emerge.tscn 60
 ```

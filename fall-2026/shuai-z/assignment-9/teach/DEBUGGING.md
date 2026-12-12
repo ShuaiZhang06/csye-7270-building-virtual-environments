@@ -164,4 +164,4 @@ Each row's log is in [`evidence/step-3-exercises/mutations/`](../evidence/step-3
 - **What showed it.** My walkthrough ([`TEST-REPORT.md`](../TEST-REPORT.md), "Fresh-clone walkthrough"); the view's `label()` had no x.
 - **Fix.** The view shows `x …, front …` in every state and, in CHASING, `ray x …, ground` or `gap`, in both projects (`teach/*/scorpion/scorpion_debug.gd`). Over the gap on the solution it reads `x 963.0, front 999.0` and `ray x 1003.3, gap`. The six exercise logs did not change.
 
-**The tryout** (a classmate, E1, 2026-12-11) turned up no failure: by my account, my classmate was not stuck, and E1 passed 3 of 3 ([`TEST-REPORT.md`](../TEST-REPORT.md), "Tryout").
+**The tryout** (a classmate, E1, 2026-12-11) turned up no failure: my classmate was not stuck ("no problems found; the code is clear; following the tutorial, it can be done step by step", in their words as I relayed them), and E1 passed 3 of 3 ([`TEST-REPORT.md`](../TEST-REPORT.md), "Tryout").
