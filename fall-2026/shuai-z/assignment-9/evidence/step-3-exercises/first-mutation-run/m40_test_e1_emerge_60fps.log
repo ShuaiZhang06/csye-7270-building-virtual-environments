@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CHECK E1 - wake and emerge (O1)
+PROJECT: Sand Scorpion (solution)
+RUN: GODOT_PROJECT=teach/<starter or solution> scripts/run-test.sh test_e1_emerge.tscn 60
+SCENE: res://scenes/e1_wake.tscn
+FIXTURE: Rudy placed at (1100.0, 840.0), on the title, 400 px left of the scorpion
+FIXTURE: Rudy placed at (1200.0, 840.0), on the title, 300 px left of the scorpion
+FIXTURE: Rudy placed at (1300.0, 840.0), on the title, 200 px left of the scorpion
+FAIL  E1.1 stays BURIED while the title shows, with Rudy 400 px down to 0 px away  (EMERGING on tick 31, with Rudy 200 px away and not in play)
+      HINT: The scorpion woke while the title was showing. Rudy is not in play there (his is_in_play() is false), so the wake condition must check his mode as well as his distance.
+FIXTURE: Rudy placed at (1100.0, 840.0), back 400 px left of the scorpion, still on the title
+INPUT: Enter, play starts
+INPUT: D held, Rudy walks right toward the scorpion
+FAIL  setup: Rudy never came within 250 px of the scorpion
+RESULT FAIL: 1 checks, 2 failed
+RESULT FAIL: 1 checks, 2 failed

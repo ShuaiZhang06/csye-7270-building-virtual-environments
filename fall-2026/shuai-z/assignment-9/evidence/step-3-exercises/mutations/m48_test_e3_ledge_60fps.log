@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CHECK E3 - stop before the gap (O3)
+PROJECT: Sand Scorpion (solution)
+RUN: GODOT_PROJECT=teach/<starter or solution> scripts/run-test.sh test_e3_ledge.tscn 60
+SCENE: res://scenes/e3_flat.tscn
+PASS  E3.1 on flat ground it moves toward Rudy at 260 px/s, facing him  (moved +130.0 px in 30 ticks (expected +130.0 +- 1), facing right)
+SCENE: res://scenes/e3_gap.tscn
+GAP: the ground ends at x 1000 and starts again at x 1200; the scorpion's front is 36 px ahead of its origin
+INPUT: D held; Space when Rudy is within 40 px of the edge; D released once he has landed past the gap
+INPUT: Space on tick 7, Rudy at x 962.7
+INPUT: D released on tick 48, Rudy landed at x 1354.7
+FAIL  E3.2 while Rudy jumps the gap, its front never passes the edge and its feet stay on the ground line  (on tick 34 its front was at x 1003.3, 3.3 px past the edge; it went on to x 1033.7)
+      HINT: The scorpion chased past the edge of the gap. Check whether the ray probes in front of the character, and whether its result is read before this tick's horizontal move is applied.
+FAIL  E3.3 it waits at the edge: front within 10 px of it, still CHASING, facing Rudy  (60 ticks after Rudy landed: front at x 1033.67, 33.67 px past the edge; CHASING, facing right; Rudy at x 1378, 380 px away)
+      HINT: It did not stop at the edge: its front ended past it (see E3.2).
+RESULT FAIL: 3 checks, 2 failed

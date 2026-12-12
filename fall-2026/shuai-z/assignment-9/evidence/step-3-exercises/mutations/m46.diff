@@ -1,0 +1,11 @@
+--- teach/solution/scorpion/scorpion.gd	2026-12-11 19:02:15
++++ teach/solution/scorpion/scorpion.gd (m46)	2026-12-11 19:08:52
+@@ -121,7 +121,7 @@
+ 				_enter(State.CHASING)
+ 		State.CHASING:
+ 			out_ticks = out_ticks + 1 if sensed_distance > LOSE_RADIUS else 0
+-			if out_ticks >= give_up_ticks:
++			if out_ticks > give_up_ticks:
+ 				_enter(State.BURROWING)
+ 		State.BURROWING:
+ 			if _ticks_in_state >= BURROW_TICKS:

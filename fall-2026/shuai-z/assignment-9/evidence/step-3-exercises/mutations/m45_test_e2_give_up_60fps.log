@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CHECK E2 - chase and give up (O2)
+PROJECT: Sand Scorpion (solution)
+RUN: GODOT_PROJECT=teach/<starter or solution> scripts/run-test.sh test_e2_give_up.tscn 60
+SCENE: res://scenes/e2_give_up.tscn
+SEED: the scorpion's rng_seed is 600, so this chase gives up after 88 ticks (1.47 s) beyond 450 px in a row
+INPUT: for 120 ticks, D held while Rudy is nearer than 330 px and released once he is farther than 370 px
+FAIL  E2.1 keeps CHASING while Rudy stays between 250 and 450 px for 2 s (120 ticks)  (Rudy 328.7 to 380.0 px away; BURROWING on tick 88, Rudy 337.0 px away)
+      HINT: Rudy stayed between 250 and 450 px, but the scorpion stopped chasing. A chase that has begun goes on until Rudy has been beyond 450 px (LOSE_RADIUS) for the give-up time; 250 px only decides when a buried scorpion wakes.
+FAIL  E2.2 the second time beyond 450 px counts from zero  (not measured)
+      HINT: The chase ended in E2.1; make E2.1 pass first.
+FAIL  E2.3 enters BURROWING when the time beyond 450 px in a row reaches the give-up time  (not measured)
+      HINT: The chase ended in E2.1; make E2.1 pass first.
+RESULT FAIL: 3 checks, 3 failed

@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CHECK E2 - chase and give up (O2)
+PROJECT: Sand Scorpion (solution)
+RUN: GODOT_PROJECT=teach/<starter or solution> scripts/run-test.sh test_e2_give_up.tscn 60
+SCENE: res://scenes/e2_give_up.tscn
+SEED: the scorpion's rng_seed is 600, so this chase gives up after 88 ticks (1.47 s) beyond 450 px in a row
+INPUT: for 120 ticks, D held while Rudy is nearer than 330 px and released once he is farther than 370 px
+PASS  E2.1 keeps CHASING while Rudy stays between 250 and 450 px for 2 s (120 ticks)  (Rudy 328.7 to 380.0 px away; CHASING on all 120 ticks)
+INPUT: D held until Rudy has been beyond 450 px for 30 ticks in a row
+INPUT: A held until Rudy is back within 400 px
+INPUT: D held, Rudy runs out beyond 450 px again and stays out
+FAIL  E2.2 after Rudy goes out for 30 ticks, comes back and goes out again, the second time out counts from zero: CHASING while it is shorter than 88 ticks  (first time out: 30 ticks in a row, up to 599 px; back within 450 px for 38 ticks, down to 334 px; BURROWING on tick 271 (second time out), after 40 ticks in a row beyond 450 px, Rudy 650 px away)
+      HINT: Rudy came back within 450 px and left again, and the scorpion entered BURROWING early (after 40 ticks in a row beyond 450 px; the seed gives 88). Check whether the out-of-range timer is reset to zero when he comes back within range.
+FAIL  E2.3 enters BURROWING on the tick Rudy's time beyond 450 px in a row reaches the give-up time (88 ticks)  (not reached: it left CHASING after 40 ticks in a row)
+      HINT: The chase ended before Rudy's time beyond 450 px reached the give-up time; see E2.2.
+RESULT FAIL: 3 checks, 2 failed

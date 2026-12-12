@@ -1,0 +1,11 @@
+--- teach/solution/scorpion/scorpion.gd	2026-12-11 19:02:15
++++ teach/solution/scorpion/scorpion.gd (m50)	2026-12-11 19:08:54
+@@ -182,7 +182,7 @@
+ func _ground_ahead(x: float) -> bool:
+ 	probe_from = Vector2(x, global_position.y - PROBE_REACH)
+ 	probe_to = Vector2(x, global_position.y + PROBE_REACH)
+-	var query := PhysicsRayQueryParameters2D.create(probe_from, probe_to, WORLD_LAYER)
++	var query := PhysicsRayQueryParameters2D.create(probe_from, probe_to, 2)
+ 	probe_hit = not get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+ 	probe_fresh = true
+ 	return probe_hit

@@ -263,7 +263,33 @@ After adding the arena and the script, all 31 test runs were rerun: every one ex
 
 ## Exercise checks
 
-Not run yet: `teach/` does not exist.
+Run in Step 3 (2026-12-11, at `e620d571` plus Step 3) on both teaching projects, at `--fixed-fps 60`. The checks are the same files in `teach/solution/tests/` and `teach/starter/tests/`. Details, the stubs and the mutations: `evidence/step-3-exercises/README.md`.
+
+```bash
+GODOT_PROJECT=teach/solution scripts/run-test.sh test_e1_emerge.tscn 60   # likewise test_e2_give_up.tscn, test_e3_ledge.tscn
+GODOT_PROJECT=teach/starter  scripts/run-test.sh test_e1_emerge.tscn 60
+```
+
+| Check (objective) | Solution | Starter | Starter fails on |
+|---|---|---|---|
+| E1 `test_e1_emerge.tscn` (O1) | PASS 3/3, exit 0 (`logs/solution_test_e1_emerge_60fps.log`) | FAIL 2 of 3, exit 1 (`logs/starter_test_e1_emerge_60fps.log`) | E1.2: Rudy within 250 px on tick 96 (246.0 px), the scorpion still BURIED; my plan's message. E1.3 not measurable (never EMERGING). E1.1 passes |
+| E2 `test_e2_give_up.tscn` (O2) | PASS 3/3, exit 0 (`logs/solution_test_e2_give_up_60fps.log`) | FAIL 1 of 3, exit 1 (`logs/starter_test_e2_give_up_60fps.log`) | E2.3: still CHASING after 118 ticks in a row beyond 450 px; the seed (600) gives 88. E2.1 and E2.2 pass, as my plan says |
+| E3 `test_e3_ledge.tscn` (O3) | PASS 3/3, exit 0 (`logs/solution_test_e3_ledge_60fps.log`) | FAIL 2 of 3, exit 1 (`logs/starter_test_e3_ledge_60fps.log`) | E3.2: the front 3.3 px past the edge on tick 34, on to x 1324.0; my plan's message. E3.3: it ended 324.00 px past the edge. E3.1 passes |
+
+- No log has an error or warning line, so every starter failure is an assertion, not a script error.
+- What the solution measured: E1 EMERGING on the first tick in range, for 24 ticks, then CHASING; E2 BURROWING on the 88th tick in a row beyond 450 px, as the seed predicts; E3 the front stops 1.00 px before the edge, still CHASING and facing Rudy across the gap.
+- **Can they fail for the right reason?** Twelve one-fault copies of the solution (m40-m51), including one for each of my four predicted learner challenges (m42, m45, m44, m48), all exit 1 on the assertion that covers the fault, with no error line.
+- **What went wrong first:** the first mutation run showed four problems in what the checks print (a double RESULT line and a confusing abort after E1.1 failed; "inf px" for a stage not reached; "1 ticks"; a wrong E3.3 hint when the scorpion never moved). All four were fixed, and both projects were rerun with the same results (`evidence/step-3-exercises/first-mutation-run/`).
+- The starter and the solution differ only in `project.godot`'s name and description and in `scorpion/scorpion.gd`; no line of the solution's learner code is in the starter.
+- Not yet checked: the fresh-clone walkthrough of the tutorial, and the tryout.
+
+**Human check of the two projects (2026-12-11).** I ran each project in a window from the terminal: `godot --path teach/solution` at about 19:11 and `godot --path teach/starter` at about 19:12. Each opens on its main scene, `scenes/e1_wake.tscn`. The terminal shows Godot's start lines and the macOS input-method lines, and no Godot error. What I wrote afterwards, in Chinese:
+
+> 看过了，提交
+
+*Claude's translation:* "I've looked at them. Commit."
+
+*Claude's reading:* I looked at both projects and reported no problem. I did not comment on each point separately, so this records that I looked and accepted them, not a finding on each point. The terminal shows only the two runs of the E1 scene; whether I also opened the E2 and E3 scenes in the editor is not recorded. The design choices listed in `evidence/step-3-exercises/README.md` (the starter's TODO wording, Rudy before the scorpion in the teaching scenes, E3 in three assertions, E2's 30 ticks out and seed 600, which hints are my plan's words) were accepted with the commit.
 
 ## Human checks
 

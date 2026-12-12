@@ -1,0 +1,11 @@
+--- teach/solution/scorpion/scorpion.gd	2026-12-11 19:02:15
++++ teach/solution/scorpion/scorpion.gd (m48)	2026-12-11 19:08:53
+@@ -172,7 +172,7 @@
+ 	var step := signf(dx) * minf(SPEED * delta, absf(dx))
+ 	if step == 0.0:
+ 		return
+-	if _ground_ahead(global_position.x + step + signf(step) * HALF_WIDTH):
++	if _ground_ahead(global_position.x + step):
+ 		position.x += step
+ 
+ 

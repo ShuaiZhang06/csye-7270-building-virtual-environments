@@ -1,0 +1,48 @@
+== m40_test_e1_emerge: RESULT FAIL: 3 checks, 3 failed
+  FAIL E1.1
+  FAIL E1.2
+  FAIL E1.3
+== m41_test_e1_emerge: RESULT FAIL: 3 checks, 1 failed
+  PASS E1.1
+  PASS E1.2
+  FAIL E1.3
+== m42_test_e1_emerge: RESULT FAIL: 3 checks, 1 failed
+  PASS E1.1
+  PASS E1.2
+  FAIL E1.3
+== m43_test_e1_emerge: RESULT FAIL: 3 checks, 2 failed
+  PASS E1.1
+  FAIL E1.2
+  FAIL E1.3
+== m44_test_e2_give_up: RESULT FAIL: 3 checks, 2 failed
+  PASS E2.1
+  FAIL E2.2
+  FAIL E2.3
+== m45_test_e2_give_up: RESULT FAIL: 3 checks, 3 failed
+  FAIL E2.1
+  FAIL E2.2
+  FAIL E2.3
+== m46_test_e2_give_up: RESULT FAIL: 3 checks, 1 failed
+  PASS E2.1
+  PASS E2.2
+  FAIL E2.3
+== m47_test_e2_give_up: RESULT FAIL: 3 checks, 2 failed
+  PASS E2.1
+  FAIL E2.2
+  FAIL E2.3
+== m48_test_e3_ledge: RESULT FAIL: 3 checks, 2 failed
+  PASS E3.1
+  FAIL E3.2
+  FAIL E3.3
+== m49_test_e3_ledge: RESULT FAIL: 3 checks, 2 failed
+  PASS E3.1
+  FAIL E3.2
+  FAIL E3.3
+== m50_test_e3_ledge: RESULT FAIL: 3 checks, 2 failed
+  FAIL E3.1
+  PASS E3.2
+  FAIL E3.3
+== m51_test_e3_ledge: RESULT FAIL: 3 checks, 2 failed
+  PASS E3.1
+  FAIL E3.2
+  FAIL E3.3
