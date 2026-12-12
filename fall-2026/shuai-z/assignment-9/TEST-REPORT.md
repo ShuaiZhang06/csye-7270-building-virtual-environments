@@ -353,7 +353,7 @@ Done by me on 2026-12-11. What I wrote afterwards, in Chinese:
 
 *Claude's translation:* "I ran the game by hand several times and played for a while without finding a problem, so I have done that human check."
 
-- **The runs.** The terminal shows the game started in a window (`godot --path game`) at about 15:19, 15:47, 16:02, 16:17 and 17:45, each recorded with its step above, and once more at about 21:38. The game's source last changed at `5754d322` (step 6), so every run from 17:45 on played the game as submitted. No run printed a Godot error; the only other lines are macOS's input-method messages.
+- **The runs.** The terminal shows the game started in a window (`godot --path game`) at about 15:19, 15:47, 16:02, 16:17 and 17:45, each recorded with its step above, and once more at about 21:38. Nothing the game runs has changed since `5754d322` (step 6; step 7 only added the cost script and its arena to `game/tests/`), so every run from 17:45 on played the game as submitted. No run printed a Godot error; the only other lines are macOS's input-method messages.
 - **What it covers.** I reported no problem. I did not record which scenarios each run covered or what I looked at in each, so this record does not say S1 to S4 were each played several times; the step checks above say what I looked at then.
 
 ## Human checks

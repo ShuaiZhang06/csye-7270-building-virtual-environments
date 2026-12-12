@@ -1,0 +1,2435 @@
+{
+  "metadata": {
+    "title": "The Sand Scorpion's State Machine.",
+    "slug": "claude-liam-walker-rudy-scorpion",
+    "topic": "WALKER-RUDY · GAME AI IN GODOT 4.7",
+    "register": "Teardown",
+    "audience": "Claude",
+    "brand": "claude-liam",
+    "persona": "Liam (in for Bear)",
+    "voice": "am_onyx",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "greeting": "Jambo, Liam",
+    "folderLabel": "@NikBearBrown",
+    "in_for_bear": true,
+    "aspect_ratio": "16:9",
+    "fps": 30,
+    "skill": "godot-waikthrough (walker modifier)",
+    "student": "shuai-z",
+    "game": {
+      "name": "walker-rudy (assignment-9: game/ and teach/)",
+      "revision": "98906be9e65d94802219988fc7e99d38f490073b",
+      "short_revision": "98906be",
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "folders": [
+        "assignment-9/game",
+        "assignment-9/teach"
+      ]
+    },
+    "build": {
+      "at": "2026-12-12T00:00:24",
+      "cut": "master",
+      "filled": 33,
+      "of": 33,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "cold open — the Walker ask",
+      "components": [],
+      "role_note": "walker modifier B00. Reconstructed prompt, said out loud; not a transcript.",
+      "narration_text": "Jambo, this is Liam, in for Bear. That prompt is an illustrative reconstruction, not something anyone typed. What is real is underneath it: walker-rudy, shuai-z's 2D game, now with an enemy that decides for itself. A sand scorpion in a new desert stretch, run by a finite state machine, and a small kit that teaches you to write one.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Jambo, Liam",
+            "topic": "WALKER-RUDY · GAME AI IN GODOT 4.7",
+            "segment": "The Sand Scorpion's State Machine.",
+            "command": "Please use Walker to convert my game design document about Walker Rudy — a chibi boy with a sword who crosses a desert after the Harvest Fields — into a playable Godot stretch with a sand scorpion that decides for itself: a finite state machine that lies buried, bursts out when Rudy comes within 250 px, chases him, stops at gaps and at the edge of its territory, and gives up when he gets away; with a debug view, tests that name the exact physics tick, and a teaching kit — a starter, a solution and three checks — so a classmate can write the rules themselves.",
+            "runningText": "reconstructed prompt — illustrative, not a transcript…",
+            "output": [
+              "Repo walker-rudy · assignment-9 at 98906be · Godot 4.7.2 · GL Compatibility · one 2D game.",
+              "Built: the scorpion's state machine, a desert stretch after Level 1, an F3 debug view; teach/: a starter, a solution, three checks.",
+              "Code and tests: Claude Code · objectives, exercise plan, tutorial prose, every human check and approval: shuai-z · film: Claude, at shuai-z's request."
+            ],
+            "folderLabel": "@NikBearBrown",
+            "modelLabel": "Opus 5.5",
+            "effortLabel": "High",
+            "durationSeconds": 18.9
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-12T04:11:04.465679+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "open",
+      "audio_file": "mix/beat-B00.wav",
+      "actual_duration_s": 18.9,
+      "render_duration_s": 18.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF — what was actually built",
+      "components": [],
+      "lead_silence_s": 0.8,
+      "role_note": "EXECUTIVE-SUMMARY LAW. The correction is the misconception: the scorpion decides by its state, not by distance alone.",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "BrutalistHesitantWriter types the overview token by token; mid-beat frames are mostly cream by design."
+      },
+      "narration_text": "A sand scorpion that decides by its state, not by distance alone. About three hundred and fifty pixels from Rudy, a buried scorpion stays buried, and a chasing one keeps chasing. Same distance, two answers. Five states, one function that decides every transition, sixty times a second. And a starter kit, so you can write the first rule yourself.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "A sand scorpion\nthat decides\nby distance.",
+            "triggerWords": "distance",
+            "replacementWords": "its state",
+            "seed": "walker-rudy-scorpion-bluf-2026-12-11",
+            "face": "serif",
+            "fontSize": 120,
+            "lineSpacing": 1.4,
+            "align": "center",
+            "charMs": 24,
+            "jitter": 6,
+            "mistakeRate": 3,
+            "hesitateWithin": 1,
+            "hesitateBetween": 4,
+            "banner": "",
+            "durationSeconds": 20.4333
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-12T04:12:04.958999+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "open",
+      "audio_file": "mix/beat-B01.wav",
+      "actual_duration_s": 20.433333,
+      "render_duration_s": 20.433333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "E01",
+      "act": "explain — what a finite state machine is",
+      "narration_text": "First, the idea. A finite state machine is a fixed set of named states, exactly one of them current, and for each state, the rules for leaving it. The scorpion has five: buried, emerging, chasing, burrowing, and defeated. Once every physics tick, it senses: how far Rudy is, whether he is in play, whether he is touching it. It decides whether a rule fires. Then it acts: it chases, with a ray for the ground ahead, it hurts, or it hides. Every moment has a name, so a test can read it, and a debug view can draw it.",
+      "components": [
+        "fsm"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/fsm-figure.png",
+        "still_plan": {
+          "image": "stills/fsm-figure.png"
+        },
+        "observation": "A diagram drawn by the film's script from CHANGE-BRIEF.md section 4.1 (the states and their rules) and scorpion.gd lines 143–150 (sense, decide, act once per physics tick). Labelled DIAGRAM."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "Recorded output, code or engine frames fill much of this card; the whole-frame ink average measures them, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "explain",
+      "audio_file": "mix/beat-E01.wav",
+      "actual_duration_s": 29.0,
+      "render_duration_s": 29.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/E01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "E02",
+      "act": "explain — why games use it, with sources",
+      "narration_text": "Games have done this for a long time. Jeff Orkin, in his 2006 G D C paper on the AI of Fear, writes that nearly every game with any AI uses some form of finite state machine. His had only three states: go to, animate, and use a smart object. What his team moved out of the machine was the logic of when to switch, into a planner. Late in an earlier game, adding one behaviour had meant revisiting the state machine inside every goal. Damian Isla, at G D C 2005, describes the AI of Halo 2 as a hierarchical state machine, or behaviour tree, of the order of fifty behaviours. What the AI knows, he writes, needs a container, ideally one that addresses scalability, modularity and transparency. The lesson for one small enemy: naming states is cheap. The rules between them are the work.",
+      "components": [
+        "fsm"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/in-games.png",
+        "still_plan": {
+          "image": "stills/in-games.png"
+        },
+        "observation": "A card of two cited sources: Orkin, GDC 2006 (pp. 1–3, 10) and Isla, GDC 2005 (sections Behavior and The Brute Force Approach to Common Sense), each paraphrased with its page or section; no claim beyond them."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "Recorded output, code or engine frames fill much of this card; the whole-frame ink average measures them, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "explain",
+      "audio_file": "mix/beat-E02.wav",
+      "actual_duration_s": 44.9,
+      "render_duration_s": 44.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/E02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "E03",
+      "act": "explain — the learner and the objectives",
+      "narration_text": "Who this is for, in shuai-z's words, translated from their Chinese: classmates who have finished the first seven assignments of this course, and are writing game AI for a non-player character for the first time. They can run a Godot project, read GDScript, and read a test's PASS and FAIL lines. Three objectives. One: make the scorpion go from buried, to emerging, to chasing, from the distance, Rudy's mode, and the physics tick. Two: chase and give up, with a two hundred and fifty pixel wake radius, a four hundred and fifty pixel lose radius, and a timer for continuous time out of range. Three: a ground probe, so a chasing scorpion stops before a gap.",
+      "components": [
+        "teach"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/learner.png",
+        "still_plan": {
+          "image": "stills/learner.png"
+        },
+        "observation": "shuai-z's learner (CHANGE-BRIEF.md section 2) and objectives O1–O3 (section 3): Claude's English translation beside shuai-z's Chinese original, which is the authority; each objective with its exercise and check file."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "Recorded output, code or engine frames fill much of this card; the whole-frame ink average measures them, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "explain",
+      "audio_file": "mix/beat-E03.wav",
+      "actual_duration_s": 35.933333,
+      "render_duration_s": 35.93333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/E03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "S01",
+      "act": "show — the way in: Level 1's end card, go_on, F3",
+      "components": [
+        "go-on",
+        "debug-view"
+      ],
+      "narration_text": "Here is the game, captured from the engine, with scripted input. Level one, unchanged by this assignment. On its end card, one new line: press right to go on to the dunes. Right arrow, and the desert stretch starts, with four buried scorpions. F3 turns on the debug view: the state, the distance to Rudy, the wake and lose circles, and the territory.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S01.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "play-01",
+              "from": 47,
+              "to": 380,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "play-01",
+              "from": 510,
+              "to": 660,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy presses the game's own keys",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 483,
+          "held_final_frames": 96,
+          "total_frames": 579,
+          "captures": [
+            "play-01"
+          ]
+        },
+        "observation": "The real Main in Godot 4.7.2 Compatibility, Movie Maker at 3840x2160 and 30 fps, scripted input (play-01): Level 1 from the title (frames 47–379, unchanged by this assignment); after a cut, Level 1's end card with its new line \"Press → to go on to the dunes\", → on frame 563, the desert stretch from frame 565 with four buried scorpions, F3 on frame 605: the debug view."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.5234,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-S01.wav",
+      "actual_duration_s": 19.3,
+      "render_duration_s": 19.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "C01",
+      "act": "show — every transition, in one function",
+      "narration_text": "This is the whole decision. Every transition is decided in this one function, and it moves nothing; only a reset after a death starts it over. Buried: if Rudy is in play and within two hundred and fifty pixels, enter emerging. Emerging: after twenty-four ticks, four tenths of a second, enter chasing. Chasing: count the ticks Rudy has spent beyond four hundred and fifty pixels in a row, back to zero the moment he comes within it. A stomp or a sword cut means defeated.",
+      "components": [
+        "fsm"
+      ],
+      "shot": {
+        "type": "REMOTION",
+        "lane": "code",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Every Transition, in One Function",
+            "project": "Walker Rudy · assignment-9 @ 98906be",
+            "path": "res://content/scorpion/scorpion.gd",
+            "source": "Source: assignment-9/game/content/scorpion/scorpion.gd, lines 203–214 (verbatim, at 98906be). Godot editor reconstruction.",
+            "code": "func _decide() -> void:\n\tmatch _state:\n\t\tState.BURIED:\n\t\t\tif _rudy_in_play and sensed_distance <= SENSE_RADIUS:\n\t\t\t\t_enter(State.EMERGING)\n\t\tState.EMERGING:\n\t\t\tif _ticks_in_state >= EMERGE_TICKS:\n\t\t\t\t_enter(State.CHASING)\n\t\tState.CHASING:\n\t\t\tout_ticks = out_ticks + 1 if sensed_distance > LOSE_RADIUS else 0\n\t\t\tif _touch == Touch.STOMP or _cut:\n\t\t\t\t_enter(State.DEFEATED)",
+            "startLine": 203,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Clock",
+                "value": "_physics_process: 60 ticks a second"
+              },
+              {
+                "label": "Each tick",
+                "value": "_sense() → _decide() → _act()"
+              },
+              {
+                "label": "Rules",
+                "value": "CHANGE-BRIEF R2–R9"
+              }
+            ],
+            "output": [
+              "game/content/scorpion/scorpion.gd · _decide(), lines 203–214"
+            ],
+            "durationSeconds": 27.3,
+            "cues": [
+              {
+                "at": 8.13,
+                "line": 206,
+                "label": "BURIED → EMERGING: in play, ≤ 250 px"
+              },
+              {
+                "at": 12.91,
+                "line": 209,
+                "label": "EMERGING → CHASING: 24 ticks"
+              },
+              {
+                "at": 17.69,
+                "line": 212,
+                "label": "out_ticks: +1 beyond 450 px, else 0"
+              },
+              {
+                "at": 24.63,
+                "line": 213,
+                "label": "stomp or cut → DEFEATED"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/C01.mp4",
+            "at": "2026-12-12T04:13:24.948243+00:00"
+          }
+        },
+        "cue_phrases": [
+          {
+            "phrase": "Buried: if Rudy",
+            "line": 206,
+            "label": "BURIED → EMERGING: in play, ≤ 250 px"
+          },
+          {
+            "phrase": "Emerging: after",
+            "line": 209,
+            "label": "EMERGING → CHASING: 24 ticks"
+          },
+          {
+            "phrase": "count the ticks",
+            "line": 212,
+            "label": "out_ticks: +1 beyond 450 px, else 0"
+          },
+          {
+            "phrase": "A stomp or a sword",
+            "line": 213,
+            "label": "stomp or cut → DEFEATED"
+          }
+        ]
+      },
+      "excerpt": {
+        "path": "game/content/scorpion/scorpion.gd",
+        "start_line": 203,
+        "end_line": 214
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-C01.wav",
+      "actual_duration_s": 27.3,
+      "render_duration_s": 27.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C01.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "C01B",
+      "act": "show — the same function, continued",
+      "narration_text": "The same function, further down. Otherwise, once the count reaches this chase's give-up time, burrow. Burrowing: after twenty-four ticks, buried again. Defeated stays defeated until the level resets.",
+      "components": [
+        "fsm"
+      ],
+      "shot": {
+        "type": "REMOTION",
+        "lane": "code",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "The Same Function, Continued",
+            "project": "Walker Rudy · assignment-9 @ 98906be",
+            "path": "res://content/scorpion/scorpion.gd",
+            "source": "Source: assignment-9/game/content/scorpion/scorpion.gd, lines 211–221 (verbatim, at 98906be). Godot editor reconstruction.",
+            "code": "\t\tState.CHASING:\n\t\t\tout_ticks = out_ticks + 1 if sensed_distance > LOSE_RADIUS else 0\n\t\t\tif _touch == Touch.STOMP or _cut:\n\t\t\t\t_enter(State.DEFEATED)\n\t\t\telif out_ticks >= give_up_ticks:\n\t\t\t\t_enter(State.BURROWING)\n\t\tState.BURROWING:\n\t\t\tif _ticks_in_state >= BURROW_TICKS:\n\t\t\t\t_enter(State.BURIED)\n\t\tState.DEFEATED:\n\t\t\tpass # it stays defeated until reset()",
+            "startLine": 211,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Give-up time",
+                "value": "drawn when CHASING starts, in _enter()"
+              },
+              {
+                "label": "Rules",
+                "value": "CHANGE-BRIEF R7–R9"
+              }
+            ],
+            "output": [
+              "game/content/scorpion/scorpion.gd · _decide(), lines 211–221"
+            ],
+            "durationSeconds": 12.0667,
+            "cues": [
+              {
+                "at": 2.56,
+                "line": 215,
+                "label": "out_ticks ≥ give_up_ticks → BURROWING"
+              },
+              {
+                "at": 5.93,
+                "line": 218,
+                "label": "BURROWING → BURIED: 24 ticks"
+              },
+              {
+                "at": 8.83,
+                "line": 221,
+                "label": "DEFEATED: until reset()"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/C01B.mp4",
+            "at": "2026-12-12T04:14:02.691438+00:00"
+          }
+        },
+        "cue_phrases": [
+          {
+            "phrase": "once the count reaches",
+            "line": 215,
+            "label": "out_ticks ≥ give_up_ticks → BURROWING"
+          },
+          {
+            "phrase": "Burrowing: after",
+            "line": 218,
+            "label": "BURROWING → BURIED: 24 ticks"
+          },
+          {
+            "phrase": "Defeated stays",
+            "line": 221,
+            "label": "DEFEATED: until reset()"
+          }
+        ]
+      },
+      "excerpt": {
+        "path": "game/content/scorpion/scorpion.gd",
+        "start_line": 211,
+        "end_line": 221
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-C01B.wav",
+      "actual_duration_s": 12.066667,
+      "render_duration_s": 12.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C01B.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "S02",
+      "act": "show — S1: the wake tick, the tell, the chase",
+      "components": [
+        "fsm",
+        "wake",
+        "debug-view"
+      ],
+      "narration_text": "Scorpion A. Rudy walks in. On the first tick it senses him within two hundred and fifty pixels, two forty-nine here, it wakes: emerging, twenty-four ticks of it, the tell. Then it chases.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S02.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "play-01",
+              "from": 660,
+              "to": 714,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "play-01",
+              "from": 686,
+              "to": 712,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · A wakes at 249 px",
+              "crop": [
+                1270,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "play-01",
+              "from": 690,
+              "to": 709,
+              "speed": 0.125,
+              "label": "REPLAY ⅛× · ENLARGED 2× · EMERGING counts to 24 (30 fps draws every other tick), then CHASING",
+              "crop": [
+                1304,
+                860,
+                1920,
+                1080
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy presses the game's own keys",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 310,
+          "held_final_frames": 27,
+          "total_frames": 337,
+          "captures": [
+            "play-01"
+          ]
+        },
+        "observation": "play-01 frames 660–713: D held, scorpion A (x 1300) wakes on frame 693 with Rudy 248.7 px away (label \"Rudy 249 px\"), EMERGING from 1/24 (30 fps draws every other tick: the last drawn is 23/24, frame 704), CHASING on frame 705; then frames 686–711 replayed at ¼× and 690–708 at ⅛×, enlarged 2× around A and Rudy."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.5214,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-S02.wav",
+      "actual_duration_s": 11.233333,
+      "render_duration_s": 11.233333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "C02",
+      "act": "show — how it chases, and where it stops",
+      "narration_text": "How it chases. It faces Rudy, and steps toward him along x at two hundred and sixty pixels a second, never past him. Rudy runs at five hundred and sixty, so he can get away. Then the step is clamped to its territory: three hundred pixels either side of where it started. The limit was shuai-z's idea, after a playtest in which three scorpions stacked into one at the gap's edge; stopping at the edge, and the three hundred pixels, were Claude's proposal, which they accepted. And the step is taken only if there is ground under its front after the step. Where it cannot go, it waits: still chasing, still facing him.",
+      "components": [
+        "chase",
+        "territory"
+      ],
+      "shot": {
+        "type": "REMOTION",
+        "lane": "code",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Toward Rudy, Inside Its Territory",
+            "project": "Walker Rudy · assignment-9 @ 98906be",
+            "path": "res://content/scorpion/scorpion.gd",
+            "source": "Source: assignment-9/game/content/scorpion/scorpion.gd, lines 272–282 (verbatim, at 98906be). Godot editor reconstruction.",
+            "code": "func _chase(delta: float) -> void:\n\tprobe_fresh = false\n\t_face_rudy()\n\tvar dx := _rudy.global_position.x - global_position.x\n\tvar to_x := position.x + signf(dx) * minf(SPEED * delta, absf(dx))\n\tto_x = clampf(to_x, _start_x - TERRITORY, _start_x + TERRITORY)\n\tvar step := to_x - position.x\n\tif step == 0.0:\n\t\treturn\n\tif _ground_ahead(global_position.x + step + signf(step) * HALF_WIDTH):\n\t\tposition.x = to_x",
+            "startLine": 272,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Rudy runs",
+                "value": "560 px/s"
+              },
+              {
+                "label": "Territory",
+                "value": "R15, CHANGE-BRIEF Revision 3"
+              },
+              {
+                "label": "Why",
+                "value": "shuai-z's 4a playtest: B, C, D stacked"
+              }
+            ],
+            "output": [
+              "game/content/scorpion/scorpion.gd · _chase()"
+            ],
+            "durationSeconds": 33.2,
+            "cues": [
+              {
+                "at": 0.8,
+                "line": 274,
+                "label": "_face_rudy()"
+              },
+              {
+                "at": 1.8,
+                "line": 276,
+                "label": "SPEED 260 px/s × delta, never past him"
+              },
+              {
+                "at": 10.14,
+                "line": 277,
+                "label": "start x ± TERRITORY 300 px (R15)"
+              },
+              {
+                "at": 27.34,
+                "line": 281,
+                "label": "_ground_ahead(front after the step)"
+              },
+              {
+                "at": 30.47,
+                "line": 279,
+                "label": "no step: wait, facing him"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/C02.mp4",
+            "at": "2026-12-12T04:15:39.219931+00:00"
+          }
+        },
+        "cue_phrases": [
+          {
+            "phrase": "It faces Rudy",
+            "line": 274,
+            "label": "_face_rudy()"
+          },
+          {
+            "phrase": "steps toward him",
+            "line": 276,
+            "label": "SPEED 260 px/s × delta, never past him"
+          },
+          {
+            "phrase": "clamped to its territory",
+            "line": 277,
+            "label": "start x ± TERRITORY 300 px (R15)"
+          },
+          {
+            "phrase": "ground under its front",
+            "line": 281,
+            "label": "_ground_ahead(front after the step)"
+          },
+          {
+            "phrase": "it waits",
+            "line": 279,
+            "label": "no step: wait, facing him"
+          }
+        ]
+      },
+      "excerpt": {
+        "path": "game/content/scorpion/scorpion.gd",
+        "start_line": 272,
+        "end_line": 282
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-C02.wav",
+      "actual_duration_s": 33.2,
+      "render_duration_s": 33.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C02.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "S03",
+      "act": "show — S1: the territory edge, the pause, the give-up",
+      "components": [
+        "territory",
+        "give-up",
+        "pause"
+      ],
+      "narration_text": "Rudy runs back, past A's territory. A stops at its edge, still chasing, facing him, five hundred and four pixels away, so the out count runs. Escape pauses the game: the count holds at point five five. Resume, and at one point two seven seconds, it burrows.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S03.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "play-01",
+              "from": 714,
+              "to": 760,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "play-01",
+              "from": 740,
+              "to": 770,
+              "speed": 0.5,
+              "label": "REPLAY ½× · ENLARGED 2× · A at its territory edge, x 1000: the out count runs",
+              "crop": [
+                536,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "play-01",
+              "from": 770,
+              "to": 852,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "play-01",
+              "from": 750,
+              "to": 812,
+              "speed": 1.0,
+              "label": "REPLAY 1× · ENLARGED 2× · paused: out 0.55 / 1.27 s holds",
+              "crop": [
+                536,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "play-01",
+              "from": 815,
+              "to": 845,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · out 1.25 / 1.27 s, the last drawn; then BURROWING, then BURIED",
+              "crop": [
+                536,
+                860,
+                1920,
+                1080
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy presses the game's own keys",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 370,
+          "held_final_frames": 109,
+          "total_frames": 479,
+          "captures": [
+            "play-01"
+          ]
+        },
+        "observation": "play-01 frames 714–851: A held, Rudy runs back to x 496; A stops at its territory edge, x 1000, still CHASING and facing him, 504 px away; Esc pauses on frame 762 with out 0.55 / 1.27 s, unchanged until Esc on frame 808; BURROWING on frame 829 when out reaches 76 ticks (1.27 s; the last value drawn is 1.25 s on frame 828, and BURROWING is first drawn as 2/24), BURIED on 841 at x 1000; replays, enlarged 2× around A: frames 740–769 at ½×, 750–811 at 1×, 815–844 at ¼×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.5211,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-S03.wav",
+      "actual_duration_s": 15.966667,
+      "render_duration_s": 16.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "C03",
+      "act": "show — the two ways to win",
+      "narration_text": "The two ways to win. The sword: Rudy's swing asks the physics space what its live box touches. It already defeated goblins; one new branch, these two lines, lets it cut a scorpion too, with a taller cut box added to the scorpion. That is the only code change to Rudy's script. The stomp is on the scorpion's side: its sensor reports a stomp when Rudy is falling, and his feet were no more than four pixels below its top. Either one counts only while it is chasing. Buried, emerging or burrowing, it is harmless and untouchable.",
+      "components": [
+        "stomp-cut"
+      ],
+      "shot": {
+        "type": "REMOTION",
+        "lane": "code",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "One New Branch in Rudy's Swing",
+            "project": "Walker Rudy · assignment-9 @ 98906be",
+            "path": "res://content/rudy/rudy.gd",
+            "source": "Source: assignment-9/game/content/rudy/rudy.gd, lines 247–257 (verbatim, at 98906be). Godot editor reconstruction.",
+            "code": "func _swing(delta: float) -> void:\n\t_sword_box.position.x = slash_reach * facing\n\tvar live := is_slashing() and _slash_clock >= slash_live_from and _slash_clock <= slash_live_to\n\t_sword_box.disabled = not live\n\tif live:\n\t\t_slash_query.transform = _sword_box.global_transform\n\t\tfor contact in get_world_2d().direct_space_state.intersect_shape(_slash_query, 8):\n\t\t\tif contact.collider is Goblin:\n\t\t\t\t(contact.collider as Goblin).defeat(&\"slash\")\n\t\t\telif contact.collider is Scorpion:\n\t\t\t\t(contact.collider as Scorpion).defeat(&\"slash\")",
+            "startLine": 247,
+            "codeFontSize": 23,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Stomp",
+                "value": "scorpion.gd:190–191: falling, ≤ 4 px below its top"
+              },
+              {
+                "label": "Cut box",
+                "value": "CutShape, scorpion.tscn"
+              },
+              {
+                "label": "Counts",
+                "value": "CHASING only (:213)"
+              }
+            ],
+            "output": [
+              "game/content/rudy/rudy.gd · _swing()"
+            ],
+            "durationSeconds": 30.6667,
+            "cues": [
+              {
+                "at": 2.58,
+                "line": 253,
+                "label": "intersect_shape(): what the live box touches"
+              },
+              {
+                "at": 7.1,
+                "line": 256,
+                "label": "elif Scorpion: defeat(&\"slash\")"
+              },
+              {
+                "at": 13.85,
+                "line": 257,
+                "label": "the only code change to rudy.gd (step 5)"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/C03.mp4",
+            "at": "2026-12-12T04:17:08.660384+00:00"
+          }
+        },
+        "cue_phrases": [
+          {
+            "phrase": "asks the physics space",
+            "line": 253,
+            "label": "intersect_shape(): what the live box touches"
+          },
+          {
+            "phrase": "one new branch",
+            "line": 256,
+            "label": "elif Scorpion: defeat(&\"slash\")"
+          },
+          {
+            "phrase": "only code change to",
+            "line": 257,
+            "label": "the only code change to rudy.gd (step 5)"
+          }
+        ]
+      },
+      "excerpt": {
+        "path": "game/content/rudy/rudy.gd",
+        "start_line": 247,
+        "end_line": 257
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-C03.wav",
+      "actual_duration_s": 30.666667,
+      "render_duration_s": 30.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C03.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "S04",
+      "act": "show — S4: a stomp without the sword, then a cut",
+      "components": [
+        "stomp-cut",
+        "wake"
+      ],
+      "narration_text": "No sword yet. A wakes again. Rudy jumps it while it emerges, and lands beyond it. It chases; he jumps, and comes down on it: defeated. He picks up the sword. Scorpion B wakes, chases, and one cut, at eighty-one pixels, defeats it.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S04.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "play-01",
+              "from": 862,
+              "to": 1100,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "play-01",
+              "from": 931,
+              "to": 948,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · no sword: the stomp, DEFEATED",
+              "crop": [
+                922,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "play-01",
+              "from": 1074,
+              "to": 1090,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · with the sword: one cut, DEFEATED",
+              "crop": [
+                1116,
+                860,
+                1920,
+                1080
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy presses the game's own keys",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 370,
+          "held_final_frames": 53,
+          "total_frames": 423,
+          "captures": [
+            "play-01"
+          ]
+        },
+        "observation": "play-01 frames 862–1099: A wakes again (frame 890), Rudy jumps it while it emerges, it chases, he stomps it on frame 941 (DEFEATED); the sword picked up on frame 1018; B wakes (1056), chases (1068), J on frame 1081, cut on frame 1083 at 80.7 px; then frames 931–947 and 1074–1089 replayed at ¼×, enlarged 2×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.5188,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-S04.wav",
+      "actual_duration_s": 14.1,
+      "render_duration_s": 14.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S04.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "C04",
+      "act": "show — the ground probe",
+      "narration_text": "An Area 2D has no gravity, so nothing stops it from walking on air. So, the ground probe: a short ray, from ten pixels above the ground line to ten below, at the scorpion's front after the step. It hits only the world. A hit means ground: take the step. No hit means a gap: stay. The ray starts above the ground, because a ray that starts inside a body does not hit it.",
+      "components": [
+        "ledge"
+      ],
+      "shot": {
+        "type": "REMOTION",
+        "lane": "code",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "A Ray for the Ground Ahead",
+            "project": "Walker Rudy · assignment-9 @ 98906be",
+            "path": "res://content/scorpion/scorpion.gd",
+            "source": "Source: assignment-9/game/content/scorpion/scorpion.gd, lines 285–295 (verbatim, at 98906be). Godot editor reconstruction.",
+            "code": "## Casts a short ray down through the ground line at x: true if it hits the\n## world. The ray starts above the ground, since a ray that starts inside a\n## body does not hit it.\nfunc _ground_ahead(x: float) -> bool:\n\tprobe_from = Vector2(x, global_position.y - PROBE_REACH)\n\tprobe_to = Vector2(x, global_position.y + PROBE_REACH)\n\t_ground_query.from = probe_from\n\t_ground_query.to = probe_to\n\tprobe_hit = not get_world_2d().direct_space_state.intersect_ray(_ground_query).is_empty()\n\tprobe_fresh = true\n\treturn probe_hit",
+            "startLine": 285,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Front",
+                "value": "origin + step + 36 px"
+              },
+              {
+                "label": "Rule",
+                "value": "R5: front within 10 px of the edge"
+              },
+              {
+                "label": "Debug view",
+                "value": "green on ground, red on a gap"
+              }
+            ],
+            "output": [
+              "game/content/scorpion/scorpion.gd · _ground_ahead()"
+            ],
+            "durationSeconds": 19.7667,
+            "cues": [
+              {
+                "at": 4.69,
+                "line": 289,
+                "label": "from: ground line − 10 px"
+              },
+              {
+                "at": 7.51,
+                "line": 290,
+                "label": "to: ground line + 10 px"
+              },
+              {
+                "at": 10.17,
+                "line": 293,
+                "label": "intersect_ray(): WORLD_LAYER only"
+              },
+              {
+                "at": 15.02,
+                "line": 286,
+                "label": "a ray starting inside a body misses it"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/C04.mp4",
+            "at": "2026-12-12T04:18:08.124947+00:00"
+          }
+        },
+        "cue_phrases": [
+          {
+            "phrase": "a short ray",
+            "line": 289,
+            "label": "from: ground line − 10 px"
+          },
+          {
+            "phrase": "ten below",
+            "line": 290,
+            "label": "to: ground line + 10 px"
+          },
+          {
+            "phrase": "It hits only the world",
+            "line": 293,
+            "label": "intersect_ray(): WORLD_LAYER only"
+          },
+          {
+            "phrase": "starts above the ground",
+            "line": 286,
+            "label": "a ray starting inside a body misses it"
+          }
+        ]
+      },
+      "excerpt": {
+        "path": "game/content/scorpion/scorpion.gd",
+        "start_line": 285,
+        "end_line": 295
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-C04.wav",
+      "actual_duration_s": 19.766667,
+      "render_duration_s": 19.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C04.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "S05",
+      "act": "show — S2: the gap's edge",
+      "components": [
+        "ledge",
+        "territory",
+        "give-up"
+      ],
+      "narration_text": "Scorpions C and D wake, one after the other. Rudy jumps each, then the gap. D runs to the edge and stops: the ray turns red, its front one pixel short of the drop. C stops at its own territory's edge, and after seventy ticks, gives up.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S05.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "play-01",
+              "from": 1100,
+              "to": 1240,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "play-01",
+              "from": 1196,
+              "to": 1226,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · D at the gap: the ray red, its front 1 px short",
+              "crop": [
+                1154,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "play-01",
+              "from": 1212,
+              "to": 1236,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · C at its territory edge: 70 ticks out, BURROWING",
+              "crop": [
+                0,
+                860,
+                1920,
+                1080
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy presses the game's own keys",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 356,
+          "held_final_frames": 68,
+          "total_frames": 424,
+          "captures": [
+            "play-01"
+          ]
+        },
+        "observation": "play-01 frames 1100–1239: C wakes (1139) and D (1174); Rudy jumps each, then the gap (4100–4300); D stops at x 4063, front 4099, its ray red over the gap, CHASING and facing him; C stops at its territory edge, x 3500, and burrows on frame 1221 after 70 ticks out; then frames 1196–1225 (around D) and 1212–1235 (around C) replayed at ¼×, enlarged 2×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.5112,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-S05.wav",
+      "actual_duration_s": 14.133333,
+      "render_duration_s": 14.133333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "C05",
+      "act": "show — after a death",
+      "narration_text": "When Rudy dies, Main calls reset on every enemy in the level. Each scorpion goes back to where it started, in its start state, visible again, and its random number generator is reseeded from its own seed. So after a death, the same scorpion draws the same give-up times again.",
+      "components": [
+        "reset"
+      ],
+      "shot": {
+        "type": "REMOTION",
+        "lane": "code",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "After a Death, the Same Draws Again",
+            "project": "Walker Rudy · assignment-9 @ 98906be",
+            "path": "res://content/scorpion/scorpion.gd",
+            "source": "Source: assignment-9/game/content/scorpion/scorpion.gd, lines 160–170 (verbatim, at 98906be). Godot editor reconstruction.",
+            "code": "## After Rudy dies, Main calls this on every enemy: back where it started, in\n## its start state, visible again, its RNG reseeded so its draws repeat (R10).\nfunc reset() -> void:\n\tposition.x = _start_x\n\t_rng.seed = rng_seed\n\tfacing = 1\n\t_look.scale.x = facing\n\t_cut = false\n\t_touch = Touch.NONE\n\tvisible = true\n\t_enter(start_state)",
+            "startLine": 160,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Called by",
+                "value": "Main, for every child of the level's Enemies"
+              },
+              {
+                "label": "Rule",
+                "value": "R10"
+              }
+            ],
+            "output": [
+              "game/content/scorpion/scorpion.gd · reset()"
+            ],
+            "durationSeconds": 15.8,
+            "cues": [
+              {
+                "at": 4.21,
+                "line": 163,
+                "label": "position.x = start x"
+              },
+              {
+                "at": 6.32,
+                "line": 170,
+                "label": "_enter(start_state): BURIED in the game"
+              },
+              {
+                "at": 9.81,
+                "line": 164,
+                "label": "_rng.seed = rng_seed: the draws repeat"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/C05.mp4",
+            "at": "2026-12-12T04:18:56.365805+00:00"
+          }
+        },
+        "cue_phrases": [
+          {
+            "phrase": "goes back to where it started",
+            "line": 163,
+            "label": "position.x = start x"
+          },
+          {
+            "phrase": "reseeded",
+            "line": 164,
+            "label": "_rng.seed = rng_seed: the draws repeat"
+          },
+          {
+            "phrase": "start state",
+            "line": 170,
+            "label": "_enter(start_state): BURIED in the game"
+          }
+        ]
+      },
+      "excerpt": {
+        "path": "game/content/scorpion/scorpion.gd",
+        "start_line": 160,
+        "end_line": 170
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-C05.wav",
+      "actual_duration_s": 15.8,
+      "render_duration_s": 15.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C05.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "S06",
+      "act": "show — a failure, and the recovery",
+      "components": [
+        "reset",
+        "failure"
+      ],
+      "narration_text": "A failure, on purpose: Rudy walks back into the gap. He falls, loses a heart, and comes back at the waystone he lit. Every scorpion is back at its start, buried. The defeated ones too.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S06.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "play-01",
+              "from": 1240,
+              "to": 1350,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "play-01",
+              "from": 1260,
+              "to": 1292,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · into the gap: FALLEN, hearts 3 → 2",
+              "crop": [
+                1249,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "play-01",
+              "from": 1318,
+              "to": 1350,
+              "speed": 0.5,
+              "label": "REPLAY ½× · back at the waystone; every scorpion at its start, BURIED"
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy presses the game's own keys",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 302,
+          "held_final_frames": 35,
+          "total_frames": 337,
+          "captures": [
+            "play-01"
+          ]
+        },
+        "observation": "play-01 frames 1240–1349: A held, Rudy walks back into the gap (frame 1263), falls (DYING, hearts 3 → 2, frame 1289), the fade, and comes back at the lit waystone (x 2420, frame 1307); every scorpion back at its start, BURIED: A at 1300, B 2900, C 3200, D 3850; replays: frames 1260–1291 at ¼× (enlarged 2×), 1318–1349 at ½×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.5107,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-S06.wav",
+      "actual_duration_s": 11.233333,
+      "render_duration_s": 11.233333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "C06",
+      "act": "show — entering a state",
+      "narration_text": "Entering a state sets it up, once; this is the end of the enter function. Chasing draws this chase's give-up time: one second, plus up to half a second from the scorpion's own generator, rounded up to whole ticks, and the out count starts at zero. Each scorpion's seed is its start x, so B draws ninety ticks, and C draws seventy. They do not burrow in step. Defeated by a stomp plays the stomp sound, and bounces Rudy.",
+      "components": [
+        "give-up",
+        "fsm"
+      ],
+      "shot": {
+        "type": "REMOTION",
+        "lane": "code",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Entering a State Sets It Up, Once",
+            "project": "Walker Rudy · assignment-9 @ 98906be",
+            "path": "res://content/scorpion/scorpion.gd",
+            "source": "Source: assignment-9/game/content/scorpion/scorpion.gd, lines 236–247 (verbatim, at 98906be). Godot editor reconstruction.",
+            "code": "\t\tState.CHASING:\n\t\t\t_body.scale.y = 1.0\n\t\t\t_show(false, true, false)\n\t\t\tgive_up_ticks = ceili((GIVE_UP_BASE + _rng.randf_range(0.0, GIVE_UP_SPREAD)) * Engine.physics_ticks_per_second)\n\t\t\tout_ticks = 0\n\t\tState.BURROWING:\n\t\t\t_show(true, true, false)\n\t\tState.DEFEATED:\n\t\t\t_show(false, false, true)\n\t\t\tif _touch == Touch.STOMP:\n\t\t\t\tSfx.play(&\"stomp\")\n\t\t\t\t_rudy.bounce()",
+            "startLine": 236,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Above, lines 226–235",
+                "value": "BURIED; EMERGING: face Rudy, body flat"
+              },
+              {
+                "label": "Draws (seed = start x)",
+                "value": "A 76, then 90 · B 90 · C 70 · D 71"
+              }
+            ],
+            "output": [
+              "game/content/scorpion/scorpion.gd · _enter(), its end · R7"
+            ],
+            "durationSeconds": 21.6667,
+            "cues": [
+              {
+                "at": 4.14,
+                "line": 239,
+                "label": "ceil((1.0 + rng 0–0.5 s) × 60) ticks"
+              },
+              {
+                "at": 11.2,
+                "line": 240,
+                "label": "out_ticks = 0"
+              },
+              {
+                "at": 19.63,
+                "line": 246,
+                "label": "one stomp sound, Rudy bounces"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/C06.mp4",
+            "at": "2026-12-12T04:20:14.082877+00:00"
+          }
+        },
+        "cue_phrases": [
+          {
+            "phrase": "draws this chase's give-up time",
+            "line": 239,
+            "label": "ceil((1.0 + rng 0–0.5 s) × 60) ticks"
+          },
+          {
+            "phrase": "out count starts at zero",
+            "line": 240,
+            "label": "out_ticks = 0"
+          },
+          {
+            "phrase": "stomp sound",
+            "line": 246,
+            "label": "one stomp sound, Rudy bounces"
+          }
+        ]
+      },
+      "excerpt": {
+        "path": "game/content/scorpion/scorpion.gd",
+        "start_line": 236,
+        "end_line": 247
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-C06.wav",
+      "actual_duration_s": 21.666667,
+      "render_duration_s": 21.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C06.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "S07",
+      "act": "show — S3: two seeds, and hysteresis",
+      "components": [
+        "give-up",
+        "hysteresis",
+        "stomp-cut"
+      ],
+      "narration_text": "Second try. B and C wake, and Rudy jumps both. D wakes, and is stomped. Now he stands where B is six hundred and thirty-nine pixels away, and C three hundred and thirty-nine. B gives up after its ninety ticks. C, inside four fifty, keeps chasing at its territory's edge. That's hysteresis.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S07.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "play-01",
+              "from": 1350,
+              "to": 1612,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "play-01",
+              "from": 1488,
+              "to": 1505,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · D stomped",
+              "crop": [
+                1034,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "play-01",
+              "from": 1556,
+              "to": 1584,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · B 639 px: BURROWING · C 339 px: still CHASING",
+              "crop": [
+                322,
+                860,
+                1920,
+                1080
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy presses the game's own keys",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 442,
+          "held_final_frames": 54,
+          "total_frames": 496,
+          "captures": [
+            "play-01"
+          ]
+        },
+        "observation": "play-01 frames 1350–1611: B wakes (1387) and C (1407), Rudy jumps both; D wakes (1460) and is stomped (1501); Rudy stops at x 3838.7: B (at its territory edge, x 3200) 638.7 px away, C (x 3500) 338.7 px; B burrows on frame 1569 after its 90 ticks out, BURIED on 1581; C stays CHASING, out 0.00 / 1.17 s; then frames 1488–1504 and 1556–1583 replayed at ¼×, enlarged 2×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.5125,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-S07.wav",
+      "actual_duration_s": 16.533333,
+      "render_duration_s": 16.533333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "S08",
+      "act": "show — a touch, the finish, and again",
+      "components": [
+        "touch",
+        "give-up",
+        "hysteresis",
+        "go-on"
+      ],
+      "narration_text": "Then he walks into C, still chasing: one touch costs a heart. B, buried, three hundred and fifty-eight pixels away, stays buried. He runs for the circle, over the gap. C, held at its edge, gives up after seventy ticks: the same draw as before the fall. Here the end card has no right-arrow line, and Enter plays the stretch again.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S08.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "play-01",
+              "from": 1612,
+              "to": 1800,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "play-01",
+              "from": 1636,
+              "to": 1656,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · a touch: HURT, hearts 2 → 1; B, BURIED, 358 px",
+              "crop": [
+                379,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "play-01",
+              "from": 1746,
+              "to": 1770,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · C at its edge: 70 ticks out again, BURROWING",
+              "crop": [
+                0,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "play-01",
+              "from": 1840,
+              "to": 1970,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy presses the game's own keys",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 494,
+          "held_final_frames": 46,
+          "total_frames": 540,
+          "captures": [
+            "play-01"
+          ]
+        },
+        "observation": "play-01 frames 1612–1799: A held, Rudy walks into C, still CHASING; on frame 1647 HURT, hearts 2 → 1, while B, BURIED, is 358 px away; he runs right and jumps the gap; C, at its edge (x 3500) throughout, burrows on frame 1755 after 70 ticks out (the same draw as before the fall); the teleport circle on frame 1761; replays at ¼×, enlarged 2×, of frames 1636–1655 and 1746–1769. After a cut, frames 1840–1969: the stretch's end card (no → line), → on frame 1876 changes nothing, Enter on frame 1922 plays the stretch again with 3 hearts."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.5115,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-S08.wav",
+      "actual_duration_s": 18.0,
+      "render_duration_s": 18.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "S09",
+      "act": "show — what the machine checked, and what eyes checked",
+      "narration_text": "What the machine checked. Fifteen rule tests drive the real game with key presses, never set the state, and assert on the exact tick: fifty-seven assertions, all passing, and faults written on purpose make them fail. Every earlier test keeps its count. The cost: about point zero zero four three milliseconds per scorpion per frame, against a budget of point zero five, with eight scorpions chasing, in three fresh processes. What only eyes could check, shuai-z checked in a window: the debug view, and several runs of the game, with no problem reported.",
+      "components": [
+        "tests"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/evidence.png",
+        "still_plan": {
+          "image": "stills/evidence.png"
+        },
+        "observation": "Recorded results read from TEST-REPORT.md and the logs: the fifteen rule tests and their assertion counts, the baseline counts, the cost table (three processes), and shuai-z's human checks in their words with Claude's translation."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "Recorded output, code or engine frames fill much of this card; the whole-frame ink average measures them, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "show",
+      "audio_file": "mix/beat-S09.wav",
+      "actual_duration_s": 31.6,
+      "render_duration_s": 31.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S09.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "T01",
+      "act": "try — the starter's TODOs",
+      "narration_text": "Now you build it. This is the starter, a stand-alone Godot project in teach, slash, starter: greybox only. The same decide function, but its first three branches are placeholders. Exercise one is the first two: wake on the first tick Rudy is in play, within two hundred and fifty pixels, and after twenty-four ticks, chase. Burrowing is already written for you, as a model.",
+      "components": [
+        "teach"
+      ],
+      "shot": {
+        "type": "REMOTION",
+        "lane": "code",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Exercise 1, in the Starter",
+            "project": "Walker Rudy · assignment-9 @ 98906be",
+            "path": "res://scorpion/scorpion.gd",
+            "source": "Source: assignment-9/teach/starter/scorpion/scorpion.gd, lines 120–130 (verbatim, at 98906be). Godot editor reconstruction.",
+            "code": "func _decide() -> void:\n\tmatch _state:\n\t\tState.BURIED:\n\t\t\tpass # TODO (E1): wake up, into EMERGING. See teach/TUTORIAL.md, E1.\n\t\tState.EMERGING:\n\t\t\tpass # TODO (E1): after the emerge time, into CHASING.\n\t\tState.CHASING:\n\t\t\tpass # TODO (E2): give up the chase, into BURROWING. See teach/TUTORIAL.md, E2.\n\t\tState.BURROWING:\n\t\t\tif _ticks_in_state >= BURROW_TICKS:\n\t\t\t\t_enter(State.BURIED)",
+            "startLine": 120,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Project",
+                "value": "teach/starter, Godot 4.7, MIT licence"
+              },
+              {
+                "label": "Rudy",
+                "value": "a greybox stand-in on the game's keys"
+              },
+              {
+                "label": "Tutorial",
+                "value": "teach/TUTORIAL.md, E1"
+              }
+            ],
+            "output": [
+              "teach/starter/scorpion/scorpion.gd · _decide()"
+            ],
+            "durationSeconds": 20.0,
+            "cues": [
+              {
+                "at": 7.36,
+                "line": 123,
+                "label": "TODO (E1): wake up, into EMERGING"
+              },
+              {
+                "at": 15.25,
+                "line": 125,
+                "label": "TODO (E1): emerge time, into CHASING"
+              },
+              {
+                "at": 17.6,
+                "line": 129,
+                "label": "the model: BURROWING → BURIED"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/T01.mp4",
+            "at": "2026-12-12T04:21:22.200310+00:00"
+          }
+        },
+        "cue_phrases": [
+          {
+            "phrase": "first three branches",
+            "line": 123,
+            "label": "TODO (E1): wake up, into EMERGING"
+          },
+          {
+            "phrase": "after twenty-four ticks",
+            "line": 125,
+            "label": "TODO (E1): emerge time, into CHASING"
+          },
+          {
+            "phrase": "already written for you",
+            "line": 129,
+            "label": "the model: BURROWING → BURIED"
+          }
+        ]
+      },
+      "excerpt": {
+        "path": "teach/starter/scorpion/scorpion.gd",
+        "start_line": 120,
+        "end_line": 130
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "try",
+      "audio_file": "mix/beat-T01.wav",
+      "actual_duration_s": 20.0,
+      "render_duration_s": 20.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T01.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "T02",
+      "act": "try — the untouched starter, in a window",
+      "components": [
+        "teach"
+      ],
+      "narration_text": "The starter, untouched, in a window. A stand-in for Rudy, on the game's keys. F3 on, Enter, and he walks in: two hundred and thirty-seven pixels, two thirteen. The scorpion stays buried.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/T02.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "try-01",
+              "from": 0,
+              "to": 208,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "try-01",
+              "from": 74,
+              "to": 110,
+              "speed": 0.5,
+              "label": "REPLAY ½× · ENLARGED 2× · 237 px, then 213 px: still BURIED",
+              "crop": [
+                1500,
+                860,
+                1920,
+                1080
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy of teach/starter presses F3, Enter and D",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 280,
+          "held_final_frames": 71,
+          "total_frames": 351,
+          "captures": [
+            "try-01"
+          ]
+        },
+        "observation": "try-01: the unedited starter's scenes/e1_wake.tscn in a 3840x2160 window, Movie Maker at 30 fps, scripted input: F3 on frame 30, Enter on 61, D from frame 77 to 87 (released 236.7 px away); the stand-in stops 213.3 px from the scorpion, which stays BURIED to the last frame, 207; then frames 74–109 replayed at ½×, enlarged 2×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.449,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "try",
+      "audio_file": "mix/beat-T02.wav",
+      "actual_duration_s": 11.7,
+      "render_duration_s": 11.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "T03",
+      "act": "try — the check fails, with its teaching message",
+      "narration_text": "Run its check through the course's wrapper. E1 point 1 passes: it stays buried while the title shows. E1 point 2 fails, with the tick and the distance: Rudy within two fifty on tick ninety-six, two hundred and forty-six pixels, the scorpion still buried. Then the hint, from shuai-z's exercise plan: check whether the player's mode and the wake distance are judged in the same physics tick. Exit one.",
+      "components": [
+        "teach"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/try-fail.png",
+        "still_plan": {
+          "image": "stills/try-fail.png"
+        },
+        "observation": "Recorded output of GODOT_PROJECT=teach/starter scripts/run-test.sh test_e1_emerge.tscn 60 in a scratch learner clone of 98906be9 (capture/try/01-starter-fail.txt), re-set as a terminal; exit 1. Its log matches the committed starter log."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "Recorded output, code or engine frames fill much of this card; the whole-frame ink average measures them, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "try",
+      "audio_file": "mix/beat-T03.wav",
+      "actual_duration_s": 21.9,
+      "render_duration_s": 21.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "T04",
+      "act": "try — the fix",
+      "narration_text": "The fix is four lines. In buried: if Rudy is in play, and within the sense radius, enter emerging. In emerging: once the ticks in this state reach the emerge ticks, enter chasing. Greater than or equal, not greater than: the tick that enters a state counts as zero.",
+      "components": [
+        "teach"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/try-fix.png",
+        "still_plan": {
+          "image": "stills/try-fix.png"
+        },
+        "observation": "The diff of the E1 fix made in the scratch learner clone (capture/try/02-e1-fix.diff): the BURIED and EMERGING branches filled in, four lines, the same lines as teach/solution/scorpion/scorpion.gd."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "Recorded output, code or engine frames fill much of this card; the whole-frame ink average measures them, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "try",
+      "audio_file": "mix/beat-T04.wav",
+      "actual_duration_s": 15.966667,
+      "render_duration_s": 16.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T04.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "T05",
+      "act": "try — the check passes",
+      "narration_text": "Run the same check again. All three pass: emerging on ticks ninety-six to one hundred and nineteen, twenty-four ticks, then chasing on tick one hundred and twenty. Exit zero.",
+      "components": [
+        "teach"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/try-pass.png",
+        "still_plan": {
+          "image": "stills/try-pass.png"
+        },
+        "observation": "Recorded output of the same command after the fix (capture/try/03-starter-fixed-pass.txt), re-set as a terminal; exit 0."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "Recorded output, code or engine frames fill much of this card; the whole-frame ink average measures them, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "try",
+      "audio_file": "mix/beat-T05.wav",
+      "actual_duration_s": 11.233333,
+      "render_duration_s": 11.233333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "T06",
+      "act": "try — the fixed starter, in a window",
+      "components": [
+        "teach"
+      ],
+      "narration_text": "And in the window, the same walk. On the tick he is within two hundred and fifty pixels, it wakes, emerges for twenty-four ticks, and chases.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/T06.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "try-02",
+              "from": 0,
+              "to": 208,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "try-02",
+              "from": 80,
+              "to": 104,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · EMERGING 2/24 … 24/24 (every other tick drawn), then CHASING",
+              "crop": [
+                1500,
+                860,
+                1920,
+                1080
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · a film-only driver on a copy of teach/starter with the E1 fix presses F3, Enter and D",
+            "CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "action_frames": 304,
+          "held_final_frames": 0,
+          "total_frames": 304,
+          "captures": [
+            "try-02"
+          ]
+        },
+        "observation": "try-02: the same scene and input on a copy of the starter with the E1 fix: EMERGING on frame 87 (wake tick 172, the stand-in 246.0 px away by the event log; the frame, a tick later, draws 237 px and 2/24), CHASING on frame 99 (24/24 drawn on frame 98); the scorpion follows him; then frames 80–103 replayed at ¼×, enlarged 2×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "provenance chip",
+            "box": [
+              0.449,
+              0.8245,
+              0.9458,
+              0.8532
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "try",
+      "audio_file": "mix/beat-T06.wav",
+      "actual_duration_s": 10.133333,
+      "render_duration_s": 10.133333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "T07",
+      "act": "try — your challenge",
+      "narration_text": "Two things to try, from the repository. First, the tutorial's prediction question, which shuai-z added after the tryout: if the scorpion enters emerging on tick ninety-six, and you write greater than instead of greater than or equal, on which tick does it first enter chasing? Write your answer down before you run the check. Second, the challenge at the end of the tutorial: give each scorpion a territory, three hundred pixels either side of where it starts. Predict where two scorpions stop, then check it with F3.",
+      "components": [
+        "teach"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/challenge.png",
+        "still_plan": {
+          "image": "stills/challenge.png"
+        },
+        "observation": "teach/TUTORIAL.md line 108 (shuai-z's prediction question, added after the tryout) and lines 176–180 and 185 (the territory challenge), quoted verbatim; the commands to run from the repository."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "Recorded output, code or engine frames fill much of this card; the whole-frame ink average measures them, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "try",
+      "audio_file": "mix/beat-T07.wav",
+      "actual_duration_s": 29.2,
+      "render_duration_s": 29.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "BVD1",
+      "act": "verdict — what the checks prove, and what they don't",
+      "components": [
+        "tests"
+      ],
+      "lead_silence_s": 0.4,
+      "narration_text": "Verdict. What the checks prove: on the game, fifteen rule tests name the exact tick of the timed transitions, with Rudy moved by key presses and placed only as printed fixtures, and every earlier test keeps its count. On the teaching projects, all three checks pass on the solution, and fail on the starter on an assertion, never a script error; twelve one-fault copies each fail the assertion that covers their fault. What they don't prove: that a learner understands why, or that the ripple reads as a warning in time and the chase is fair. Those need a person playing. shuai-z, in the step four-a playtest, said yes to both. No learner has judged them yet.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "card",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "The Sand Scorpion's State Machine.",
+            "artifactHeading": "What the checks prove, and what they don't",
+            "artifactLines": [
+              "The game: 15 rule tests, 57 assertions, the timed transitions on their exact tick; Rudy moved by key events, placed only as printed fixtures; mutations make them fail; every earlier test at its count; cost about 0.0043 ms per scorpion per frame (budget 0.05).",
+              "teach/: E1–E3 pass 3/3 on the solution and fail on the starter on an assertion with a HINT, never a script error; 12 one-fault copies (m40–m51) each fail the assertion that covers their fault.",
+              "Not proved by any check: that a learner understands why; that the ripple and the emerge warn in time; that a chase is fair and escapable. shuai-z judged the last two yes in the 4a playtest; no learner has judged them.",
+              "Observed by shuai-z in a window: the debug view, several runs of the game, both teaching projects; no problem reported, not judged point by point."
+            ],
+            "durationSeconds": 34.5333
+          },
+          "rendered": {
+            "out": "media/BVD1.mp4",
+            "at": "2026-12-12T04:23:15.924774+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BVD1.wav",
+      "actual_duration_s": 34.533333,
+      "render_duration_s": 34.53333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BVD1.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "BVD2",
+      "act": "verdict — the tryout, and one next step",
+      "components": [
+        "teach"
+      ],
+      "narration_text": "The tryout: one classmate, exercise one, from the starter, with the tutorial. Not stuck, and the check passed, three of three. Their words, as shuai-z relayed them: no problems found, the code is clear, and following the tutorial it can be done step by step. Because nothing went wrong, the off-by-one shuai-z predicted never had a chance to show, so they added the prediction question. Nobody has answered it yet. shuai-z also walked the tutorial from a fresh clone and found two breaks: a rerun replaced the failing log, and F3 showed no position. Both were fixed that day. One next step, the one shuai-z planned in the brief: try exercise two with a learner, and first ask what a buried and a chasing scorpion each do at three hundred and fifty pixels.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "card",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "The Sand Scorpion's State Machine.",
+            "artifactHeading": "The tryout, the walkthrough, and one next step",
+            "artifactLines": [
+              "Tryout, 2026-12-11: one classmate, E1 from the starter with the tutorial; not stuck; the check PASS 3/3.",
+              "Their words, as shuai-z relayed them (Claude's translation): “no problems found; the code is clear; following the tutorial, it can be done step by step.”",
+              "In response: shuai-z's prediction question in E1 (teach/TUTORIAL.md:108), since the predicted off-by-one had no chance to show. Not yet answered by anyone.",
+              "The same day, shuai-z's fresh-clone walkthrough found two breaks: a rerun replaced the failing log; F3 showed no x. Fixed by Claude Code, at shuai-z's word: a note to copy the log first; F3 now shows x, front and the ray (TEST-REPORT, Fresh-clone walkthrough).",
+              "Next: try E2 with a learner; first ask what a buried and a chasing scorpion each do with Rudy at 350 px (CHANGE-BRIEF, answer 4)."
+            ],
+            "durationSeconds": 39.3667
+          },
+          "rendered": {
+            "out": "media/BVD2.mp4",
+            "at": "2026-12-12T04:49:22.941535+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BVD2.wav",
+      "actual_duration_s": 39.366667,
+      "render_duration_s": 39.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BVD2.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "BVD3",
+      "act": "verdict — who made what, sources, revision",
+      "components": [],
+      "narration_text": "Who made what. shuai-z chose the technique and the desert stretch; wrote the learner, the objectives, the exercise plan, the predicted challenges and the tutorial's prose; played every playable step in a window; found the stacking that led to the territory; did the fresh-clone walkthrough and ran the tryout; and approved every commit. Claude Code drafted the brief's other sections and every rule, wrote the scorpion, the tests, the teaching projects and their checks, the debugging guide and the report, and made this film. The sources: Orkin, G D C 2006, and Isla, G D C 2005. The revision shown is nine eight nine oh six b e.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "card",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "The Sand Scorpion's State Machine.",
+            "artifactHeading": "Who made what · sources · revision",
+            "artifactLines": [
+              "shuai-z: chose the technique and the desert stretch; wrote the learner, objectives, exercise plan, predicted challenges and the tutorial's prose; played each playable step in a window (2b, 4a, the territory, 4b, 5, 6); found the stacking (→ R15); fresh-clone walkthrough; tryout; approved every commit.",
+              "Claude Code (Opus 5.5): drafted the rest of CHANGE-BRIEF (R1–R15); wrote the scorpion, the debug view, the tests and mutations, the teaching projects and their checks, the tutorial's 7 labelled notes, DEBUGGING, REPORT; this film (scripted captures, narration: Liam, Kokoro am_onyx).",
+              "Sources: J. Orkin, “Three States and a Plan: The A.I. of F.E.A.R.”, GDC 2006; D. Isla, “Handling Complexity in the Halo 2 AI”, GDC 2005. No art was generated for this assignment.",
+              "Shown: walker-rudy assignment-9 at 98906be (the game's code unchanged since 5754d32, game/tests/ since cb462dd; teach/ at 98906be). Godot 4.7.2, GL Compatibility."
+            ],
+            "durationSeconds": 34.8667
+          },
+          "rendered": {
+            "out": "media/BVD3.mp4",
+            "at": "2026-12-12T04:26:47.609872+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BVD3.wav",
+      "actual_duration_s": 34.866667,
+      "render_duration_s": 34.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BVD3.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "BHTF",
+      "act": "your turn",
+      "components": [],
+      "narration_text": "Your turn. Here's the prompt; read it with me. Read the tutorial's exercise two and the starter's scorpion. Don't write the code for me. First, ask me to predict: with Rudy stopped at three hundred and fifty pixels, what does a buried scorpion do, and what does a chasing one do? Then let me write the chasing branch myself, run the E2 check through the wrapper, and help me read the first FAIL and its hint. Make your prediction first. Liam, in for Bear.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "WALKER-RUDY · GAME AI IN GODOT 4.7",
+            "segment": "The Sand Scorpion's State Machine.",
+            "command": "Read teach/TUTORIAL.md (E2) and teach/starter/scorpion/scorpion.gd. Don't write the code for me. First ask me to predict: with Rudy stopped 350 px away, what does a BURIED scorpion do, and what does a CHASING one do? Then let me write the CHASING branch of _decide() myself, run GODOT_PROJECT=teach/starter scripts/run-test.sh test_e2_give_up.tscn 60, and help me read the first FAIL and its HINT.",
+            "runningText": "paste this into your own Claude session…",
+            "folderLabel": "@NikBearBrown",
+            "modelLabel": "Opus 5.5",
+            "effortLabel": "High",
+            "durationSeconds": 20.6
+          },
+          "rendered": {
+            "out": "media/BHTF.mp4",
+            "at": "2026-12-12T04:27:52.237308+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BHTF.wav",
+      "actual_duration_s": 20.6,
+      "render_duration_s": 20.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BHTF.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T00:00:24"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "outro",
+      "components": [],
+      "kind": "outro_voice",
+      "role_note": "OUTRO-LOCK: exact title, @NikBearBrown, slug-seeded mascot, no subline; spoken, never scored; 1.0 s tail.",
+      "narration_text": "The Sand Scorpion's State Machine. At Nik Bear Brown.",
+      "tail_s": 1.0,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "The Sand Scorpion's State Machine.",
+            "slug": "claude-liam-walker-rudy-scorpion",
+            "durationSeconds": 4.8
+          },
+          "rendered": {
+            "out": "media/BOUT.mp4",
+            "at": "2026-12-12T04:28:10.800590+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BOUT.wav",
+      "actual_duration_s": 4.8,
+      "render_duration_s": 4.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BOUT.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-12T00:00:24"
+      }
+    }
+  ]
+}

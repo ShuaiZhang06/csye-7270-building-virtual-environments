@@ -1,0 +1,505 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "walker-rudy, Assignment 9: the sand scorpion's state machine (game/) and its teaching projects (teach/)",
+  "build_id": "5c864183137a8e1adae40374409298198148c4fb7071036de62dc4aab66d545e",
+  "build_id_command": "cd assignment-9 && git ls-tree -r 98906be9e65d94802219988fc7e99d38f490073b -- game teach | shasum -a 256",
+  "revision": "98906be9e65d94802219988fc7e99d38f490073b",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf"
+ },
+ "scope": "This assignment's layer: the scorpion's rules R2–R15 as they show in play, the way into the stretch, the F3 view, and the teaching starter before and after the E1 fix. Level 1, Rudy's moves and every earlier assignment's feature are unchanged and outside it (Assignments 2–7 have their own films).",
+ "captures": {
+  "play-01": {
+   "path": "capture/play-01.mp4",
+   "sha256": "2c44821a29d05b9251965003e3c14b52b39e95681c6408c7d9b2b413bc1b14d0",
+   "build_id": "5c864183137a8e1adae40374409298198148c4fb7071036de62dc4aab66d545e",
+   "method": "scripted-input",
+   "input_log": "capture/play-01-run.log",
+   "project": "game/ (a copy, plus capture/film_driver.gd and capture/game-project.godot.diff)",
+   "engine": "Godot 4.7.2.stable.official.ed1daf0bf, GL Compatibility, Movie Maker (MJPEG AVI) at --fixed-fps 30",
+   "window": "--screen 0 --resolution 3840x2160 on a 5K display at scale 2: a native 3840x2160 drawable",
+   "checks": "capture/frozen.py (no frozen frame where the drawn state changed) and capture/compare.py (window log = headless dry run)"
+  },
+  "try-01": {
+   "path": "capture/try-01.mp4",
+   "sha256": "6f7311e41f719d1afcb857e1eb46cfc5f9fb15a17a1f08c9733c08f365f6803a",
+   "build_id": "5c864183137a8e1adae40374409298198148c4fb7071036de62dc4aab66d545e",
+   "method": "scripted-input",
+   "input_log": "capture/try-01-run.log",
+   "project": "teach/starter (a copy, untouched, plus capture/teach_driver.gd and capture/teach-project.godot.diff)",
+   "engine": "Godot 4.7.2.stable.official.ed1daf0bf, GL Compatibility, Movie Maker (MJPEG AVI) at --fixed-fps 30",
+   "window": "--screen 0 --resolution 3840x2160 on a 5K display at scale 2: a native 3840x2160 drawable",
+   "checks": "capture/frozen.py (no frozen frame where the drawn state changed) and capture/compare.py (window log = headless dry run)"
+  },
+  "try-02": {
+   "path": "capture/try-02.mp4",
+   "sha256": "3b2d6ae92ed2c82a69b1e9341274b9f6e760d047c9ad8b051a2cab313caea317",
+   "build_id": "5c864183137a8e1adae40374409298198148c4fb7071036de62dc4aab66d545e",
+   "method": "scripted-input",
+   "input_log": "capture/try-02-run.log",
+   "project": "teach/starter with the E1 fix of capture/try/02-e1-fix.diff (a copy, plus the same driver)",
+   "engine": "Godot 4.7.2.stable.official.ed1daf0bf, GL Compatibility, Movie Maker (MJPEG AVI) at --fixed-fps 30",
+   "window": "--screen 0 --resolution 3840x2160 on a 5K display at scale 2: a native 3840x2160 drawable",
+   "checks": "capture/frozen.py (no frozen frame where the drawn state changed) and capture/compare.py (window log = headless dry run)"
+  }
+ },
+ "features": [
+  {
+   "id": "go-on",
+   "status": "implemented",
+   "what": "Level 1's end card: → (go_on) starts the desert stretch in play",
+   "rule": "R13",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S01",
+     "start_s": 17.0,
+     "action_s": 18.7667,
+     "end_s": 20.0,
+     "frames": [
+      510,
+      563,
+      600
+     ],
+     "observation": "The card shows its new line \"Press → to go on to the dunes\"; → on frame 563; the dunes from frame 565, four buried scorpions, 3 hearts, no gear.",
+     "riff": "One new line on the card, and the only way in; Enter still replays Level 1, as before."
+    }
+   ]
+  },
+  {
+   "id": "debug-view",
+   "status": "implemented",
+   "what": "F3 (toggle_ai_debug) shows every scorpion's state, distance, circles and territory",
+   "rule": "R12",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S01",
+     "start_s": 19.6667,
+     "action_s": 20.1667,
+     "end_s": 21.3333,
+     "frames": [
+      590,
+      605,
+      640
+     ],
+     "observation": "F3 on frame 605: A's label \"BURIED · Rudy 1000 px\", the 250 px circle bright, the 450 px circle dim, the territory bar.",
+     "riff": "The view draws what the tests assert, so a viewer can read the state on screen."
+    }
+   ]
+  },
+  {
+   "id": "go-on-only-on-card",
+   "status": "implemented",
+   "what": "D, go_on's key, held in play changes no level",
+   "rule": "R13",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S02",
+     "start_s": 21.7,
+     "action_s": 22.3333,
+     "end_s": 23.0667,
+     "frames": [
+      651,
+      670,
+      692
+     ],
+     "observation": "D held from frame 651 to 693 to walk Rudy right: the stretch stays loaded on every frame.",
+     "riff": "go_on shares D with move_right, and Main reads it only on Level 1's end card."
+    }
+   ]
+  },
+  {
+   "id": "wake",
+   "status": "implemented",
+   "what": "BURIED → EMERGING on the first tick Rudy, in play, is within 250 px",
+   "rule": "R2",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S02",
+     "start_s": 22.0,
+     "action_s": 23.1,
+     "end_s": 23.5,
+     "frames": [
+      660,
+      693,
+      705
+     ],
+     "observation": "A wakes on frame 693 with Rudy 248.7 px away (label 249 px).",
+     "riff": "The tick he crosses 250 px is the tick it wakes."
+    }
+   ]
+  },
+  {
+   "id": "emerge",
+   "status": "implemented",
+   "what": "EMERGING lasts 24 ticks, harmless, then CHASING",
+   "rule": "R3",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S02",
+     "start_s": 23.0,
+     "action_s": 23.5,
+     "end_s": 23.7333,
+     "frames": [
+      690,
+      705,
+      712
+     ],
+     "observation": "EMERGING over frames 693–704, counting to 24 (30 fps draws every other tick: 1/24 … 23/24); CHASING on 705 (24 ticks at 2 per frame).",
+     "riff": "The tell: 0.4 s to see it coming."
+    }
+   ]
+  },
+  {
+   "id": "chase",
+   "status": "implemented",
+   "what": "CHASING: faces Rudy and moves toward him along x at 260 px/s",
+   "rule": "R4",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S03",
+     "start_s": 23.8,
+     "action_s": 24.1667,
+     "end_s": 24.6667,
+     "frames": [
+      714,
+      725,
+      740
+     ],
+     "observation": "Rudy runs left; A turns and follows him toward x 1000.",
+     "riff": "Slower than his 560 px/s, so he can escape."
+    }
+   ]
+  },
+  {
+   "id": "territory",
+   "status": "implemented",
+   "what": "It never chases beyond start x ± 300; it waits at the edge, still CHASING, facing Rudy",
+   "rule": "R15",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S03",
+     "start_s": 23.8,
+     "action_s": 24.6667,
+     "end_s": 25.3333,
+     "frames": [
+      714,
+      740,
+      760
+     ],
+     "observation": "A reaches x 1000 on frame 740 and stays there, CHASING, facing Rudy 504 px away.",
+     "riff": "shuai-z's playtest asked for it: no more stacking."
+    }
+   ]
+  },
+  {
+   "id": "pause",
+   "status": "implemented",
+   "what": "While the game is paused, nothing about it advances",
+   "rule": "R11",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S03",
+     "start_s": 25.1667,
+     "action_s": 25.4,
+     "end_s": 26.9333,
+     "frames": [
+      755,
+      762,
+      808
+     ],
+     "observation": "Esc on frame 760; paused from 762 to 808 with A's count at out 0.55 / 1.27 s on every frame.",
+     "riff": "The machine runs on physics ticks, which pause."
+    }
+   ]
+  },
+  {
+   "id": "give-up",
+   "status": "implemented",
+   "what": "CHASING → BURROWING after Rudy has stayed beyond 450 px for its seeded give-up time; BURROWING 24 ticks, then BURIED where it is",
+   "rule": "R7, R8",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S03",
+     "start_s": 27.0667,
+     "action_s": 27.6333,
+     "end_s": 28.1667,
+     "frames": [
+      812,
+      829,
+      845
+     ],
+     "observation": "Out count reaches 76 ticks (1.27 s) on frame 829: BURROWING; BURIED on 841 at x 1000.",
+     "riff": "It gives up where it is, and can wake again from there."
+    }
+   ]
+  },
+  {
+   "id": "stomp",
+   "status": "implemented",
+   "what": "A stomp from above defeats a chasing scorpion and bounces Rudy (no sword needed)",
+   "rule": "R4, R9",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S04",
+     "start_s": 30.8333,
+     "action_s": 31.3667,
+     "end_s": 32.0,
+     "frames": [
+      925,
+      941,
+      960
+     ],
+     "observation": "Rudy, without the sword, comes down on A on frame 941: DEFEATED, squashed.",
+     "riff": "The only answer before the sword."
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "status": "implemented",
+   "what": "One live sword cut defeats a chasing scorpion",
+   "rule": "R4",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S04",
+     "start_s": 35.6667,
+     "action_s": 36.1,
+     "end_s": 36.6667,
+     "frames": [
+      1070,
+      1083,
+      1100
+     ],
+     "observation": "J on frame 1081; B DEFEATED on 1083 at 80.7 px.",
+     "riff": "One new branch in Rudy's swing."
+    }
+   ]
+  },
+  {
+   "id": "ledge",
+   "status": "implemented",
+   "what": "It never leaves the ground: at a gap's edge it stops, its ray red, facing Rudy",
+   "rule": "R5",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S05",
+     "start_s": 39.6667,
+     "action_s": 40.4333,
+     "end_s": 41.3333,
+     "frames": [
+      1190,
+      1213,
+      1240
+     ],
+     "observation": "D at x 4063 (front 4099) from frame 1212; its ray red over the gap from 1213; CHASING, facing Rudy across the gap.",
+     "riff": "An Area2D has no gravity; the probe is its floor."
+    }
+   ]
+  },
+  {
+   "id": "failure-recovery",
+   "status": "implemented",
+   "what": "A fall into the gap: a heart lost, back at the lit waystone",
+   "rule": "R14",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S06",
+     "start_s": 41.8333,
+     "action_s": 42.9667,
+     "end_s": 44.6667,
+     "frames": [
+      1255,
+      1289,
+      1340
+     ],
+     "observation": "Rudy walks into the gap; FALLEN, hearts 3 → 2 on frame 1289; back at x 2420 on 1307, in play on 1327.",
+     "riff": "A failure on purpose, and the game's own recovery."
+    }
+   ]
+  },
+  {
+   "id": "reset",
+   "status": "implemented",
+   "what": "After a death every scorpion is back at its start, BURIED, its RNG reseeded",
+   "rule": "R10",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S06",
+     "start_s": 43.0,
+     "action_s": 43.5667,
+     "end_s": 44.6667,
+     "frames": [
+      1290,
+      1307,
+      1340
+     ],
+     "observation": "On frame 1307: A 1300, B 2900, C 3200, D 3850, all BURIED (A and B had been DEFEATED, D CHASING).",
+     "riff": "Everything as it began; the draws repeat."
+    }
+   ]
+  },
+  {
+   "id": "hysteresis",
+   "status": "implemented",
+   "what": "Between 250 and 450 px a chase goes on; beyond 450 px for its time it ends",
+   "rule": "R6, R7",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S07",
+     "start_s": 51.8667,
+     "action_s": 52.3,
+     "end_s": 53.3333,
+     "frames": [
+      1556,
+      1569,
+      1600
+     ],
+     "observation": "Rudy at x 3838.7: B 638.7 px away burrows on frame 1569 after 90 ticks; C 338.7 px away stays CHASING.",
+     "riff": "Same rule, two answers: one is in the band."
+    }
+   ]
+  },
+  {
+   "id": "touch",
+   "status": "implemented",
+   "what": "Touching a chasing scorpion costs Rudy a heart",
+   "rule": "R4",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S08",
+     "start_s": 54.2,
+     "action_s": 54.9,
+     "end_s": 55.3333,
+     "frames": [
+      1626,
+      1647,
+      1660
+     ],
+     "observation": "Rudy walks into C: HURT on frame 1647, hearts 2 → 1; B, BURIED, 358 px away, stays buried.",
+     "riff": "A chasing scorpion is a hazard; a buried one at 358 px is not."
+    }
+   ]
+  },
+  {
+   "id": "same-draw",
+   "status": "implemented",
+   "what": "Reseeded after the death, C draws 70 ticks again",
+   "rule": "R7, R10",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S08",
+     "start_s": 58.0,
+     "action_s": 58.5,
+     "end_s": 59.1667,
+     "frames": [
+      1740,
+      1755,
+      1775
+     ],
+     "observation": "C burrows on frame 1755 at its edge after 70 ticks out, as on frame 1221 before the fall.",
+     "riff": "Deterministic enough to test."
+    }
+   ]
+  },
+  {
+   "id": "stretch-end",
+   "status": "implemented",
+   "what": "The stretch's end card: → does nothing; Enter plays the stretch again",
+   "rule": "R13, R14",
+   "evidence": [
+    {
+     "capture": "play-01",
+     "beat_id": "S08",
+     "start_s": 62.0,
+     "action_s": 64.1333,
+     "end_s": 65.3333,
+     "frames": [
+      1860,
+      1924,
+      1960
+     ],
+     "observation": "End card without the → line; → on frame 1876 changes nothing; Enter on 1922: the stretch again, 3 hearts, every scorpion BURIED.",
+     "riff": "go_on is Level 1's card only."
+    }
+   ]
+  },
+  {
+   "id": "teach-starter",
+   "status": "implemented",
+   "what": "teach/starter, untouched: E1's scorpion stays BURIED with Rudy inside 250 px",
+   "rule": "E1 (O1)",
+   "evidence": [
+    {
+     "capture": "try-01",
+     "beat_id": "T02",
+     "start_s": 2.3333,
+     "action_s": 2.9,
+     "end_s": 4.0,
+     "frames": [
+      70,
+      87,
+      120
+     ],
+     "observation": "The stand-in walks to 236.7 px (frame 87), then 213.3 px; BURIED to the last frame.",
+     "riff": "What the learner starts from: the check will say why."
+    }
+   ]
+  },
+  {
+   "id": "teach-fixed",
+   "status": "implemented",
+   "what": "teach/starter with the E1 fix: EMERGING at 246 px, CHASING 24 ticks later",
+   "rule": "E1 (O1)",
+   "evidence": [
+    {
+     "capture": "try-02",
+     "beat_id": "T06",
+     "start_s": 2.6667,
+     "action_s": 2.9,
+     "end_s": 3.6667,
+     "frames": [
+      80,
+      87,
+      110
+     ],
+     "observation": "EMERGING on frame 87 (wake tick 172, the stand-in 246.0 px away by the event log); CHASING on frame 99.",
+     "riff": "The same walk, after four lines."
+    }
+   ]
+  }
+ ],
+ "not_shown_in_play": [
+  {
+   "id": "buried-untouchable",
+   "rule": "R1",
+   "reason": "In play Rudy wakes a buried scorpion (250 px) long before he can touch or stomp it, so a buried scorpion's harmlessness cannot be reached by normal input; test_scorpion_r01_buried checks it with a printed fixture on the title (3 PASS)."
+  },
+  {
+   "id": "defeated-ignores-hits",
+   "rule": "R9",
+   "reason": "Not played in the take: a second stomp or cut on a squashed scorpion. test_scorpion_r09_defeated checks it (3 PASS)."
+  },
+  {
+   "id": "view-changes-nothing",
+   "rule": "R12",
+   "reason": "Not visible by nature: test_scorpion_r12_debug compares 900 ticks with the view off and on (identical)."
+  }
+ ]
+}

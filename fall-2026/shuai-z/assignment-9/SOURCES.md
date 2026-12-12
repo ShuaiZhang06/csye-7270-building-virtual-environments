@@ -19,7 +19,11 @@ Credits, tools, versions, and who did what. The dated record is [FRICTIONAL.md](
 
 The state machine is written from scratch in GDScript (`game/content/scorpion/scorpion.gd`, and its teaching copies in `teach/`). No addon, no `AnimationTree`, no navigation server. Godot has no built-in state machine for game logic, so there is nothing underneath to show (`CHANGE-BRIEF.md`, section 9, answer 1).
 
-Neither the tutorial nor the report says how a commercial game uses a state machine, so no talk, postmortem or interview is cited. If the film makes such a claim, it will cite its source, or say it is my own reading, and this section will list it.
+Neither the tutorial nor the report says how a commercial game uses a state machine. The film (`youtube/claude-liam-walker-rudy-scorpion/`, beat E02) does, and cites two talks. It states only what they say, closely paraphrased with the page or section:
+- Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers Conference 2006, read at <https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf> (pages 1, 2, 3 and 10).
+- Damian Isla, "Handling Complexity in the Halo 2 AI", GDC 2005 proceeding, Game Developer, 2005-03-11, <https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai>.
+
+The card's last line, "naming states is cheap; the rules between them are the work", is labelled as the film's reading, not the sources' words. Claude Code read both sources; the quotes and how each was checked are in the film's `FACTCHECK.md` (X1–X9) and `SOURCES.md`.
 
 ## Assets
 
@@ -49,9 +53,10 @@ The Mac shortcuts in Claude's note (⌘B, ⌘R, ⌘.) are from Godot 4.7.2's sou
 | Model | Where it ran | Terms | What it made |
 |---|---|---|---|
 | Claude Opus 5.5 (`claude-opus-5-5`) | Claude Code 2.1.339 in the desktop app, and two `claude -p` sessions it prepared and I approved | Anthropic's terms for Claude Code on my account | The code, tests, probes, mutations, translations and documents listed under "What AI contributed" |
+| Kokoro-82M (kokoro-onnx 0.6.1), voice `am_onyx` | locally on my Mac, through the Brutalist toolkit | Apache-2.0 | The film's narration ("Liam, in for Bear") |
 | Gemini app image generation | Gemini app, in Assignment 2 | see [../assignment-2/SOURCES.md](../assignment-2/SOURCES.md) | Rudy's frames, already in the game. Nothing new was generated in this assignment, and none of it is in `teach/` |
 
-The film's tools, voice and sources will be credited with the film.
+The film's tools, voice and sources are credited in `youtube/claude-liam-walker-rudy-scorpion/SOURCES.md`.
 
 ## Tools
 
@@ -62,6 +67,8 @@ The film's tools, voice and sources will be credited with the film.
 | Bash, GNU `timeout` | as installed on my Mac | The wrapper |
 | Python | 3.13 | `tools/redact_transcripts.py`, and Claude's one-off checks: the tutorial's word-for-word comparison, reference checks, hash snapshots around the sessions |
 | Git | 2.51 | The record, and the fresh clones for the walkthrough |
+| Brutalist toolkit (`brutalist.art`), skill `godot-waikthrough` + `walker` | checkout `ecb63431`; Remotion 4.0.535 | The film: its scenes, compiler and checks |
+| FFmpeg; Python with Pillow, NumPy and pypdf | FFmpeg 9.0.2; Python 3.13.5, Pillow 10.4.0, NumPy 2.1.3, pypdf 6.14.2 | The film: encoding, the cards, the mix, reading the Orkin PDF |
 
 ## What AI contributed
 
@@ -75,6 +82,7 @@ Claude Code, either in our conversation or in a `claude -p` session it prepared 
 - **In my tutorial:** the Markdown formatting and the five link targets, with no word of mine changed (checked word for word against my draft), and seven labelled notes: macOS only; the Mac shortcuts and F3; where the solution is; copying the starter's logs; opening the E2 scene; the challenge's seed-dependent numbers; one way to enable the territory. It also put my prediction question into E1 word for word. Its review of my draft pointed out that E2 and E3 give away the fixes for my challenges 3 and 4; I have not changed that.
 - **The documents:** `teach/DEBUGGING.md`, `teach/REPORT.md`, `TEST-REPORT.md` around my words, this file, `README.md` and `FRICTIONAL.md`. Where my words are quoted in Chinese, the English beside them is Claude's translation.
 - **After my walkthrough:** the F3 view's `x …` and `ray x …` lines in both projects, and the note about copying logs.
+- **The film,** `youtube/claude-liam-walker-rudy-scorpion/`, on 2026-12-11 and 12: the gameplay captures, which it recorded at my request ("现在开始", "start now"), the script, the cards, the code views, the sources and the fact check; its `README.md` and `SOURCES.md` say what it shows and how it was checked.
 - **The transcripts' copies:** `tools/redact_transcripts.py`, Assignment 7's script adapted to this folder, which writes the redacted copies in `sessions/transcripts/`.
 
 ## What I did
@@ -85,6 +93,7 @@ Claude Code, either in our conversation or in a `claude -p` session it prepared 
 - **I played and looked:** step 2b, step 4a, the territory, step 4b, step 5 and step 6, each in a window (my words are in `TEST-REPORT.md`); both teaching projects in a window; my fresh-clone walkthrough of the tutorial, which found two places where it broke.
 - **I found:** in play, that scorpions B, C and D stacked into one at the gap's edge, which led to the territory (rule R15); in the walkthrough, that a rerun replaces the starter's failing log and that the F3 view showed no position. I also noted that Enter on the end card should go on to the next level, which I left for the final project.
 - **I approved:** the brief, the plan with two corrections ("接受并按两处改"), the review of `CLAUDE.md` ("按三点改并提交"), Claude's proposals that I accepted, and every commit, on my word. I logged in again myself when Step 1's first session failed authentication.
+- **I watched the film** in full on 2026-12-12 and reported no problem ("看完了，没有问题。"), and uploaded it to Google Drive myself.
 - **I rejected or changed:** in the plan, I split step 2 into 2a and 2b and kept step 0's probes out of `game/`. I asked that Claude's changes to my tutorial go only in labelled notes, not into my prose ("别放到正文里面").
 
 ## People

@@ -1,0 +1,16 @@
+--- a/teach/starter/scorpion/scorpion.gd   (the starter as committed at 98906be9)
++++ b/teach/starter/scorpion/scorpion.gd   (after the E1 fix, in a scratch learner clone)
+@@ -120,9 +120,11 @@
+ func _decide() -> void:
+ 	match _state:
+ 		State.BURIED:
+-			pass # TODO (E1): wake up, into EMERGING. See teach/TUTORIAL.md, E1.
++			if _rudy_in_play and sensed_distance <= SENSE_RADIUS:
++				_enter(State.EMERGING)
+ 		State.EMERGING:
+-			pass # TODO (E1): after the emerge time, into CHASING.
++			if _ticks_in_state >= EMERGE_TICKS:
++				_enter(State.CHASING)
+ 		State.CHASING:
+ 			pass # TODO (E2): give up the chase, into BURROWING. See teach/TUTORIAL.md, E2.
+ 		State.BURROWING:

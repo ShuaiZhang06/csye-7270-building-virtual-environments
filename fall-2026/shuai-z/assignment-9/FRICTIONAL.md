@@ -257,14 +257,27 @@ What I tried, what I expected, what happened, how I checked it, what I did about
 *Written on 2026-12-11, the same evening.*
 
 - **Attempt (me):** I ran the game several times in a window. What I wrote: "我人工跑了几遍游戏，玩了一会儿没有发现问题，所以那个人工检查我已经完成了。" (Claude's translation: "I ran the game by hand several times and played for a while without finding a problem, so I have done that human check.")
-- **Checked (Claude):** the terminal shows `godot --path game` at about 21:38, after the earlier step checks, with no Godot error; the game's source has not changed since step 6. I did not say which scenarios I played, so `TEST-REPORT.md` records the check without claiming each scenario.
+- **Checked (Claude):** the terminal shows `godot --path game` at about 21:38, after the earlier step checks, with no Godot error; nothing the game runs has changed since step 6 (step 7 only added the cost script and its arena to `game/tests/`). I did not say which scenarios I played, so `TEST-REPORT.md` records the check without claiming each scenario.
 - **The F3 view's position text,** added after my walkthrough: "F3 坐标文字。我试完之后看过了，没有问题。" (Claude's translation: "The F3 coordinate text: I looked at it after trying it out; no problem.") The terminal shows I opened the starter's gap scene at about 21:12, after the lines were added.
 - **Expected / learned:** none recorded.
 - **Human / AI:** I played and looked; Claude recorded it.
+
+## 2026-12-11 and 12 — The film
+
+*Written on 2026-12-12, after I watched the film.*
+
+- **Attempt (me):** I asked for the film to be made in a separate Claude Code session, not in the one that built the game and the teaching: "接下来做影片，但是我要你新开一个对话，不要在这个对话里面做。" (Claude's translation: "Next, the film, but I want you to open a new conversation for it, not do it in this one.") When that session asked whether to record the gameplay on my screen now, I answered "现在开始" ("start now").
+- **What happened (Claude, in that session):** it built an Explain → Show → Try film with the Brutalist `godot-waikthrough` skill and its `walker` modifier, from the work committed at `98906be9`. The gameplay is real play of the game and of the starter, driven by scripted key presses and labelled on every frame as not a human playtest. Its defect log, [`_qc/DEFECTS.md`](youtube/claude-liam-walker-rudy-scorpion/_qc/DEFECTS.md), has twelve rows. Among them:
+  - an independent fact check by a subagent found 13 places where the narration or a card said more than the record. For example, it said Halo 2's AI was built for scalability, where Isla's talk says only that the structure "hopefully" addresses it; it credited the whole territory rule to me, where the stop at the edge and the 300 px were Claude's proposal; it gave me "the tutorial" without saying that seven notes in it are Claude's. Each was reworded to what the record supports ([`FACTCHECK.md`](youtube/claude-liam-walker-rudy-scorpion/FACTCHECK.md)), voiced and rendered again;
+  - the skill's frame check refused the first master because one closing card was too empty. The session filled it with something already in the record, my fresh-clone walkthrough and its two fixes, rather than skipping the check;
+  - that check wrote its report over the session's own defect log, which was rebuilt from the session record.
+- **Checked (Claude, in this session):** the MP4's SHA-256 is `a88de2a11efd054c06948b518adb9aef13b6302f7f170d033dba733fbef2d298`, as the film's README records; it is 716.3 s, 3840 × 2160, H.264, 30 fps, with an AAC track. `game/`, `teach/` and `scripts/` are unchanged from `98906be9`. The MP4 is kept out of git by the film folder's `.gitignore`; the 52 record files come to 6.9 MB, none over 5 MB and none audio or video. The Google Drive link opens without signing in, and its page carries the film's filename.
+- **Checked (me):** I watched it: "看完了，没有问题。" (Claude's translation: "I have watched it; no problem.") I uploaded it to Google Drive myself. I did not say point by point what I checked, so the records say watched and accepted.
+- **Expected / learned:** none recorded.
+- **Human / AI:** Claude made the film, its script, its narration (a local Kokoro voice), its records and its checks; I asked for the separate session, said when to record, watched the film and uploaded it.
 
 ## Open questions and what is not done
 
 - **Which scenarios my in-play runs covered** is not recorded.
 - **Nobody has answered E1's prediction question,** so whether it brings out the off-by-one is a prediction.
 - **E2 and E3 still give away the fixes** for my challenges 3 and 4. A learner following them will probably pass without meeting either mistake; untested.
-- **The film** is not made yet.

@@ -1,0 +1,2 @@
+$ "$GODOT" --headless --path teach/starter --import
+(exit 0)

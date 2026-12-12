@@ -14,7 +14,7 @@ walker-rudy is my 2D side-scroller from Assignment 2: Rudy crosses Level 1, past
 | Godot | 4.7.2.stable.official.ed1daf0bf, GL Compatibility renderer, 60 physics ticks per second |
 | Machine | macOS 15.1, Apple M3. Not tested on any other system |
 | Branch | `shuai-z/assignment-9`; the submission will be tagged `a9` |
-| Film | Not made yet. Its filename, SHA-256 and link go here when it is |
+| Film | [`claude-liam-walker-rudy-scorpion.mp4`](https://drive.google.com/file/d/1JPDO0TV3PDrcAlI9N3JmzO0v8r8PqreS/view?usp=drive_link) on Google Drive, the course media storage (not in git). 11 min 56 s, 3840 × 2160, H.264, 30 fps, 132 MB. SHA-256 `a88de2a11efd054c06948b518adb9aef13b6302f7f170d033dba733fbef2d298`. It shows the source at `98906be9`. Nothing the game runs has changed since `5754d322`; only the cost script and its arena were added to `game/tests/` after it, at `cb462ddb`. Its records are in [youtube/claude-liam-walker-rudy-scorpion/](youtube/claude-liam-walker-rudy-scorpion/README.md) |
 
 ## Run it
 
@@ -113,6 +113,7 @@ Start with [teach/TUTORIAL.md](teach/TUTORIAL.md). A learner's clone needs only 
 | The wrapper's project path | `scripts/run-test.sh` |
 | The teaching projects and documents | `teach/` |
 | The probes, the mutations and the cost runs | `evidence/` |
+| The film's script, beat sheet, coverage, captures' records, fact check and review (the MP4 is on Google Drive) | `youtube/claude-liam-walker-rudy-scorpion/` |
 
 ## Known limitations
 
@@ -135,3 +136,4 @@ Start with [teach/TUTORIAL.md](teach/TUTORIAL.md). A learner's clone needs only 
 - `sessions/`: the two `claude -p` prompts, their answers and my decision on the plan. `sessions/transcripts/` holds each session's stream, all three under 1 MB and so in full, redacted by `tools/redact_transcripts.py`: local paths and session IDs replaced, the machine's set-up and rate-limit events dropped. The raw streams stay on my machine.
 - `evidence/`: the probes behind the brief and `CLAUDE.md`, every mutation, and the cost runs, each folder with a README.
 - `logs/`: the latest log of every test, from the game, the starter and the solution.
+- `youtube/claude-liam-walker-rudy-scorpion/`: the film's records: its README (what it shows, where each requirement is, the source revision and the SHA-256), the beat sheet, script and prompts, `coverage.json`, the capture drivers and logs, `FACTCHECK.md`, `SOURCES.md`, and `_qc/` (the gates' report, the defect log and the review). The MP4 is not in git.
