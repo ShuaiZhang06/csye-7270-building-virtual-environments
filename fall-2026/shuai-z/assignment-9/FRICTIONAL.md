@@ -243,11 +243,19 @@ What I tried, what I expected, what happened, how I checked it, what I did about
 - **Claude's mistakes in the report's first draft, caught before the commit:** the step-3 re-pin covered P2–P4 and L1–L2, not only the input map; the 300 px territory was Claude's proposal, which I accepted, not my choice; the sword cut was already planned, not my request; the cut box reaches above the body rather than covering its height.
 - **Human / AI:** Claude drafted and checked; I approved.
 
+## 2026-12-11 — The `claude -p` transcripts, redacted
+
+*Written on 2026-12-11, the same evening.*
+
+- **Attempt (me):** "脱敏并放进仓库" (Claude's translation: "redact them and put them in the repository"). The assignment asks for "any claude -p transcript under about 1 MB".
+- **What happened (Claude):** it adapted Assignment 7's `tools/redact_transcripts.py` to this folder: the folder's name is read at run time, and the failed first run of Step 1 is named `S1-auth-failed` instead of having a letter cut off its name. All three streams are under 1 MB (13 KB, 343 KB, 447 KB), so each is copied in full into `sessions/transcripts/`: local paths written as `<home>`, `<repo>` and `assignment-9`, session IDs as `S1`, `S1-auth-failed` and `S2`, the start-up event cut to the model, mode, version and built-in tools, rate-limit events dropped.
+- **Checked (Claude):** no home path, temporary path, user name, e-mail address, key or token is left in the copies; the only remaining IDs are per-event `uuid`, `hook_id` and tool-use IDs; the hook events have empty output; every line parses as JSON.
+- **Human / AI:** I asked; Claude adapted the script, ran it and checked the copies.
+
 ## Open questions and what is not done
 
 - **The technique in every scenario, several times, in play** (a human check the assignment asks for) is not done yet.
 - **The F3 view's new position lines** have been seen only in a headless probe, not in a window.
 - **Nobody has answered E1's prediction question,** so whether it brings out the off-by-one is a prediction.
 - **E2 and E3 still give away the fixes** for my challenges 3 and 4. A learner following them will probably pass without meeting either mistake; untested.
-- **The `claude -p` transcripts are not committed:** they hold local paths and session IDs. Their answers and prompts are in `sessions/`.
 - **The film** is not made yet.

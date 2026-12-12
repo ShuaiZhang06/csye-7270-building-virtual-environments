@@ -132,6 +132,6 @@ Start with [teach/TUTORIAL.md](teach/TUTORIAL.md). A learner's clone needs only 
 - [TEST-REPORT.md](TEST-REPORT.md): every check of "Use It", the walkthrough and the tryout.
 - [FRICTIONAL.md](FRICTIONAL.md): the dated log of what was tried, what happened, and who did what.
 - [SOURCES.md](SOURCES.md): credits, tools, and the human and AI contributions.
-- `sessions/`: the two `claude -p` prompts, their answers and my decision on the plan. The raw streams (`.jsonl`) are not committed: they hold local paths and session IDs.
+- `sessions/`: the two `claude -p` prompts, their answers and my decision on the plan. `sessions/transcripts/` holds each session's stream, all three under 1 MB and so in full, redacted by `tools/redact_transcripts.py`: local paths and session IDs replaced, the machine's set-up and rate-limit events dropped. The raw streams stay on my machine.
 - `evidence/`: the probes behind the brief and `CLAUDE.md`, every mutation, and the cost runs, each folder with a README.
 - `logs/`: the latest log of every test, from the game, the starter and the solution.

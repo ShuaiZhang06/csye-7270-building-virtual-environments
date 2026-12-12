@@ -60,7 +60,7 @@ The film's tools, voice and sources will be credited with the film.
 | Godot | 4.7.2.stable.official.ed1daf0bf, GL Compatibility | The game, both teaching projects, every test and probe, the cost runs |
 | Claude Code | 2.1.339 | The conversation and the two `claude -p` sessions |
 | Bash, GNU `timeout` | as installed on my Mac | The wrapper |
-| Python | 3.13 | Claude's one-off checks: the tutorial's word-for-word comparison, reference checks, hash snapshots around the sessions |
+| Python | 3.13 | `tools/redact_transcripts.py`, and Claude's one-off checks: the tutorial's word-for-word comparison, reference checks, hash snapshots around the sessions |
 | Git | 2.51 | The record, and the fresh clones for the walkthrough |
 
 ## What AI contributed
@@ -75,6 +75,7 @@ Claude Code, either in our conversation or in a `claude -p` session it prepared 
 - **In my tutorial:** the Markdown formatting and the five link targets, with no word of mine changed (checked word for word against my draft), and seven labelled notes: macOS only; the Mac shortcuts and F3; where the solution is; copying the starter's logs; opening the E2 scene; the challenge's seed-dependent numbers; one way to enable the territory. It also put my prediction question into E1 word for word. Its review of my draft pointed out that E2 and E3 give away the fixes for my challenges 3 and 4; I have not changed that.
 - **The documents:** `teach/DEBUGGING.md`, `teach/REPORT.md`, `TEST-REPORT.md` around my words, this file, `README.md` and `FRICTIONAL.md`. Where my words are quoted in Chinese, the English beside them is Claude's translation.
 - **After my walkthrough:** the F3 view's `x …` and `ray x …` lines in both projects, and the note about copying logs.
+- **The transcripts' copies:** `tools/redact_transcripts.py`, Assignment 7's script adapted to this folder, which writes the redacted copies in `sessions/transcripts/`.
 
 ## What I did
 
