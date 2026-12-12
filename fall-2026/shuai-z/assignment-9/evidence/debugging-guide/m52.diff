@@ -1,0 +1,11 @@
+--- teach/solution/scorpion/scorpion.gd	2026-12-11 19:02:15
++++ <copy of teach/solution>/scorpion/scorpion.gd	2026-12-11 20:06:04
+@@ -115,7 +115,7 @@
+ 	match _state:
+ 		State.BURIED:
+ 			if _rudy_in_play and sensed_distance <= SENSE_RADIUS:
+-				_enter(State.EMERGING)
++				state = State.EMERGING
+ 		State.EMERGING:
+ 			if _ticks_in_state >= EMERGE_TICKS:
+ 				_enter(State.CHASING)
