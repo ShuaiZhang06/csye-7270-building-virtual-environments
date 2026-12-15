@@ -1,0 +1,40 @@
+extends "res://tests/save_test.gd"
+## The level list (CHANGE-BRIEF.md section 9, "The level contract"; Run 2a).
+##   ./scripts/run-test.sh test_levels_list.tscn 60
+## Expected: level_1 then dunes (section 9). The dunes' path is section 1's;
+## Level 1's is the scene Main holds as Level1 (main.tscn, as R13 prints it).
+## Main runs Level 1 when Main.level_path is "" (main.gd:57, :79), so "" is
+## Level 1 too. Each scene must have the nodes Main reads (main.gd:70-78).
+
+const L1_PATH := "res://content/level_1/level_1.tscn"
+const DUNES_PATH := "res://content/dunes/dunes.tscn"
+## A real scene that is not a level. checks.gd fails on any res:// path a
+## script names that does not exist, so the test names no made-up path.
+const NOT_A_LEVEL := "res://app/main.tscn"
+const NODES_MAIN_READS := ["StartPoint", "Bounds/Right", "Enemies", "Waystone", "Portal", "SwordPickup"]
+
+
+func _ready() -> void:
+	var ids := Levels.ids()
+	check("LV1", "the list is level_1, then dunes", ids == [LEVEL_1, DUNES], str(ids))
+	check("LV2", "each id has its scene path", Levels.path_of(LEVEL_1) == L1_PATH and Levels.path_of(DUNES) == DUNES_PATH and Levels.path_of("level_9") == "",
+		"level_1 %s, dunes %s, level_9 \"%s\"" % [Levels.path_of(LEVEL_1), Levels.path_of(DUNES), Levels.path_of("level_9")])
+	check("LV3", "\"\" and Level 1's path are level_1; the dunes' path is dunes; main.tscn, a scene that is no level, is no level",
+		Levels.id_of_path("") == LEVEL_1 and Levels.id_of_path(L1_PATH) == LEVEL_1 and Levels.id_of_path(DUNES_PATH) == DUNES and Levels.id_of_path(NOT_A_LEVEL) == "",
+		"\"\" -> %s, level_1.tscn -> %s, dunes.tscn -> %s, main.tscn -> \"%s\"" % [Levels.id_of_path(""), Levels.id_of_path(L1_PATH), Levels.id_of_path(DUNES_PATH), Levels.id_of_path(NOT_A_LEVEL)])
+	check("LV4", "after \"\" and after Level 1 comes the dunes; after the dunes, nothing",
+		Levels.next_path("") == DUNES_PATH and Levels.next_path(L1_PATH) == DUNES_PATH and Levels.next_path(DUNES_PATH) == "",
+		"\"\" -> %s, level_1.tscn -> %s, dunes.tscn -> \"%s\"" % [Levels.next_path(""), Levels.next_path(L1_PATH), Levels.next_path(DUNES_PATH)])
+	var missing := []
+	for id: String in ids:
+		var scene := load(Levels.path_of(id)) as PackedScene
+		if scene == null:
+			missing.append("%s: no scene" % id)
+			continue
+		var level := scene.instantiate()
+		for node: String in NODES_MAIN_READS:
+			if not level.has_node(node):
+				missing.append("%s: %s" % [id, node])
+		level.free()
+	check("LV5", "every level's scene loads and has the nodes Main reads", missing.is_empty(), "missing %s" % str(missing))
+	finish()

@@ -1,0 +1,7 @@
+Approved, with three changes. My words: "批准并按三处改" (approve, and make the three changes).
+
+1. Level 1's id. Main runs Level 1 when `level_path == ""` (main.gd:57, :79), not by its scene path. So the level list must map "" to level_1 as well: `id_of_path("")` is "level_1", and `next_path("")` is the dunes' path. `test_levels_list` checks both.
+2. `play_ticks` is not in my test contract. No test reads it. A test's expected time comes only from the ticks the test counts itself.
+3. Dropping unknown top-level keys, while keeping unknown level ids, is a decision S3 does not make. Keep it, and record it in HANDOFF.md as a decision.
+
+Everything else as you proposed. Implement Run 2a only, run the listed tests through ./scripts/run-test.sh (and the scratch-HOME form where the plan says), paste the real output, write HANDOFF.md, and stop. Do not start Run 2b. Do not commit.

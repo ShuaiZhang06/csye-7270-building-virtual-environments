@@ -1,0 +1,109 @@
+Read CLAUDE.md first, then README.md, GDD.md, CHANGE-BRIEF.md,
+HANDOFF.md if it exists, project.godot, and every script and test this
+task touches. Run every test HANDOFF.md lists through
+./scripts/run-test.sh; if any fails, stop and report.
+
+Task: Run 2 in CHANGE-BRIEF.md section 9, "The level list and
+persistence": the level list, the save rules S1-S10 of section 3, the
+HOME probe, and the save tests. Propose the smallest plan: the files and
+nodes to add or change, what must not change, and the checks that will
+prove it, reading only the observable state my test contract names.
+Do not edit yet. After I approve, implement only that task, run every
+listed test through ./scripts/run-test.sh (60 for frame-counted tests,
+realtime for audio and networking), paste the real output, and update
+HANDOFF.md. A run is clean only if every test exits 0 and its log has
+no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines;
+list any other "ERROR:" line and say what it means. Use Godot 4.7.2
+API; if you are unsure something exists, say so instead of guessing.
+Do not open a Godot window. Do not commit.
+
+Additions for this project:
+
+Where things are, and how to run
+- This folder stands in for the repository root. The Godot project is
+  game/, so project.godot is game/project.godot, the import is
+  "godot --headless --path game --import", and the tests are in
+  game/tests/. My test contract is CHANGE-BRIEF.md section 2. README.md
+  and GDD.md do not exist in this folder yet; skip them.
+- Call the wrapper as ./scripts/run-test.sh, with the leading "./".
+- The backstop of S9 is a scratch HOME, ../scratch-home from this
+  folder. Create it with "mkdir -p ../scratch-home". Run a test under
+  it in exactly this form, which is the only other form this session
+  may run:
+  HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home ./scripts/run-test.sh <test> 60
+- You cannot copy, rename or delete files from the shell, and the
+  wrapper overwrites a test's log each time it runs, so record each
+  run's result from its output before the next run.
+- Writing anywhere under ~/.claude is denied. Write only in this
+  folder and in ../scratch-home.
+- Run 1 used 59 of its 60 turns. Run independent tests as parallel
+  tool calls in one turn.
+
+Two parts, each approved, gated and committed on its own
+- The plan covers both parts. After I approve it, implement Run 2a
+  only, write HANDOFF.md, and stop. Run 2b starts after my gate and
+  commit, when I resume this session.
+- Run 2a, the module. The HOME probe; the level list
+  (game/app/levels.gd, section 9); the save module
+  (game/systems/save/progress.gd, S1), registered as an autoload in
+  game/project.godot; and its tests. Main, the HUD and every other
+  existing file stay as they are, except that one autoload line.
+- Run 2b, the game. Main's timer (S10); the save on reaching a
+  teleport circle (S7); Main reading the level list for the next
+  level, with the game behaving exactly as now (Level 1, then the
+  dunes); the warning lines (S5 and S6 on the title, S7 on the end
+  card); its tests; and every existing suite rerun under the scratch
+  HOME (F1).
+
+The HOME probe (S9)
+- It shows where user:// goes on this Mac with and without the
+  scratch HOME, and it fails if user:// does not follow HOME. It runs
+  twice, once in each form. Paste both outputs into HANDOFF.md; they
+  go into TEST-REPORT.md later.
+- In Assignment 9, probes stayed out of game/tests/. This one is a
+  check that the clean clone reruns, so it may live there as a test.
+
+The save tests
+- Expected values come from the brief: S2's format, the warning texts
+  of S5-S7, and S10's ticks / 60. Never copy them from the module's
+  constants.
+- A test that saves sets the save path itself, to a place under
+  ../scratch-home, and prints it as FIXTURE:. Every file a test writes
+  as a starting point is a fixture too, printed with its bytes or its
+  SHA-256.
+- Nothing may ever write to the real user:// folder,
+  ~/Library/Application Support/Godot/app_userdata/Walker Rudy/. S9's
+  real-folder test has to see that folder, so it cannot run under the
+  scratch HOME. Say how it lists the folder, what it leaves out
+  (logs/, shader_cache/), and why running it is safe.
+- No test changes file permissions or runs a process: no OS.execute,
+  no chmod, no shell. Make "unwritable" (S8) some other way, and say
+  how, and why it really fails to write.
+- In 2a, a test may call the save module's public functions. It never
+  calls a function whose name starts with "_" and never patches the
+  module. In 2b, a level is completed only through the real game: key
+  events and a printed fixture, as the scorpion tests do.
+- 2a covers: a missing file; corrupt files (not JSON; not an object;
+  version missing or not a whole number; a wrong format; a bad level
+  entry); a newer version, which a save leaves byte for byte (F2);
+  a file valid except for its last level entry, which leaves progress
+  empty (F3, S4); an unknown level id, kept and written back; a round
+  trip across two separate processes; an unwritable path (S7, S8:
+  the warning, no temporary file left, the old file unchanged,
+  progress in memory unchanged); and the real folder unchanged.
+- 2b covers: a completion writes the best, exactly ticks / 60; a
+  slower completion writes nothing and a faster one replaces it; F2
+  through a real completion; F8, a pause that does not count; the
+  title's warning line for a corrupt and for a newer file; the end
+  card's line when the write fails; and F1: every existing suite under
+  the scratch HOME leaves no progress.json anywhere in it.
+
+What must not change
+- Everything CHANGE-BRIEF.md section 8 lists, and the audit.
+- No earlier assertion changes in Run 2. Section 7's list belongs to
+  Runs 3 and 4. If any earlier test would change its count or fail,
+  stop and tell me which, and why.
+- The input map. test_input_map_pin.gd must still pass after the
+  autoload line is added.
+
+Write your answer in English.
