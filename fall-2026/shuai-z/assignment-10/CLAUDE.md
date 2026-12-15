@@ -7,6 +7,13 @@ This file began as Assignment 9's, which a scoped Claude Code session drafted an
 
 On 2026-12-14, with the brief's Revision 2, Claude Code updated "Assertions that change on purpose" to follow it, moved the `HOME` override out of "Unconfirmed" (Run 2a verified it), and rewrote the Button item there, at my request. With Revision 3, the same day, it added the rule that test key events carry both codes, and corrected the Button item. With Revision 4, it noted that the real folder may hold my own save, and added RF1 and RF4 to the re-pinned rows.
 
+On 2026-12-15, after Run 4 (`67a5aad3`), Claude Code updated this file at my request:
+- "Assertions that change on purpose" became "Assertions changed on purpose: done", since Run 4 re-pinned them all;
+- a block lists this assignment's tests, with their counts;
+- the citations into `game/app/main.gd` follow its current lines, and a bullet says what this assignment added to Main;
+- the Button facts moved from "Unconfirmed" to "Godot 4 names", since Run 3a's probe verified them inside the game;
+- Quit on the desktop is recorded as my human check, not a test.
+
 ## Every run: start from HANDOFF.md, end by writing it
 
 Each agent run does **one** task from `CHANGE-BRIEF.md` section 9.
@@ -33,24 +40,30 @@ Each agent run does **one** task from `CHANGE-BRIEF.md` section 9.
 - **Renderer:** GL Compatibility on desktop and mobile (`game/project.godot:106-107`). **The export target is Web**, which needs it; the renderer does not change (brief section 4). Export templates are not installed and are never downloaded (brief D2).
 - **Physics:** 60 ticks/s, Godot's default. `game/project.godot` has no `[physics]` section, and the cost script prints "Physics ticks per second: 60" (`../assignment-9/logs/game_cost_scorpions_60fps.log`).
 - **Viewport** 1920 × 1080, `canvas_items` stretch, 1280 × 720 window (`game/project.godot:25-29`).
-- **User data:** `application/config/name` is "Walker Rudy" (`game/project.godot:13`), so on macOS `user://` is `~/Library/Application Support/Godot/app_userdata/Walker Rudy/`. Godot itself already writes `logs/` there on every run, because file logging is on (brief P2). The save file will be `user://progress.json` (brief S1).
+- **User data:** `application/config/name` is "Walker Rudy" (`game/project.godot:13`), so on macOS `user://` is `~/Library/Application Support/Godot/app_userdata/Walker Rudy/`. Godot itself already writes `logs/` there on every run, because file logging is on (brief P2). The save file is `user://progress.json` (brief S1), read and written only by the `Progress` autoload (`game/systems/save/progress.gd`).
 - **Input map:**
   - `move_left` A/←, `move_right` D/→, `jump` Space/W/↑;
   - `toggle_debug` F1, `restart` Enter/keypad Enter, `slash` J/X, `pause` Esc;
   - `mute_music` M, `mute_sfx` N;
   - `toggle_ai_debug` F3 and `go_on` D/→ (`game/project.godot:31-93`).
 
-  `go_on` shares D and → with `move_right`; Main reads it only as a fresh press on Level 1's end card (`game/app/main.gd:127-132`). F9 is read in code (`game/app/vsync_debug.gd:15`), the only key read outside the map. `test_input_map_pin.gd` pins all eleven. **No action is added**: the menus use Godot's built-in `ui_up`, `ui_down`, `ui_accept` and `ui_cancel` (brief section 8). Space and ↑ are also `jump` (brief F6).
+  `go_on` shares D and → with `move_right`; Main reads it only as a fresh press on Level 1's end card (`game/app/main.gd:186`). On every end card, `restart` (Enter) goes on to the next level (`:180-182`). F9 is read in code (`game/app/vsync_debug.gd:15`), the only key read outside the map. `test_input_map_pin.gd` pins all eleven. **No action is added**: the menus use Godot's built-in `ui_up`, `ui_down`, `ui_accept` and `ui_cancel` (brief section 8). Space and ↑ are also `jump` (brief F6).
 - **Rudy's state machine:** `game/content/rudy/rudy.gd`. `enum Mode` (`rudy.gd:41`), `var mode` (`:83`); `_pick_clip()` (`:299`) returns a clip name each physics tick, played through `RudyLook.play_clip()` (`:241`). The sword's hitbox is `_swing()` (`:247`), which defeats a `Goblin` or a `Scorpion` in its live box (`:254-257`).
 - **Rudy's public API the scorpion uses:** `mode` and `can_be_touched()` (`rudy.gd:83`, `:113`), `take_hit(from)` (`:133`), `bounce()` (`:164`), and his position and `velocity.y`. The goblin uses them the same way (`game/content/goblin/goblin.gd:57-60`).
-- **Main runs one level at a time:** Level 1 by default, or the scene named by `Main.level_path` in its place (`game/app/main.gd:57`, `_take_level()` `:79`). It takes that level's waystone, portal and pickup (`:70-72`). After a death it calls `reset()` on every child of the level's `Enemies` (`:160-161`). `title_shown` and `level_path` are static, so they survive a reload (`:54`, `:57`; brief F5). This assignment adds a level list, a timer, the menus and the end-card chain (brief sections 3, 7 and 9).
+- **Main runs one level at a time:** Level 1 by default, or the scene named by `Main.level_path` in its place (`game/app/main.gd:79`, `_take_level()` `:104`). It takes that level's waystone, portal and pickup (`:95-97`). After a death it calls `reset()` on every child of the level's `Enemies` (`:264-265`). `title_shown` and `level_path` are static, so they survive a reload (`:74`, `:79`; brief F5).
+- **What this assignment added to Main** (Runs 2b, 3a and 3b):
+  - **the level list**, `game/app/levels.gd` (`id_of_path()` `:37`, `next_path()` `:48`): `level_1`, then `dunes`;
+  - **the level's time**, `_play_ticks` (`main.gd:87`), counted only in play (`:169`). It is private, and no test reads it;
+  - **the save**: on reaching a teleport circle, Main calls `Progress.record()` (`:324`) and builds the end card's lines (`_end_card_lines()`, `:344`; brief Revision 2, decision F);
+  - **the end-card chain**: Enter on an end card goes to the next level in the list, or back to the title over Level 1 after the last (`_go_on_from_card()`, `:358`; brief D4);
+  - **the menus' handlers**, `_on_new_journey()`, `_on_continue()`, `_on_restart_level()`, `_on_title()` and `_on_quit()` (`:194-236`). The buttons are in `game/ui/hud.tscn`, under `Title/Menu` and `Paused/Lines/Menu`. `hud.gd` focuses each menu's first visible button with `grab_focus.call_deferred()` (`hud.gd:141-144`).
 - **The scorpion:** `game/content/scorpion/scorpion.gd` and `scorpion.tscn`, an `Area2D`.
   - States: BURIED, EMERGING, CHASING, BURROWING, DEFEATED.
   - Every transition is in `_decide()` (`scorpion.gd:203`), and each state's setup in `_enter()` (`scorpion.gd:226`). `state` is read-only (`scorpion.gd:81`).
   - Exported `start_state` (`scorpion.gd:74`) and `rng_seed` (`scorpion.gd:78`).
   - Its debug view is `scorpion_debug.gd` on the `AiDebug` node, off at start and flipped by F3.
   - It does not change in this assignment (brief section 1).
-- **The desert stretch:** `game/content/dunes/dunes.tscn`, reached by `go_on` from Level 1's end card.
+- **The desert stretch:** `game/content/dunes/dunes.tscn`, reached from Level 1's end card by Enter or `go_on`, or from the title by Continue once Level 1 is completed.
   - Scorpions A, B, C and D at x 1300, 2900, 3200 and 3850, each seeded with its start x.
   - The sword at 2000, the waystone at 2300, the gap from 4100 to 4300, the teleport circle at 4800.
 - **Clips:** one `AnimationPlayer`, `Look/AnimationPlayer` (`game/content/rudy/rudy.tscn:69`), on the physics callback, with the library `game/animations/rudy_animations.tres` (`rudy.tscn:7`). Unchanged.
@@ -89,7 +102,7 @@ scripts/run-test.sh cost_effects.gd 60 300             # Assignment 6's effects:
 
 **The game: Assignment 9's pins and the scorpion's tests** (`../assignment-9/TEST-REPORT.md`, "Pins before the change" and "Technique behaviour"). Every scorpion rule test:
 - extends `game/tests/scorpion_rule_test.gd` and runs the real Main at 60 fps;
-- drives Rudy only with `Input.parse_input_event` (D, A, Space, J, Esc, Enter, →, F3). Each key event sets both `keycode` and `physical_keycode`, as a real keyboard's does: the menus' built-in `ui_*` actions match `keycode`, and the project's own actions match `physical_keycode` (brief Revision 3);
+- drives Rudy only with `Input.parse_input_event` (D, A, W, Space, J, Esc, Enter, →, F3). Each key event sets both `keycode` and `physical_keycode`, as a real keyboard's does: the menus' built-in `ui_*` actions match `keycode`, and the project's own actions match `physical_keycode` (brief Revision 3);
 - prints `FIXTURE:` for every placement of Rudy;
 - reads `state`, positions, `facing`, hearts, gear and `Sfx` counts, and never calls `_decide()` or sets `state`.
 
@@ -105,16 +118,30 @@ scripts/run-test.sh cost_scorpions.gd 60 300           # PASS budget: about 0.00
 ```
 Each rule test's mutations, which make it fail on purpose, are in `../assignment-9/evidence/step-*/` and `../assignment-9/evidence/r15-territory/`. A test that cannot fail tests nothing.
 
-**Assertions that change on purpose** (brief Revision 2, R2.3, which replaces section 7's list). After Run 3a, and again after 3b, exactly R2.3's rows fail or do not run, each as its row says. Run 4 changes only what R2.3's column "What Run 4 does" names:
-- **re-pinned**, because D4 or a menu rule changes the behaviour: `checks.gd:425`; L1 and L3; R13.3, R13.4 and R13.7; R14.4 and R14.5; GU2;
-- **re-pinned** by brief Revision 4, because the real folder may hold my own save: RF1 and RF4 (`test_real_folder_before.gd`, `test_real_folder_after.gd`) check for no `progress.json.tmp`, and RF4 also that `progress.json` exists after exactly when it did before;
-- **new input**, with the expected value unchanged:
-  - the taps of `restart` on the title become the Enter key, sent with `Input.parse_input_event` (`checks.gd:1163`, `:1220`; `invulnerable_tint_checks.gd:192`; `test_run_dust_state.gd:100`);
-  - R1 sends W in place of Space (`test_scorpion_r01_buried.gd:29`);
-- **fixtures, not assertions:** `checks.gd`'s `_start_level()` sets `Main.level_path = ""`; L2, R13.5 and R14.6 start from a printed fixture;
-- **follows:** every other row fails only because an earlier step of its test did, and Run 4 does not touch it.
+**The game: this assignment's tests** (Runs 1–4; each one's real result is in `HANDOFF.md`, "Every test, with its result"). Each runs at 60. The order matters: the real-folder pair brackets every save-touching run.
+```bash
+scripts/run-test.sh test_real_folder_before.tscn 60       # 3 PASS; plain HOME only, before everything else
+scripts/run-test.sh audit_scorpion_after_hit.tscn 60 300  # measures and asserts nothing about P1; its last line, AUDIT DIGEST sha1 3793a39b…, is the same on every run
+scripts/run-test.sh test_levels_list.tscn 60              # 5 PASS
+scripts/run-test.sh test_save_read.tscn 60                # 20 PASS; likewise test_save_newer 3, test_save_write 6, test_save_unwritable 3
+scripts/run-test.sh test_save_round_trip_write.tscn 60    # 1 PASS; then test_save_round_trip_read.tscn, 2 PASS: two processes, in that order
+scripts/run-test.sh test_save_game_best.tscn 60           # 4 PASS; likewise test_save_game_pause 2, test_save_game_title 5, test_save_game_unwritable 2
+scripts/run-test.sh probe_menu_input.tscn 60              # 8 PASS (P1-P7; P2 in two forms)
+scripts/run-test.sh test_menu_title.tscn 60               # 9 PASS; likewise test_menu_pause 7, test_menu_end_card 9
+scripts/run-test.sh test_user_dir_probe.gd 60             # 3 PASS; once under the scratch HOME, once plain
+scripts/run-test.sh test_real_folder_after.tscn 60        # 3 PASS; plain HOME only, after everything else
+```
+- Every suite above and every earlier one also runs as `HOME=<absolute path of ../scratch-home> scripts/run-test.sh …`, except the real-folder pair.
+- No test activates Quit (brief Revision 2). On the desktop, I checked by hand that it closes the game: I pressed it with the keyboard while playing after Run 3b (`logs/human-check-run3/README.md`).
+- Two tests run under the scratch `HOME` only: `test_save_guard.tscn` (4 PASS; GD0 fails at once under the real `HOME`), and `test_no_progress_anywhere.tscn` (2 PASS), run after every other suite (F1).
 
-No other earlier assertion may change. Never delete a failing assertion, and never weaken an expected value.
+**Assertions changed on purpose: done.** Run 4 (`67a5aad3`) re-pinned every row of brief Revision 2's R2.3 and Revision 4's R4.2, and every earlier test again passes with its count from before Run 3. `HANDOFF.md` ("Every row changed") gives each one's old and new wording. What changed:
+- **re-pinned**, because D4 or a menu rule changed the behaviour: `checks.gd:425`; L1 and L3; R13.3, R13.4 and R13.7; R14.4 and R14.5; GU2;
+- **re-pinned** by brief Revision 4: RF1 and RF4 check for no `progress.json.tmp`, and RF4 also that `progress.json` exists after exactly when it did before;
+- **new input**, with the expected value unchanged: the title's taps of `restart` became the Enter key (in `checks.gd`, `invulnerable_tint_checks.gd` and `test_run_dust_state.gd`), and R1 sends W in place of Space;
+- **fixtures, not assertions:** `checks.gd`'s `_start_level()` sets `Main.level_path = ""`; L2, R13.5 and R14.6 start from a printed fixture.
+
+No earlier assertion changes any more without a dated revision of the brief first. Never delete a failing assertion, and never weaken an expected value.
 
 **The teaching projects** (`../assignment-9/evidence/step-3-exercises/README.md`; `../assignment-9/TEST-REPORT.md`, "Exercise checks"). `teach/solution/` and `teach/starter/` are standalone Godot 4.7 projects, GL Compatibility, 60 ticks/s, kept as they were at `a9`. Import each once in a fresh clone.
 ```bash
@@ -145,7 +172,7 @@ Exactly one writer for each piece of state. Never add a second.
 
 | What | Its one writer |
 |---|---|
-| Rudy's `mode`, gear, hearts and position | `rudy.gd`. Main sets `mode` only at the title and at the start of play (`game/app/main.gd:106`, `:140`), as before. Tests place Rudy only as a printed fixture |
+| Rudy's `mode`, gear, hearts and position | `rudy.gd`. Main sets `mode` only at the title and at the start of play (`game/app/main.gd:137`, `:244`), as before. Tests place Rudy only as a printed fixture |
 | `Look/Sprite` `frame` and `visible`; `Look/SlashRig` and its rig's keyed properties | `Look/AnimationPlayer`. The texture is set only in `rudy.tscn:34`, and `autoplay` is empty (`rudy.tscn:74`) |
 | `Look`'s `scale.x` (facing) and `modulate.a` (flash) | `Rudy` (`rudy.gd:238-239`) |
 | Which clip plays | `Rudy`, only through `RudyLook.play_clip()` (`rudy.gd:109`, `:241`) |
@@ -154,8 +181,8 @@ Exactly one writer for each piece of state. Never add a second.
 | The scorpion's give-up count (`give_up_ticks`, `out_ticks`) and its RNG | its own script, in `_enter()` and `_decide()`. The RNG is seeded from `rng_seed` in `_ready()` and `reset()`, and never `randomize()`d |
 | The scorpion's effect on Rudy | only his public API: it reads `mode`, position and `velocity.y`, and calls `take_hit()` and `bounce()`. It never sets his state, position or hearts |
 | The debug view | `scorpion_debug.gd` writes only its own `visible` and draws. It reads the scorpion's public fields, and nothing reads it |
-| Saved progress, in memory and on disk (from Run 2) | the save module alone (brief S1–S10). It changes progress only after a whole file has been validated, and writes only through a temporary file and a rename |
-| The order of levels (from Run 2) | the one level list (brief section 9). Main, the end card and Continue read it |
+| Saved progress, in memory and on disk | the save module alone (brief S1–S10). It changes progress only after a whole file has been validated, and writes only through a temporary file and a rename |
+| The order of levels | the one level list (brief section 9). Main, the end card and Continue read it |
 
 No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip exists for Rudy, and none is added.
 
@@ -176,6 +203,12 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
   - `DirAccess.rename()` replaces an existing destination;
   - deserialized objects can carry code, so never allow them from a save file.
 - Focus a menu's first button from code when it appears: `grab_focus.call_deferred()` (assignment text; brief M1).
+- **Buttons on 4.7.2**, verified inside the game by `game/tests/probe_menu_input.tscn` (Run 3a, 8 PASS; brief Revisions 2 and 3):
+  - a Button never receives an action sent with `Input.action_press` (P1);
+  - a key event reaches the menus only if it carries `keycode`: the built-in `ui_*` actions match `keycode`, and this project's actions match `physical_keycode` (P2);
+  - a Button acts on the release of `ui_accept` (P3);
+  - while the tree is paused, only a menu with `PROCESS_MODE_WHEN_PAUSED` or `ALWAYS` gets input (P4);
+  - `accessibility_name` exists on `Control` (P5). Check a property with `"name" in object`: `ClassDB.class_has_property()` does not exist on 4.7.2.
 - An `Array`'s `max()` and `min()` return a Variant: type the variable (`var x: float = …`), since `:=` cannot infer it (`../assignment-9/evidence/step-7-cost/README.md`).
 - `callback_mode_process`: physics is 0 (`../assignment-7/evidence/brief-probe/logs/anim_clock_physics_60fps.log:3`).
 - Key times and `Animation.step` are 32-bit floats: compare with `is_equal_approx` or a tolerance (`../assignment-7/logs/probe_headless_facts_60fps.log:12-17`).
@@ -198,6 +231,5 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
 ## Unconfirmed
 
 - **Thread support.** Whether 4.7.2's Web preset has a thread-support option (brief section 4). Run 5 checks it.
-- **Buttons inside the game.** Brief Revision 2, R2.1, records five facts about Buttons on 4.7.2, checked in a throwaway project outside the repository: F4 holds; key events sent with `Input.parse_input_event` activate the focused Button, but only if they carry a `keycode` (Revision 3 corrects this; Run 3a's probe found it); a Button acts on the release of `ui_accept`; a paused tree needs `PROCESS_MODE_WHEN_PAUSED` or `ALWAYS` on the menu; `accessibility_name` exists. Run 3a checks them again inside the game before relying on them. `ClassDB.class_has_property()` does not exist on 4.7.2.
-- **Web-only behaviour.** Audio before a key press, Quit, and WebGL 2 particles: none can be checked without templates (brief F10).
+- **Web-only behaviour.** Audio before a key press, Quit hidden on the Web, and WebGL 2 particles: none can be checked without templates (brief F10).
 - **Earlier citations.** The citations into `../assignment-7/` and `../assignment-9/` were checked to exist on 2026-12-14; not every cited line was reread.
