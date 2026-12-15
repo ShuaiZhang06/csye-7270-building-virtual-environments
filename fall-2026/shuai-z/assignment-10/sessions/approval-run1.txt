@@ -1,0 +1,5 @@
+Approved, with one change. My words: "批准并按一处改" (approve, and make the one change).
+
+The change: you can run the import. `godot` is on PATH (/opt/homebrew/bin/godot), and "godot --headless --path game --import" is among this session's allowed tools. After you write the audit's script and scene, run that import once, then `git status --short`, and say in HANDOFF.md whether the .uid file was created.
+
+Everything else as you proposed. Implement only this task, run the listed tests through ./scripts/run-test.sh, paste the real output, and write HANDOFF.md. Do not commit.

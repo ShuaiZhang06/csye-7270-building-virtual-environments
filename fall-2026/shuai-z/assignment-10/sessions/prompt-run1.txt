@@ -1,0 +1,83 @@
+Read CLAUDE.md first, then README.md, GDD.md, CHANGE-BRIEF.md,
+HANDOFF.md if it exists, project.godot, and every script and test this
+task touches. Run every test HANDOFF.md lists through
+./scripts/run-test.sh; if any fails, stop and report.
+
+Task: Run 1 in CHANGE-BRIEF.md section 9, "The scorpion in the finished
+game": the audit in section 6, P1, plus R1-R15 run three times each at
+60 fps. Propose the smallest plan: the files and
+nodes to add or change, what must not change, and the checks that will
+prove it, reading only the observable state my test contract names.
+Do not edit yet. After I approve, implement only that task, run every
+listed test through ./scripts/run-test.sh (60 for frame-counted tests,
+realtime for audio and networking), paste the real output, and update
+HANDOFF.md. A run is clean only if every test exits 0 and its log has
+no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines;
+list any other "ERROR:" line and say what it means. Use Godot 4.7.2
+API; if you are unsure something exists, say so instead of guessing.
+Do not open a Godot window. Do not commit.
+
+Additions for this project:
+
+Where things are
+- This folder stands in for the repository root. The Godot project is
+  game/, so project.godot is game/project.godot, the import is
+  "godot --headless --path game --import", and the tests are in
+  game/tests/. My test contract is CHANGE-BRIEF.md section 2.
+- README.md and GDD.md do not exist in this folder yet; skip them.
+- HANDOFF.md does not exist yet, so it lists no tests. In its place,
+  rerun once at 60 fps the tests this task touches:
+  test_input_map_pin.gd, test_level_flow_pin.tscn and the fifteen
+  scorpion rule tests, test_scorpion_r01_buried.tscn to
+  test_scorpion_r15_territory.tscn. Each must give the count CLAUDE.md
+  gives. The whole baseline passed on 4a3029c8; since then only
+  CLAUDE.md and CHANGE-BRIEF.md have changed.
+- Call the wrapper as ./scripts/run-test.sh, with the leading "./":
+  it is the only form this session may run. You cannot copy or rename
+  files from the shell, and the wrapper overwrites a test's log each
+  time it runs, so record each run's result from its output before
+  the next run.
+
+The audit (CHANGE-BRIEF.md section 6, P1)
+- Judging what it finds is mine, so it measures and prints; it does
+  not assert the outcome P1 predicts. Like Module 14's audit scripts,
+  it prints one line per case, with the numbers. It exits non-zero
+  only when its own setup fails (for example, a scorpion never
+  reaches CHASING, or Rudy is never hit), and says which.
+- It runs the real Main with the real desert stretch at 60 fps,
+  drives Rudy only with key events (or none), prints FIXTURE: for
+  every placement, and reads only what section 2 lets a test read.
+  It changes no game file. If it reuses
+  game/tests/scorpion_rule_test.gd, it does not change that file.
+- (a) A still Rudy after a hit. Use a scorpion on flat ground, away
+  from the others; the plan names which, and why. After the first
+  hit, send no input. Print the ticks between hits and the number of
+  hits until he is defeated. take_hit() knocks his gear away before
+  it costs a heart, so measure once with no gear and once with the
+  sword, and print both.
+- (b) The ledge. D is the only scorpion whose territory reaches the
+  gap: D starts at 3850, and the gap starts at 4100. Start Rudy every
+  10 px between D and the edge, each start in a fresh Main, with no
+  input. For each start, print: the start x; where he was hit, and
+  from which side; whether he then fell into the gap; and his hearts
+  before and after. Name the observable that tells the audit he fell.
+  The plan gives the exact range of starts, and why it begins where
+  it does.
+- Run the audit twice at 60 fps, and show that both runs print the
+  same numbers.
+- The plan says whether the audit is one scene or two, and the
+  timeout each needs.
+
+The repetitions
+- Run each of the fifteen scorpion rule tests three times at 60 fps.
+  In HANDOFF.md, give a table: each test; each run's PASS and FAIL
+  counts and exit status; and any "ERROR:" line, with what it means.
+  The expected counts are CLAUDE.md's. If a run gives a different
+  count, report it and stop. Do not change the test.
+
+What must not change
+- No file that exists now changes. The only new files are the
+  audit's scene and script, the .uid file the import makes for the
+  script, and HANDOFF.md.
+
+Write your answer in English.

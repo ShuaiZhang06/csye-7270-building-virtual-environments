@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/audit_scorpion_after_hit.gd" id="1_audit"]
+
+[node name="AuditScorpionAfterHit" type="Node"]
+script = ExtResource("1_audit")
