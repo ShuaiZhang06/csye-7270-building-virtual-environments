@@ -507,3 +507,81 @@ RF3 does not change. It already fails if a test creates, changes or removes any 
 - Run 4's start rerun expects exactly two failures: RF1 here, and RF4 when the bracket closes. Each must fail only on the `progress.json` in my folder. Any other failure stops the run, as before.
 - Run 4's scope is R2.3's rows plus these two. R2.3 otherwise stands.
 - The plan session resumes from where it stopped, reruns the start, and proposes the plan with these rows in it.
+
+---
+
+## Revision 5 — 2026-12-15, the level contract's two tools, before Run 6a
+
+**Status: accepted on 2026-12-15.** I read the draft and accepted it as written ("接受并提交", "accept and commit"), before Run 6a was approved.
+
+**Why.** Section 9 names the level contract's last two pieces in one line: "a placeholder-art script (one style for every session) and a test that walks any level in the list." Run 6's plan session (`460fc9f8-b75b-424e-9b78-a6c8b8645f1a`; its answer is `sessions/session-run6-plan-answer.md`) proposed what each one is. This revision records those decisions before I approve Run 6a, as the prompt asked. Where it and section 9 differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-15 from the plan, from its own checks in R5.1, and from two corrections of its own (R5.2). The plan proposed decisions 1–7. Two were left to me, and I chose as Claude recommended: "按建议起草" ("draft as recommended"):
+- the walk requires no death, and hits are only printed (R5.3);
+- placeholder sprites are imported with mipmaps on, as Level 1's are (R5.2).
+
+### R5.1 Facts checked before this revision
+
+Claude Code checked these on 2026-12-15 on this machine:
+- **Pillow 10.4.0** with **FreeType 2.13.2** and zlib 1.3.1 (Python's runtime zlib is 1.2.13). `ImageFont.load_default(size=32)` returns a `FreeTypeFont`, Aileron Regular, which ships inside Pillow and needs no network access.
+- **Level 1's art sizes**, in texture pixels:
+
+  | Asset | Size | Mode |
+  |---|---|---|
+  | `ENEMY-GOBLIN-WALK-A.png` | 358 × 282 | RGBA |
+  | Rudy's frames (`CHAR-IDLE.png`) | 410 × 386 | RGBA |
+  | `ground_tile.png` | 440 × 676 | RGBA |
+  | `ENV-WAYSTONE.png` | 212 × 248 | RGBA |
+  | `ENV-PORTAL.png` | 624 × 196 | RGBA |
+  | `PROP-SWORDSHIELD.png` | 184 × 186 | RGBA |
+  | `ENV-SPIKES.png` | 236 × 152 | RGBA |
+  | `sky_castle.jpg` | 2046 × 1080 | RGB |
+  | `endcard.jpg` | 1920 × 1080 | RGB |
+
+- **The GDD's rule:** "frames stored at twice game size and drawn at half scale" (`../assignment-8/pitch/GDD.md:297`).
+- **Mipmaps:** of the `.import` files under `game/content/level_1/art/` and `game/content/goblin/frames/`, 11 set `mipmaps/generate=true`, the ground tile among them. The 3 that set it false are the full-screen pictures: `sky_castle.jpg`, `fields.png` and `endcard.jpg`. Godot's default is false.
+
+### R5.2 The placeholder-art script (Run 6a)
+
+**The tool.** `tools/make_placeholders.py`, Python 3 with Pillow, outside `game/`, so it never ships in the pack. It has a docstring that says how to run it, assertions, and a `--self-test`, as Assignment 7's tools did. Run 6a makes no level's art.
+
+```
+python3 tools/make_placeholders.py game/content/<level_id>/art/placeholders.json
+python3 tools/make_placeholders.py --check game/content/<level_id>/art/placeholders.json
+python3 tools/make_placeholders.py --self-test
+```
+
+| # | Decision |
+|---|---|
+| 1 | **One manifest per level**, `game/content/<level_id>/art/placeholders.json`, beside the PNGs it makes: `{"format": "walker-rudy.placeholders", "version": 1, "level": "<id>", "assets": [...]}`. Each asset has `name`, `kind`, `game_size`, `density`, `origin` and `shape`, all required; an unknown key fails. `level` must be in `game/app/levels.gd`'s list. A name matches `^(ENV\|PROP\|ENEMY\|CHAR)-[A-Z0-9]+(-[A-Z0-9]+)*$`, and its prefix equals its `kind`. The file is `<name>.png`, the name my real image will have. Names are unique in the manifest, and the script refuses a name that already exists under `game/content/` **outside the manifest's own folder** (Claude's correction: otherwise a second run would be refused by its own first run's files) |
+| 2 | **Sizes.** Texture size = `game_size` × `density`, both whole numbers, at most 4096 px a side. Density 2 for characters, enemies, props and ground pieces (GDD:297); 1 for full-screen backdrops and cards. A level session starts from the nearest Level 1 asset in R5.1, or gives a one-line reason for another size. `origin`, in texture pixels inside the canvas, is where the level's `Sprite2D` offset points, so the offset stays right when the real image arrives |
+| 3 | **One style for every session**, with no per-level colours: RGBA, transparent outside the shape; one flat grey per kind with 16 px diagonal stripes (low contrast for ENV); a 4 px magenta (`#FF00FF`) border, dashed with black on tiles and backdrops; a white label box reading `PLACEHOLDER` and the asset's name, with a small cross at `origin`, repeated every 512 px on tiles and backdrops. Shapes: `rect`, `ellipse`, `triangle`, `capsule`, `tile`, `backdrop`. The font is Pillow's default (R5.1). Nobody can take a placeholder for finished art in a film |
+| 4 | **The same bytes for the same manifest**, promised only with the same Pillow, zlib and FreeType versions, which the script prints. It saves with no metadata and asserts that each file holds only `IHDR`, `IDAT` and `IEND`, then prints each file's name, size, density and SHA-256. **It never overwrites a file that differs from its placeholder:** such a file is my real image, reported `replaced, kept`. `--check` passes a file that is the placeholder, or a PNG in RGBA at the same size; anything else fails, naming the asset |
+| — | **The self-test** writes only under `../scratch-home/placeholder-selftest/` and refuses any output folder inside `assignment-10/` (Claude's correction: `../scratch-home` is itself inside the course repository's working tree, untracked, so "inside the repository" would refuse it). It must show: two renders of a sample manifest are byte for byte the same; ten damaged manifests are each rejected, naming the row; six damaged outputs are each caught (one pixel changed, an added `tEXt` chunk, RGB, one pixel short, a JPEG named `.png`, a missing file); a replacement is reported `replaced` and survives a rerun; and every file under `game/` is unchanged |
+
+**What a level session commits:** the manifest, the PNGs, and their `.import` files from one `godot --headless --path game --import`. Then, for every placeholder of kind ENEMY, PROP, CHAR or ENV other than a `backdrop`, it sets `mipmaps/generate=true` in the `.import` file and imports again, as most of Level 1's sprites are imported, so that my real image later looks the same at half scale (my choice). Real images must be PNG, RGBA, at the placeholder's size. That a replacement keeps its `.import` and uid is unverified until one is made.
+
+### R5.3 The level-walk test (Run 6b)
+
+**Files:** `game/tests/test_level_walk.tscn` and `.gd`, extending `save_game_test.gd`; one route per level, `game/tests/level_routes/<id>.json`; today `level_1.json` and `dunes.json`. No game file changes.
+
+| # | Decision |
+|---|---|
+| 5 | **Routes are data, one file per level id.** `checks.gd`'s computed route reads Level 1's internals (`GroundSegment`, `Spikes.WIDTH`, `Goblin.dead`), so each new obstacle would mean editing a shared file. A route is `{"level", "about", "max_ticks", "steps"}`. Each step holds exactly its `keys` until its condition holds, or fails at its `limit`. Keys: A, D, W, SPACE, J, X, LEFT, RIGHT and UP, each sent with both codes; never Esc, Enter or an F-key. Conditions: `x_at_least`, `x_at_most`, `ticks`, `on_floor`, `complete`. A level in the list with no route file fails, naming its id; it is never skipped. A new condition kind, or any change to the shared walker, needs a dated revision first |
+| 6 | **"Walks any level in the list"** means these checks, for every id in list order: **LW0** the list is not empty and every id has a route; **LW1** the scene has `StartPoint` (Marker2D), `Bounds/Right`, `Enemies` (every child has `reset()`), `Waystone`, `Portal` and `SwordPickup`, of the types Main casts them to (`main.gd:95-97`, `:117-120`, `:264`, `:281`); **LW2** the route reaches COMPLETE from the opening with 3 hearts, **with no death**, within `max_ticks`. Hits are printed, not asserted (my choice: difficulty and fairness are judged in play); **LW3** the saved `best_seconds` equals the test's own ticks ÷ 60, and the card's time line is `Time X s · Best X s · New best`; **LW4** the card's lines are exactly `Level complete`, that line, and `Press Enter to go on`, or `Press Enter to return to the title` on the last id; **LW5** Enter leads to the next id's scene, in play, with 3 hearts and no title, or after the last id to the title over Level 1 with New journey focused. Today that is 11 checks |
+| — | **The walk is the real chain:** from the title, New journey, Level 1, then Enter on each card. A level that fails is followed by a fresh Main on the next id, printed as a `FIXTURE:`, so each level gets its own verdict. One process, timeout 300 s, under the scratch `HOME` inside the real-folder bracket. The save path is set with `Progress.use_path()` to an emptied `../scratch-home/save-tests/level-walk/` and printed |
+| — | **What it reads.** Section 2's rows, plus Rudy's `is_on_floor()`, which this revision adds to what tests may read. It never calls a handler and never reads a member whose name starts with `_` |
+
+### R5.4 A level session's footprint
+
+| # | Decision |
+|---|---|
+| 7 | A level session adds only: one entry in `game/app/levels.gd`'s list; its own scene and art folder under `game/content/<id>/`, with its manifest and placeholders; its own `game/tests/level_routes/<id>.json`. It touches no other level's files and does not change the walk test. Section 9's rule stays: inserting a level after Level 1 changes where Level 1's card leads, so that session re-pins R13.6, R13.9, L2, `checks.gd:425`, L3 and R13.4 after a dated revision, and never deletes them. LW5 follows the list and needs no re-pin |
+
+A level is done when LW0–LW5 pass for every id and every other suite keeps its count. `HANDOFF.md`'s section "How a level session uses the contract" gives the steps.
+
+### R5.5 How Run 6 is done
+
+- **6a, then 6b.** Each is approved, gated and committed on its own.
+- **New files only.** No game file, test, assertion or setting changes; this extends section 8's list of what may be added, not what may change.
+- **At my gate** I run mutations in a copy outside the repository. For 6b they include: the dunes without `Portal`; the dunes' route without its jump; Enter on a card replaying the level; a third list entry with no route file; the two Enter lines swapped.

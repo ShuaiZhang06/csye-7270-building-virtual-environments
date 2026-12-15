@@ -1,0 +1,171 @@
+Read CLAUDE.md first, then README.md, GDD.md, CHANGE-BRIEF.md,
+HANDOFF.md if it exists, project.godot, and every script and test this
+task touches. Run every test HANDOFF.md lists through
+./scripts/run-test.sh; if any fails, stop and report.
+
+Task: the level contract's last two pieces, which CHANGE-BRIEF.md
+section 9 ("The level contract") names before any level session
+starts: "a placeholder-art script (one style for every session) and a
+test that walks any level in the list."
+Propose the smallest plan: the files and nodes to add or change, what
+must not change, and the checks that will prove it, reading only the
+observable state my test contract names.
+Do not edit yet. After I approve, implement only that task, run every
+listed test through ./scripts/run-test.sh (60 for frame-counted tests,
+realtime for audio and networking), paste the real output, and update
+HANDOFF.md. A run is clean only if every test exits 0 and its log has
+no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines;
+list any other "ERROR:" line and say what it means. Use Godot 4.7.2
+API; if you are unsure something exists, say so instead of guessing.
+Do not open a Godot window. Do not commit.
+
+Additions for this project:
+
+Why this exists
+- Every level not built yet is built later in a session of its own,
+  one level per session, each in its own git worktree (brief D6).
+  Levels 2 and 3 come first. Those sessions must not touch one
+  another's files, and each must be able to prove its level works
+  with the same checks. This run gives them the two shared tools.
+- I will generate the real images myself later, from prompts written
+  in another separate session. Until then every new level uses
+  placeholder art made by code. When my images arrive, I want to drop
+  each one over its placeholder file, with the same name, and change
+  nothing else.
+
+Where things are, and how to run
+- This folder stands in for the repository root. The Godot project is
+  game/, so project.godot is game/project.godot, the import is
+  "godot --headless --path game --import", and the tests are in
+  game/tests/. My test contract is CHANGE-BRIEF.md section 2. README.md
+  and GDD.md do not exist in this folder yet; skip them. The GDD is
+  ../assignment-8/pitch/GDD.md: read its Level 2 and Level 3 sections
+  (the table around line 192 and the walkthroughs around lines 200 to
+  212) and its art direction table (around line 278), for what the
+  placeholder style must be able to stand in for.
+- Call the wrapper as ./scripts/run-test.sh, with the leading "./".
+  Run the tests as HANDOFF.md and CLAUDE.md ("this assignment's
+  tests") say: the real-folder pair first and last in the plain form,
+  everything else under the scratch HOME,
+  HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home ./scripts/run-test.sh <test> 60
+  and the plain-form test_user_dir_probe.gd and teaching checks as
+  HANDOFF.md says. The two exports are not part of this run.
+- The real save folder holds a progress.json that I made by playing.
+  It is mine: never read it, and never write to it.
+- You cannot copy, rename or delete files from the shell, and the
+  wrapper overwrites a test's log each time it runs. Pipes, $?,
+  $pipestatus, loops, setopt and two commands joined with && are
+  refused; the form
+  "> /dev/null 2>&1 && echo exit 0 || echo NONZERO EXIT" works.
+- Writing anywhere under ~/.claude is denied. Write only in this
+  folder and in ../scratch-home.
+- Turn budget: Runs 2b and 3a stopped at the 60-turn limit. Run
+  independent tests as parallel tool calls, read counts with Grep, and
+  write HANDOFF.md as soon as the final rerun's results are read.
+
+Two parts, each approved, gated and committed on its own
+- 6a, the placeholder-art script. Python 3 with Pillow, as Assignment
+  7's tools were (../assignment-7/tools/pack_rudy_sheet.py and
+  cut_slash_rig.py: a docstring that says how to run it, assertions,
+  and a --self-test that shows its checks can fail). Pillow 10.4.0 is
+  installed (checked on 2026-12-15). It lives outside game/, at
+  tools/, so it never ships in the pack. It makes no art for any
+  level in this run; its self-test writes only to ../scratch-home.
+- 6b, the level-walk test, in game/tests/, and anything it needs for
+  the two levels that exist (level_1 and dunes). No game file changes.
+
+What the plan must decide and say, for 6a
+- The input: how a level session tells the script what to draw (for
+  example a manifest file beside the level's art, one row per asset:
+  its file name, its kind, its size in pixels and its shape). Say where
+  that manifest lives and what format it has.
+- The names. Use the project's existing art names: ENV-, PROP-,
+  ENEMY-, CHAR- plus a name in capitals (game/content/level_1/art/,
+  game/content/goblin/frames/). A placeholder's file name is the name
+  my real image will have.
+- The one style, the same in every session, and how it says
+  "placeholder" on screen: in a film or a screenshot nobody must
+  mistake it for finished art. Say how the asset's name is shown on it
+  (Pillow's default font is fine; say which you use and whether it is
+  available without network access).
+- Sizes: say how a level session chooses an asset's size so that the
+  real image can later replace it at the same size. Level 1's
+  measurements are in game/content/level_1/art/env.json and
+  props.json, and Rudy's canvas in game/content/rudy/frames/frames.json.
+- Output: PNG, RGBA, written so that the same manifest always gives the
+  same bytes (say how you know: Pillow's PNG writer, metadata, and
+  so on). The script also writes or prints each file's SHA-256.
+- Its checks and its --self-test, in the spirit of
+  pack_rudy_sheet.py: what it asserts, and which damaged inputs or
+  outputs the self-test must show it catches.
+- How a level session runs it, and what that session then commits:
+  the PNGs, their .import files from one headless import, and the
+  manifest.
+
+What the plan must decide and say, for 6b
+- What "walks any level in the list" means here. At least:
+  - every level in game/app/levels.gd's list has the nodes Main
+    reads (game/app/main.gd:100-103, :117-120, :264, :281):
+    StartPoint, Bounds/Right, Enemies, Waystone, Portal and
+    SwordPickup, of the types Main casts them to;
+  - each level, run in the real Main from its opening with full
+    hearts, reaches its teleport circle and shows its end card, and
+    the time it saves (under a scratch save path the test sets and
+    prints) is the test's own tick count / 60;
+  - Enter on each level's card leads to the next level in the list,
+    and on the last level's card back to the title over Level 1
+    (brief D4), so inserting Level 2 later is checked by the same
+    test.
+- How Rudy gets through a level that a later session builds and this
+  run cannot see. checks.gd already walks Level 1 with a route worked
+  out from the level's gaps (_run_route, checks.gd:405 and :444).
+  Compare that with a route each level session supplies as data (one
+  file per level id), and propose one. A level in the list that the
+  walk cannot handle must fail the test with its id named, never be
+  skipped.
+- How the test reads only what my test contract allows (brief section
+  2): Main.state, the HUD's visible text, the file at the path it set,
+  positions, hearts; key events with both keycode and
+  physical_keycode, as CLAUDE.md says; every placement of Rudy printed
+  as FIXTURE:.
+- Its expected values come from the brief and the level list, never
+  from the level's own constants.
+- How a level session adds its level to the test: what it adds, and
+  that it touches no other level's files.
+- Whether the test needs one process for all levels or one per level,
+  and its timeout.
+- That it can fail: which mutations (in a copy outside the repository,
+  which I run at my gate) it must catch. For example a level missing
+  Portal; a route that falls into a gap; a card's Enter that replays
+  the level.
+
+At the end of each part
+- Import once, then git status --short. Commit nothing; list every new
+  file, including .uid and .import files the import created.
+- Rerun everything HANDOFF.md lists, in the same bracket and forms,
+  plus the audit, both cost scripts and the teaching checks
+  (GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_e1_emerge.tscn 60
+  and likewise test_e2_give_up and test_e3_ledge, and the same three
+  with GODOT_PROJECT=teach/starter), and the new test or self-test.
+- Every game test must exit 0 with no forbidden line, with the counts
+  HANDOFF.md gives. teach/solution passes 3/3 on each exercise;
+  teach/starter fails on assertions, 2, 1 and 2, as designed. If
+  anything else fails, stop and tell me.
+- Write HANDOFF.md as Run 5 did, and add a section "How a level session
+  uses the contract": step by step, what a level session does to add
+  its level, make its placeholder art, run the walk test and know it
+  is done. The level sessions will read it.
+
+What must not change
+- Everything CHANGE-BRIEF.md section 8 lists; the audit; the save
+  module's rules (S1-S10); the menus and the end card; every test and
+  assertion, now that Run 4 has re-pinned them; game/export_presets.cfg.
+- The input map, scripts/run-test.sh, game/shaders/ and teach/.
+- Any game file, in both parts. If 6b finds that a level cannot be
+  walked without changing one, stop and tell me.
+- CHANGE-BRIEF.md and CLAUDE.md. Section 9 says only one line about
+  these two tools, so the plan's decisions will go into a dated
+  revision of the brief, which I add before I approve the
+  implementation. Say plainly which of your decisions it should record.
+
+Write your answer in English.
