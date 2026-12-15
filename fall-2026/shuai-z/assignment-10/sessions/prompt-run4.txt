@@ -1,0 +1,127 @@
+Read CLAUDE.md first, then README.md, GDD.md, CHANGE-BRIEF.md,
+HANDOFF.md if it exists, project.godot, and every script and test this
+task touches. Run every test HANDOFF.md lists through
+./scripts/run-test.sh; if any fails, stop and report.
+
+Task: Run 4 in CHANGE-BRIEF.md section 9, "The re-pin": the earlier
+assertions that Revision 2, R2.3, lists, each changed only as its
+column "What Run 4 does" says.
+Propose the smallest plan: the files and nodes to add or change, what
+must not change, and the checks that will prove it, reading only the
+observable state my test contract names.
+Do not edit yet. After I approve, implement only that task, run every
+listed test through ./scripts/run-test.sh (60 for frame-counted tests,
+realtime for audio and networking), paste the real output, and update
+HANDOFF.md. A run is clean only if every test exits 0 and its log has
+no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines;
+list any other "ERROR:" line and say what it means. Use Godot 4.7.2
+API; if you are unsure something exists, say so instead of guessing.
+Do not open a Godot window. Do not commit.
+
+Additions for this project:
+
+Where things are, and how to run
+- This folder stands in for the repository root. The Godot project is
+  game/, so project.godot is game/project.godot, the import is
+  "godot --headless --path game --import", and the tests are in
+  game/tests/. My test contract is CHANGE-BRIEF.md section 2. README.md
+  and GDD.md do not exist in this folder yet; skip them.
+- Call the wrapper as ./scripts/run-test.sh, with the leading "./".
+  Run every test under the scratch HOME, the only other form this
+  session may run:
+  HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home ./scripts/run-test.sh <test> 60
+  The real-folder pair (test_real_folder_before and _after) and the
+  plain-form test_user_dir_probe.gd run in the plain form, as
+  HANDOFF.md says.
+- The real save folder now holds a progress.json that I made by
+  playing. It is mine: never read it into a test, and never write to
+  it. The real-folder pair compares it before and after, as it should.
+- You cannot copy, rename or delete files from the shell, and the
+  wrapper overwrites a test's log each time it runs, so record each
+  run's result from its output before the next run. Pipes,
+  $pipestatus and setopt are refused; the form
+  "> /dev/null 2>&1 && echo exit 0 || echo NONZERO EXIT" works.
+- Writing anywhere under ~/.claude is denied. Write only in this
+  folder and in ../scratch-home.
+- Runs 2b and 3a stopped at the 60-turn limit. Run independent tests
+  as parallel tool calls in one turn, read counts from logs with Grep
+  rather than rereading whole logs, and write HANDOFF.md as soon as the
+  final rerun's results are read.
+
+What this run may change, and nothing else
+- Only what R2.3's column "What Run 4 does" names, in the rows marked
+  "re-pinned" or "new input", and the fixtures it names:
+  - new input: the taps of "restart" on the title become the Enter
+    key sent with Input.parse_input_event (checks.gd:1163 and :1220,
+    invulnerable_tint_checks.gd:192, test_run_dust_state.gd:100); R1
+    sends W in place of Space (test_scorpion_r01_buried.gd:29);
+  - re-pinned: checks.gd:425; L1 and L3; R13.3, R13.4 and R13.7;
+    R14.4 and R14.5; GU2;
+  - fixtures, not assertions: checks.gd's _start_level() sets
+    Main.level_path = "" before it instances Main, and prints it; L2,
+    R13.5 and R14.6 start from a printed fixture as their rows say.
+- Rows marked "follows" are not touched. They must pass again,
+  unchanged, once the rows before them are fixed. If one does not,
+  stop and tell me; do not change it.
+- Every key event a test sends carries both keycode and
+  physical_keycode (Revision 3). A test that has no key helper may get
+  one small helper that does exactly that, in its own file.
+- One line outside the tests: game/app/main.gd:75-76, the doc comment
+  on level_path, still says "Enter on the end card plays it again".
+  Correct it to what D4 does. Change nothing else in the game.
+- No game file other than that comment, no other test, and no
+  assertion outside R2.3 changes. No assertion is deleted, and no
+  expected value is weakened. Each re-pinned check keeps its id; a row
+  stays one check unless the plan says why it must become two.
+
+What the plan must decide and say
+- For each row, the old assertion and its new form, side by side:
+  the old message and expected value, and the new ones. The new
+  expected values come from the brief: R2.2's decision F strings word
+  for word, D4, and R2.3's column. Never from the code's constants.
+- The card's time line in L1, R13.3, R13.7 and R14.4 ("Time <t> s",
+  two decimals). Say whether each test can count its own ticks in
+  play, as test_menu_end_card does, so that the expected time is
+  exact. If one cannot without a larger change, say what it checks
+  instead and why that is not weaker than before; that is a decision
+  for me.
+- checks.gd:425 must be able to catch the old behaviour again: Enter
+  on Level 1's card goes on to the dunes (one request, with
+  Main.level_path now the dunes' scene), as R2.3 says.
+- R2.3 predicted that checks stops entirely after the SCRIPT ERROR at
+  :140. Run 3b found that each later part starts and stops at its own
+  access to Level1 instead (HANDOFF.md). Confirm from the code that
+  the _start_level() fixture fixes every one of those stops.
+- The counts every test should end with. My expectation is each
+  test's count before Run 3: checks 141, invulnerable tint 15 at each
+  of 30, 60 and 144, run dust state 14, R1 3, level flow 5, R13 9,
+  R14 6, test_save_game_unwritable 2. Say where yours differ and why.
+
+At the end
+- Import once, then git status --short.
+- Rerun everything HANDOFF.md lists, in the same bracket and forms,
+  plus the audit, both cost scripts and the teaching checks. The
+  teaching projects save nothing, so they run in the plain form, the
+  only form this session may use for them:
+  GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_e1_emerge.tscn 60
+  and likewise test_e2_give_up and test_e3_ledge, and the same three
+  with GODOT_PROJECT=teach/starter.
+- Every game test must exit 0 with no forbidden line. teach/solution
+  passes 3/3 on each exercise; teach/starter fails on assertions, 2, 1
+  and 2, as designed. If anything else fails, stop and tell me.
+- Write HANDOFF.md as Run 3b did. Add a table of every row changed:
+  the file and line, the id, the old message and expected value, the
+  new ones, and the kind (re-pinned, new input, fixture). The test
+  report will copy it. "Tests that fail on purpose" is now empty;
+  say so.
+
+What must not change
+- Everything CHANGE-BRIEF.md section 8 lists, the audit, the save
+  module's rules (S1-S10), the menus and the end card as Run 3 left
+  them.
+- The input map, scripts/run-test.sh, game/shaders/ and teach/.
+- CHANGE-BRIEF.md and CLAUDE.md. If the plan finds that R2.3 is wrong
+  or incomplete anywhere, say so; I add a dated revision before I
+  approve the implementation.
+
+Write your answer in English.

@@ -5,7 +5,7 @@ This file began as Assignment 9's, which a scoped Claude Code session drafted an
 - citations to Assignment 9's evidence now point into `../assignment-9/`;
 - "Ownership", "One authority", "Out of scope" and "Unconfirmed" follow `CHANGE-BRIEF.md`.
 
-On 2026-12-14, with the brief's Revision 2, Claude Code updated "Assertions that change on purpose" to follow it, moved the `HOME` override out of "Unconfirmed" (Run 2a verified it), and rewrote the Button item there, at my request. With Revision 3, the same day, it added the rule that test key events carry both codes, and corrected the Button item.
+On 2026-12-14, with the brief's Revision 2, Claude Code updated "Assertions that change on purpose" to follow it, moved the `HOME` override out of "Unconfirmed" (Run 2a verified it), and rewrote the Button item there, at my request. With Revision 3, the same day, it added the rule that test key events carry both codes, and corrected the Button item. With Revision 4, it noted that the real folder may hold my own save, and added RF1 and RF4 to the re-pinned rows.
 
 ## Every run: start from HANDOFF.md, end by writing it
 
@@ -70,6 +70,7 @@ Each agent run does **one** task from `CHANGE-BRIEF.md` section 9.
 - A test never writes to the real `user://`. A test that saves sets the save path to a scratch folder and prints it as a `FIXTURE:`.
 - Save-touching tests also run with `HOME` pointed at `../scratch-home`, which is created once with `mkdir -p ../scratch-home`. That this moves `user://` on this Mac was verified in Run 2a by `game/tests/test_user_dir_probe.gd`, which fails if it does not.
 - When a test checks that the real folder is unchanged, it leaves out `logs/` and `shader_cache/`, which Godot writes itself.
+- The real folder may hold my own `progress.json`, from playing the game (brief Revision 4). A test lists it by size and SHA-256 and never reads its contents or writes to it; RF3 checks it is unchanged.
 
 **The game: the earlier layers, the baseline** (`CHANGE-BRIEF.md` section 8). Each keeps its count with 0 FAIL; the count is on its log's `RESULT` line or in its PASS lines.
 ```bash
@@ -106,6 +107,7 @@ Each rule test's mutations, which make it fail on purpose, are in `../assignment
 
 **Assertions that change on purpose** (brief Revision 2, R2.3, which replaces section 7's list). After Run 3a, and again after 3b, exactly R2.3's rows fail or do not run, each as its row says. Run 4 changes only what R2.3's column "What Run 4 does" names:
 - **re-pinned**, because D4 or a menu rule changes the behaviour: `checks.gd:425`; L1 and L3; R13.3, R13.4 and R13.7; R14.4 and R14.5; GU2;
+- **re-pinned** by brief Revision 4, because the real folder may hold my own save: RF1 and RF4 (`test_real_folder_before.gd`, `test_real_folder_after.gd`) check for no `progress.json.tmp`, and RF4 also that `progress.json` exists after exactly when it did before;
 - **new input**, with the expected value unchanged:
   - the taps of `restart` on the title become the Enter key, sent with `Input.parse_input_event` (`checks.gd:1163`, `:1220`; `invulnerable_tint_checks.gd:192`; `test_run_dust_state.gd:100`);
   - R1 sends W in place of Space (`test_scorpion_r01_buried.gd:29`);

@@ -447,3 +447,63 @@ Five test helpers build their key events with `physical_keycode` only:
 **The probe states what it saw.** Its check for events that carry only `physical_keycode` asserts what the probe observed: such an event activates no Button. It then passes, and it records why every test helper sends both codes.
 
 **R2.3 stands as written.** Once the helpers send both codes, the earlier tests' Enter and Space reach the menus as R2.3 assumed, R1's Space included. The gates after 3a and 3b check R2.3's rows unchanged.
+
+---
+
+## Revision 4 — 2026-12-14, after Run 4's plan session stopped at its first test
+
+**Status: accepted on 2026-12-14.** I read the draft and accepted it as written ("接受并提交", "accept and commit"), before Run 4's plan session was resumed.
+
+**Why.** Run 4's plan session (`44239d04-98f0-4ad9-8c4f-42171484cecd`) reran HANDOFF.md's tests first, as `CLAUDE.md` says. The first one, `test_real_folder_before.tscn`, failed, and the session stopped before planning (`sessions/session-run4-plan-answer.md`):
+
+```
+FAIL  RF1 the real folder has no progress.json or progress.json.tmp  (["progress.json"])
+```
+
+The file is my own save. I played the game after Run 3b (`26c79593`) with the real `HOME`, as the assignment's HUMAN CHECK asks ("quit, relaunch, confirm"), and it wrote `progress.json`: 168 bytes, SHA-256 `99dac845…389402`, with Level 1 and the dunes completed. The evidence is in `logs/human-check-run3/`. Nothing in the game or the tests is wrong. Of the three ways the session offered, I chose its second, a re-pin after a dated revision: "起草修订 4" ("draft Revision 4"). The session suggested a run of its own for it; this revision puts it in Run 4 instead, which is already the re-pin run.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-14. The choice, and the acceptance, are mine.
+
+### R4.1 What RF1 and RF4 assumed
+
+Run 2a's real-folder pair brackets every save-touching run (S9):
+
+| Check | File | Asserts |
+|---|---|---|
+| RF1 | `game/tests/test_real_folder_before.gd` | the real folder has no `progress.json` and no `progress.json.tmp` |
+| RF2 | the same | the listing (every file's size and SHA-256) is stored under `../scratch-home` |
+| RF3 | `game/tests/test_real_folder_after.gd` | every file is the same by size and SHA-256 as in the stored listing, and none is new |
+| RF4 | the same | the real folder has no `progress.json` and no `progress.json.tmp` |
+
+RF1 and RF4 assume a machine where nobody has played the game. That held at every gate until my human check. It no longer holds on my machine, and it will not hold for anyone who plays before running the tests. A clean clone of `a10` on this machine would then fail a documented check, which the assignment's "Reproduction" row does not allow.
+
+No other test assumes it: GD4 and NP2 look only at the scratch `user://` folder, and the probe writes only under the scratch `HOME`.
+
+### R4.2 RF1 and RF4 are re-pinned in Run 4
+
+They join R2.3's list as **re-pinned** rows. Run 4 changes them as follows, and nothing else in the pair:
+
+| Check | Now | After |
+|---|---|---|
+| RF1 | no `progress.json` and no `progress.json.tmp` | no `progress.json.tmp`. A `progress.json` that exists is listed by size and SHA-256 (RF2) and printed, but its contents are never read into the test |
+| RF4 | no `progress.json` and no `progress.json.tmp` | no `progress.json.tmp`, and `progress.json` exists after exactly when it existed before |
+
+RF3 does not change. It already fails if a test creates, changes or removes any file in the folder, `progress.json` included.
+
+### R4.3 What this gives up, and what still holds
+
+**What is given up.** Before the bracket starts, RF1 can no longer tell my own save from one that a test wrote in an earlier, unbracketed run. That earlier run is Module 15's failure: suites that saved through game code left a false best of 0.0667 s.
+
+**What still holds**, unchanged:
+- **S9 in code.** A run that did not start from the main scene saves nothing unless a test sets a path. GD1–GD4 prove it.
+- **F1.** Every suite also runs under the scratch `HOME`, and NP2 then finds no `progress.json` anywhere in that tree. A suite that saved through game code would leave one there, whatever is in the real folder.
+- **RF3.** At every gate, and in the clean clone, the real folder is byte for byte the same after all the save-touching runs as before them. A test that wrote to the real save during the bracket fails it.
+- **A leftover temporary file** still fails RF1 and RF4. One can only come from a write that did not finish.
+
+**Why this is not weakening to get green.** RF1's "no `progress.json`" checked the machine's state before any test ran, not the game's behaviour. The guarantee S9 asks for, "Tests never touch the player's real save", is carried by the code rule, F1 and RF3, which stay as they are. `TEST-REPORT.md` shows RF1 and RF4's old and new wording side by side, with this reason, and records that the real folder held my save, by its SHA-256, through every bracket from Run 4 on.
+
+### R4.4 How Run 4 goes on
+
+- Run 4's start rerun expects exactly two failures: RF1 here, and RF4 when the bracket closes. Each must fail only on the `progress.json` in my folder. Any other failure stops the run, as before.
+- Run 4's scope is R2.3's rows plus these two. R2.3 otherwise stands.
+- The plan session resumes from where it stopped, reruns the start, and proposes the plan with these rows in it.
