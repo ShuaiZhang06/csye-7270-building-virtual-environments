@@ -1,0 +1,183 @@
+Read CLAUDE.md first, then README.md, GDD.md, CHANGE-BRIEF.md,
+HANDOFF.md if it exists, project.godot, and every script and test this
+task touches. Run every test HANDOFF.md lists through
+./scripts/run-test.sh; if any fails, stop and report.
+
+Task: Run 3 in CHANGE-BRIEF.md section 9, "The menus and the end-card
+chain": the menu rules M1-M7 of section 7 and decision D4 of section 0.
+Propose the smallest plan: the files and nodes to add or change, what
+must not change, and the checks that will prove it, reading only the
+observable state my test contract names.
+Do not edit yet. After I approve, implement only that task, run every
+listed test through ./scripts/run-test.sh (60 for frame-counted tests,
+realtime for audio and networking), paste the real output, and update
+HANDOFF.md. A run is clean only if every test exits 0 and its log has
+no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines;
+list any other "ERROR:" line and say what it means. Use Godot 4.7.2
+API; if you are unsure something exists, say so instead of guessing.
+Do not open a Godot window. Do not commit.
+
+Additions for this project:
+
+Where things are, and how to run
+- This folder stands in for the repository root. The Godot project is
+  game/, so project.godot is game/project.godot, the import is
+  "godot --headless --path game --import", and the tests are in
+  game/tests/. My test contract is CHANGE-BRIEF.md section 2. README.md
+  and GDD.md do not exist in this folder yet; skip them.
+- Call the wrapper as ./scripts/run-test.sh, with the leading "./".
+  Run every test in this form, under the scratch HOME, as Run 2b did
+  (F1); it is the only other form this session may run:
+  HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home ./scripts/run-test.sh <test> 60
+  The real-folder pair (test_real_folder_before and _after) is the
+  exception: run it in the plain form, as HANDOFF.md says.
+- You cannot copy, rename or delete files from the shell, and the
+  wrapper overwrites a test's log each time it runs, so record each
+  run's result from its output before the next run.
+- Writing anywhere under ~/.claude is denied. Write only in this
+  folder and in ../scratch-home.
+- Run 2b stopped at its 60-turn limit. Run independent tests as
+  parallel tool calls in one turn, and do not read a whole log when
+  its RESULT line or its FAIL lines answer the question.
+
+Two parts, each approved, gated and committed on its own
+- The plan covers both parts. After I approve it, implement Run 3a
+  only, write HANDOFF.md, and stop. Run 3b starts after my gate and
+  commit, when I resume this session.
+- Run 3a, the menus: M1-M5 and M7. The title menu (New journey,
+  Continue, Quit, a controls line) and the pause menu (Resume, Restart
+  level, Title, Quit). The end card does not change in 3a.
+- Run 3b, the end-card chain: D4 and M6. Enter on a level's card goes
+  on to the next level in the level list; on the last level's card it
+  returns to the title over Level 1. The card's lines become M6's,
+  with the time and the best.
+- Run 4, a separate run later, re-pins the earlier assertions. Neither
+  part of Run 3 edits any existing test file, including the tests Runs
+  1 and 2 added.
+
+The assertions that will fail: the heart of the plan
+- Brief F4 asks Run 3 to list, before it edits, every assertion it
+  expects to fail, and afterwards exactly those fail. Section 7 lists
+  six. I believe that list is incomplete. These are the places I found;
+  confirm or refute each by reading the code, and search every test in
+  game/tests/ for others:
+  - checks.gd:1163 and :1220 tap "restart" with Input.action_press on
+    the title (section 7 lists them, "if F4 holds");
+  - invulnerable_tint_checks.gd:192 does the same, in a _setup step,
+    and that test runs at 30, 60 and 144 fps;
+  - test_run_dust_state.gd:100, D2, does the same;
+  - checks.gd:72-73 requires the HUD node paths "Title/Hint" and
+    "EndCard/Lines/Hint" to exist;
+  - checks.gd:423-425 counts restart requests only, so the assertion
+    may still pass after D4. But _start_level() (checks.gd:135-143)
+    then instances Main from the static Main.level_path, which D4 has
+    set to the dunes, and reads "Level1/Waystone";
+  - test_level_flow_pin.gd:37 pins Level 1's card lines (L1), and L3
+    expects Enter to play Level 1 again;
+  - test_scorpion_r13_go_on.gd:18-19 pin both cards' lines (R13.3 and
+    R13.7), and R13.4 expects Enter to play Level 1 again;
+  - test_scorpion_r14_flow.gd:18 pins the dunes' card (R14.4), and
+    R14.5 expects Enter on the dunes' card to play the dunes again;
+  - test_save_game_title.gd TT5 counts the title's visible Labels;
+  - test_save_game_unwritable.gd, after GU2, expects Level 1 again
+    after Enter on Level 1's card.
+- Also check every key a test sends as an InputEventKey while a menu
+  is up: Space, Enter, the arrows and Tab are ui_* actions and would
+  reach a focused button.
+- Give the list twice, once for after 3a and once for after 3b. For
+  each entry: the file and line, the assertion's id or message, whether
+  it fails on an assertion or stops the test early (an abort, a
+  setup failure, a SCRIPT ERROR), which later assertions then do not
+  run, whether section 7 lists it, and what it would expect under the
+  brief once re-pinned. Mark each entry "read" or "inferred".
+- Do not edit CHANGE-BRIEF.md. If the list is longer than section 7's,
+  I add a dated revision to the brief before I approve the
+  implementation.
+
+What the plan must decide and say
+- How Enter reaches the menus. My reading: once New journey is a
+  Button, the title starts play only through the focused button's
+  ui_accept, and Main no longer reads "restart" on the title. Do not
+  add a code path whose only purpose is to keep an old test passing.
+  If you propose otherwise, say why it is the better game.
+- How the pause menu gets input while the tree is paused, and how Esc
+  keeps working: SystemKeys reads "pause" in _process (it is how the
+  earlier tests pause with Input.action_press), and Esc again must
+  still resume.
+- When Continue's visibility is decided. At the game's own launch,
+  Progress loads the save in a deferred call; Run 2b found that Main
+  read the load warning too early (HANDOFF.md). Continue has the same
+  trap.
+- M6's exact strings, including where "New best" goes and what the
+  card shows when Progress saved nothing (a test with no path, S9; a
+  newer file, S6; a failed write, S7). Mark each as a decision for me.
+- What Title and Restart level do when Main is not the current scene,
+  as in checks.tscn (restart_requested).
+- Quit: how it is hidden on the Web (brief section 4), and the fact
+  that no test may activate it. Quitting by keyboard is my human check.
+
+Facts to settle before relying on them
+- In the plan, say which of these you could check by reading and which
+  you could not:
+  1. a Button never receives an action sent with Input.action_press
+     (CLAUDE.md, "Unconfirmed");
+  2. an Enter or Space InputEventKey sent with Input.parse_input_event
+     activates the focused Button;
+  3. whether a Button acts on the press or on the release of
+     ui_accept in 4.7.2, and what that does to the ticks a test counts;
+  4. what a Control needs to get GUI input while the tree is paused;
+  5. that Control has accessibility_name in 4.7.2.
+- In 3a, before changing Main or the HUD, check every one you could
+  not settle by reading, with a small test scene of its own in
+  game/tests/ that the clean clone can rerun. If 2 or 4 does not hold,
+  stop and report.
+
+The new tests
+- They follow CHANGE-BRIEF.md section 2. They drive the game only with
+  key events sent through Input.parse_input_event, never emit
+  "pressed", and never call a handler. They read only the menu row's
+  observable state: which menu is visible, the focus owner, each
+  button's text, accessibility_name and visible, Main.state,
+  get_tree().paused and the file of the level running.
+- Expected values come from the brief, never from the code's
+  constants.
+- Every save file a test writes as a starting point (for Continue) is
+  a fixture under ../scratch-home, printed with FIXTURE:.
+- 3a covers: F7 (on the first frame each menu shows, its first
+  visible button has focus); M2 (the arrows move focus, Enter and
+  Space activate, Rudy stays WAITING on the title); M3 (New journey
+  starts Level 1 on the same screen; Continue is hidden with no
+  progress and with no save path, and with a fixture save it starts
+  the first level with no best time, in play with no title); M4 (Esc
+  shows the pause menu with Resume focused; Esc again and Resume both
+  resume; the music dips as now); F6 (Space on Resume: Rudy's y is
+  unchanged for 30 ticks afterwards); M5 and F5 (Restart level in the
+  dunes while a scorpion chases gives a fresh dunes with full hearts
+  and every scorpion BURIED at its start; Title from the dunes gives
+  the title over Level 1, then New journey gives Level 1); M7 (every
+  button's accessibility_name equals its text; every menu line is a
+  Label); and R11 still holding with the pause menu up.
+- 3b covers: Enter on Level 1's card arrives in the dunes as R13 does
+  after go_on (3 hearts, no gear, four BURIED scorpions); Enter on the
+  dunes' card gives the title over Level 1; the card's lines are M6's,
+  with the time equal to the ticks the test counted / 60 and two
+  decimals; "New best" when it is; and go_on still working on Level
+  1's card.
+- No test activates Quit.
+
+At the end of each part
+- Rerun every suite HANDOFF.md lists, the audit and the cost scripts.
+  The failing assertions must be exactly the list you gave for that
+  part, as revised by my brief revision. If anything else fails, or a
+  listed one passes, stop and tell me; do not change a test.
+- In HANDOFF.md, list the tests that fail on purpose until Run 4, each
+  with its failing assertion ids, apart from the tests that pass. The
+  next run's start checks that exactly those fail.
+
+What must not change
+- Everything CHANGE-BRIEF.md section 8 lists, the audit, and the save
+  module's rules (S1-S10).
+- The input map. The menus use Godot's built-in ui_* actions.
+- Every existing test file.
+
+Write your answer in English.

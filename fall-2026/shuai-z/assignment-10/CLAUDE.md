@@ -5,6 +5,8 @@ This file began as Assignment 9's, which a scoped Claude Code session drafted an
 - citations to Assignment 9's evidence now point into `../assignment-9/`;
 - "Ownership", "One authority", "Out of scope" and "Unconfirmed" follow `CHANGE-BRIEF.md`.
 
+On 2026-12-14, with the brief's Revision 2, Claude Code updated "Assertions that change on purpose" to follow it, moved the `HOME` override out of "Unconfirmed" (Run 2a verified it), and rewrote the Button item there, at my request.
+
 ## Every run: start from HANDOFF.md, end by writing it
 
 Each agent run does **one** task from `CHANGE-BRIEF.md` section 9.
@@ -66,7 +68,7 @@ Each agent run does **one** task from `CHANGE-BRIEF.md` section 9.
 
 **Saving and tests** (brief S9).
 - A test never writes to the real `user://`. A test that saves sets the save path to a scratch folder and prints it as a `FIXTURE:`.
-- Save-touching tests also run with `HOME` pointed at `../scratch-home`, which is created once with `mkdir -p ../scratch-home`. That this moves `user://` on this Mac is still to be verified (see "Unconfirmed").
+- Save-touching tests also run with `HOME` pointed at `../scratch-home`, which is created once with `mkdir -p ../scratch-home`. That this moves `user://` on this Mac was verified in Run 2a by `game/tests/test_user_dir_probe.gd`, which fails if it does not.
 - When a test checks that the real folder is unchanged, it leaves out `logs/` and `shader_cache/`, which Godot writes itself.
 
 **The game: the earlier layers, the baseline** (`CHANGE-BRIEF.md` section 8). Each keeps its count with 0 FAIL; the count is on its log's `RESULT` line or in its PASS lines.
@@ -102,11 +104,13 @@ scripts/run-test.sh cost_scorpions.gd 60 300           # PASS budget: about 0.00
 ```
 Each rule test's mutations, which make it fail on purpose, are in `../assignment-9/evidence/step-*/` and `../assignment-9/evidence/r15-territory/`. A test that cannot fail tests nothing.
 
-**Assertions that change on purpose** (brief section 7). Run 3 leaves exactly these failing, and Run 4 re-pins them to the behaviour the brief names:
-- `checks.gd:425`;
-- `test_level_flow_pin` L1 and L3;
-- R13.3 and R13.4;
-- if F4 holds, the title checks that tap `restart` (`checks.gd:1162-1175`, `:1219-1220`).
+**Assertions that change on purpose** (brief Revision 2, R2.3, which replaces section 7's list). After Run 3a, and again after 3b, exactly R2.3's rows fail or do not run, each as its row says. Run 4 changes only what R2.3's column "What Run 4 does" names:
+- **re-pinned**, because D4 or a menu rule changes the behaviour: `checks.gd:425`; L1 and L3; R13.3, R13.4 and R13.7; R14.4 and R14.5; GU2;
+- **new input**, with the expected value unchanged:
+  - the taps of `restart` on the title become the Enter key, sent with `Input.parse_input_event` (`checks.gd:1163`, `:1220`; `invulnerable_tint_checks.gd:192`; `test_run_dust_state.gd:100`);
+  - R1 sends W in place of Space (`test_scorpion_r01_buried.gd:29`);
+- **fixtures, not assertions:** `checks.gd`'s `_start_level()` sets `Main.level_path = ""`; L2, R13.5 and R14.6 start from a printed fixture;
+- **follows:** every other row fails only because an earlier step of its test did, and Run 4 does not touch it.
 
 No other earlier assertion may change. Never delete a failing assertion, and never weaken an expected value.
 
@@ -191,8 +195,7 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
 
 ## Unconfirmed
 
-- **The `HOME` override.** That pointing `HOME` at a scratch folder moves `user://` on this Mac. Module 15 confirmed it on macOS; Run 2 probes it here (brief S9).
 - **Thread support.** Whether 4.7.2's Web preset has a thread-support option (brief section 4). Run 5 checks it.
-- **Buttons and `Input.action_press`.** That a Button never receives an action sent with `Input.action_press`, so the title checks fail once the menu takes Enter (brief F4). Run 3's plan says, and its run shows, whether that holds.
+- **Buttons inside the game.** Brief Revision 2, R2.1, records five facts about Buttons on 4.7.2, checked in a throwaway project outside the repository: F4 holds; key events sent with `Input.parse_input_event` activate the focused Button; a Button acts on the release of `ui_accept`; a paused tree needs `PROCESS_MODE_WHEN_PAUSED` or `ALWAYS` on the menu; `accessibility_name` exists. Run 3a checks them again inside the game before relying on them. `ClassDB.class_has_property()` does not exist on 4.7.2.
 - **Web-only behaviour.** Audio before a key press, Quit, and WebGL 2 particles: none can be checked without templates (brief F10).
 - **Earlier citations.** The citations into `../assignment-7/` and `../assignment-9/` were checked to exist on 2026-12-14; not every cited line was reread.

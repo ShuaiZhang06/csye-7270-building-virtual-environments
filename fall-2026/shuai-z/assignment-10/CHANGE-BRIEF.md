@@ -286,3 +286,123 @@ Before Run 1, `CLAUDE.md` is brought up to this assignment and points at `HANDOF
 - `PERFORMANCE.md`;
 - the clean clone;
 - the documents and the two films.
+
+---
+
+## Revision 2 — 2026-12-14, before Run 3 is implemented
+
+**Status: accepted on 2026-12-14.** I read the draft and accepted it as written ("接受并提交", "accept and commit"), before Run 3a was approved.
+
+**Why.** Brief F4 asks Run 3 to list, before it edits, every assertion it expects to fail. Run 3's plan session gave that list (session `50e13d7b-c8a3-405c-a98f-f0c64ad17852`; its answer is `sessions/session-run3-plan-answer.md`). Section 7 lists six assertions. The plan found more, and some are in R1 and R14, which section 1 freezes. This revision gives the whole list before I approve Run 3a. Revision 1 above stays as it was; where the two differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-14 from three sources:
+- the plan;
+- its own reading of the tests;
+- its own check of the facts in R2.1.
+
+The decisions in R2.2 and R2.3 are the plan's proposals, plus Claude's proposal for R1. Claude recommended all of them; I asked for this draft with those decisions in it, and then accepted it.
+
+### R2.1 Facts checked before this revision
+
+Claude Code checked these on 2026-12-14 in a throwaway Godot 4.7.2 project outside the repository; it is not committed. Run 3a checks them again inside the game, with a probe test of its own, before it changes Main or the HUD.
+
+1. **F4 holds.** A focused Button receives neither `restart` nor `ui_accept` when they are sent with `Input.action_press`.
+2. **Key events reach the menus.** Enter and Space, sent as `InputEventKey` through `Input.parse_input_event`, activate the focused Button, and ↓ moves the focus.
+3. **A Button acts on the release of `ui_accept`.** Its default `action_mode` is 1, button release. So F6 needs no special handling: by the time Resume or New journey acts, Space is already up.
+4. **The paused tree.** While the tree is paused, a Button in a pausable branch gets no input. One with `PROCESS_MODE_WHEN_PAUSED` or `PROCESS_MODE_ALWAYS` does.
+5. **`accessibility_name`.** `Control` has it on 4.7.2; it can be set and read back. `ClassDB.class_has_property()` does not exist on 4.7.2 (a parse error), so check with `"accessibility_name" in button`.
+
+### R2.2 How Run 3 is done, and its decisions
+
+**Run 3 in two parts.** Each part is approved, gated and committed on its own; Run 4, the re-pin, stays a run of its own (section 7):
+- **3a, the menus:** M1–M5 and M7. The end card does not change.
+- **3b, the end-card chain:** D4 and M6.
+
+**How the menus work:**
+- The title starts play only through its focused button. Main no longer reads `restart` on the title (`game/app/main.gd:143`).
+- The pause menu, `Hud/Paused`, processes while the tree is paused (R2.1, fact 4).
+- `SystemKeys` does not change: Esc still pauses and resumes. Resume calls the same `Main.toggle_pause()`.
+- No test activates Quit. Before every Enter or Space, each new test checks which button has focus, and stops without sending the key if it is Quit.
+
+**Decisions** (*proposed* in the plan, accepted with this revision):
+
+| # | Decision |
+|---|---|
+| A | The title's `Title/Hint` Label becomes the controls line: "←/→ or A/D move · Space jump · J slash · Esc pause · ↑/↓ and Enter choose". The buttons go in a new `Title/Menu` |
+| B | Continue shows only when a level in the level list is completed. A save whose only entries are level ids not in the list hides it |
+| C | The focus does not wrap: ↑ on the first button and ↓ on the last do nothing |
+| D | Main keeps `Progress.record()`'s result, to know when a time is a new best |
+| E | The end card's lines are `Title`, `Time` (new), `Hint` and `SaveWarning` (still last). `GoOn` is removed. `go_on` still works as now, on Level 1's card only, and its destination comes from the level list |
+| F | M6's strings, below |
+
+**F: the end card's lines.**
+1. `Level complete`.
+2. The time line:
+   - `Time 0.95 s · Best 0.95 s`, with ` · New best` added only when `Progress.record()` returned WRITTEN;
+   - the time is the level's ticks ÷ 60 with two decimals (S10), and the best is Progress's best for the level, read after the save.
+3. `Press Enter to go on`, or on the last level of the list `Press Enter to return to the title`.
+4. S7's `Progress could not be saved.`, only when the write failed, and always last.
+
+When Progress saved nothing, the time line is:
+
+| Case | Time line |
+|---|---|
+| No save path: a test that set none (S9) | `Time 0.95 s` only |
+| A newer file (S6) | `Time 0.95 s` only; the title already said this session will not be saved |
+| A failed write (S7) | `Time 0.95 s · Best 1.20 s` if an older best exists, else `Time 0.95 s`; never `New best` |
+
+### R2.3 The earlier assertions that change, replacing section 7's list
+
+This list replaces the table "Earlier assertions that change on purpose" in section 7. Section 7's rule stands: none is deleted, and no expected value is weakened. It also widens section 1's exceptions to R1–R15 from R13.3 and R13.4 to R1.1–R1.3, R13.3–R13.9 and R14.4–R14.6. The scorpion's code still does not change.
+
+There are three kinds:
+- **re-pinned:** the expected behaviour changes, because D4 or a menu rule changes it;
+- **new input:** the expected value stays, but the test must send a key the menus answer to;
+- **follows:** the assertion fails or does not run only because an earlier step of the same test failed or stopped. It passes again, unchanged, once that step is fixed. Run 4 does not touch it.
+
+**After 3a:**
+
+| Where | Fails how | Kind | What Run 4 does |
+|---|---|---|---|
+| `checks.gd:1168` and `:1173` (the tap at `:1163`) | assertion: `Input.action_press("restart")` no longer starts play on the title | new input | sends the Enter key with `Input.parse_input_event`, which activates New journey |
+| `checks.gd:1222` (the tap at `:1220`) | as above | new input | as above |
+| `checks.gd:1241`, `:1256`, `:1260`, `:1280`, `:1301` (twice), `:1313`, `:1319`, `:1325` | assertion: Main is still on the title | follows | nothing |
+| `invulnerable_tint_checks.gd:194` (the tap at `:192`), at 30, 60 and 144 fps | the setup step "Enter starts play" fails; the rest of `_run_play` does not run | new input | sends the Enter key |
+| `test_run_dust_state.gd:104`, D2 (the tap at `:100`) | assertion | new input | sends the Enter key |
+| the same test's D3–D11, D13 and D14 | assertion: Rudy stays `WAITING` | follows | nothing |
+| R1.1, R1.2 and R1.3 (`test_scorpion_r01_buried.gd:40`, `:46`, `:63`) | Space at tick 20 (`:29`) presses New journey, so play starts with Rudy on A's spot | new input | sends W in place of Space. W is also jump but not a `ui_*` key, so R1 still shows that jump does nothing on the title. Space on the title now starts play by design (M2) |
+
+The plan expects `checks.tscn` to end with 129 PASS and 12 FAIL after 3a. That count is inferred; the gate records the real one.
+
+**After 3b, in addition:**
+
+| Where | Fails how | Kind | What Run 4 does |
+|---|---|---|---|
+| `checks.gd:425` | It still passes, because it counts restart requests only. That means it can no longer catch the old behaviour | re-pinned | it checks that Enter on Level 1's card goes on to the dunes: one request, with `Main.level_path` now the dunes' scene |
+| `checks.gd` from `:431` on | **SCRIPT ERROR** at `:140`: `_start_level()` builds a dunes Main from the static `Main.level_path`, which has no `Level1/Waystone`. Nothing after it runs | follows | `_start_level()` sets `Main.level_path = ""` before it instances Main, and prints it, as a new start of the game would (as R13 does at `test_scorpion_r13_go_on.gd:137-140`). This is a change to a test helper, not to an assertion |
+| L1 (`test_level_flow_pin.gd:91`) | assertion | re-pinned | Level 1's lines under F for a run with no save path: `Level complete`, `Time <t> s` (two decimals), `Press Enter to go on` |
+| L3 (`:105`) | assertion: the dunes run instead | re-pinned | Enter goes on to the dunes: a new Main, in play, no title, 3 hearts, no gear |
+| L2 (`:125`) | stops early: its fixture (6900, 840) lies past the dunes' right bound (5100), so no card shows | follows | sets `Main.level_path = ""` before reaching the second Level 1 card, printed as a fixture |
+| R13.3 (`test_scorpion_r13_go_on.gd:55`) | assertion | re-pinned | Level 1's lines under F, as L1 |
+| R13.4 (`:65`) | assertion | re-pinned | Enter goes on to the dunes and arrives as R13.6 and R13.9 check after `go_on` |
+| R13.5, R13.6, R13.8 and R13.9 | stop early: R13.5 places Rudy at 6900 in the dunes | follows | sets `Main.level_path = ""` before R13.5, printed as a fixture |
+| R13.7 (`DUNES_CARD`, `:19`) | stops early as above; once it runs, its lines also differ | re-pinned | the last level's lines under F: `Level complete`, `Time <t> s`, `Press Enter to return to the title` |
+| R14.4 (`test_scorpion_r14_flow.gd:73`, `TWO_LINES` at `:18`) | assertion | re-pinned | the last level's lines under F, as R13.7 |
+| R14.5 (`:88`) | assertion: the title over Level 1 shows | re-pinned | Enter on the dunes' card returns to the title over Level 1: a new Main, the title showing, New journey focused |
+| R14.6 (`:98`) | **SCRIPT ERROR**: `scorpion("ScorpionA")` runs on Level 1 | follows | starts a fresh dunes Main first, printed as a fixture |
+| GU2 (`test_save_game_unwritable.gd:34`) | assertion: the dunes run instead of Level 1 | re-pinned | "the game stays playable" now means Enter goes on to the dunes, in play, with 3 hearts |
+
+**Still passing, checked by the plan:**
+- `checks.gd:72-73`: decisions A and E keep both `Hint` nodes;
+- TT5: the buttons are not Labels, so the title still shows three lines;
+- GU1, SG1 and TT4: they check only that S7's line is present or absent;
+- L4, L5, R11, R12, `test_rudy_edges`, `test_slash_sparks_state` and the costs.
+
+**At each gate:**
+- after 3a, the rows of "After 3a" fail or do not run, each as its row says, and nothing else fails;
+- after 3b, the rows of both tables do the same. Two notes:
+  - `checks.gd:425` is the one row expected to pass, until Run 4 makes it check where Enter leads;
+  - a 3a row in `checks.gd` may not run at all after 3b, if it comes after the SCRIPT ERROR;
+- anything else that fails, or a row that does otherwise, stops the work until I decide.
+
+`HANDOFF.md` lists the tests that fail on purpose apart from the tests that pass, and the next run's start checks that exactly those fail. `CLAUDE.md`'s list "Assertions that change on purpose" follows this revision.
