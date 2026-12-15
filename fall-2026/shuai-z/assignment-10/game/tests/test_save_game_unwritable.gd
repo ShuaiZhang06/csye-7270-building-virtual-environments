@@ -4,7 +4,8 @@ extends "res://tests/save_game_test.gd"
 ## The save path's folder does not exist, and the module never makes one, so
 ## the write fails. GU1 the end card shows S7's line, last; nothing is written
 ## and progress stays empty; GU2 the game stays playable: Enter on the card
-## plays the level again, in play, without the line.
+## goes on to the dunes (D4), in play, without the line. Run 4 (CHANGE-BRIEF.md
+## R2.3) re-pinned GU2 from "plays Level 1 again".
 
 
 func _ready() -> void:
@@ -27,13 +28,13 @@ func _ready() -> void:
 	print("INPUT: Enter on the card")
 	await press_once(KEY_ENTER)
 	if not await follow_reload(id, 30):
-		check("GU2", false, "Enter on the card plays the level again", "same Main after 30 frames", "S8: the game stays playable")
+		check("GU2", false, "Enter on the card goes on to the dunes", "same Main after 30 frames", "S8: the game stays playable")
 		finish()
 		return
 	var r := rudy()
 	check("GU2", main.state == Main.State.PLAYING and r.mode == Rudy.Mode.PLAY and r.hearts == 3 and not hud().is_showing_end_card()
-			and level_file() == LEVEL_1,
-			"S8: the game stays playable: Enter on the card plays Level 1 again, in play",
+			and level_file() == DUNES,
+			"S8: the game stays playable: Enter on the card goes on to the dunes, in play",
 			"state %s, Rudy %s, hearts %d, level %s" % [state_name(), mode_name(), r.hearts, level_file()],
 			"a failed save changes nothing about play")
 	finish()

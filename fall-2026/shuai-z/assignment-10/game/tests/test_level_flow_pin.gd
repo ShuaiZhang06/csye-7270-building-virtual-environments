@@ -11,17 +11,21 @@ extends Node
 ## (evidence/step-0-probe/README.md, fact 1). This node is a sibling and
 ## survives the reload.
 ##
-## L1 Level 1's end card shows exactly "Level complete", "Press Enter to play
-##    again" and "Press → to go on to the dunes";
+## L1 Level 1's end card shows exactly its lines under Assignment 10's
+##    decision F, with no save path: "Level complete", "Time <t> s" and "Press
+##    Enter to go on", where t is the ticks this test counted in play / 60;
 ## L2 a fresh press of D on Level 1's card goes on to the desert stretch, in
 ##    play (R13.6 and R13.8 cover the right arrow and D in full);
-## L3 Enter on the card plays Level 1 again: a new Main, in play, no title,
-##    3 hearts, no gear;
+## L3 Enter on Level 1's card goes on to the dunes (D4): a new Main, in play,
+##    no title, 3 hearts, no gear;
 ## L4 D during play changes no level;
 ## L5 D on the title changes no level.
 ## Step 1 pinned L1 as two lines and L2 as "D and the right arrow on the card
 ## do nothing". Both failed in step 2b as planned and were re-pinned in step 3.
 ## Since D now leaves Level 1, L2 runs after L3, on a second card.
+## Assignment 10, Run 4 (CHANGE-BRIEF.md R2.3) re-pinned L1 and L3. Since Enter
+## now leaves Level 1 too, a fixture sets Main.level_path back to "" and reloads
+## before L2's card, as a new start of the game would.
 ##
 ## Rules this test keeps:
 ## - Rudy is driven only by InputEventKey events for the project's physical
@@ -34,13 +38,24 @@ extends Node
 
 const MAIN_SCENE := "res://app/main.tscn"
 const LEVEL_1 := "res://content/level_1/level_1.tscn"
-const PINNED_LINES := ["Level complete", "Press Enter to play again", "Press → to go on to the dunes"]
+const GO_ON_LINE := "Press Enter to go on" ## Revision 2, decision F, line 3
 const DUNES := "res://content/dunes/dunes.tscn"
 const NEAR_PORTAL := Vector2(6900, 840) ## on Segment3, 300 px left of the portal (level_1.tscn)
 
 var _failures := 0
 var _checks := 0
 var _frames := 0
+var _ticks_of := {} ## Run 4: physics ticks in play (PLAYING or DYING, S10), per Main instance id
+
+
+## Counts each tick the current Main is in play, under that Main's id, so a
+## reload never mixes two levels' counts. It only reads.
+func _physics_process(_delta: float) -> void:
+	var n := get_tree().current_scene
+	if n is Main and is_instance_valid(n) and n.is_inside_tree() and n.is_node_ready() \
+			and ((n as Main).state == Main.State.PLAYING or (n as Main).state == Main.State.DYING):
+		var id := n.get_instance_id()
+		_ticks_of[id] = _ticks_of.get(id, 0) + 1
 
 
 func _ready() -> void:
@@ -86,31 +101,43 @@ func _ready() -> void:
 	if not await _reach_card(main):
 		return
 
-	# L1: the card's lines.
+	# L1: the card's lines (decision F; no save path is set, so the time alone).
+	var t: int = _ticks_of.get(main.get_instance_id(), 0)
+	var expected := ["Level complete", "Time %.2f s" % (t / 60.0), GO_ON_LINE]
 	var lines := _card_lines(main)
-	_check("L1", lines == PINNED_LINES, "Level 1's end card shows exactly its three lines",
-			"lines %s" % [lines],
-			"Level 1's card has its two lines and the go_on line (CHANGE-BRIEF.md 4.3, R13), nothing else")
+	_check("L1", lines == expected, "Level 1's end card shows exactly its lines under decision F, with no save path",
+			"lines %s; expected %s from %d ticks counted in play" % [lines, expected, t],
+			"Revision 2, decision F: Level complete, the time alone (no save path, S9), Press Enter to go on")
 
-	# L3: Enter plays Level 1 again.
+	# L3: Enter goes on to the dunes (D4).
 	await _taps(KEY_ENTER, 1)
 	if not await _until(func() -> bool: return not _same(id), 30):
-		_check("L3", false, "Enter on the card plays Level 1 again", "same Main after 30 frames: no reload",
-				"Enter on the end card must reload the scene")
+		_check("L3", false, "Enter on Level 1's card goes on to the dunes", "same Main after 30 frames: no reload",
+				"Enter on the end card must load the next level in the list")
 		_finish()
 		return
 	await _wait(3)
 	var fresh: Main = get_tree().current_scene
 	var r := _rudy(fresh)
-	_check("L3", _on_level_1(fresh) and fresh.state == Main.State.PLAYING and not _hud(fresh).is_showing_title()
+	_check("L3", fresh.get_child(0).scene_file_path == DUNES and fresh.state == Main.State.PLAYING
+			and not _hud(fresh).is_showing_title()
 			and r.mode == Rudy.Mode.PLAY and r.hearts == 3 and r.gear == Rudy.Gear.NONE,
-			"Enter on the card plays Level 1 again",
-			"new Main, Level 1 %s, state %s, title %s, Rudy %s, hearts %d, gear %s" % [_on_level_1(fresh),
+			"Enter on Level 1's card goes on to the dunes",
+			"new Main, level %s, state %s, title %s, Rudy %s, hearts %d, gear %s" % [fresh.get_child(0).scene_file_path,
 				Main.State.keys()[fresh.state], _hud(fresh).is_showing_title(), Rudy.Mode.keys()[r.mode], r.hearts,
 				Rudy.Gear.keys()[r.gear]],
-			"after Enter the level starts again in play, with full hearts and no gear")
+			"D4: after Enter the next level starts in play, with full hearts and no gear")
 
-	# L2: on a second card, a fresh press of D goes on to the stretch.
+	# L2: on a second Level 1 card, a fresh press of D goes on to the stretch.
+	id = fresh.get_instance_id()
+	Main.level_path = ""
+	get_tree().reload_current_scene()
+	print("FIXTURE: Main.level_path set back to \"\" and the scene reloaded, as a new start of the game would")
+	if not await _until(func() -> bool: return not _same(id) and get_tree().current_scene is Main, 30):
+		_abort("setup: the fixture's reload did not happen")
+		return
+	await _wait(3)
+	fresh = get_tree().current_scene
 	if not await _reach_card(fresh):
 		return
 	id = fresh.get_instance_id()

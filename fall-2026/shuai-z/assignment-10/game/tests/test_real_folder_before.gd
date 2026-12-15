@@ -13,6 +13,8 @@ func _ready() -> void:
 	print_listing("before", listing)
 	DirAccess.make_dir_recursive_absolute(listing_path().get_base_dir())
 	write_fixture(listing_path(), JSON.stringify(listing, "", true))
-	check("RF1", "the real folder has no progress.json or progress.json.tmp", not listing.has("progress.json") and not listing.has("progress.json.tmp"), str(listing.keys()))
+	# Run 4 (CHANGE-BRIEF.md Revision 4, R4.2): a progress.json here is the
+	# player's own save. It is listed by size and SHA-256 and never read.
+	check("RF1", "the real folder has no progress.json.tmp; a progress.json there is the player's own, listed by size and SHA-256 and never read", not listing.has("progress.json.tmp"), "keys %s; progress.json %s" % [str(listing.keys()), listing.get("progress.json", "none")])
 	check("RF2", "the listing is stored", FileAccess.file_exists(listing_path()), listing_path())
 	finish()

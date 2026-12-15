@@ -24,5 +24,7 @@ func _ready() -> void:
 		if not stored.has(k):
 			changed.append("%s: new, %s" % [k, listing[k]])
 	check("RF3", "every file in the real folder is the same, by size and SHA-256, and none is new", changed.is_empty(), "%d files; changes %s" % [listing.size(), str(changed)])
-	check("RF4", "the real folder has no progress.json or progress.json.tmp", not listing.has("progress.json") and not listing.has("progress.json.tmp"), str(listing.keys()))
+	# Run 4 (CHANGE-BRIEF.md Revision 4, R4.2): the player's own progress.json
+	# may be here; it must exist after exactly when it existed before.
+	check("RF4", "the real folder has no progress.json.tmp, and progress.json exists after exactly when it existed before", not listing.has("progress.json.tmp") and listing.has("progress.json") == stored.has("progress.json"), "keys %s; progress.json before %s, after %s" % [str(listing.keys()), stored.get("progress.json", "none"), listing.get("progress.json", "none")])
 	finish()

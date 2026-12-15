@@ -1,0 +1,12 @@
+One small fix inside Run 4, before I commit it. My words: "先修 R13.4" ("fix R13.4 first").
+
+At my gate, a mutation that takes Enter on Level 1's card back to replaying Level 1 (main.gd's _go_on_from_card() call replaced by _restart()) made test_scorpion_r13_go_on fail only by a SCRIPT ERROR, with no FAIL line:
+  SCRIPT ERROR: Invalid access to property or key 'name' on a base object of type 'Nil'.
+R13.4 walks scorpions() before it knows which level is running. On Level 1 the enemies are goblins, `child as Scorpion` gives null, and s.name crashes. The test still fails, but it should fail on R13.4's assertion, saying where Enter led.
+
+Fix only that, in test_scorpion_r13_go_on.gd, R13.4:
+- a null entry (an enemy that is not a Scorpion) makes the arrival check false and is listed in the measured text, for example "Goblin1 not a scorpion"; nothing is read from it;
+- R13.4's expected value, message and every other condition stay as they are;
+- do not change scorpion_rule_test.gd or any other file.
+
+Then run test_scorpion_r13_go_on.tscn in the scratch-HOME form and confirm 9 PASS, and update HANDOFF.md's row for R13.4 and its list of results to say so. Do not rerun anything else; I rerun at my gate. Then stop. Do not commit.

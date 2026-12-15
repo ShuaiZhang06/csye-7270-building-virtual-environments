@@ -1,0 +1,8 @@
+Go on with the plan. My words: "起草修订 4" ("draft Revision 4"), then "接受并提交" ("accept and commit"), and now "接着跑计划" ("go on with the plan").
+
+Of your three ways, I chose your second: CHANGE-BRIEF.md now ends with Revision 4, committed in 65b55219, and CLAUDE.md follows it. Read both again first. Revision 4 puts RF1 and RF4 in Run 4's re-pinned rows instead of a run of their own.
+
+1. Rerun the start from the beginning, in the same bracket and forms as HANDOFF.md says. Under Revision 4, R4.4, exactly these fail on purpose: the four tests HANDOFF.md lists under "Tests that fail on purpose" (both of R2.3's tables), each as written there, plus RF1 now and RF4 when the bracket closes, each only on the progress.json in my folder. RF3 must pass. If anything else differs, stop and tell me.
+2. Then propose Run 4's plan, as sessions/prompt-run4.txt asks, with RF1 and RF4 in it as R4.2 says.
+
+Do not edit anything. Write your answer in English.

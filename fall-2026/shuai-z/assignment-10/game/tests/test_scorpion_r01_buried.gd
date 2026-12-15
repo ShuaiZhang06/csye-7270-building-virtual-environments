@@ -24,11 +24,13 @@ func _ready() -> void:
 	var shows_ripple := 0
 	var hides_body := 0
 	for i in TITLE_TICKS:
-		# Space and J on the title: Rudy is WAITING, so neither does anything.
+		# W (jump) and J on the title: Rudy is WAITING, so neither does anything.
+		# Run 4: W in place of Space, which now activates New journey (M2);
+		# W is jump but no ui_* key (CHANGE-BRIEF.md R2.3).
 		if i == 20 or i == 60:
-			key(KEY_SPACE if i == 20 else KEY_J, true)
+			key(KEY_W if i == 20 else KEY_J, true)
 		elif i == 23 or i == 63:
-			key(KEY_SPACE if i == 23 else KEY_J, false)
+			key(KEY_W if i == 23 else KEY_J, false)
 		await wait(1)
 		if a.state == Scorpion.State.BURIED:
 			buried += 1
@@ -39,7 +41,7 @@ func _ready() -> void:
 	var r := rudy()
 	check("R1.1", buried == TITLE_TICKS and r.hearts == hearts0 and sfx(&"hurt") == hurt0 and sfx(&"stomp") == stomp0,
 			"with Rudy on its spot while the title shows, A stays BURIED and nothing hurts anyone",
-			"BURIED on %d of %d ticks, title %s, Rudy %s %.1f px away, hearts %d -> %d, hurt +%d, stomp +%d, Space and J pressed" % [
+			"BURIED on %d of %d ticks, title %s, Rudy %s %.1f px away, hearts %d -> %d, hurt +%d, stomp +%d, W and J pressed" % [
 				buried, TITLE_TICKS, hud().is_showing_title(), mode_name(), dist(a), hearts0, r.hearts,
 				sfx(&"hurt") - hurt0, sfx(&"stomp") - stomp0],
 			"a buried scorpion wakes only for Rudy in play (PLAY or HURT), and touches nothing while buried")

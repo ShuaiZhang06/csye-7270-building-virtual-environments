@@ -97,7 +97,7 @@ func _run() -> void:
 		% [window.size(), _count(window, "emitting"), Main.State.keys()[_main.state], Rudy.Mode.keys()[_rudy.mode]])
 
 	# D2: play starts; he stands.
-	await _tap(&"restart")
+	await _tap_key(KEY_ENTER) # Run 4: the Enter key, which activates New journey (M2)
 	var i := _samples.size()
 	await _frames(30)
 	window = _samples.slice(i)
@@ -388,3 +388,19 @@ func _tap(action: StringName) -> void:
 	Input.action_press(action)
 	await _frames(2)
 	Input.action_release(action)
+
+
+## Run 4: a key tap as a real keyboard sends it, with both codes (brief
+## Revision 3), so the title's buttons receive it; shaped like _tap.
+func _tap_key(code: Key) -> void:
+	var e := InputEventKey.new()
+	e.keycode = code
+	e.physical_keycode = code
+	e.pressed = true
+	Input.parse_input_event(e)
+	await _frames(2)
+	var up := InputEventKey.new()
+	up.keycode = code
+	up.physical_keycode = code
+	up.pressed = false
+	Input.parse_input_event(up)

@@ -55,6 +55,7 @@ extends Node
 ## as leaked at exit.
 
 const MAIN := preload("res://app/main.tscn")
+const DUNES_SCENE := "res://content/dunes/dunes.tscn" ## the desert stretch (CHANGE-BRIEF.md section 1), where Level 1's card leads (D4)
 const REQUIRED_NODES := {
 	"res://app/main.tscn": ["Level1", "Rudy", "Camera", "Hud", "Level1/Waystone", "Level1/Portal"],
 	"res://content/rudy/rudy.tscn": ["Body", "Look", "SwordHitbox/Shape"],
@@ -134,6 +135,10 @@ func _physics_process(_delta: float) -> void:
 ## A fresh level; without `with_title` it skips the title and starts in play.
 func _start_level(with_title := false) -> void:
 	Main.title_shown = not with_title
+	# Run 4 (CHANGE-BRIEF.md R2.3): Enter on Level 1's card now sets level_path
+	# to the dunes (D4), and it is static; every part here runs Level 1.
+	Main.level_path = ""
+	print("FIXTURE: Main.level_path set to \"\" before Main is instanced, as a new start of the game would")
 	_main = MAIN.instantiate()
 	add_child(_main)
 	_main.restart_requested.connect(_on_restart_requested)
@@ -422,8 +427,9 @@ func _run_1b() -> void:
 		"portal sounds %d" % Sfx.count(&"portal"))
 	await _tap(&"restart")
 	await _frames(5)
-	_check("Enter on the end card plays the level again", _restart_requests == 1,
-		"restart requests %d" % _restart_requests)
+	_check("Enter on Level 1's end card goes on to the dunes: one restart request, and Main.level_path is now the dunes' scene",
+		_restart_requests == 1 and Main.level_path == DUNES_SCENE,
+		"restart requests %d, level_path \"%s\"" % [_restart_requests, Main.level_path])
 
 	# A fresh level from the opening, the way Enter starts it: the whole route, timed.
 	_main.queue_free()
@@ -1160,7 +1166,7 @@ func _run_2d() -> void:
 		"moved %.1f px, takeoffs %d" % [_rudy.global_position.distance_to(start), _takeoffs])
 	var main_before := _main
 	var requests_before := _restart_requests
-	await _tap(&"restart")
+	await _tap_key(KEY_ENTER) # Run 4: the Enter key, which activates New journey (M2)
 	await _frames(2)
 	var playing := _main.state == Main.State.PLAYING and _rudy.mode == Rudy.Mode.PLAY
 	var fading := title.visible and title.modulate.a < 1.0
@@ -1217,7 +1223,7 @@ func _run_3() -> void:
 	await _tap(&"pause")
 	await _frames(3)
 	_check("Esc does nothing on the title", not _main.is_paused() and _main.state == Main.State.TITLE)
-	await _tap(&"restart")
+	await _tap_key(KEY_ENTER) # Run 4: the Enter key, which activates New journey (M2)
 	await _frames(10)
 	_check("Enter starts play under the same music: it does not start again",
 		_main.state == Main.State.PLAYING and Music.is_playing() and Music.starts == starts + 1,
@@ -1691,6 +1697,22 @@ func _tap(action: StringName) -> void:
 	Input.action_press(action)
 	await _frames(2)
 	Input.action_release(action)
+
+
+## Run 4: a key tap as a real keyboard sends it, with both codes (brief
+## Revision 3), so the title's buttons receive it; shaped like _tap.
+func _tap_key(code: Key) -> void:
+	var e := InputEventKey.new()
+	e.keycode = code
+	e.physical_keycode = code
+	e.pressed = true
+	Input.parse_input_event(e)
+	await _frames(2)
+	var up := InputEventKey.new()
+	up.keycode = code
+	up.physical_keycode = code
+	up.pressed = false
+	Input.parse_input_event(up)
 
 
 func _teleport(spot: Vector2) -> void:

@@ -189,7 +189,7 @@ func _run_play() -> void:
 	var title_to := _sampler.samples.size()
 	if not _setup("the game opens on the title", _main.state == Main.State.TITLE):
 		return
-	await _tap(&"restart")
+	await _tap_key(KEY_ENTER) # Run 4: the Enter key, which activates New journey (M2)
 	await _frames(roundi(Main.FADE_TIME * Engine.physics_ticks_per_second) + 5)
 	if not _setup("Enter starts play", _main.state == Main.State.PLAYING and _rudy.mode == Rudy.Mode.PLAY):
 		return
@@ -518,3 +518,19 @@ func _tap(action: StringName) -> void:
 	Input.action_press(action)
 	await _frames(2)
 	Input.action_release(action)
+
+
+## Run 4: a key tap as a real keyboard sends it, with both codes (brief
+## Revision 3), so the title's buttons receive it; shaped like _tap.
+func _tap_key(code: Key) -> void:
+	var e := InputEventKey.new()
+	e.keycode = code
+	e.physical_keycode = code
+	e.pressed = true
+	Input.parse_input_event(e)
+	await _frames(2)
+	var up := InputEventKey.new()
+	up.keycode = code
+	up.physical_keycode = code
+	up.pressed = false
+	Input.parse_input_event(up)

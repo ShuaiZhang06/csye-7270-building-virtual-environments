@@ -10,12 +10,33 @@ extends "res://tests/scorpion_rule_test.gd"
 ## The stretch is started straight into play, as go_on will start it (R13).
 ## Rudy is moved between the checks by fixtures, each printed; every move after
 ## a fixture is input.
+##
+## Assignment 10, Run 4 (CHANGE-BRIEF.md R2.3) re-pinned R14.4 and R14.5 for D4
+## and decision F. The dunes are the last level in the list, so its card shows
+## "Level complete", the time and "Press Enter to return to the title", and
+## Enter there returns to the title over Level 1, New journey focused. No save
+## path is set, so the time line is the time alone (S9). The time is ticks this
+## test counts itself, and it includes R14.2's and R14.3's falls and respawns,
+## as S10 says. R14.6 starts from a fresh stretch, a printed fixture.
 
 const START := Vector2(300, 840) ## dunes.tscn StartPoint
 const BEFORE_GAP := Vector2(4000, 840) ## 100 px left of the gap (4100 to 4300)
 const BEFORE_WAYSTONE := Vector2(2150, 840) ## right of the sword (2000), left of the waystone (2300)
 const AFTER_GAP := Vector2(4500, 840) ## past the gap, left of the circle (4800)
-const TWO_LINES := ["Level complete", "Press Enter to play again"]
+const TO_TITLE_LINE := "Press Enter to return to the title" ## Revision 2, decision F, line 3 on the last level
+const NEW_JOURNEY := "New journey" ## M1: the title's first button
+
+var _ticks_of := {} ## physics ticks in play (PLAYING or DYING, S10), per Main instance id
+
+
+## Counts each tick the current Main is in play, under that Main's id, so a
+## reload never mixes two levels' counts. It only reads.
+func _physics_process(_delta: float) -> void:
+	var n := get_tree().current_scene
+	if n is Main and is_instance_valid(n) and n.is_inside_tree() and n.is_node_ready() \
+			and ((n as Main).state == Main.State.PLAYING or (n as Main).state == Main.State.DYING):
+		var id := n.get_instance_id()
+		_ticks_of[id] = _ticks_of.get(id, 0) + 1
 
 
 func _ready() -> void:
@@ -70,31 +91,38 @@ func _ready() -> void:
 		abort("the end card did not show")
 		return
 	await wait(2)
+	var t: int = _ticks_of.get(main.get_instance_id(), 0)
+	var expected := ["Level complete", "Time %.2f s" % (t / 60.0), TO_TITLE_LINE]
 	check("R14.4", main.state == Main.State.COMPLETE and rudy().mode == Rudy.Mode.CELEBRATING
-			and card_lines() == TWO_LINES,
-			"the teleport circle shows the end card, with its two lines",
-			"state %s, Rudy %s, lines %s" % [state_name(), mode_name(), card_lines()],
-			"the stretch's circle ends it as Level 1's does; its card offers no go_on line (R13)")
+			and card_lines() == expected,
+			"the teleport circle shows the end card, with the last level's lines under decision F",
+			"state %s, Rudy %s, lines %s; expected %s from %d ticks counted in play, two falls included" % [state_name(),
+				mode_name(), card_lines(), expected, t],
+			"decision F on the last level: Level complete, the time alone (no save path), Press Enter to return to the title; S10: falls and respawns count")
 
-	# R14.5 Enter plays the stretch again, from its start.
+	# R14.5 Enter on the dunes' card returns to the title over Level 1 (D4).
 	var id := main.get_instance_id()
 	await taps(KEY_ENTER, 1)
 	if not await follow_reload(id, 30):
-		check("R14.5", false, "Enter on the card plays the stretch again", "same Main after 30 frames: no reload",
-				"Enter on the end card must reload the scene")
+		check("R14.5", false, "Enter on the dunes' card returns to the title over Level 1", "same Main after 30 frames: no reload",
+				"Enter on the last level's card must reload the scene with the title")
 		finish()
 		return
 	r = rudy()
-	check("R14.5", level_file() == DUNES and main.state == Main.State.PLAYING and not hud().is_showing_title()
-			and r.global_position.distance_to(START) < 1.0 and r.hearts == 3 and r.gear == Rudy.Gear.NONE
+	var focus := get_viewport().gui_get_focus_owner()
+	var focus_text: String = (focus as Button).text if focus is Button else "(none)"
+	check("R14.5", level_file() == LEVEL_1 and main.state == Main.State.TITLE and hud().is_showing_title()
+			and focus_text == NEW_JOURNEY and r.mode == Rudy.Mode.WAITING and r.hearts == 3 and r.gear == Rudy.Gear.NONE
 			and main.checkpoint_name == "start",
-			"Enter on the card plays the stretch again, from its start",
-			"level %s, state %s, title %s, Rudy at %s, hearts %d, gear %s, checkpoint %s" % [level_file(), state_name(),
-				hud().is_showing_title(), r.global_position, r.hearts, Rudy.Gear.keys()[r.gear], main.checkpoint_name],
-			"level_path must survive the reload, so the same level starts again")
+			"Enter on the dunes' card returns to the title over Level 1, New journey focused",
+			"level %s, state %s, title %s, focus %s, Rudy %s, hearts %d, gear %s, checkpoint %s" % [level_file(), state_name(),
+				hud().is_showing_title(), focus_text, mode_name(), r.hearts, Rudy.Gear.keys()[r.gear], main.checkpoint_name],
+			"D4: Enter on the last level's card returns to the title over Level 1 (M1: New journey focused; M2: Rudy WAITING)")
 
 	# R14.6 (step 4a) Defeated by scorpion A before the waystone: back at the
 	# start with 3 hearts, and every scorpion back where it started, BURIED.
+	await fresh_main(DUNES, false)
+	print("FIXTURE: a fresh Main on the stretch, in play at its start (Main.level_path the dunes, title_shown true), for R14.6")
 	var a := scorpion("ScorpionA")
 	var hurt0 := sfx(&"hurt")
 	if not await wake_by_walking(a, 240):

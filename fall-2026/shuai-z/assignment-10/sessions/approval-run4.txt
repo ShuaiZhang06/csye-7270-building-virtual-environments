@@ -1,0 +1,14 @@
+Approved, as you planned it. My words: "批准，含死亡计时" ("approved, timed with the deaths in it").
+
+- R14.4 keeps the exact time, with its two falls in the gap counted, as S10 says. If Main's time disagrees with your count, stop and report it as a finding; do not loosen the check and do not change the game.
+- R14.5 drops the dunes' start position, as you said, and keeps the rest: a new Main on Level 1's scene, TITLE, the title showing, New journey focused, Rudy WAITING, hearts 3, gear NONE, checkpoint start.
+- Everything else as your plan's table says, in the eleven files it names, and nothing else.
+
+At the end:
+- Import once, then git status --short.
+- Rerun everything in HANDOFF.md, in the same bracket and forms, plus the audit, both cost scripts and the six teaching checks in the plain form. Every game test must exit 0 with no forbidden line, with the counts your plan expects. If one does not, stop and tell me.
+- Write HANDOFF.md as Run 3b did, with your table of every row changed, the old and new message and expected value side by side. "Tests that fail on purpose" is empty. Record the real folder's progress.json by size and SHA-256 at both ends of the bracket.
+
+Turns: run independent tests as parallel tool calls, one test per call (loops are refused), read counts from logs with Grep, and write HANDOFF.md as soon as the final rerun's results are read.
+
+Then stop. Do not start Run 5, and do not commit.

@@ -73,7 +73,9 @@ const SHAKE_PX := 8.0
 
 static var title_shown := false ## once the title has shown, a restart goes straight to play
 ## "" runs the scene's own Level1; otherwise, the level scene to run in its
-## place. It survives a restart, so Enter on the end card plays it again.
+## place. It survives a reload. Enter on an end card sets it to the next level
+## in the level list, or back to Level 1's own after the last level, before the
+## reload (D4).
 static var level_path := ""
 
 var state := State.PLAYING

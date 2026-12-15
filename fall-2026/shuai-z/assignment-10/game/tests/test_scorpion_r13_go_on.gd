@@ -9,14 +9,40 @@ extends "res://tests/scorpion_rule_test.gd"
 ##   scripts/run-test.sh test_scorpion_r13_go_on.tscn 60
 ##
 ## It starts the game as a player does, on Level 1's title. Fixtures, each
-## printed, carry Rudy to the teleport circles, and one resets level_path to
+## printed, carry Rudy to the teleport circles, and two reset level_path to
 ## start Level 1 again, as a new start of the game would.
+##
+## Assignment 10, Run 4 (CHANGE-BRIEF.md R2.3) re-pinned R13.3, R13.4 and
+## R13.7 for D4 and decision F: Level 1's card shows "Level complete", the time
+## and "Press Enter to go on"; Enter there goes on to the dunes, arriving as
+## go_on does; the dunes' card, the last level's, says "Press Enter to return to
+## the title". No save path is set, so each time line is the time alone (S9).
+## The time is ticks this test counts itself (S10), per Main. Since Enter now
+## leaves Level 1, a fixture before R13.5 starts Level 1 again.
 
 const NEAR_PORTAL_1 := Vector2(6900, 840) ## Level 1: 300 px left of its circle
 const NEAR_PORTAL_DUNES := Vector2(4500, 840) ## the stretch: past the gap, 300 px left of its circle
 const DUNES_START := Vector2(300, 840)
-const LEVEL_1_CARD := ["Level complete", "Press Enter to play again", "Press → to go on to the dunes"]
-const DUNES_CARD := ["Level complete", "Press Enter to play again"]
+const GO_ON_LINE := "Press Enter to go on" ## Revision 2, decision F, line 3
+const TO_TITLE_LINE := "Press Enter to return to the title" ## F, line 3 on the last level
+
+var _ticks_of := {} ## physics ticks in play (PLAYING or DYING, S10), per Main instance id
+
+
+## Counts each tick the current Main is in play, under that Main's id, so a
+## reload never mixes two levels' counts. It only reads.
+func _physics_process(_delta: float) -> void:
+	var n := get_tree().current_scene
+	if n is Main and is_instance_valid(n) and n.is_inside_tree() and n.is_node_ready() \
+			and ((n as Main).state == Main.State.PLAYING or (n as Main).state == Main.State.DYING):
+		var id := n.get_instance_id()
+		_ticks_of[id] = _ticks_of.get(id, 0) + 1
+
+
+## The card's lines decision F gives with no save path, from this test's count.
+func _expected_card(enter_line: String) -> Array:
+	var t: int = _ticks_of.get(main.get_instance_id(), 0)
+	return ["Level complete", "Time %.2f s" % (t / 60.0), enter_line]
 
 
 func _ready() -> void:
@@ -49,25 +75,57 @@ func _ready() -> void:
 				rudy().global_position.x],
 			"go_on shares D with move_right; in play it must only move Rudy (F10)")
 
-	# R13.3 Level 1's card offers go_on.
+	# R13.3 Level 1's card: its lines under decision F.
 	if not await _to_card(NEAR_PORTAL_1, "Level 1"):
 		return
-	check("R13.3", card_lines() == LEVEL_1_CARD, "Level 1's end card shows the go_on line under its two lines",
-			"lines %s" % [card_lines()],
-			"Main shows the go_on line only on Level 1's card (show_end_card's offer_go_on)")
+	var expected := _expected_card(GO_ON_LINE)
+	check("R13.3", card_lines() == expected, "Level 1's end card shows its lines under decision F",
+			"lines %s; expected %s" % [card_lines(), expected],
+			"Revision 2, decision F: Level complete, the time alone (no save path), Press Enter to go on")
 
-	# R13.4 Enter still plays Level 1 again.
+	# R13.4 Enter goes on to the dunes, arriving as go_on does (R13.6, R13.9).
 	id = main.get_instance_id()
 	await taps(KEY_ENTER, 1)
 	if not await follow_reload(id, 30):
 		abort("Enter on Level 1's card did not reload the scene")
 		return
-	check("R13.4", level_file() == LEVEL_1 and main.state == Main.State.PLAYING and not hud().is_showing_title()
-			and rudy().hearts == 3,
-			"Enter on Level 1's card still plays Level 1 again",
-			"level %s, state %s, title %s, hearts %d" % [level_file(), state_name(), hud().is_showing_title(),
-				rudy().hearts],
-			"Enter's effect on the card must not change")
+	var r4 := rudy()
+	var seen := []
+	var buried_ok := true
+	# Walk the level's Enemies directly, not scorpions(): if Enter led somewhere
+	# else (Level 1 has goblins), a non-scorpion makes this check fail, named,
+	# instead of crashing on a null Scorpion.
+	var enemies := main.get_child(0).get_node_or_null("Enemies")
+	if enemies == null:
+		seen.append("no Enemies node")
+		buried_ok = false
+	for child in (enemies.get_children() if enemies != null else []):
+		var s := child as Scorpion
+		if s == null:
+			seen.append("%s not a scorpion" % child.name)
+			buried_ok = false
+			continue
+		seen.append("%s %s at %.0f" % [s.name, s_name(s), s.global_position.x])
+		buried_ok = buried_ok and s.state == Scorpion.State.BURIED and s.visible \
+				and is_equal_approx(s.global_position.x, SCORPION_STARTS.get(String(s.name), -1.0)) \
+				and is_equal_approx(s.global_position.y, GROUND_Y)
+	check("R13.4", level_file() == DUNES and main.state == Main.State.PLAYING and not hud().is_showing_title()
+			and r4.mode == Rudy.Mode.PLAY and r4.global_position.distance_to(DUNES_START) < 1.0 and r4.hearts == 3
+			and r4.gear == Rudy.Gear.NONE and seen.size() == SCORPION_STARTS.size() and buried_ok,
+			"Enter on Level 1's card goes on to the dunes, arriving as go_on does",
+			"level %s, state %s, title %s, Rudy %s at %s, hearts %d, gear %s; %s" % [level_file(), state_name(),
+				hud().is_showing_title(), mode_name(), r4.global_position, r4.hearts, Rudy.Gear.keys()[r4.gear],
+				", ".join(seen)],
+			"D4: Enter on a card starts the next level as a fresh level, as go_on does: in play, at its start, full hearts, no gear, four BURIED scorpions")
+
+	# Fixture: Level 1 again, as a new start of the game would, for R13.5.
+	Main.level_path = ""
+	id = main.get_instance_id()
+	get_tree().reload_current_scene()
+	print("FIXTURE: Main.level_path set back to \"\" and the scene reloaded, as a new start of the game would")
+	if not await follow_reload(id, 30):
+		abort("the fixture's reload did not happen")
+		return
 
 	# R13.5 D held from play into the card does not go on.
 	place(NEAR_PORTAL_1, "300 px left of Level 1's circle; D stays held into the card")
@@ -120,15 +178,16 @@ func _ready() -> void:
 		return
 	id = main.get_instance_id()
 	var lines := card_lines()
+	var dunes_card := _expected_card(TO_TITLE_LINE)
 	await taps(KEY_RIGHT, 2)
 	await taps(KEY_D, 2)
 	await wait(10)
 	var stayed := same_main(id) # if not, main is freed: read nothing from it
-	check("R13.7", lines == DUNES_CARD and stayed and hud().is_showing_end_card() and main.state == Main.State.COMPLETE,
+	check("R13.7", lines == dunes_card and stayed and hud().is_showing_end_card() and main.state == Main.State.COMPLETE,
 			"the stretch's card has no go_on line, and the right arrow and D do nothing there",
-			("lines %s, same Main true, end card %s" % [lines, hud().is_showing_end_card()]) if stayed
-				else "lines %s, same Main false: the scene was replaced" % [lines],
-			"go_on is only for Level 1's card")
+			("lines %s (expected %s), same Main true, end card %s" % [lines, dunes_card, hud().is_showing_end_card()]) if stayed
+				else "lines %s (expected %s), same Main false: the scene was replaced" % [lines, dunes_card],
+			"go_on is only for Level 1's card; the last level's card says Press Enter to return to the title (decision F)")
 	if not stayed:
 		finish()
 		return
