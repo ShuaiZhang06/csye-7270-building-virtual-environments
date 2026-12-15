@@ -35,6 +35,14 @@ extends Node2D
 ## and never restarts from the top; on the teleport circle it fades out, and
 ## the end card is silent. A fall plays the hurt sound as he crosses the kill
 ## line, since it costs a heart.
+##
+## Saving (Assignment 10, Run 2b; CHANGE-BRIEF.md S5-S7, S10): Main counts the
+## physics ticks of play on the level, from the first tick in play to the tick
+## Rudy reaches the teleport circle; deaths and respawns count, the title does
+## not, and a pause does not, since Main stops with the tree. On the circle it
+## hands that count to Progress, the save module, which decides whether to
+## write. The title shows Progress's load warning (S5, S6), and the end card
+## its save warning (S7). Which level comes next is the level list's (Levels).
 
 signal restart_requested ## only when Main is not the current scene, as in the checks
 
@@ -49,7 +57,6 @@ const END_ZOOM := Vector2(0.8, 0.8)
 const ZOOM_TIME := 1.5
 const SHAKE_TIME := 0.2 ## s the camera shakes on a hit
 const SHAKE_PX := 8.0
-const DUNES := "res://content/dunes/dunes.tscn" ## the desert stretch, after Level 1 (Assignment 9)
 
 static var title_shown := false ## once the title has shown, a restart goes straight to play
 ## "" runs the scene's own Level1; otherwise, the level scene to run in its
@@ -62,6 +69,8 @@ var checkpoint_name := "start"
 var _checkpoint: Vector2
 var _end_card_shown := false
 var _shake_left := 0.0
+var _play_ticks := 0 ## S10: physics ticks in play on this level; private, no test reads it
+var _save_line := "" ## S7: the end card's line, after the save on the circle
 
 @onready var _level: Node2D = _take_level()
 @onready var _rudy: Rudy = $Rudy
@@ -105,10 +114,22 @@ func _ready() -> void:
 		state = State.TITLE
 		_rudy.mode = Rudy.Mode.WAITING
 		_hud.show_title()
+		_show_load_warning.call_deferred()
 	_show_status()
 
 
+## S5, S6: the title's warning line. Deferred from _ready() because, at the
+## game's own launch, Progress loads the save in a call it deferred from its
+## own _ready(), which ran first; deferred calls run in the order queued, so
+## this one sees the load's result.
+func _show_load_warning() -> void:
+	if state == State.TITLE:
+		_hud.set_title_warning(Progress.load_warning)
+
+
 func _physics_process(_delta: float) -> void:
+	if state == State.PLAYING or state == State.DYING:
+		_play_ticks += 1
 	_camera.position.x = _rudy.global_position.x
 	if state == State.PLAYING and _rudy.global_position.y > KILL_Y:
 		_die(&"fall")
@@ -129,7 +150,7 @@ func _process(delta: float) -> void:
 	# into the card does not count (CHANGE-BRIEF.md F10, R13).
 	elif _end_card_shown and level_path == "" and Input.is_action_just_pressed(&"go_on"):
 		_end_card_shown = false
-		level_path = DUNES
+		level_path = Levels.next_path(level_path)
 		_restart()
 
 
@@ -216,6 +237,8 @@ func _on_portal_reached() -> void:
 	if state != State.PLAYING:
 		return
 	state = State.COMPLETE # entered once; input stops
+	Progress.record(Levels.id_of_path(level_path), _play_ticks) # S7: it writes only a first or a better time
+	_save_line = Progress.save_warning
 	_rudy.celebrate()
 	Sfx.play(&"portal")
 	Music.fade_out()
@@ -224,7 +247,7 @@ func _on_portal_reached() -> void:
 	create_tween().tween_property(_camera, "zoom", END_ZOOM, ZOOM_TIME).set_trans(Tween.TRANS_SINE)
 	await get_tree().create_timer(CELEBRATE_TIME).timeout
 	await _hud.fade_to(1.0, FADE_TIME)
-	_hud.show_end_card(FADE_TIME, level_path == "") # Enter works from its first frame; go_on only after Level 1
+	_hud.show_end_card(FADE_TIME, level_path == "", _save_line) # Enter works from its first frame; go_on only after Level 1
 	_end_card_shown = true
 
 

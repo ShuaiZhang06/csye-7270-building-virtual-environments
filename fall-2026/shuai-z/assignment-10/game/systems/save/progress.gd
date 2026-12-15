@@ -27,7 +27,8 @@ extends Node
 ## Kept: an unknown level id with a valid entry, and extra keys inside a level
 ## entry, are written back as read. Dropped: unknown top-level keys; only
 ## version, format and levels are written (a Run 2a decision, HANDOFF.md).
-## Since Run 2a. Main does not call it until Run 2b.
+## Since Run 2a. From Run 2b a launch from the main scene loads the save once,
+## and Main records each level reached (S7, S10) and shows the warnings.
 
 enum Load { NOT_LOADED, DISABLED, MISSING, LOADED, CORRUPT, NEWER }
 enum Save { WRITTEN, NOT_BETTER, BLOCKED, FAILED, DISABLED, NOT_LOADED, UNKNOWN_LEVEL, BAD_TIME }
@@ -98,6 +99,7 @@ func _decide_launch() -> void:
 	if main_scene != "" and scene.scene_file_path == main_scene:
 		_path = DEFAULT_PATH
 		_enabled = true
+		load_progress() # Run 2b: the game's own launch loads its save once
 
 
 ## Sets the save path and turns saving on (S9: "a test has set a path").

@@ -5,9 +5,10 @@ extends SceneTree
 ##   HOME=<...>/scratch-home ./scripts/run-test.sh test_user_dir_probe.gd 60
 ## It fails if user:// does not follow HOME: user data must be
 ## $HOME/Library/Application Support/Godot/app_userdata/Walker Rudy (S1).
-## Under the scratch HOME only, it writes user://home_probe.txt and checks
-## that the file is at that path under scratch-home. Under the real HOME it
-## writes nothing. It names no game class, so it runs as --script.
+## Under the scratch HOME only, and only once H1 and H2 hold with user data
+## under scratch-home, it writes user://home_probe.txt and checks that the
+## file is at that path under scratch-home; otherwise H3 fails and nothing is
+## written. Under the real HOME it writes nothing. It names no game class, so it runs as --script.
 
 const TAIL := "/Library/Application Support/Godot/app_userdata/Walker Rudy"
 
@@ -27,9 +28,17 @@ func _init() -> void:
 	print("scratch-home: ", scratch)
 	print("FORM: ", "scratch HOME" if under_scratch else "real HOME; this run writes nothing")
 	var expected := home + TAIL
-	_check("H1", "user data is $HOME + the app_userdata path for Walker Rudy", user_dir == expected, "expected %s" % expected)
-	_check("H2", "user:// globalizes to the same folder", user_global.trim_suffix("/") == expected, user_global)
-	if under_scratch:
+	var h1 := user_dir == expected
+	var h2 := user_global.trim_suffix("/") == expected
+	_check("H1", "user data is $HOME + the app_userdata path for Walker Rudy", h1, "expected %s" % expected)
+	_check("H2", "user:// globalizes to the same folder", h2, user_global)
+	# The write happens only once user data is known to be under scratch-home:
+	# where HOME did not move user://, user:// is the real folder, and nothing
+	# may be written there (Run 2a gate).
+	var safe_to_write := under_scratch and h1 and h2 and user_dir.begins_with(scratch + "/") and user_global.begins_with(scratch + "/")
+	if under_scratch and not safe_to_write:
+		_check("H3", "user data is under scratch-home, so the probe may write there", false, "user data %s; nothing written" % user_dir)
+	elif under_scratch:
 		var f := FileAccess.open("user://home_probe.txt", FileAccess.WRITE)
 		var opened := f != null
 		if opened:

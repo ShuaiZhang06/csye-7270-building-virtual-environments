@@ -1,0 +1,7 @@
+Go on with Run 2b, as your plan says and as I approved it. My words: "跑 Run 2b" (run Run 2b).
+
+First, one fix from my gate of Run 2a. test_user_dir_probe.gd writes user://home_probe.txt whenever HOME is the scratch folder, before it knows that user:// really is under scratch-home. On a machine where HOME did not move user://, that file would land in the real folder. Write only once user data is under scratch-home (H1 and H2 hold); otherwise fail without writing.
+
+Then Run 2b: Main's timer (S10), the save on reaching a teleport circle (S7), Main reading the level list for the next level with the game behaving as now, the warning lines (S5 and S6 on the title, S7 on the end card), the 2b tests, and F1: every existing suite under the scratch HOME, with the real-folder pair before and after. My three changes still hold: Level 1 is "" in Main, no test reads Main's tick counter, and the top-level-keys decision stays. No earlier assertion changes. If one would, stop and tell me.
+
+At the start, rerun the tests HANDOFF.md lists. Implement only Run 2b, run the listed tests through ./scripts/run-test.sh (and the scratch-HOME form), without piping them through grep, paste the real output, and rewrite HANDOFF.md for Run 2b, as Run 2a did; 2a's stays in git. Do not commit.

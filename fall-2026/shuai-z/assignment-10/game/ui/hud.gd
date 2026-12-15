@@ -19,7 +19,9 @@ var _status := ""
 @onready var _fade: ColorRect = $Fade
 @onready var _end_card: Control = $EndCard
 @onready var _go_on: Label = $EndCard/Lines/GoOn
+@onready var _save_warning: Label = $EndCard/Lines/SaveWarning
 @onready var _title: Control = $Title
+@onready var _load_warning: Label = $Title/Warning
 @onready var _paused: Control = $Paused
 
 
@@ -56,6 +58,12 @@ func show_title() -> void:
 	_hearts.modulate.a = 0.0
 
 
+## Sets the title's warning line from the save module (S5, S6); "" hides it.
+func set_title_warning(warning: String) -> void:
+	_load_warning.text = warning
+	_load_warning.visible = warning != ""
+
+
 ## Fades the title out and the hearts in, over `duration`.
 func hide_title(duration: float) -> void:
 	var tween := create_tween().set_parallel()
@@ -69,9 +77,13 @@ func is_showing_title() -> bool:
 
 
 ## Shows the end card, fading it in over `duration`. With `offer_go_on`, it
-## also shows "Press → to go on to the dunes" (Assignment 9, R13).
-func show_end_card(duration: float, offer_go_on := false) -> void:
+## also shows "Press → to go on to the dunes" (Assignment 9, R13). A
+## `save_warning` from the save module (S7) shows as the last line; "" shows
+## none.
+func show_end_card(duration: float, offer_go_on := false, save_warning := "") -> void:
 	_go_on.visible = offer_go_on
+	_save_warning.text = save_warning
+	_save_warning.visible = save_warning != ""
 	_end_card.modulate.a = 0.0
 	_end_card.visible = true
 	create_tween().tween_property(_end_card, "modulate:a", 1.0, duration)
