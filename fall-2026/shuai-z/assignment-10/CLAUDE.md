@@ -5,7 +5,7 @@ This file began as Assignment 9's, which a scoped Claude Code session drafted an
 - citations to Assignment 9's evidence now point into `../assignment-9/`;
 - "Ownership", "One authority", "Out of scope" and "Unconfirmed" follow `CHANGE-BRIEF.md`.
 
-On 2026-12-14, with the brief's Revision 2, Claude Code updated "Assertions that change on purpose" to follow it, moved the `HOME` override out of "Unconfirmed" (Run 2a verified it), and rewrote the Button item there, at my request.
+On 2026-12-14, with the brief's Revision 2, Claude Code updated "Assertions that change on purpose" to follow it, moved the `HOME` override out of "Unconfirmed" (Run 2a verified it), and rewrote the Button item there, at my request. With Revision 3, the same day, it added the rule that test key events carry both codes, and corrected the Button item.
 
 ## Every run: start from HANDOFF.md, end by writing it
 
@@ -88,7 +88,7 @@ scripts/run-test.sh cost_effects.gd 60 300             # Assignment 6's effects:
 
 **The game: Assignment 9's pins and the scorpion's tests** (`../assignment-9/TEST-REPORT.md`, "Pins before the change" and "Technique behaviour"). Every scorpion rule test:
 - extends `game/tests/scorpion_rule_test.gd` and runs the real Main at 60 fps;
-- drives Rudy only with `Input.parse_input_event` (D, A, Space, J, Esc, Enter, →, F3);
+- drives Rudy only with `Input.parse_input_event` (D, A, Space, J, Esc, Enter, →, F3). Each key event sets both `keycode` and `physical_keycode`, as a real keyboard's does: the menus' built-in `ui_*` actions match `keycode`, and the project's own actions match `physical_keycode` (brief Revision 3);
 - prints `FIXTURE:` for every placement of Rudy;
 - reads `state`, positions, `facing`, hearts, gear and `Sfx` counts, and never calls `_decide()` or sets `state`.
 
@@ -196,6 +196,6 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
 ## Unconfirmed
 
 - **Thread support.** Whether 4.7.2's Web preset has a thread-support option (brief section 4). Run 5 checks it.
-- **Buttons inside the game.** Brief Revision 2, R2.1, records five facts about Buttons on 4.7.2, checked in a throwaway project outside the repository: F4 holds; key events sent with `Input.parse_input_event` activate the focused Button; a Button acts on the release of `ui_accept`; a paused tree needs `PROCESS_MODE_WHEN_PAUSED` or `ALWAYS` on the menu; `accessibility_name` exists. Run 3a checks them again inside the game before relying on them. `ClassDB.class_has_property()` does not exist on 4.7.2.
+- **Buttons inside the game.** Brief Revision 2, R2.1, records five facts about Buttons on 4.7.2, checked in a throwaway project outside the repository: F4 holds; key events sent with `Input.parse_input_event` activate the focused Button, but only if they carry a `keycode` (Revision 3 corrects this; Run 3a's probe found it); a Button acts on the release of `ui_accept`; a paused tree needs `PROCESS_MODE_WHEN_PAUSED` or `ALWAYS` on the menu; `accessibility_name` exists. Run 3a checks them again inside the game before relying on them. `ClassDB.class_has_property()` does not exist on 4.7.2.
 - **Web-only behaviour.** Audio before a key press, Quit, and WebGL 2 particles: none can be checked without templates (brief F10).
 - **Earlier citations.** The citations into `../assignment-7/` and `../assignment-9/` were checked to exist on 2026-12-14; not every cited line was reread.

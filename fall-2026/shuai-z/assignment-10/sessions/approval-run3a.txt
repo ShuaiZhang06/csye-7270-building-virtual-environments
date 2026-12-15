@@ -1,0 +1,15 @@
+Approved: implement Run 3a only. My words: "跑 Run 3a" ("run Run 3a"), after I accepted the brief's Revision 2 ("接受并提交").
+
+First read the end of CHANGE-BRIEF.md: Revision 2, committed in 207a4ae5 after your plan. It records your plan's decisions A-F, which I accepted as you proposed them, and it replaces section 7's list with R2.3. CLAUDE.md follows it. Do not edit either file.
+
+Changes to your plan:
+1. P5: ClassDB.class_has_property() does not exist on 4.7.2; it is a parse error. Check with "accessibility_name" in button, and set it and read it back.
+2. P3: a check outside the repository found that a Button acts on the release of ui_accept (action_mode 1), so no fallback is needed. Keep P3 in the probe anyway, so the game's own run shows it.
+3. R1 is the one row your plan left to me: Run 4 will send W in place of Space. In 3a, R1.1-R1.3 simply fail, as R2.3 says.
+
+At the end of 3a:
+- Rerun everything your plan's section 6 names, and the probe and the new tests.
+- The failing set must be exactly R2.3's table "After 3a": each row fails or does not run as it says, and nothing else fails. If anything differs, stop and tell me; do not change a test, and do not change the game to make an earlier test pass.
+- Write HANDOFF.md as your plan's section 6 says, with the tests that fail on purpose listed apart, each with its ids.
+
+Pipes, $pipestatus and setopt are refused in this session. Your "> /dev/null 2>&1 && echo exit 0 || echo NONZERO EXIT" form works; then read the log's RESULT and FAIL lines with Grep. Then stop. Do not start 3b, and do not commit.

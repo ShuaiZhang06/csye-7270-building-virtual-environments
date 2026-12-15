@@ -406,3 +406,44 @@ The plan expects `checks.tscn` to end with 129 PASS and 12 FAIL after 3a. That c
 - anything else that fails, or a row that does otherwise, stops the work until I decide.
 
 `HANDOFF.md` lists the tests that fail on purpose apart from the tests that pass, and the next run's start checks that exactly those fail. `CLAUDE.md`'s list "Assertions that change on purpose" follows this revision.
+
+---
+
+## Revision 3 — 2026-12-14, after Run 3a stopped at its probe
+
+**Status: accepted on 2026-12-14.** I read the draft and accepted it as written ("接受并提交", "accept and commit"), before Run 3a was resumed.
+
+**Why.** Run 3a's first step was a probe test, `game/tests/probe_menu_input.tscn`. It found that R2.1's fact 2 holds only for some key events, and it stopped before changing Main or the HUD, as its approval said to. The evidence:
+- the session's answer, `sessions/session-run3a-answer.md` (session `50e13d7b-c8a3-405c-a98f-f0c64ad17852`);
+- the probe's log, `logs/game_probe_menu_input_60fps.log`.
+
+Of the three ways the run offered, I chose this one: "先改按键辅助函数" ("change the key helpers first").
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-14. The choice, and the acceptance, are mine.
+
+### R3.1 R2.1's fact 2, corrected
+
+| | |
+|---|---|
+| **What R2.1 said** | Enter and Space sent through `Input.parse_input_event` activate the focused Button |
+| **What holds** | Godot's built-in `ui_*` actions match a key event's `keycode`. This project's own actions match its `physical_keycode`. A real keyboard's events carry both, so a player is not affected. An event that carries only `physical_keycode` never reaches a menu: it neither presses a Button nor moves the focus |
+| **Why R2.1 missed it** | Claude's check outside the repository built its events with both codes, so it could not see the difference. The probe tried each form on its own |
+
+Five test helpers build their key events with `physical_keycode` only:
+- `game/tests/scorpion_rule_test.gd:161`, the base of R1–R15, the audit and the save tests;
+- `game/tests/test_level_flow_pin.gd:184`;
+- `game/tests/test_rudy_pin.gd:193`;
+- `game/tests/test_rudy_states.gd:182`;
+- `game/tests/test_rudy_edges.gd:190`.
+
+### R3.2 The helpers send what a real keyboard sends, before the menus exist
+
+**The first step of Run 3a, before any change to Main or the HUD.** Each of the five helpers also sets `keycode` to the same key as `physical_keycode`. This is the only change to them.
+- It changes no assertion and no expected value; it makes each test's input match a real keyboard's.
+- At that point the game reads no `ui_*` action and handles no GUI input; a search of `game/app`, `game/content`, `game/ui` and `game/systems` finds none. So the change should be inert.
+- **The check:** right after the change, every suite is rerun and must give exactly Run 2b's counts. If any count changes, the run stops.
+- This adds the five helpers to section 8's exceptions to "every earlier test must not change".
+
+**The probe states what it saw.** Its check for events that carry only `physical_keycode` asserts what the probe observed: such an event activates no Button. It then passes, and it records why every test helper sends both codes.
+
+**R2.3 stands as written.** Once the helpers send both codes, the earlier tests' Enter and Space reach the menus as R2.3 assumed, R1's Space included. The gates after 3a and 3b check R2.3's rows unchanged.
