@@ -1,0 +1,212 @@
+extends "res://tests/menu_test.gd"
+## The end-card chain (CHANGE-BRIEF.md D4, M6; Revision 2, decisions D, E and
+## F). Run 3b.
+##   HOME=../scratch-home ./scripts/run-test.sh test_menu_end_card.tscn 60
+## EC2 M6, F: a first completion of Level 1 shows "Level complete", "Time T s ·
+##     Best T s · New best" and "Press Enter to go on", T being the test's own
+##     counted ticks / 60 with two decimals; the file holds that best;
+## EC1 D4: Enter on Level 1's card goes on to the dunes, as R13.6 and R13.9
+##     arrive after go_on: a new Main in play, no title, 3 hearts, no gear,
+##     four BURIED scorpions at their starts;
+## EC4 D4, M6: the dunes' card ends "Press Enter to return to the title", and
+##     Enter there gives the title over Level 1, both static variables reset,
+##     with New journey focused;
+## EC3 F: a slower second run of Level 1 shows "Time T2 s · Best T1 s", with
+##     no "New best", and the file keeps T1;
+## EC5 go_on: → on Level 1's card still goes on to the dunes, in play;
+## EC6 F, the cases where Progress saved nothing:
+##     EC6.1 no save path (S9): "Time T s" alone;
+##     EC6.2 a newer file (S6): "Time T s" alone, the file unchanged;
+##     EC6.3 a failed write over an older best (S7): "Time T s · Best 12.65 s",
+##           no "New best", and S7's line last;
+##     EC6.4 a failed write with no best (S7, S8): "Time T s", S7's line last.
+## Expected strings are copied from Revision 2, decision F; every time comes
+## from ticks this test counts itself (save_game_test.gd).
+
+const GO_ON_LINE := "Press Enter to go on" ## F, line 3
+const TO_TITLE_LINE := "Press Enter to return to the title" ## F, line 3 on the last level
+const OLDER_BEST := 12.65 ## EC6.3's fixture best, written below
+const V2 := "{\"version\": 2, \"format\": \"walker-rudy.progress.v2\", \"levels\": {\"level_9\": {\"best_seconds\": 3.5}}, \"settings\": {\"music\": 0.5}}"
+
+
+## The tick count follows the Main that runs: after Enter on a card reloads the
+## scene, the new Main is the current scene before follow_reload() hands it to
+## `main`, and its first ticks in play must count too. (save_game_test.gd
+## counts only `main`, which is right when no reload happens mid-count.)
+func _physics_process(_delta: float) -> void:
+	var n: Node = get_tree().current_scene
+	if n == null or not is_instance_valid(n) or not n is Main:
+		n = main
+	if n != null and is_instance_valid(n) and n.is_inside_tree() and n.is_node_ready() \
+			and ((n as Main).state == Main.State.PLAYING or (n as Main).state == Main.State.DYING):
+		ticks += 1
+
+
+## F's time line, from the brief's form "Time 0.95 s · Best 0.95 s · New best".
+func time_line(t_ticks: int, best: Variant, new_best: bool) -> String:
+	var s := "Time %.2f s" % (t_ticks / 60.0)
+	if best != null:
+		s += " · Best %.2f s" % float(best)
+	if new_best:
+		s += " · New best"
+	return s
+
+
+## A completion of Level 1 from a fresh Main in play, after `wait_first` counted
+## ticks; returns the ticks counted, or -1 after an abort.
+func complete_level_1(wait_first: int) -> int:
+	ticks = 0
+	await fresh_main(LEVEL_1, false)
+	print("FIXTURE: Main on Level 1, in play (title_shown true)")
+	if wait_first > 0:
+		await until(func() -> bool: return ticks >= wait_first, wait_first + 30)
+	if not await to_circle(NEAR_PORTAL_1, "Level 1"):
+		return -1
+	var t := ticks
+	if not await wait_for_card():
+		return -1
+	print("COUNTED: %d ticks in play" % t)
+	return t
+
+
+func _ready() -> void:
+	# EC6.1 first, while no test has set a save path in this process (S9).
+	print("FIXTURE: no save path set; Progress.saving_enabled() %s" % Progress.saving_enabled())
+	var t := await complete_level_1(0)
+	if t < 0:
+		return
+	var lines := card_lines()
+	var ec6_1 := lines == ["Level complete", time_line(t, null, false), GO_ON_LINE]
+	var ec6_1_seen := "no path, %d ticks: %s" % [t, str(lines)]
+
+	# EC2: a first completion with a save path.
+	var path := setup_dir("menu-end-card") + "/progress.json"
+	use_save(path)
+	var t1 := await complete_level_1(0)
+	if t1 < 0:
+		return
+	lines = card_lines()
+	check("EC2", lines == ["Level complete", time_line(t1, t1 / 60.0, true), GO_ON_LINE] and file_best(path, "level_1") == t1 / 60.0,
+			"a first completion of Level 1 shows Level complete, its time and best with New best, and Press Enter to go on",
+			"%d ticks; card %s; file best %s" % [t1, str(lines), str(file_best(path, "level_1"))],
+			"M6, decision F")
+
+	# EC1: Enter on Level 1's card.
+	var old_id := main.get_instance_id()
+	ticks = 0
+	if not await accept(KEY_ENTER, "(none)"):
+		abort("something was focused on Level 1's card")
+		return
+	if not await follow_reload(old_id, 30):
+		abort("Enter on Level 1's card started no new Main")
+		return
+	await wait(2)
+	var fresh := scorpions_fresh()
+	check("EC1", level_file() == DUNES and Main.level_path == DUNES and main.state == Main.State.PLAYING and mode_name() == "PLAY"
+			and not hud().is_showing_title() and rudy().hearts == 3 and rudy().gear == Rudy.Gear.NONE
+			and fresh == "all four BURIED at their starts",
+			"Enter on Level 1's card goes on to the dunes, in play: no title, 3 hearts, no gear, four BURIED scorpions",
+			"level %s, state %s, Rudy %s, title %s, hearts %d, gear %s; %s" % [level_file(), state_name(), mode_name(),
+				hud().is_showing_title(), rudy().hearts, Rudy.Gear.keys()[rudy().gear], fresh],
+			"D4: Enter goes to the next level in the list")
+
+	# EC4: the dunes' card, the last level's.
+	if not await to_circle(NEAR_PORTAL_DUNES, "the dunes"):
+		return
+	var td := ticks
+	if not await wait_for_card():
+		return
+	var dunes_lines := card_lines()
+	old_id = main.get_instance_id()
+	if not await accept(KEY_ENTER, "(none)"):
+		abort("something was focused on the dunes' card")
+		return
+	if not await follow_reload(old_id, 30):
+		abort("Enter on the dunes' card started no new Main")
+		return
+	await wait(2)
+	check("EC4", dunes_lines == ["Level complete", time_line(td, td / 60.0, true), TO_TITLE_LINE]
+			and level_file() == LEVEL_1 and Main.level_path == "" and not Main.title_shown and main.state == Main.State.TITLE
+			and hud().is_showing_title() and focus_text() == "New journey",
+			"the dunes' card says Press Enter to return to the title, and Enter there gives the title over Level 1 with New journey focused",
+			"%d ticks; card %s; then level %s (level_path \"%s\", title_shown %s), state %s, focus %s" % [td, str(dunes_lines),
+				level_file(), Main.level_path, Main.title_shown, state_name(), focus_text()],
+			"D4, M6, F5")
+
+	# EC3: New journey, then a slower run of Level 1.
+	var main_id := main.get_instance_id()
+	ticks = 0
+	if not await accept(KEY_ENTER, "New journey"):
+		abort("New journey did not have the focus")
+		return
+	await until(func() -> bool: return main.state == Main.State.PLAYING, 10)
+	if not same_main(main_id):
+		abort("New journey did not start play on the same Main")
+		return
+	await until(func() -> bool: return ticks >= t1 + 60, t1 + 120)
+	if not await to_circle(NEAR_PORTAL_1, "Level 1"):
+		return
+	var t2 := ticks
+	if not await wait_for_card():
+		return
+	lines = card_lines()
+	check("EC3", t2 > t1 and lines == ["Level complete", time_line(t2, t1 / 60.0, false), GO_ON_LINE] and file_best(path, "level_1") == t1 / 60.0,
+			"a slower second run of Level 1 shows its time and the first best, with no New best; the file keeps the first best",
+			"%d ticks after %d; card %s; file best %s" % [t2, t1, str(lines), str(file_best(path, "level_1"))],
+			"decision F: New best only when record() wrote")
+
+	# EC5: go_on on Level 1's card.
+	old_id = main.get_instance_id()
+	print("INPUT: → on Level 1's card")
+	await press_once(KEY_RIGHT)
+	if not await follow_reload(old_id, 30):
+		check("EC5", false, "→ on Level 1's card goes on to the dunes", "no new Main within 30 frames", "R13: go_on")
+	else:
+		await wait(2)
+		check("EC5", level_file() == DUNES and main.state == Main.State.PLAYING and not hud().is_showing_title() and rudy().hearts == 3,
+				"→ (go_on) on Level 1's card still goes on to the dunes, in play",
+				"level %s, state %s, title %s, hearts %d" % [level_file(), state_name(), hud().is_showing_title(), rudy().hearts],
+				"Assignment 9, R13: go_on, its destination from the level list")
+
+	# EC6.2: a newer file.
+	var pn := setup_dir("menu-end-card-newer") + "/progress.json"
+	write_fixture(pn, V2)
+	var before := sha(pn)
+	use_save(pn)
+	var tn := await complete_level_1(0)
+	if tn < 0:
+		return
+	lines = card_lines()
+	var ec6_2 := lines == ["Level complete", time_line(tn, null, false), GO_ON_LINE] and sha(pn) == before
+	var ec6_2_seen := "newer, %d ticks: %s, sha256 %s -> %s" % [tn, str(lines), before, sha(pn)]
+
+	# EC6.3: a failed write over an older best. A folder named progress.json.tmp
+	# makes the temporary file impossible to open.
+	var pf := setup_dir("menu-end-card-failed") + "/progress.json"
+	write_fixture(pf, "{\"version\": 1, \"format\": \"%s\", \"levels\": {\"level_1\": {\"best_seconds\": %s}}}" % [FORMAT, OLDER_BEST])
+	var made := DirAccess.make_dir_absolute(pf + ".tmp")
+	print("FIXTURE: a folder at %s.tmp (make: error %d), so the write fails" % [pf, made])
+	var before_f := sha(pf)
+	use_save(pf)
+	var tf := await complete_level_1(0)
+	if tf < 0:
+		return
+	lines = card_lines()
+	var ec6_3 := lines == ["Level complete", time_line(tf, OLDER_BEST, false), GO_ON_LINE, SAVE_FAILED_TEXT] and sha(pf) == before_f
+	var ec6_3_seen := "failed over a best, %d ticks: %s, sha256 %s -> %s" % [tf, str(lines), before_f, sha(pf)]
+
+	# EC6.4: a failed write with no best: a folder that does not exist.
+	var pu := setup_dir("menu-end-card-unwritable") + "/no_such_folder/progress.json"
+	use_save(pu)
+	var tu := await complete_level_1(0)
+	if tu < 0:
+		return
+	lines = card_lines()
+	var ec6_4 := lines == ["Level complete", time_line(tu, null, false), GO_ON_LINE, SAVE_FAILED_TEXT] and not FileAccess.file_exists(pu)
+	var ec6_4_seen := "failed with no best, %d ticks: %s" % [tu, str(lines)]
+
+	check("EC6.1", ec6_1, "with no save path, the card's time line is the time alone", ec6_1_seen, "F: no path (S9)")
+	check("EC6.2", ec6_2, "with a newer file, the time line is the time alone, and the file is unchanged", ec6_2_seen, "F: newer file (S6)")
+	check("EC6.3", ec6_3, "a failed write over an older best shows the time and the older best, no New best, and S7's line last", ec6_3_seen, "F: failed write (S7)")
+	check("EC6.4", ec6_4, "a failed write with no best shows the time alone, and S7's line last", ec6_4_seen, "F: failed write (S7, S8)")
+	finish()

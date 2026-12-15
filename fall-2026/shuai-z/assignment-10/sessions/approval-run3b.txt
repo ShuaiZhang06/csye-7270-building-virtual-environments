@@ -1,0 +1,22 @@
+Approved: Run 3b. My words: "跑 Run 3b" ("run Run 3b"), after Run 3a was committed in a42c423b.
+
+Read CHANGE-BRIEF.md's Revision 2 (R2.2's decisions D, E and F, and both tables of R2.3) and HANDOFF.md first. Do not edit CHANGE-BRIEF.md or CLAUDE.md.
+
+1. Start. Rerun what HANDOFF.md's "What 3b may rely on" lists, in the same real-folder bracket, with the plain-form test_user_dir_probe.gd 60 added. Exactly the four tests under "Tests that fail on purpose" may fail, each as written there; if anything else differs, stop and tell me.
+
+2. Do 3b as your plan says (its 3b part and test_menu_end_card, EC1-EC6), under D4, M6 and decisions D, E and F:
+- Enter (restart) on an end card goes on to the next level in the level list; on the last level's card it returns to the title over Level 1, by the same path as the pause menu's Title. go_on (D and →) still works on Level 1's card only, its destination from the level list.
+- The end card's lines are Title, Time (new), Hint and SaveWarning (still last); GoOn is removed. The strings are F's, word for word, including the three no-save cases.
+- Main keeps Progress.record()'s result to decide "New best".
+- No earlier test file changes in 3b. GU2, L1-L3, R13 and R14 are re-pinned in Run 4, not here.
+- In the new test: key events carry both codes; expected strings and times come from the brief and from ticks the test counts itself, never from the code's constants; every save path is under the scratch HOME and printed as a FIXTURE:; the test checks focus before every Enter and never activates Quit.
+
+3. End.
+- Import once, then git status --short.
+- Rerun everything from step 1 plus the new test, in both HOME forms where it saves.
+- The failing set must be exactly both of R2.3's tables, each row as it says. checks.gd:425 is the one row expected to pass. A 3a row in checks.gd may not run after the SCRIPT ERROR at :140; say which. If anything else fails, or a row does otherwise, stop and tell me. Do not change the game to make an earlier test pass.
+- Write HANDOFF.md as Run 3a did, with the tests that fail on purpose listed apart, by table, each with its ids and its FAIL or SCRIPT ERROR line.
+
+Turns. Runs 2b and 3a both hit the 60-turn limit. Run independent tests as parallel tool calls, read counts from logs with Grep rather than rerunning, and write HANDOFF.md as soon as the final rerun's logs are read. Pipes, $pipestatus and setopt are refused; your "> /dev/null 2>&1 && echo exit 0 || echo NONZERO EXIT" form works.
+
+Then stop. Do not start Run 4, and do not commit.

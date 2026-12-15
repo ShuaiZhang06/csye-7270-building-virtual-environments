@@ -20,9 +20,11 @@ extends Node2D
 ##   waystone is dark;
 ## - COMPLETE: entered once, on the teleport circle. Input stops, Rudy
 ##   celebrates, the light rises, the camera pulls back, and the screen fades to
-##   the end card, where Enter plays the level again from the opening. On
-##   Level 1's card only, go_on (the right arrow or D) starts the desert
-##   stretch instead, in play (Assignment 9, R13).
+##   the end card (M6: "Level complete", the time and best, and the Enter
+##   line). Enter goes on to the next level in the level list, in play; on the
+##   last level's card it returns to the title over Level 1 (D4, Run 3b). On
+##   Level 1's card only, go_on (the right arrow or D) also goes on to the next
+##   level, in play (Assignment 9, R13).
 ## The camera follows Rudy sideways only, so the ground stays at the same height
 ## on screen and a fall drops him out of the frame. It shakes briefly on a hit.
 ##
@@ -82,6 +84,7 @@ var _end_card_shown := false
 var _shake_left := 0.0
 var _play_ticks := 0 ## S10: physics ticks in play on this level; private, no test reads it
 var _save_line := "" ## S7: the end card's line, after the save on the circle
+var _card_lines := PackedStringArray() ## M6: the card's time line and Enter line
 
 @onready var _level: Node2D = _take_level()
 @onready var _rudy: Rudy = $Rudy
@@ -174,7 +177,7 @@ func _process(delta: float) -> void:
 		_camera.offset = Vector2(randf_range(-SHAKE_PX, SHAKE_PX), randf_range(-SHAKE_PX, SHAKE_PX)) if shaking else Vector2.ZERO
 	if _end_card_shown and Input.is_action_just_pressed(&"restart"):
 		_end_card_shown = false
-		_restart()
+		_go_on_from_card()
 	# go_on shares the right arrow and D with move_right. It is read only on
 	# Level 1's end card, and only as a fresh press there: a key held from play
 	# into the card does not count (CHANGE-BRIEF.md F10, R13).
@@ -315,8 +318,10 @@ func _on_portal_reached() -> void:
 	if state != State.PLAYING:
 		return
 	state = State.COMPLETE # entered once; input stops
-	Progress.record(Levels.id_of_path(level_path), _play_ticks) # S7: it writes only a first or a better time
+	var id := Levels.id_of_path(level_path)
+	var result := Progress.record(id, _play_ticks) # S7: it writes only a first or a better time; decision D keeps the result
 	_save_line = Progress.save_warning
+	_card_lines = _end_card_lines(id, _play_ticks, result)
 	_rudy.celebrate()
 	Sfx.play(&"portal")
 	Music.fade_out()
@@ -325,8 +330,37 @@ func _on_portal_reached() -> void:
 	create_tween().tween_property(_camera, "zoom", END_ZOOM, ZOOM_TIME).set_trans(Tween.TRANS_SINE)
 	await get_tree().create_timer(CELEBRATE_TIME).timeout
 	await _hud.fade_to(1.0, FADE_TIME)
-	_hud.show_end_card(FADE_TIME, level_path == "", _save_line) # Enter works from its first frame; go_on only after Level 1
+	_hud.show_end_card(FADE_TIME, _card_lines, _save_line) # Enter works from its first frame; go_on only after Level 1
 	_end_card_shown = true
+
+
+## M6, decision F: the card's time line and its Enter line. The time is the
+## level's ticks / 60 with two decimals (S10). Best is Progress's best, read
+## after the save, shown only when a save could happen (a write, a time that
+## was not better, or a failed write over an older best); "New best" only when
+## the save wrote. With no save path, a newer file, or no load: the time alone.
+func _end_card_lines(id: String, ticks: int, result: Progress.Save) -> PackedStringArray:
+	var time_line := "Time %.2f s" % (ticks / Progress.TICKS_PER_SECOND)
+	var could_save := result == Progress.Save.WRITTEN or result == Progress.Save.NOT_BETTER or result == Progress.Save.FAILED
+	if could_save and Progress.is_completed(id):
+		time_line += " · Best %.2f s" % Progress.best_seconds(id)
+	if result == Progress.Save.WRITTEN:
+		time_line += " · New best"
+	var last := Levels.next_path(level_path) == ""
+	return PackedStringArray([time_line, "Press Enter to return to the title" if last else "Press Enter to go on"])
+
+
+## D4: Enter on a card goes on to the next level in the list, in play; after
+## the last level it returns to the title over Level 1, as the pause menu's
+## Title does (both static variables reset, F5).
+func _go_on_from_card() -> void:
+	var next := Levels.next_path(level_path)
+	if next == "":
+		title_shown = false
+		level_path = Levels.MAIN_OWN_LEVEL
+	else:
+		level_path = next
+	_restart()
 
 
 ## A level that goes away never leaves the game paused.

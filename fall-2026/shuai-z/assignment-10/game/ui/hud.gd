@@ -36,7 +36,8 @@ var _status := ""
 @onready var _debug: Label = $Debug
 @onready var _fade: ColorRect = $Fade
 @onready var _end_card: Control = $EndCard
-@onready var _go_on: Label = $EndCard/Lines/GoOn
+@onready var _time: Label = $EndCard/Lines/Time
+@onready var _enter_hint: Label = $EndCard/Lines/Hint
 @onready var _save_warning: Label = $EndCard/Lines/SaveWarning
 @onready var _title: Control = $Title
 @onready var _load_warning: Label = $Title/Warning
@@ -162,12 +163,13 @@ func is_showing_title() -> bool:
 	return _title.visible
 
 
-## Shows the end card, fading it in over `duration`. With `offer_go_on`, it
-## also shows "Press → to go on to the dunes" (Assignment 9, R13). A
+## Shows the end card, fading it in over `duration`, under "Level complete":
+## `lines` are Main's time line and Enter line (M6, decision F; Run 3b). A
 ## `save_warning` from the save module (S7) shows as the last line; "" shows
 ## none.
-func show_end_card(duration: float, offer_go_on := false, save_warning := "") -> void:
-	_go_on.visible = offer_go_on
+func show_end_card(duration: float, lines: PackedStringArray, save_warning := "") -> void:
+	_time.text = lines[0] if lines.size() > 0 else ""
+	_enter_hint.text = lines[1] if lines.size() > 1 else ""
 	_save_warning.text = save_warning
 	_save_warning.visible = save_warning != ""
 	_end_card.modulate.a = 0.0

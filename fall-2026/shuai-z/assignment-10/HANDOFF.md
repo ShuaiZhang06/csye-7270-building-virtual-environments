@@ -1,295 +1,271 @@
-# HANDOFF — Run 3a: the menus (M1–M5, M7)
+# HANDOFF — Run 3b: the end-card chain (D4, M6)
 
-Written by Claude Code (Claude Opus 5.5) at the end of Run 3a, 2026-12-14. The task is `CHANGE-BRIEF.md` section 9, Run 3, part 3a under Revision 2 (decisions A–C) and Revision 3. The author approved it twice: first "跑 Run 3a" ("run Run 3a"); then, after the probe stopped the run and Revision 3 was accepted (`92c603d7`), "接着跑 3a" ("go on with 3a"). Run 2b's handoff is in git: `git show 24a210e6:fall-2026/shuai-z/assignment-10/HANDOFF.md`. **Nothing was committed, and 3b was not started.**
+Written by Claude Code (Claude Opus 5.5) at the end of Run 3b, 2026-12-14. The task is `CHANGE-BRIEF.md` section 9, Run 3, part 3b under Revision 2 (decisions D, E and F). The author's words were "跑 Run 3b" ("run Run 3b"), after Run 3a was committed in `a42c423b`. Run 3a's handoff is in git: `git show a42c423b:fall-2026/shuai-z/assignment-10/HANDOFF.md`. **Nothing was committed, and Run 4 was not started.**
 
-The run went in the order the author set:
-1. **The key helpers.** The five helpers also set `keycode`. Then every suite was rerun, and every count equalled Run 2b's.
-2. **The probe.** Its check for events that carry only `physical_keycode` now asserts what it observed. The probe passes.
-3. **The menus.** Then the final rerun. Exactly R2.3's rows "After 3a" fail, each as its row says, and nothing else fails.
+**No earlier test file changed in 3b.** The failing set is exactly both of R2.3's tables, with one note on how `checks.gd` stops: see "One difference in wording" below.
+
+## The start of the run
+Everything 3a's "What 3b may rely on" lists was rerun before any edit, inside the real-folder bracket:
+- `test_real_folder_before` (plain form);
+- the suites (scratch form);
+- the plain-form `test_user_dir_probe.gd 60`;
+- `test_no_progress_anywhere`;
+- `test_real_folder_after` (plain form).
+
+The results were these:
+
+- **Exactly the four tests under 3a's "Tests that fail on purpose" failed,** each as written there:
+  - `checks` failed with 129 PASS and 12 FAIL, the same 12 lines;
+  - invulnerable tint failed with `FAIL  setup: Enter starts play` at 30, 60 and 144 fps, 5 PASS each;
+  - run dust state failed with D2–D11, D13 and D14, while D1 and D12 passed;
+  - R1 failed with R1.1–R1.3.
+- **Everything else passed with 3a's counts:**
+  - clips 51, states 99, edges 108 and 66, pin 20;
+  - slash sparks `0 failure(s)` and 14, run dust config `0 failure(s)` (60 and realtime);
+  - input map 4, level flow 5, R2–R15 as before;
+  - the audit `3793a39b…`;
+  - the save tests 5, 20, 3, 6 and 3, the round trip 1 then 2, the guard 4;
+  - the 2b tests 4, 2, 5 and 2;
+  - the probe 8, menu title 9, menu pause 7;
+  - `test_user_dir_probe` 3 in each form, NP2, RF3 and RF4;
+  - cost: scorpions 0.0044 ms (at most 0.0047); effects A +0.0062 ms and B +0.0018/+0.0017 ms.
+
+Those logs were overwritten by the final rerun. The counts above are as read with Grep at the time.
 
 ## Files changed
 
 | File | Change |
 |---|---|
-| `game/tests/scorpion_rule_test.gd`, `test_level_flow_pin.gd`, `test_rudy_pin.gd`, `test_rudy_states.gd`, `test_rudy_edges.gd` | **Step 1 (Revision 3, R3.2).** One line in each key helper, `e.keycode = code`, after `e.physical_keycode = code`. Nothing else in these files changed |
-| `game/tests/probe_menu_input.{gd,tscn}` | **New** (made before Revision 3, finished in step 2). P0–P7, on Buttons the probe builds itself. P2's form with `physical_keycode` only now asserts that such events activate no Button and move no focus. Its form with both codes is unchanged, and so are the other checks |
-| `game/ui/hud.tscn` | `Title/Hint`'s text is decision A's controls line (font 32 → 28). New `Title/Menu` (VBox) with Buttons `NewJourney`, `Continue` (hidden by default) and `Quit`. `Title`'s `offset_bottom` 470 → 830. `Paused` gets `process_mode = 3` (ALWAYS). New `Paused/Lines/Menu` with `Resume`, `RestartLevel`, `Title` and `Quit`. `Paused/Lines` offsets ±110 → ±260. Every Button has `accessibility_name` equal to its text, a 420×64 minimum size and a 34 px font. `Title/Warning`, `Paused/Lines/Title` and `Hint`, and the end card are unchanged |
-| `game/ui/hud.gd` | Six signals: `new_journey_chosen`, `continue_chosen`, `resume_chosen`, `restart_level_chosen`, `title_chosen`, `quit_chosen`. `_ready()` hides both Quits on the Web (`OS.has_feature("web")`) and connects each Button's `pressed` to release the focus, then emit its signal. `_chain_focus()` sets each menu's neighbours so ↑/↓ stop at either end (decision C), with left/right staying put. `show_title()` focuses the first visible button with `grab_focus.call_deferred()`. New `set_continue_shown(bool)`. `hide_title()` releases the focus first. `show_paused(true)` focuses Resume, deferred; `show_paused(false)` releases the focus |
 | `game/app/main.gd` | See below |
-| `game/tests/menu_test.gd` | **New.** The base of the menu tests; it extends `save_game_test.gd`. It reads the focus owner, the visible buttons and `accessibility_name`. `accept(key, expected)` sends Enter or Space only if the focus is on `expected` and not Quit. `step()` taps ↑ or ↓. `save_with()` writes save fixtures. `scorpions_fresh()` checks the four scorpions. The expected texts are copied from the brief |
-| `game/tests/test_menu_title.{gd,tscn}` | **New.** TM1–TM9 |
-| `game/tests/test_menu_pause.{gd,tscn}` | **New.** TP1–TP7 |
-| `menu_test.gd.uid`, `probe_menu_input.gd.uid`, `test_menu_pause.gd.uid`, `test_menu_title.gd.uid` | **Created by the import.** They should be committed |
+| `game/ui/hud.gd` | `_go_on` is replaced by `_time` (`EndCard/Lines/Time`) and `_enter_hint` (`EndCard/Lines/Hint`). `show_end_card(duration, lines: PackedStringArray, save_warning := "")` sets Time from `lines[0]` and Hint from `lines[1]`. The S7 line is handled as before |
+| `game/ui/hud.tscn` | Decision E. `EndCard/Lines` is now `Title`, `Time` (new Label, 36 px, outline 10), `Hint` and `SaveWarning`, still last. `Hint`'s default text is now "Press Enter to go on". `GoOn` is removed |
+| `game/tests/test_menu_end_card.{gd,tscn}` | **New.** EC1–EC6, extending `menu_test.gd` |
+| `game/tests/test_menu_end_card.gd.uid` | **Created by the import**; it should be committed |
 
 **`main.gd`:**
-- `main.gd:143`, `if state == State.TITLE and Input.is_action_just_pressed(&"restart"): _start_play()`, is deleted. Main no longer reads `restart` on the title (R2.2).
-- `_ready()` connects the HUD's six signals. `_show_load_warning()` becomes `_show_title_menu()`, still deferred and still only in `TITLE`. It sets the warning line, as before, and Continue's visibility.
-- `_continue_id()`: `""` when no id in `Levels.ids()` is completed (decision B). Otherwise the first id with no best, or the last id when all have one.
-- The handlers each act only in their own state:
-  - `_on_new_journey` (TITLE) → the old `_start_play()`.
-  - `_on_continue` (TITLE) sets `level_path` (`""` for Level 1) and `title_shown = true`, then calls `_restart()`.
-  - `_on_resume` (paused) calls `toggle_pause()`.
-  - `_on_restart_level` (paused) calls `toggle_pause()`, then `_restart()`.
-  - `_on_title` (paused) calls `toggle_pause()`, sets `title_shown = false` and `level_path = ""` (F5), then calls `_restart()`.
-  - `_on_quit` (TITLE or paused) calls `get_tree().quit()`.
-- The doc comment says the same.
-- `SystemKeys` is unchanged: Esc still pauses and resumes.
+- **Enter on a card** (`restart`, read only while `_end_card_shown`, as before) now calls `_go_on_from_card()`:
+  - `next := Levels.next_path(level_path)`;
+  - when `next` is `""`, it sets `title_shown = false` and `level_path = ""`, the same path as the pause menu's Title;
+  - otherwise it sets `level_path = next`;
+  - then it calls `_restart()`.
+- **`go_on`** is unchanged: still only on Level 1's card (`level_path == ""`), with its destination from `Levels.next_path`.
+- **Decision D.** `_on_portal_reached()` keeps `var result := Progress.record(id, _play_ticks)` and builds `_card_lines = _end_card_lines(id, _play_ticks, result)`.
+- **Decision F**, in `_end_card_lines()`:
+  - the time line is `"Time %.2f s" % (ticks / 60)`;
+  - `" · Best %.2f s"` is added with `Progress.best_seconds(id)`, read after the save, only when `result` is WRITTEN, NOT_BETTER or FAILED and the level has a best;
+  - `" · New best"` is added only for WRITTEN;
+  - the Enter line is "Press Enter to return to the title" when `Levels.next_path(level_path) == ""`, else "Press Enter to go on".
+
+  So a run with no save path (DISABLED), a newer file (BLOCKED) or no load (NOT_LOADED) shows the time alone.
+- The class's doc comment says the same.
+
+`Progress`, `Levels`, `SystemKeys`, the input map, Rudy, the scorpion, the dunes and every earlier test file are unchanged.
 
 **`git status --short` after the import:**
 ```
  M game/app/main.gd
- M game/tests/scorpion_rule_test.gd
- M game/tests/test_level_flow_pin.gd
- M game/tests/test_rudy_edges.gd
- M game/tests/test_rudy_pin.gd
- M game/tests/test_rudy_states.gd
  M game/ui/hud.gd
  M game/ui/hud.tscn
-?? game/tests/menu_test.gd
-?? game/tests/menu_test.gd.uid
-?? game/tests/probe_menu_input.gd
-?? game/tests/probe_menu_input.gd.uid
-?? game/tests/probe_menu_input.tscn
-?? game/tests/test_menu_pause.gd
-?? game/tests/test_menu_pause.gd.uid
-?? game/tests/test_menu_pause.tscn
-?? game/tests/test_menu_title.gd
-?? game/tests/test_menu_title.gd.uid
-?? game/tests/test_menu_title.tscn
+?? game/tests/test_menu_end_card.gd
+?? game/tests/test_menu_end_card.gd.uid
+?? game/tests/test_menu_end_card.tscn
 ?? logs/
-?? sessions/approval-run3a-2.txt
-?? sessions/approval-run3a-3.txt
-?? sessions/session-run3a-2-answer.md
+?? sessions/approval-run3b.txt
 ?? ../scratch-home/
 ```
-The import changed no other tracked file. `logs/`, the `sessions/` files (the author's) and `../scratch-home/` are not for committing by an agent.
 
-## Step 1: the helpers, and the rerun before the probe
+## The new test
 
-After the five one-line changes, everything Run 2b's handoff lists was rerun:
-- the real-folder pair, in the plain form, around everything else;
-- everything else in the scratch-HOME form;
-- the audit and both cost scripts.
+`test_menu_end_card` follows the test contract:
+- its key events carry both codes;
+- it checks the focus before every Enter: `(none)` on a card, `New journey` on the title; it never activates Quit;
+- every save path is under `scratch-home/save-tests/menu-end-card*` and printed as a `FIXTURE:`;
+- its expected strings are copied from decision F, and every time comes from ticks the test counts itself.
 
-Every run exited 0. **The step 1 logs were overwritten by the final rerun**, which wrote to the same file names. I tried to copy them first, but a glob `cp` is refused in this session. So these counts are as I read them with Grep after step 1, before the probe was touched:
+**One fix during the run, in the new test only.** The first run failed EC4: the test counted 27 ticks and the card showed 0.52 s, which is 31 ticks.
+- **The cause.** `save_game_test.gd` counts ticks on `main`. After Enter reloads the scene, `main` still points to the old Main until `follow_reload()` hands over the new one, so the new Main's first ticks in play went uncounted.
+- **The fix.** The new test overrides `_physics_process` to count on the current scene's Main, falling back to `main`.
+- After the fix, EC4's count is 31 and the card shows 0.52 s. No game code changed for it.
 
-| Suite | Step 1 | Run 2b |
-|---|---|---|
-| clips / states / edges 60 / edges 30 / pin | 51 / 99 / 108 / 66 / 20 | the same |
-| `checks.tscn 60 300` | `all checks passed`, 141 PASS lines | the same |
-| invulnerable tint at 30, 60 and 144 | `all checks passed` each | the same |
-| slash sparks config / state | `0 failure(s)` (109 PASS lines) / 14 | the same |
-| run dust config at 60 and realtime / state | `0 failure(s)` (62 PASS lines) each / 14 | the same |
-| input map / level flow / levels list | 4 / 5 / 5 | the same |
-| R1–R15 | 3, 3, 4, 7, 2, 2, 3, 4, 3, 2, 3, 3, 9, 6, 3 = 57 | the same |
-| save read / newer / write / unwritable / round trip write, read / guard | 20 / 3 / 6 / 3 / 1, 2 / 4 | the same |
-| 2b: best / pause / title / unwritable | 4 / 2 / 5 / 2 | the same |
-| `test_user_dir_probe.gd`, scratch then plain form | 3, 3 | the same |
-| `test_no_progress_anywhere` | NP2 PASS, `found []` | the same |
-| real folder after | RF3 PASS (0 files; changes []), RF4 PASS | the same |
-| audit | digest `3793a39b6d0533e388e9a8d72abb973856f16193` | the same |
-| `cost_scorpions.gd 60 300` | 0.0045 ms per scorpion per frame (at most 0.0046) | 0.0044 (at most 0.0048) |
-| `cost_effects.gd 60 300` | A +0.0070 ms, B +0.0019 ms | A +0.0064, B +0.0010/+0.0008 |
-
-As R3.2 predicted, **every count equals Run 2b's**. The cost figures are timings, which vary from run to run. Both stay well within their budgets.
-
-## Step 2: the probe
-
-`HOME=…scratch-home ./scripts/run-test.sh probe_menu_input.tscn 60` (final rerun; `…` is `/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home`)
+`HOME=…scratch-home ./scripts/run-test.sh test_menu_end_card.tscn 60` (final; `…` is `/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home`)
 ```
-PASS  P1 F4: a focused Button receives neither ui_accept nor restart sent with Input.action_press  (presses 0 -> 0, focus Plain/A)
-PASS  P2 (physical_keycode only) Enter and Space carrying physical_keycode only activate no Button; Down and Up move no focus  (presses 0 -> 0 after Enter, 0 after Space; focus Plain/A after Down, Plain/A after Up)
-PASS  P2 (keycode and physical_keycode) Enter and Space sent as key events each activate the focused Button once; Down and Up move the focus  (presses 0 -> 1 after Enter, 2 after Space; focus Plain/B after Down, Plain/A after Up)
-PASS  P3 a Button acts on the release of ui_accept: nothing while Enter is held for 4 frames, one press on the frame its release is read  (action_mode 1; presses while held 0; press seen 1 frame(s) after the release was sent)
-PASS  P5 Control has accessibility_name on 4.7.2: set and read back  ("accessibility_name" in Button: true; read back New journey)
-PASS  P6 on a vertical stack of equal-width Buttons, Right and Left leave the focus where it is  (focus after Right Plain/B, after Left Plain/B; sizes (400.0, 60.0), (400.0, 60.0), (400.0, 60.0))
-PASS  P7 hiding a focused Button's container leaves nothing focused  (focus Plain/A before, (none) after the hide)
-PASS  P4 paused: a pausable Button gets no Enter; ALWAYS and WHEN_PAUSED Buttons take focus from grab_focus.call_deferred() and one press each  (pausable: focus Pausable/P, presses 0; ALWAYS: focus Always/Q, presses 1; WHEN_PAUSED: focus WhenPaused/W, presses 1)
-RESULT PASS: 8 checks, 0 failed
+PASS  EC2 a first completion of Level 1 shows Level complete, its time and best with New best, and Press Enter to go on  (28 ticks; card ["Level complete", "Time 0.47 s · Best 0.47 s · New best", "Press Enter to go on"]; file best 0.46666666666667)
+PASS  EC1 Enter on Level 1's card goes on to the dunes, in play: no title, 3 hearts, no gear, four BURIED scorpions  (level res://content/dunes/dunes.tscn, state PLAYING, Rudy PLAY, title false, hearts 3, gear NONE; all four BURIED at their starts)
+PASS  EC4 the dunes' card says Press Enter to return to the title, and Enter there gives the title over Level 1 with New journey focused  (31 ticks; card ["Level complete", "Time 0.52 s · Best 0.52 s · New best", "Press Enter to return to the title"]; then level res://content/level_1/level_1.tscn (level_path "", title_shown false), state TITLE, focus New journey)
+PASS  EC3 a slower second run of Level 1 shows its time and the first best, with no New best; the file keeps the first best  (113 ticks after 28; card ["Level complete", "Time 1.88 s · Best 0.47 s", "Press Enter to go on"]; file best 0.46666666666667)
+PASS  EC5 → (go_on) on Level 1's card still goes on to the dunes, in play  (level res://content/dunes/dunes.tscn, state PLAYING, title false, hearts 3)
+PASS  EC6.1 with no save path, the card's time line is the time alone  (no path, 27 ticks: ["Level complete", "Time 0.45 s", "Press Enter to go on"])
+PASS  EC6.2 with a newer file, the time line is the time alone, and the file is unchanged  (newer, 28 ticks: ["Level complete", "Time 0.47 s", "Press Enter to go on"], sha256 3bd12c6b…dddd68 -> 3bd12c6b…dddd68)
+PASS  EC6.3 a failed write over an older best shows the time and the older best, no New best, and S7's line last  (failed over a best, 28 ticks: ["Level complete", "Time 0.47 s · Best 12.65 s", "Press Enter to go on", "Progress could not be saved."], sha256 1e4f4bde…886684 -> 1e4f4bde…886684)
+PASS  EC6.4 a failed write with no best shows the time alone, and S7's line last  (failed with no best, 28 ticks: ["Level complete", "Time 0.47 s", "Press Enter to go on", "Progress could not be saved."])
+RESULT PASS: 9 checks, 0 failed, 1307 frames
 ```
-**R2.1, checked again inside the game's project:**
-- Facts 1, 3, 4 and 5 hold.
-- Fact 2 holds as Revision 3 corrects it.
-
-## Step 3: the new tests
-
-`HOME=…scratch-home ./scripts/run-test.sh test_menu_title.tscn 60`
-```
-PASS  TM1 the game opens on the title over Level 1 with Rudy WAITING, and New journey has the focus from Main's first frame  (state TITLE, level res://content/level_1/level_1.tscn, Rudy WAITING; frames 0: ready true, focus New journey, 1: ready true, focus New journey, 2: ready true, focus New journey, 3: ready true, focus New journey)
-PASS  TM2 with no save file the title shows New journey and Quit, not Continue, under the name, the level and the controls line; every button's accessibility_name is its text  (buttons ["New journey", "Quit"]; lines ["Walker Rudy", "Level 1 · Harvest Fields", "←/→ or A/D move · Space jump · J slash · Esc pause · ↑/↓ and Enter choose"]; mismatched names [])
-PASS  TM3 ↓ and ↑ move the focus and stop at either end; Rudy stays WAITING on the title  (focus after ↓ Quit, ↓ Quit, ↑ New journey, ↑ New journey; state TITLE, Rudy WAITING)
-PASS  TM4 Space on New journey starts Level 1 on the same screen, in play, and Rudy does not jump  (state PLAYING, Rudy PLAY, same Main true, level res://content/level_1/level_1.tscn; y moved at most 0.00 px over 30 ticks; jump sounds +0; focus (none))
-PASS  TM5 with Level 1 completed, Continue shows between New journey and Quit, and New journey has the focus  (buttons ["New journey", "Continue", "Quit"]; focus New journey)
-PASS  TM6 Continue runs the dunes, the first level with no best time, in play with no title: 3 hearts, no gear  (level res://content/dunes/dunes.tscn (level_path "res://content/dunes/dunes.tscn"), state PLAYING, Rudy PLAY, title showing false, hearts 3, gear NONE; all four BURIED at their starts)
-PASS  TM7 Continue runs the last level, the dunes, since every level has a best time, in play with no title: 3 hearts, no gear  (level res://content/dunes/dunes.tscn (level_path "res://content/dunes/dunes.tscn"), state PLAYING, Rudy PLAY, title showing false, hearts 3, gear NONE; all four BURIED at their starts)
-PASS  TM8 Continue runs Level 1, the first level with no best time, in play with no title: 3 hearts, no gear  (level res://content/level_1/level_1.tscn (level_path ""), state PLAYING, Rudy PLAY, title showing false, hearts 3, gear NONE; (no scorpions on Level 1))
-PASS  TM9 a save whose only level is not in the level list hides Continue  (Progress has level_9 true; buttons ["New journey", "Quit"])
-RESULT PASS: 9 checks, 0 failed, 123 frames
-```
-`HOME=…scratch-home ./scripts/run-test.sh test_menu_pause.tscn 60`
-```
-PASS  TP1 Esc in play pauses and shows Resume, Restart level, Title and Quit, Resume focused from the first paused frame; every accessibility_name is its button's text  (buttons ["Resume", "Restart level", "Title", "Quit"]; mismatched names []; Paused process_mode 3; frames 0: paused false, focus (none), 1: paused true, focus Resume, 2: paused true, focus Resume, 3: paused true, focus Resume)
-PASS  TP2 while paused, ↓ and ↑ move the focus through the four buttons and stop at either end; Rudy stays where he was  (focus after ↓↓↓↓↑↑↑↑: Restart level, Title, Quit, Quit, Title, Restart level, Resume, Resume; paused true; Rudy moved 0.00 px)
-PASS  TP3 Space on Resume resumes play, and Rudy does not jump; nothing is left focused  (paused false, menu showing false; y moved at most 0.00 px over 30 ticks; jump sounds +0; focus (none))
-PASS  TP4 Esc pauses, with Resume focused, and Esc again resumes  (paused with Resume focused true; then paused false, focus (none))
-SEEN: Rudy hit, 2 hearts; scorpion A CHASING
-PASS  TP5 after a hit in the dunes, Restart level runs the dunes again from the opening, in play, with 3 hearts and four BURIED scorpions  (before: 2 hearts, A CHASING; after: level res://content/dunes/dunes.tscn, state PLAYING, Rudy PLAY at x 300.0 (start 300.0), hearts 3, gear NONE, paused false; all four BURIED at their starts)
-PASS  TP6 Title from the dunes goes back to the title over Level 1, with both static variables reset and New journey focused  (level res://content/level_1/level_1.tscn (level_path "", title_shown false), state TITLE, Rudy WAITING, focus New journey, paused false)
-PASS  TP7 New journey then starts Level 1, in play, on the same screen  (state PLAYING, Rudy PLAY, same Main true, level res://content/level_1/level_1.tscn)
-RESULT PASS: 7 checks, 0 failed, 203 frames
-```
-What they cover:
-
-| Rule | Covered by |
-|---|---|
-| M1 | TM1, TM2, TM5, TM9 |
-| M2 | TM3, TP2 |
-| M3 | TM4, TM6–TM8 |
-| M4 | TP1, TP3, TP4 |
-| M5 | TP5, TP6 |
-| M7 | TM2, TP1 |
-| F5 | TP6, TP7 |
-| F6 | TM4, TP3 |
-| F7 | TM1, TP1 |
-| Decision B | TM2, TM5, TM9 |
-| Decision C | TM3, TP2 |
-| Section 1, Continue into the dunes | TM6, TM7: four BURIED scorpions at their starts |
-| Section 1, Restart level in the dunes | TP5 |
-
-**How the tests send input.** Every key event carries both codes. Each test checks the focus before every Enter or Space, and none activates Quit; Quit gets the focus only in TM3 and TP2, and nothing is sent there. Every save path is a printed fixture under `../scratch-home/save-tests/menu-*`.
+It ran twice in the final rerun, once in each HOME form: scratch first, then plain inside the bracket. Each gave `RESULT PASS: 9 checks, 0 failed, 1307 frames`.
+- **EC6.1** runs first, before any `use_path()`. The log shows `FIXTURE: no save path set; Progress.saving_enabled() false`.
+- **EC6.3's failure is forced by a fixture:** a folder named `progress.json.tmp` beside a valid save holding `level_1: 12.65`, so the temporary file cannot be opened. The save is unchanged byte for byte.
+- **EC6.4** uses a folder that does not exist, as GU1 does.
 
 ## The final rerun
 
-**The commands, in order:**
-1. `./scripts/run-test.sh test_real_folder_before.tscn 60`, plain form.
-2. Every suite below, in the scratch-HOME form. The cost scripts each ran alone.
-3. `test_no_progress_anywhere`, scratch form.
-4. `./scripts/run-test.sh test_real_folder_after.tscn 60`, plain form.
+**The order:**
+1. `./scripts/run-test.sh test_real_folder_before.tscn 60`.
+2. Every suite in the scratch-HOME form, plus `test_menu_end_card` in that form.
+3. The two cost scripts, each alone.
+4. `test_user_dir_probe` (scratch), then `test_no_progress_anywhere` (scratch).
+5. `./scripts/run-test.sh test_menu_end_card.tscn 60`, plain form.
+6. `./scripts/run-test.sh test_real_folder_after.tscn 60`.
+7. `./scripts/run-test.sh test_user_dir_probe.gd 60`, plain form.
 
-Nothing was rerun after the final logs were read. The results below are each log's own RESULT line, or the PASS and FAIL lines counted with Grep.
+A Grep of `logs/game_*.log` for `SHADER ERROR|Failed loading resource|couldn't resolve track|run-test.sh: FAILED` found **no match**. `SCRIPT ERROR` appears in exactly two logs, `checks` and R14, both of which R2.3 predicts.
 
 ### Tests that pass
 
 | Test | Result |
 |---|---|
-| `test_real_folder_before.tscn` | `RESULT PASS: 3 checks, 0 failed` |
-| `test_rudy_clips.tscn 60` | `RESULT PASS: 51 checks, 0 failed` |
-| `test_rudy_states.tscn 60` | `RESULT PASS: 99 checks, 0 failed, 6933 ticks` |
-| `test_rudy_edges.tscn 60` / `30` | `RESULT PASS: 108 checks, 0 failed, 6517 ticks, 60 fps` / `RESULT PASS: 66 checks, 0 failed, 642 ticks, 30 fps` |
-| `test_rudy_pin.tscn 60` | `RESULT PASS: 20 checks, 0 failed, 953 ticks` |
-| `test_slash_sparks_config.gd 60` | `PASS  test_slash_sparks_config: 0 failure(s)` |
-| `test_slash_sparks_state.tscn 60` | `all checks passed`, 14 PASS |
-| `test_run_dust_config.gd 60` and `realtime` | `PASS  test_run_dust_config: 0 failure(s)` each |
-| `test_input_map_pin.gd 60` | `RESULT PASS: 4 checks, 0 failed` |
-| `test_level_flow_pin.tscn 60` | `RESULT PASS: 5 checks, 0 failed, 492 frames` |
-| R2–R15 | 3, 4, 7, 2, 2, 3, 4, 3, 2, 3, 3, 9, 6, 3, each `RESULT PASS`, with the same frame counts as Run 2b |
-| `audit_scorpion_after_hit.tscn 60 300` | `AUDIT DIGEST sha1 3793a39b6d0533e388e9a8d72abb973856f16193` |
-| `test_levels_list.tscn` | 5 PASS |
-| `test_save_read` | 20 PASS |
-| `test_save_newer` | 3 PASS |
-| `test_save_write` | 6 PASS |
-| `test_save_unwritable` | 3 PASS |
-| round trip, write then read | 1, then 2 |
-| `test_save_guard` | 4 PASS |
-| `test_save_game_best` | 4 PASS |
-| `test_save_game_pause` | 2 PASS |
-| `test_save_game_title` | 5 PASS (TT1–TT5; New journey now starts play on Enter) |
-| `test_save_game_unwritable` | 2 PASS |
-| `test_user_dir_probe.gd 60`, scratch form | `RESULT PASS: 3 checks, 0 failed` (H3: the file lands under scratch-home) |
-| `probe_menu_input.tscn` | `RESULT PASS: 8 checks, 0 failed` |
-| `test_menu_title.tscn` | `RESULT PASS: 9 checks, 0 failed, 123 frames` |
-| `test_menu_pause.tscn` | `RESULT PASS: 7 checks, 0 failed, 203 frames` |
-| `cost_scorpions.gd 60 300` | `PASS  budget: 0.0045 ms per scorpion per frame (at most 0.0047) <= 0.05 ms, at 8 scorpions CHASING, view off` |
-| `cost_effects.gd 60 300` | effect_a − game_off +0.0046 ms; effect_b − game_off_running +0.0007 ms; effect_b − game_off −0.0003 ms |
-| `test_no_progress_anywhere.tscn` | `PASS  NP2 no progress.json or progress.json.tmp anywhere in it  (found [])`; `RESULT PASS: 2 checks, 0 failed` |
-| `test_real_folder_after.tscn` | `PASS  RF3 every file in the real folder is the same, by size and SHA-256, and none is new  (0 files; changes [])`; `RESULT PASS: 3 checks, 0 failed` |
+| `test_real_folder_before` | `RESULT PASS: 3 checks, 0 failed` |
+| clips / states / edges 60 / edges 30 / pin | 51 / 99 / 108 / 66 / 20, each `RESULT PASS` |
+| slash sparks config / state | `0 failure(s)` / `all checks passed`, 14 |
+| run dust config at 60 and realtime | `0 failure(s)` each |
+| input map | `RESULT PASS: 4 checks, 0 failed` |
+| R2–R12, R15 | 3, 4, 7, 2, 2, 3, 4, 3, 2, 3, 3, 3: each `RESULT PASS` with Run 2b's frame counts |
+| audit | `AUDIT DIGEST sha1 3793a39b6d0533e388e9a8d72abb973856f16193` |
+| levels list / read / newer / write / unwritable | 5 / 20 / 3 / 6 / 3 |
+| round trip write, then read | 1, then 2 |
+| guard | 4 |
+| 2b: best / pause / title | 4 / 2 / 5 |
+| probe / menu title / menu pause | 8 / 9 / 7 |
+| `test_menu_end_card`, both forms | `RESULT PASS: 9 checks, 0 failed, 1307 frames` |
+| `test_user_dir_probe.gd`, scratch then plain | `RESULT PASS: 3 checks, 0 failed` each (plain: `FORM: real HOME; this run writes nothing`) |
+| `cost_scorpions.gd 60 300` | `PASS  budget: 0.0043 ms per scorpion per frame (at most 0.0045) <= 0.05 ms, at 8 scorpions CHASING, view off` |
+| `cost_effects.gd 60 300` | effect_a − game_off +0.0066 ms; effect_b − game_off_running +0.0014 ms; effect_b − game_off +0.0007 ms |
+| `test_no_progress_anywhere` | `PASS  NP2 … (found [])`, `RESULT PASS: 2 checks, 0 failed` |
+| `test_real_folder_after` | `PASS  RF3 … (0 files; changes [])`, `PASS  RF4 … ([])`, `RESULT PASS: 3 checks, 0 failed` |
 
-### Tests that fail on purpose: exactly R2.3's "After 3a"
+### Tests that fail on purpose, by R2.3's tables
 
-Each exits non-zero, as R2.3 says. In each, the failing assertions are exactly the rows below, and nothing else fails.
+#### Table "After 3a" (unchanged from Run 3a, except in `checks.gd`)
 
-**`checks.tscn 60 300`: 129 PASS, 12 FAIL.** This is the plan's inferred count. The FAIL lines, with their assertion lines in `checks.gd`:
+**`checks.tscn 60 300`.** Now 59 PASS and 1 FAIL, ending `1 check(s) FAILED`. After the SCRIPT ERROR at `:140`, two of 3a's twelve rows ran and ten did not:
 
-| Line | Kind | FAIL line |
-|---|---|---|
-| `:1168` | new input | `Enter starts play on the same screen, fading the title out and the hearts in  (playing false, fading false, hearts alpha 0.00)` |
-| `:1173` | new input | `then he is the player's at once, and the title will not show again this run  (moved 0 px)` |
-| `:1222` | new input | `Enter starts play under the same music: it does not start again  (starts 1)` |
-| `:1241` | follows | `a hit dips the music 6 dB for 0.6 s …  (0.0 dB; back at full level after 0.18 s)` |
-| `:1256` | follows | `Esc in play pauses the game and shows "Paused" …  (paused false; …)` |
-| `:1260` | follows | `while paused the music plays on 12 dB down …  (0.0 dB)` |
-| `:1280` | follows | `Esc again resumes …  (moved 0.0 px, 0.0 dB)` |
-| `:1301` | follows | `a fall dips the music 9 dB …  (levels while dying []; Esc paused it false; starts 1)` |
-| `:1301` | follows | `a fall that starts the level over dips the music 9 dB …` (the same assertion, second time through) |
-| `:1313` | follows | `on the teleport circle the music fades out over 1.5 s and stops  (stopped after 3.00 s)` |
-| `:1319` | follows | `the end card is silent, and Esc does nothing there` |
-| `:1325` | follows | `playing again starts the music from the top, at full level  (starts 1)` |
-
-The causes:
-- **New input:** `:1163` and `:1220` tap `restart` with `Input.action_press`, which no Button receives (F4).
-- **Follows:** Main is still on the title.
+| 3a row | In 3b |
+|---|---|
+| `:1168`, `:1173` (new input) | **did not run.** `_run_2d` stops at `SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'previously freed'.  at: _run_2d (res://tests/checks.gd:1149)`, after `_start_level` failed at `:140` |
+| `:1222` (new input) | **ran and failed:** `FAIL  Enter starts play under the same music: it does not start again  (starts 1)` |
+| `:1241`, `:1256`, `:1260`, `:1280`, `:1301` ×2, `:1313`, `:1319`, `:1325` (follows) | **did not run.** `_run_3` stops at `SCRIPT ERROR: Cannot call method 'get_node' on a null value.  at: _run_3 (res://tests/checks.gd:1229)` |
 
 **`invulnerable_tint_checks.tscn` at 30, 60 and 144.**
-- Each log: `FAIL  setup: Enter starts play` (the assertion at `:194`, after the tap at `:192`).
-- Kind: new input.
-- A1, A2, A14, A3 and A4 pass, 5 PASS each. The rest of `_run_play` does not run.
+- Each log fails with `FAIL  setup: Enter starts play` (the assertion at `:194`; new input).
+- A1, A2, A14, A3 and A4 pass, 5 PASS each.
 
-**`test_run_dust_state.tscn 60`: 2 PASS (D1, D12), 12 FAIL.**
-- **D2** fails because the tap at `:100` sends the `restart` action. Kind: new input. Its line: `(30 ticks, condition 0, emitting 0, state TITLE)`.
-- **D3–D11, D13 and D14** fail because Rudy stays `WAITING`. Kind: follows.
+**`test_run_dust_state.tscn 60`: 2 PASS (D1, D12) and 12 FAIL.**
+- **D2** (new input): `FAIL  D2 play started, standing 30 ticks: condition and emitting false every tick  (30 ticks, condition 0, emitting 0, state TITLE)`.
+- **D3, D7, D5, D6, D8, D9, D10, D13, D14, D4 and D11** (follows) fail exactly as in Run 3a's handoff, each because Rudy stays `WAITING`.
 
-**`test_scorpion_r01_buried.tscn 60`: `RESULT FAIL: 3 checks, 3 failed, 133 frames`.** Kind: new input; Run 4 sends W in place of Space.
+**`test_scorpion_r01_buried.tscn 60`** (new input): `RESULT FAIL: 3 checks, 3 failed, 133 frames`.
 - `FAIL  R1.1 … (BURIED on 23 of 120 ticks, title false, Rudy HURT 8.0 px away, hearts 3 -> 1, hurt +2, stomp +0, Space and J pressed)`
 - `FAIL  R1.2 … (ripple shown on 47, body hidden on 23 of 120 ticks)`
 - `FAIL  R1.3 … (Rudy in play from sample -1 after Enter; A then )`
 
-Space at tick 20 now presses New journey, so play starts with Rudy on A's spot. This is the failure R2.3 predicts once the keys carry `keycode`.
+#### Table "After 3b"
 
-**What the next run's start must check:** these four tests fail exactly as above, and every other test passes.
+**`checks.gd:425` (re-pinned): passes, as R2.3 expects.** `PASS  Enter on the end card plays the level again  (restart requests 1)`. It counts restart requests only, so Run 4 must make it check where Enter leads.
 
-### Every log, searched
-A Grep of `logs/game_*.log` for `SCRIPT ERROR|SHADER ERROR|Failed loading resource|couldn't resolve track|run-test.sh: FAILED` found **no match**.
+**`checks.gd` from `:431` on (follows): SCRIPT ERROR.**
+- The log shows `ERROR: Node not found: "Level1/Waystone"`, then `SCRIPT ERROR: Invalid access to property or key 'activated' on a base object of type 'Nil'.  at: _start_level (res://tests/checks.gd:140)`, called from `_run_1b` at `:431`.
+- `_start_level` builds a dunes Main from the static `Main.level_path`.
+- The same error repeats from each later `_start_level` call (`_run_1c :465`, `_run_1d :691`, `_run_2b :892`, `_run_2c :1018`, `_run_2d :1144`, `_run_3 :1212`, `_run_5 :1348`). Each part then stops at its next access to `Level1`, at `:435`, `:469`, `:694`, `:865`, `:901`, `:1029`, `:1149` and `:1229`. In all there are 9 SCRIPT ERRORs at `:140` and 9 at other lines, counting `:1578` and `:1708`.
+
+**`test_level_flow_pin.tscn 60`: `RESULT FAIL: 4 checks, 3 failed, 434 frames`.** L5 and L4 pass.
+
+| Row | Kind | What the log shows |
+|---|---|---|
+| L1 | re-pinned | `FAIL  L1 Level 1's end card shows exactly its three lines  (lines ["Level complete", "Time 1.72 s", "Press Enter to go on"])` |
+| L3 | re-pinned | `FAIL  L3 Enter on the card plays Level 1 again  (new Main, Level 1 false, state PLAYING, title false, Rudy PLAY, hearts 3, gear NONE)` |
+| L2 | follows | stops early: `FAIL  setup: Rudy did not reach the teleport circle (x 5080.0)`, at the dunes' right bound |
+
+**`test_scorpion_r13_go_on.tscn 60`: `RESULT FAIL: 4 checks, 3 failed, 782 frames`.** R13.1 and R13.2 pass.
+
+| Row | Kind | What the log shows |
+|---|---|---|
+| R13.3 | re-pinned | `FAIL  R13.3 Level 1's end card shows the go_on line under its two lines  (lines ["Level complete", "Time 2.55 s", "Press Enter to go on"])` |
+| R13.4 | re-pinned | `FAIL  R13.4 Enter on Level 1's card still plays Level 1 again  (level res://content/dunes/dunes.tscn, state PLAYING, title false, hearts 3)` |
+| R13.5, R13.6, R13.8, R13.9 | follows | stop early: `FAIL  setup: the end card did not show (state PLAYING)` |
+| R13.7 | re-pinned | does not run, for the same reason |
+
+**`test_scorpion_r14_flow.tscn 60`: `RESULT FAIL: 5 checks, 3 failed, 679 frames`.** R14.1–R14.3 pass.
+
+| Row | Kind | What the log shows |
+|---|---|---|
+| R14.4 | re-pinned | `FAIL  R14.4 the teleport circle shows the end card, with its two lines  (state COMPLETE, Rudy CELEBRATING, lines ["Level complete", "Time 4.77 s", "Press Enter to return to the title"])` |
+| R14.5 | re-pinned | `FAIL  R14.5 Enter on the card plays the stretch again, from its start  (level res://content/level_1/level_1.tscn, state TITLE, title true, Rudy at (300.0, 840.0), hearts 3, gear NONE, checkpoint start)` |
+| R14.6 | follows | **SCRIPT ERROR:** `Invalid access to property or key 'state' on a base object of type 'null instance'.  at: s_name (res://tests/scorpion_rule_test.gd:126)`. `scorpion("ScorpionA")` returns null on Level 1. The error repeats on every polled frame, 242 times, then `FAIL  setup: A did not wake while Rudy walked right (state )` |
+
+**`test_save_game_unwritable.tscn 60`: `RESULT FAIL: 2 checks, 1 failed, 176 frames`.** GU1 passes, with the card `["Level complete", "Time 0.45 s", "Press Enter to go on", "Progress could not be saved."]`.
+
+| Row | Kind | What the log shows |
+|---|---|---|
+| GU2 | re-pinned | `FAIL  GU2 S8: the game stays playable: Enter on the card plays Level 1 again, in play  (state PLAYING, Rudy PLAY, hearts 3, level res://content/dunes/dunes.tscn)` |
+
+**R2.3's "still passing" list holds:**
+- `checks.gd:72-73` ("hud.tscn has its nodes" passes);
+- TT5;
+- GU1, SG1 and TT4;
+- L4, L5, R11, R12, `test_rudy_edges`, `test_slash_sparks_state` and the costs.
+
+**The next run's start must check:**
+- the nine tests above fail exactly as written here: `checks`, tint ×3, run dust state, R1, level flow, R13, R14 and save game unwritable;
+- every other test passes.
+
+### One difference in wording, for the author to judge
+R2.3's row for `checks.gd` from `:431` says "Nothing after it runs". In fact the checks driver goes on to each later part. Each part fails at its own `_start_level`, but assertions that do not need `Level1` still run, and they all pass:
+- `every frame in frames.json is in Rudy's look…`;
+- the four Music and SFX checks at the start of `_run_3`;
+- `the music starts from the top under the title`;
+- `Esc does nothing on the title`;
+- `the game opens with the debug line hidden`;
+- `every file the scenes, resources and scripts name by a res:// path is in the project`.
+
+One 3a row also still runs: `:1222`, which fails exactly as in 3a.
+
+So the count is 59 PASS and 1 FAIL, not a run that stops at `:431`. No assertion outside R2.3's tables fails, and `:1222` fails as its 3a row says. This handoff reports the difference rather than treating it as a different row.
 
 ## `ERROR:` lines, and what they mean
-- **`ERROR: N resources still in use at exit`** (N from 2 to 7) appears in most scene tests, with `WARNING: N ObjectDB instances were leaked at exit`. Godot prints these at shutdown when a scene test quits with nodes still referenced, and the counts move between runs, as at the baseline. They are not failures.
-- **`ERROR: Progress.record: level_9 is not in the level list`** (`test_save_write`, WR6) is the module's own `push_error`, triggered on purpose.
+- **`ERROR: N resources still in use at exit`**, with the ObjectDB leak warning, as at every earlier gate.
+- **`ERROR: Progress.record: level_9 is not in the level list`** (WR6, on purpose).
+- **`ERROR: Node not found: "Level1/Waystone"` / `"Level1"` / `"Level1/Hazards"`** in `checks`. These are the `get_node` errors behind the expected SCRIPT ERRORs above.
+- **In the new test:** Progress's `push_warning`s for the newer file, the failed writes, and the cannot-open of `progress.json.tmp`. All three are expected.
 
-The `WARNING:` lines are Progress's `push_warning`s from S5–S7.
+## What Run 4 may rely on
+- **Main's flow.** Enter on a card goes to `Levels.next_path(level_path)`. After the last level it goes to the title over Level 1, with `title_shown = false` and `level_path = ""`. `go_on` is unchanged.
+- **Decision F's lines,** as the new test pins them:
+  - `Time %.2f s`;
+  - ` · Best %.2f s` and ` · New best` per F;
+  - `Press Enter to go on` and `Press Enter to return to the title`;
+  - S7's line last.
 
-**Clean by `CLAUDE.md`'s rule:**
-- every test that should pass exited 0;
-- the four that exit non-zero fail only on R2.3's assertions;
-- no log has a forbidden line.
+  With no save path, as in L1, R13.3, R13.7 and R14.4, the card is `["Level complete", "Time <t> s", <Enter line>]`.
+- **Run 4's re-pins** are exactly R2.3's "What Run 4 does" column:
+  - `checks.gd:425`: Enter goes to the dunes, with `Main.level_path` now the dunes' scene;
+  - `_start_level()` sets `Main.level_path = ""`, printed as a fixture;
+  - L1, L3; the L2 fixture;
+  - R13.3, R13.4, R13.7; the R13.5 fixture;
+  - R14.4, R14.5; the R14.6 fixture;
+  - GU2;
+  - the Enter-key taps in `checks.gd:1163` and `:1220`, `invulnerable_tint_checks.gd:192` and `test_run_dust_state.gd:100`;
+  - R1's W in place of Space.
 
-## What 3b may rely on
-- **The menus work by key events with both codes.** The title starts play only through New journey or Continue. `main.gd` reads `restart` only on the end card, as before, and `go_on` is unchanged.
-- **The HUD's API:**
-  - `show_title()` focuses New journey;
-  - `set_continue_shown(bool)`;
-  - `show_paused(bool)` focuses or releases Resume;
-  - the six `*_chosen` signals;
-  - `show_end_card(duration, offer_go_on, save_warning)` is unchanged, for 3b to change under decisions E and F.
-- **Main's helpers:**
-  - `_continue_id()` gives the level Continue runs;
-  - Title's path (unpause, `title_shown = false`, `level_path = ""`, `_restart()`) is the model for D4's "return to the title" after the last card;
-  - `Levels.next_path()` still gives `""` after the dunes.
-- **The test helpers:**
-  - `menu_test.gd`: `focus_text()`, `shown_buttons()`, `name_mismatches()`, `accept()`, `step()`, `save_with()`, `scorpions_fresh()`;
-  - `scorpion_rule_test.gd`'s `key()` now sends both codes.
-- **Tests to rerun at the start of 3b:** everything in "The final rerun" above, in the same bracket, with the plain-form `test_user_dir_probe.gd 60` added. 3b's start checks that exactly the four tests under "Tests that fail on purpose" fail, each as written.
+  For the card-line pins, the time can come from the test's own tick count. The new test's `_physics_process` shows how to count across a reload.
+- **Tests to rerun at Run 4's start:** everything in "The final rerun" above, in the same bracket, including `test_menu_end_card` in both forms.
 
 ## What is unverified
-- **A real launch.** No test here runs the game as its main scene. That leaves several things unchecked:
-  - the focus on New journey at launch;
-  - Continue's visibility after `Progress` loads in its own deferred call (it relies on deferred calls running in queue order, as Run 2b's title warning does);
-  - mouse clicks on the buttons;
-  - how the menus look on screen. The layout offsets were chosen by reading the scene, never seen. The default Button theme is unstyled.
+- **A real launch.** None of these has been seen on screen or with a real save at launch:
+  - the card's look, with the new 36 px `Time` line;
+  - the chain through a real `user://progress.json`;
+  - "New best" against a save loaded at launch.
 
-  The author's human check covers all of these: `HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home godot --path game`. That opens a window, which this run may not do.
-- **Quit.** No test activates it, by rule. Whether it closes the game is unverified, and so is its hiding on the Web (`OS.has_feature("web")` is false here, so only the shown branch ran).
-- **No mutation runs of the new tests.** TM1–TM9 and TP1–TP7 have not been shown to fail on a broken game. Example breaks: focus wrapping (TM3, TP2), Continue shown with no level completed (TM2, TM9), Title leaving `level_path` set (TP6).
-- **The plain-form `test_user_dir_probe.gd`** ran in step 1 (3 PASS) but not in the final rerun. Its log holds the scratch-form run.
-- **TM1's "first frame".** Each check reads the focus after the test's own `await process_frame`. It shows focus on New journey on the first frame the test saw with Main ready, not at any finer moment.
+  The author's human check: `HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home godot --path game`.
+- **No mutation runs of EC1–EC6.** For example, nobody has checked that EC3 fails when "New best" is shown on NOT_BETTER, or EC6.3 when Best is dropped on FAILED.
+- **A death inside a timed run** is still not timed by any test.
 - **The cost scripts** ran once each, not in three fresh processes.
 - **The teaching projects** (`teach/solution`, `teach/starter`) were not run. Nothing in `teach/` changed.
-- **Web-only behaviour** (F10) is untested.
+- **Quit, and Web-only behaviour** (F10), remain untested.
