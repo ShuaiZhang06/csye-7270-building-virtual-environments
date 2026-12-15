@@ -1,0 +1,149 @@
+Read CLAUDE.md first, then README.md, GDD.md, CHANGE-BRIEF.md,
+HANDOFF.md if it exists, project.godot, and every script and test this
+task touches. Run every test HANDOFF.md lists through
+./scripts/run-test.sh; if any fails, stop and report.
+
+Task: Run 5 in CHANGE-BRIEF.md section 9, "The export":
+export_presets.cfg, the pack listing and the release attempt, as
+section 4 says.
+Propose the smallest plan: the files and nodes to add or change, what
+must not change, and the checks that will prove it, reading only the
+observable state my test contract names.
+Do not edit yet. After I approve, implement only that task, run every
+listed test through ./scripts/run-test.sh (60 for frame-counted tests,
+realtime for audio and networking), paste the real output, and update
+HANDOFF.md. A run is clean only if every test exits 0 and its log has
+no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines;
+list any other "ERROR:" line and say what it means. Use Godot 4.7.2
+API; if you are unsure something exists, say so instead of guessing.
+Do not open a Godot window. Do not commit.
+
+Additions for this project:
+
+Where things are, and how to run
+- This folder stands in for the repository root. The Godot project is
+  game/, so project.godot is game/project.godot, the import is
+  "godot --headless --path game --import", and the tests are in
+  game/tests/. My test contract is CHANGE-BRIEF.md section 2; its
+  export row reads export_presets.cfg as text, the --export-pack
+  listing, and each export command's exit status and output.
+  README.md and GDD.md do not exist in this folder yet; skip them.
+- Call the wrapper as ./scripts/run-test.sh, with the leading "./".
+  Run the tests as HANDOFF.md and CLAUDE.md ("this assignment's
+  tests") say: the real-folder pair first and last in the plain form,
+  everything else under the scratch HOME,
+  HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home ./scripts/run-test.sh <test> 60
+  and the plain-form test_user_dir_probe.gd and teaching checks as
+  HANDOFF.md says.
+- The real save folder holds a progress.json that I made by playing.
+  It is mine: never read it, and never write to it.
+- You cannot copy, rename or delete files from the shell, and the
+  wrapper overwrites a test's log each time it runs, so record each
+  run's result from its output before the next run. Pipes,
+  $pipestatus, loops and setopt are refused; the form
+  "> /dev/null 2>&1 && echo exit 0 || echo NONZERO EXIT" works.
+- Writing anywhere under ~/.claude is denied. Write only in this
+  folder and in ../scratch-home.
+- Runs 2b and 3a stopped at the 60-turn limit. Run independent tests
+  as parallel tool calls in one turn, read counts from logs with Grep
+  rather than rereading whole logs, and write HANDOFF.md as soon as the
+  final rerun's results are read.
+
+The commands, as the assignment gives them, with godot/ as game/
+- Make the output folders first, from this folder:
+  mkdir -p build/web build/pack
+- The pack, which needs no templates:
+  godot --headless --path game --export-pack "Web" ../build/pack/game.zip
+- The release attempt:
+  godot --headless --path game --export-release "Web" ../build/web/index.html
+- Read the pack with unzip -l build/pack/game.zip.
+- Each export runs once, in the plain form (my real HOME), because the
+  evidence is about this machine: its export templates folder,
+  ~/Library/Application Support/Godot/export_templates/, is empty
+  (I checked on 2026-12-15). Run both exports inside the real-folder
+  bracket, after test_real_folder_before and before
+  test_real_folder_after, so that RF3 shows they left my save folder
+  as it was. Record each command's full output and its exit status.
+- Never download export templates or anything else (brief D2). Never
+  install, open or point at a template from another engine version.
+
+What this run may change, and nothing else
+- New: game/export_presets.cfg, one preset named "Web", platform Web,
+  as brief section 4 proposes: export path ../build/web/index.html,
+  exclude filter "tests/*, previews/*". It carries no credentials.
+- The folder's .gitignore gets "build/". Brief section 4 says build/
+  is ignored by git; today it is not (git check-ignore finds no rule),
+  so the export output would show up as untracked.
+  .godot/export_credentials.cfg is already ignored by ".godot/".
+- HANDOFF.md, rewritten for Run 5.
+- Nothing else. No game file, no test, no project setting, and not
+  the input map. If an export reports a project configuration error
+  other than the missing templates (texture compression, for
+  example), do not change a setting to silence it: report it word for
+  word and propose what to do, as a decision for me.
+
+What the plan must decide and say
+- Every key and value of export_presets.cfg, and how you know each one
+  exists on 4.7.2 and what its default is. You cannot open the editor,
+  which is what normally writes this file. Mark each key you are not
+  sure of. For one of them, a hint: Claude Code found the strings
+  "variant/thread_support" and "variant/extensions_support" in the
+  4.7.2 binary with strings(1). That shows the names exist somewhere
+  in the engine; it does not show they are Web preset options, or
+  what they default to.
+- Thread support (brief section 4, CLAUDE.md "Unconfirmed"): how this
+  run will find out, with evidence, whether 4.7.2's Web preset has a
+  thread-support option, and the preset's value for it. Brief section
+  4 proposes it off, so that no cross-origin isolation headers are
+  needed. Say what you will do if you cannot tell.
+- The script export mode and the export filter you choose, and why.
+  The dunes are loaded by path at runtime (game/app/main.gd:110), so
+  they must ship; say how the filter makes sure of that.
+- What the listing must show and must not (brief F9):
+  - must ship: the main scene, Level 1, the dunes, every script the
+    game runs, the imported textures, the music and the six sound
+    effects in game/systems/audio/sfx/;
+  - must not ship: tests/ and previews/;
+  - anything else in the listing that the game does not need, such as
+    the .json and ATTRIBUTION.md files under game/content/, named one
+    by one, with whether it is a problem.
+- Your prediction for each export's exit status and output, set
+  beside the brief's P4, which the run then checks against what
+  happens.
+- Whether Godot rewrites export_presets.cfg, or writes anything else
+  in game/, when it exports from the command line. Check with git
+  status --short and git diff after each export.
+
+At the end
+- Import once, then git status --short.
+- Rerun everything HANDOFF.md lists, in the same bracket and forms,
+  plus the audit, both cost scripts and the teaching checks, with the
+  two exports inside the bracket as above:
+  GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_e1_emerge.tscn 60
+  and likewise test_e2_give_up and test_e3_ledge, and the same three
+  with GODOT_PROJECT=teach/starter.
+- Every game test must exit 0 with no forbidden line, with the counts
+  HANDOFF.md gives. teach/solution passes 3/3 on each exercise;
+  teach/starter fails on assertions, 2, 1 and 2, as designed. If
+  anything else fails, stop and tell me.
+- Write HANDOFF.md as Run 4 did, and add:
+  - export_presets.cfg in full;
+  - each export command, its exit status and its full output, pasted;
+  - the pack's full listing, pasted, and its file count and total size;
+  - the F9 check, item by item;
+  - P4's prediction and what happened, side by side;
+  - the thread-support finding, with its evidence;
+  - what is in build/ after both exports, and git status --short;
+  - the state this evidence supports, source-ready or export-ready,
+    and why.
+
+What must not change
+- Everything CHANGE-BRIEF.md section 8 lists; the audit; the save
+  module's rules (S1-S10); the menus and the end card as Run 3 left
+  them; every test and assertion, now that Run 4 has re-pinned them.
+- The input map, scripts/run-test.sh, game/shaders/ and teach/.
+- CHANGE-BRIEF.md and CLAUDE.md. If the plan finds that brief section
+  4 is wrong or incomplete anywhere, say so; I add a dated revision
+  before I approve the implementation.
+
+Write your answer in English.

@@ -1,0 +1,23 @@
+Approved, with my three decisions. My words: "按建议批准" ("approve as recommended"). Each decision follows Claude Code's recommendation to me:
+
+1. Yes to the preset probe in ../scratch-home/run5/preset-probe/, under the scratch HOME, with P-A (an empty options section, then --export-pack, then read the file back) and P-B (two --export-release attempts, thread_support true and false).
+2. The two ATTRIBUTION.md files stay out of the pack: no include_filter. They are provenance notes for my own generated art, not licence notices that must travel with a build, and no build is distributed (D2). Name them in HANDOFF.md's listing check as "not shipped, by decision"; the README and SOURCES.md will carry them later.
+3. Yes to running the game from the pack, under the scratch HOME, inside the real-folder bracket, after both exports:
+   HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home godot --headless --main-pack build/pack/game.zip --quit-after 300 > logs/run5_main_pack.log 2>&1 && echo exit 0 || echo NONZERO EXIT
+   Then Grep that log for the wrapper's forbidden lines (SCRIPT ERROR, SHADER ERROR, Failed loading resource, couldn't resolve track, Cannot open file, Resource file not found, Parse Error, Error loading resource, Failed to load script) and list every ERROR: and WARNING: line, saying what each means. Say what the log shows the game did (for example that the main scene loaded), and only what it shows.
+
+A hint, not evidence. Claude Code listed the option-like strings in the 4.7.2 binary with strings(1). Under variant/, vram_texture_compression/, html/, progressive_web_app/, threads/ and custom_template/ it found exactly: custom_template/debug, custom_template/release, html/canvas_resize_policy, html/custom_html_shell, html/experimental_virtual_keyboard, html/export_icon, html/focus_canvas_on_start, html/head_include, progressive_web_app/background_color, progressive_web_app/display, progressive_web_app/enabled, progressive_web_app/ensure_cross_origin_isolation_headers, progressive_web_app/icon_144x144, progressive_web_app/icon_180x180, progressive_web_app/icon_512x512, progressive_web_app/offline_page, progressive_web_app/orientation, threads/emscripten_pool_size, threads/godot_pool_size, variant/extensions_support, variant/thread_support, vram_texture_compression/for_desktop, vram_texture_compression/for_mobile. That shows the names exist in the engine. It does not show that they are Web preset options, or their defaults; P-A and P-B are the evidence.
+
+The real file:
+- If P-A shows Godot writes the full preset back, the real game/export_presets.cfg takes 4.7.2's own keys and defaults from it, and changes only: name "Web", platform "Web", export_path "../build/web/index.html", exclude_filter "tests/*, previews/*", export_filter "all_resources", and variant/thread_support false (if the option exists). If 4.7.2's default script_export_mode differs from your proposal, keep the default and say so.
+- If it does not, write the file as you proposed, mark each unsure key in HANDOFF.md, and say thread support is still unconfirmed if P-B cannot tell.
+- If the real exports rewrite game/export_presets.cfg, report the diff and leave the rewritten file as Godot wrote it; I decide at my gate.
+
+Tools added for this run, and how to use them:
+- The probe runs only as HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home godot --headless --path ../scratch-home/run5/preset-probe <arguments>. Write its files with the Write tool and make its folders with mkdir.
+- shasum -a 256 <file> is allowed. diff is not; compare two files with git diff --no-index <a> <b>.
+- The real exports run exactly as the prompt gives them, in the plain form, and unzip -l reads the pack.
+
+Budget: Runs 2b and 3a hit the 60-turn limit. Run independent tests as parallel tool calls, read counts with Grep, and write HANDOFF.md as soon as the final rerun's results are read. If you must choose, finish the exports, the listing, the pack run and HANDOFF.md before the last teaching checks, and say which checks you did not rerun.
+
+Then stop. Do not commit.

@@ -1,5 +1,7 @@
 # Godot editor cache
 .godot/
+# Export output (brief section 4): the pack and the release attempt write here
+build/
 # The game's six sound effects are game assets, not rendered media; the root
 # .gitignore's *.wav rule would leave them out of the commit, and the game
 # names them (A2 force-added them)
