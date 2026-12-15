@@ -1,0 +1,179 @@
+extends "res://tests/scorpion_rule_test.gd"
+## R13 (CHANGE-BRIEF.md section 4.2): on Level 1's end card, Enter still plays
+## Level 1 again, and go_on (the right arrow or D) starts the desert stretch in
+## play, with full hearts and no gear. go_on does nothing anywhere else: on the
+## title, in play (where D also runs), or on the stretch's own card; and a key
+## held from play into the card does not count (F10). Written in step 2b; step
+## 4a added R13.9, "four scorpions, every one BURIED" on arrival
+## (sessions/plan-2-review.md). R13.9 runs right after R13.6.
+##   scripts/run-test.sh test_scorpion_r13_go_on.tscn 60
+##
+## It starts the game as a player does, on Level 1's title. Fixtures, each
+## printed, carry Rudy to the teleport circles, and one resets level_path to
+## start Level 1 again, as a new start of the game would.
+
+const NEAR_PORTAL_1 := Vector2(6900, 840) ## Level 1: 300 px left of its circle
+const NEAR_PORTAL_DUNES := Vector2(4500, 840) ## the stretch: past the gap, 300 px left of its circle
+const DUNES_START := Vector2(300, 840)
+const LEVEL_1_CARD := ["Level complete", "Press Enter to play again", "Press → to go on to the dunes"]
+const DUNES_CARD := ["Level complete", "Press Enter to play again"]
+
+
+func _ready() -> void:
+	await start_main(LEVEL_1, true)
+
+	# R13.1 D on the title.
+	var id := main.get_instance_id()
+	await taps(KEY_D, 3)
+	await taps(KEY_RIGHT, 3)
+	await hold_until(KEY_D, func() -> bool: return false, 30)
+	await wait(5)
+	check("R13.1", same_main(id) and main.state == Main.State.TITLE and level_file() == LEVEL_1,
+			"D and the right arrow on the title change no level",
+			"same Main %s, state %s, level %s" % [same_main(id), state_name(), level_file()],
+			"go_on must be read only on Level 1's end card")
+
+	await taps(KEY_ENTER, 1)
+	if not await until(func() -> bool: return main.state == Main.State.PLAYING, 30):
+		abort("Enter on the title did not start play (state %s)" % state_name())
+		return
+
+	# R13.2 D in play: tapped 5 times and held 60 ticks.
+	await hold_until(KEY_A, func() -> bool: return false, 30) # first to the left bound, so 60 ticks of D stay short of the spikes at 1065
+	await taps(KEY_D, 5)
+	await hold_until(KEY_D, func() -> bool: return false, 60)
+	await wait(5)
+	check("R13.2", same_main(id) and main.state == Main.State.PLAYING and level_file() == LEVEL_1,
+			"D in play, tapped and held, changes no level",
+			"same Main %s, state %s, level %s, Rudy at x %.1f" % [same_main(id), state_name(), level_file(),
+				rudy().global_position.x],
+			"go_on shares D with move_right; in play it must only move Rudy (F10)")
+
+	# R13.3 Level 1's card offers go_on.
+	if not await _to_card(NEAR_PORTAL_1, "Level 1"):
+		return
+	check("R13.3", card_lines() == LEVEL_1_CARD, "Level 1's end card shows the go_on line under its two lines",
+			"lines %s" % [card_lines()],
+			"Main shows the go_on line only on Level 1's card (show_end_card's offer_go_on)")
+
+	# R13.4 Enter still plays Level 1 again.
+	id = main.get_instance_id()
+	await taps(KEY_ENTER, 1)
+	if not await follow_reload(id, 30):
+		abort("Enter on Level 1's card did not reload the scene")
+		return
+	check("R13.4", level_file() == LEVEL_1 and main.state == Main.State.PLAYING and not hud().is_showing_title()
+			and rudy().hearts == 3,
+			"Enter on Level 1's card still plays Level 1 again",
+			"level %s, state %s, title %s, hearts %d" % [level_file(), state_name(), hud().is_showing_title(),
+				rudy().hearts],
+			"Enter's effect on the card must not change")
+
+	# R13.5 D held from play into the card does not go on.
+	place(NEAR_PORTAL_1, "300 px left of Level 1's circle; D stays held into the card")
+	id = main.get_instance_id()
+	key(KEY_D, true)
+	# Stop waiting if the scene is replaced: then main is freed, and reading it
+	# would be a script error instead of this check's FAIL.
+	if not await until(func() -> bool: return not same_main(id) or hud().is_showing_end_card(), 400):
+		key(KEY_D, false)
+		abort("the end card did not show (state %s)" % state_name())
+		return
+	if same_main(id):
+		await until(func() -> bool: return not same_main(id), 30)
+	var held_ok := same_main(id)
+	key(KEY_D, false)
+	await wait(5)
+	held_ok = held_ok and same_main(id)
+	check("R13.5", held_ok and hud().is_showing_end_card(), "D held from play into the card does not go on",
+			("same Main true, end card %s, 30 frames after it showed with D still held" % hud().is_showing_end_card())
+				if held_ok else "same Main false: the scene was replaced while D was held from play",
+			"go_on must need a fresh press on the card (is_action_just_pressed), not a key still held from play")
+	if not held_ok:
+		finish()
+		return
+
+	# R13.6 A fresh press of the right arrow on Level 1's card starts the stretch.
+	await press_once(KEY_RIGHT)
+	if not await follow_reload(id, 30):
+		check("R13.6", false, "the right arrow on Level 1's card starts the stretch", "same Main after 30 frames",
+				"go_on on Level 1's card must load the stretch")
+		finish()
+		return
+	_check_arrival("R13.6", "the right arrow on Level 1's card starts the stretch in play, 3 hearts, no gear")
+
+	# R13.9 (step 4a) The stretch arrives with its four scorpions, each BURIED where the layout puts it.
+	var found := []
+	var all_buried := true
+	for s in scorpions():
+		found.append("%s %s at %.0f" % [s.name, s_name(s), s.global_position.x])
+		all_buried = all_buried and s.state == Scorpion.State.BURIED and s.visible \
+				and is_equal_approx(s.global_position.x, SCORPION_STARTS.get(String(s.name), -1.0)) \
+				and is_equal_approx(s.global_position.y, GROUND_Y)
+	check("R13.9", found.size() == SCORPION_STARTS.size() and all_buried,
+			"go_on's stretch has its four scorpions, every one BURIED at its place",
+			", ".join(found),
+			"dunes.tscn places A, B, C and D on the ground line, and every scorpion starts BURIED")
+
+	# R13.7 The stretch's own card has no go_on line, and go_on does nothing there.
+	if not await _to_card(NEAR_PORTAL_DUNES, "the stretch"):
+		return
+	id = main.get_instance_id()
+	var lines := card_lines()
+	await taps(KEY_RIGHT, 2)
+	await taps(KEY_D, 2)
+	await wait(10)
+	var stayed := same_main(id) # if not, main is freed: read nothing from it
+	check("R13.7", lines == DUNES_CARD and stayed and hud().is_showing_end_card() and main.state == Main.State.COMPLETE,
+			"the stretch's card has no go_on line, and the right arrow and D do nothing there",
+			("lines %s, same Main true, end card %s" % [lines, hud().is_showing_end_card()]) if stayed
+				else "lines %s, same Main false: the scene was replaced" % [lines],
+			"go_on is only for Level 1's card")
+	if not stayed:
+		finish()
+		return
+
+	# R13.8 D on Level 1's card starts the stretch too.
+	Main.level_path = ""
+	id = main.get_instance_id()
+	get_tree().reload_current_scene()
+	print("FIXTURE: Main.level_path set back to \"\" and the scene reloaded, as a new start of the game would")
+	if not await follow_reload(id, 30):
+		abort("the fixture's reload did not happen")
+		return
+	if not await _to_card(NEAR_PORTAL_1, "Level 1"):
+		return
+	id = main.get_instance_id()
+	await press_once(KEY_D)
+	if not await follow_reload(id, 30):
+		check("R13.8", false, "D on Level 1's card starts the stretch", "same Main after 30 frames",
+				"go_on is on D as well as the right arrow")
+		finish()
+		return
+	_check_arrival("R13.8", "D on Level 1's card starts the stretch in play, 3 hearts, no gear")
+	finish()
+
+
+## Carries Rudy to a circle (a fixture, then D held until the level is
+## complete) and waits for the end card.
+func _to_card(at: Vector2, where: String) -> bool:
+	place(at, "300 px left of %s's teleport circle" % where)
+	if not await hold_until(KEY_D, func() -> bool: return main.state == Main.State.COMPLETE, 120):
+		abort("Rudy did not reach %s's circle (at %s)" % [where, rudy().global_position])
+		return false
+	if not await until(func() -> bool: return hud().is_showing_end_card(), 300):
+		abort("%s's end card did not show" % where)
+		return false
+	await wait(2)
+	return true
+
+
+func _check_arrival(id: String, what: String) -> void:
+	var r := rudy()
+	check(id, level_file() == DUNES and main.state == Main.State.PLAYING and not hud().is_showing_title()
+			and r.mode == Rudy.Mode.PLAY and r.global_position.distance_to(DUNES_START) < 1.0 and r.hearts == 3
+			and r.gear == Rudy.Gear.NONE,
+			what,
+			"level %s, state %s, title %s, Rudy %s at %s, hearts %d, gear %s" % [level_file(), state_name(),
+				hud().is_showing_title(), mode_name(), r.global_position, r.hearts, Rudy.Gear.keys()[r.gear]],
+			"go_on starts the stretch as a fresh level: in play, at its start, full hearts, no gear")

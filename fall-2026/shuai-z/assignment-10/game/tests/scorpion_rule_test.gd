@@ -1,0 +1,296 @@
+extends Node
+## The shared base of the scorpion's rule tests, test_scorpion_rNN_*.tscn
+## (CHANGE-BRIEF.md sections 4.2 and 4.4; the accepted plan,
+## sessions/plan-2-review.md). A rule test extends this file and runs as a
+## scene at --fixed-fps 60:
+##   scripts/run-test.sh test_scorpion_r14_flow.tscn 60
+##
+## Rules every rule test keeps:
+## - It runs the real Main: main.tscn is added under root and made the current
+##   scene, so Enter on an end card takes the real reload_current_scene() path
+##   (evidence/step-0-probe/README.md, fact 1).
+## - Rudy moves only through InputEventKey events for the project's physical
+##   keys, sent with Input.parse_input_event. A placement of Rudy is a fixture,
+##   and place() prints "FIXTURE:".
+## - It reads only Main's public state, the HUD's is_showing_* methods and the
+##   end card's labels, Rudy's position, velocity, mode, hearts and gear,
+##   Sfx's play counts, and (from step 4a) each scorpion's state, position and
+##   facing, and (R1, R9 only) whether its Ripple, Body and Squash show; and
+##   (from step 4b) its exported rng_seed, a scene setting, from which the test
+##   works out the give-up tick itself. It never calls a decision function and
+##   never sets a state.
+## - One PASS/FAIL line per assertion, with what it measured; on a FAIL, a hint.
+##   Then a RESULT line, and exit 1 on any failure.
+
+const MAIN_SCENE := "res://app/main.tscn"
+const DUNES := "res://content/dunes/dunes.tscn"
+const LEVEL_1 := "res://content/level_1/level_1.tscn"
+## Where dunes.tscn puts the scorpions (CHANGE-BRIEF.md section 1, the layout).
+const SCORPION_STARTS := {"ScorpionA": 1300.0, "ScorpionB": 2900.0, "ScorpionC": 3200.0, "ScorpionD": 3850.0}
+const GROUND_Y := 840.0 ## the stretch's ground line, where every scorpion's feet are
+
+# The rules' numbers, from CHANGE-BRIEF.md section 4.2. They are written here
+# and never read from scorpion.gd: a test that took its expected value from the
+# code under test followed a broken value and passed (step 4a, mutation m3 in
+# evidence/step-4a-mutations/README.md).
+const WAKE_RADIUS := 250.0 ## R2: px
+const EMERGE_TICKS := 24 ## R3: 0.4 s at 60 ticks/s
+const CHASE_STEP := 260.0 / 60.0 ## R4: 260 px/s, in px per tick
+const LEDGE_SLACK := 10.0 ## R5: its front stops within this many px of the edge
+const SQUASH_TICKS := 24 ## R9: 0.4 s
+const LOSE_RADIUS := 450.0 ## R6, R7: px
+const BURROW_TICKS := 24 ## R8: 0.4 s
+const GIVE_UP_S := 1.0 ## R7: s beyond LOSE_RADIUS, before the random part
+const GIVE_UP_SPREAD_S := 0.5 ## R7: s, the most the random part adds
+const TICKS_PER_S := 60
+
+var main: Main
+var aborted := false ## a setup step failed; a test with several parts stops after the current one
+var _failures := 0
+var _checks := 0
+var _frames := 0
+
+
+## Starts Main on a level, as the game would: with the title, or straight into
+## play, as after Enter on an end card or go_on.
+func start_main(level_path: String, with_title: bool) -> void:
+	Main.level_path = "" if level_path == LEVEL_1 else level_path
+	Main.title_shown = not with_title
+	main = (load(MAIN_SCENE) as PackedScene).instantiate()
+	get_tree().root.add_child.call_deferred(main)
+	await get_tree().process_frame
+	get_tree().current_scene = main
+	await wait(2)
+
+
+## Frees the running Main and starts a new one: a fresh stretch for the next
+## part of a test. Sfx's counts carry on, so compare them as differences.
+func fresh_main(level_path: String, with_title: bool) -> void:
+	if main != null and is_instance_valid(main):
+		main.queue_free()
+		await wait(1)
+	await start_main(level_path, with_title)
+
+
+## After a reload: the new Main.
+func follow_reload(old_id: int, limit: int) -> bool:
+	if not await until(func() -> bool: return not same_main(old_id), limit):
+		return false
+	await wait(3)
+	main = get_tree().current_scene
+	return true
+
+
+# --- Reading ---
+
+func rudy() -> Rudy:
+	return main.get_node("Rudy")
+
+
+func hud() -> Hud:
+	return main.get_node("Hud")
+
+
+func same_main(id: int) -> bool:
+	var cs := get_tree().current_scene
+	return cs != null and cs.get_instance_id() == id
+
+
+## The level Main runs, by its scene file.
+func level_file() -> String:
+	var level := main.get_child(0)
+	return level.scene_file_path if level else ""
+
+
+func card_lines() -> Array[String]:
+	var out: Array[String] = []
+	for child in main.get_node("Hud/EndCard/Lines").get_children():
+		if child is Label and child.visible:
+			out.append(child.text)
+	return out
+
+
+## A scorpion of the running level, by its node name in dunes.tscn.
+func scorpion(node_name: String) -> Scorpion:
+	return main.get_child(0).get_node("Enemies/" + node_name)
+
+
+func scorpions() -> Array[Scorpion]:
+	var out: Array[Scorpion] = []
+	for child in main.get_child(0).get_node("Enemies").get_children():
+		out.append(child as Scorpion)
+	return out
+
+
+func s_name(s: Scorpion) -> String:
+	return Scorpion.State.keys()[s.state]
+
+
+## Its box as the scene builds it, from its Shape's rectangle: what Rudy
+## actually collides with.
+func box_half_width(s: Scorpion) -> float:
+	return ((s.get_node("Shape") as CollisionShape2D).shape as RectangleShape2D).size.x / 2.0
+
+
+func box_top(s: Scorpion) -> float:
+	var shape := s.get_node("Shape") as CollisionShape2D
+	return shape.global_position.y - (shape.shape as RectangleShape2D).size.y / 2.0
+
+
+## Feet to feet, as the scorpion measures it.
+func dist(s: Scorpion) -> float:
+	return s.global_position.distance_to(rudy().global_position)
+
+
+func sfx(id: StringName) -> int:
+	return Sfx.count(id)
+
+
+func state_name() -> String:
+	return Main.State.keys()[main.state]
+
+
+func mode_name() -> String:
+	return Rudy.Mode.keys()[rudy().mode]
+
+
+# --- Driving ---
+
+func key(code: Key, pressed: bool) -> void:
+	var e := InputEventKey.new()
+	e.physical_keycode = code
+	e.pressed = pressed
+	Input.parse_input_event(e)
+
+
+func taps(code: Key, n: int) -> void:
+	for i in n:
+		key(code, true)
+		await wait(3)
+		key(code, false)
+		await wait(3)
+
+
+## A press read on the next frame, with its release sent on that frame, so the
+## key is up again from the frame after (evidence/step-0-probe/README.md,
+## fact 6). For a press that reloads the scene: a longer tap would still hold
+## the key in the new scene's first frames.
+func press_once(code: Key) -> void:
+	key(code, true)
+	await wait(1)
+	key(code, false)
+
+
+## R7: the give-up time, in ticks, of a scorpion's k-th chase since it was
+## seeded (k from 1). Worked out here from the brief: 1.0 s plus 0-0.5 s, drawn
+## once per chase from a RandomNumberGenerator seeded with the scorpion's
+## rng_seed, in whole ticks rounded up (the accepted plan,
+## sessions/session-2-answer.md, "The machine").
+func expected_give_up(seed: int, k: int) -> int:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed
+	var n := 0
+	for i in k:
+		n = ceili((GIVE_UP_S + rng.randf_range(0.0, GIVE_UP_SPREAD_S)) * TICKS_PER_S)
+	return n
+
+
+## Holds a key until cond holds or limit frames pass; releases it either way.
+func hold_until(code: Key, cond: Callable, limit: int) -> bool:
+	key(code, true)
+	var ok := await until(cond, limit)
+	key(code, false)
+	return ok
+
+
+## Walks Rudy right until the scorpion leaves BURIED; on the sample where it
+## does, D is released.
+func wake_by_walking(s: Scorpion, limit: int) -> bool:
+	return await hold_until(KEY_D, func() -> bool: return s.state != Scorpion.State.BURIED, limit)
+
+
+## A stomp by input: waits for the chasing scorpion to come within 150 px of a
+## standing Rudy, then jumps straight up, so it walks under him while he falls.
+## Returns whether it was DEFEATED within 60 ticks of the jump.
+func stomp_by_jumping(s: Scorpion) -> bool:
+	var ready_to_jump := func() -> bool:
+		var r := rudy()
+		return s.state == Scorpion.State.CHASING and r.mode == Rudy.Mode.PLAY and r.is_on_floor() \
+				and absf(r.velocity.x) < 1.0 and absf(s.global_position.x - r.global_position.x) <= 150.0
+	if not await until(ready_to_jump, 240):
+		return false
+	print("INPUT: Space, with the scorpion %.1f px away in x" % absf(s.global_position.x - rudy().global_position.x))
+	key(KEY_SPACE, true)
+	var ok := await until(func() -> bool: return s.state == Scorpion.State.DEFEATED, 60)
+	key(KEY_SPACE, false)
+	return ok
+
+
+## Step 5's cuts. A fixture left of the sword, then input: Rudy walks right,
+## picks the sword up and wakes B, and stands facing right. Returns whether B
+## woke while he held the sword.
+func sword_and_wake_b() -> bool:
+	var b := scorpion("ScorpionB")
+	place(Vector2(1900, GROUND_Y), "left of the sword (2000), 600 px right of scorpion A, out of its reach")
+	if not await wake_by_walking(b, 240):
+		return false
+	return rudy().gear == Rudy.Gear.SWORD
+
+
+## One swing by input: waits until the scorpion is CHASING within `near` px in
+## x of a standing Rudy, then one fresh press of J. Returns the x distance at
+## the press, or -1.0 if it never came that close within `limit` ticks.
+func swing_when_near(s: Scorpion, near: float, limit: int) -> float:
+	var ready_to_swing := func() -> bool:
+		var r := rudy()
+		return s.state == Scorpion.State.CHASING and r.mode == Rudy.Mode.PLAY and r.is_on_floor() \
+				and absf(s.global_position.x - r.global_position.x) <= near
+	if not await until(ready_to_swing, limit):
+		return -1.0
+	var dx := absf(s.global_position.x - rudy().global_position.x)
+	print("INPUT: J, with %s %.1f px away in x" % [s.name, dx])
+	await press_once(KEY_J)
+	return dx
+
+
+func place(at: Vector2, why: String) -> void:
+	rudy().global_position = at
+	print("FIXTURE: Rudy placed at %s, %s" % [at, why])
+
+
+func wait(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+		_frames += 1
+
+
+func until(cond: Callable, limit: int) -> bool:
+	for i in limit:
+		if cond.call():
+			return true
+		await wait(1)
+	return cond.call()
+
+
+# --- Reporting ---
+
+func check(id: String, ok: bool, what: String, measured: String, hint: String) -> void:
+	_checks += 1
+	if ok:
+		print("PASS  %s %s  (%s)" % [id, what, measured])
+	else:
+		_failures += 1
+		print("FAIL  %s %s  (%s) - %s" % [id, what, measured, hint])
+
+
+## A setup step that did not happen: the remaining checks cannot run.
+func abort(why: String) -> void:
+	aborted = true
+	_failures += 1
+	print("FAIL  setup: %s" % why)
+	finish()
+
+
+func finish() -> void:
+	print("RESULT %s: %d checks, %d failed, %d frames" % ["PASS" if _failures == 0 else "FAIL", _checks, _failures, _frames])
+	get_tree().quit(1 if _failures > 0 else 0)

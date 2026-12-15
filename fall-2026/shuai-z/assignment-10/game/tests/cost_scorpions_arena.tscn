@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://content/scorpion/scorpion.tscn" id="1_scorpion"]
+[ext_resource type="PackedScene" path="res://content/rudy/rudy.tscn" id="2_rudy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_west"]
+size = Vector2(900, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_middle"]
+size = Vector2(400, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_east"]
+size = Vector2(900, 240)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[node name="CostArena" type="Node2D"]
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="West" type="StaticBody2D" parent="Ground"]
+position = Vector2(0, 840)
+
+[node name="Shape" type="CollisionShape2D" parent="Ground/West"]
+position = Vector2(450, 120)
+shape = SubResource("RectangleShape2D_west")
+
+[node name="Middle" type="StaticBody2D" parent="Ground"]
+position = Vector2(1000, 840)
+
+[node name="Shape" type="CollisionShape2D" parent="Ground/Middle"]
+position = Vector2(200, 120)
+shape = SubResource("RectangleShape2D_middle")
+
+[node name="East" type="StaticBody2D" parent="Ground"]
+position = Vector2(1500, 840)
+
+[node name="Shape" type="CollisionShape2D" parent="Ground/East"]
+position = Vector2(450, 120)
+shape = SubResource("RectangleShape2D_east")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Scorpion1" parent="Enemies" instance=ExtResource("1_scorpion")]
+position = Vector2(760, 840)
+start_state = 2
+rng_seed = 760
+
+[node name="Scorpion2" parent="Enemies" instance=ExtResource("1_scorpion")]
+position = Vector2(790, 840)
+start_state = 2
+rng_seed = 790
+
+[node name="Scorpion3" parent="Enemies" instance=ExtResource("1_scorpion")]
+position = Vector2(820, 840)
+start_state = 2
+rng_seed = 820
+
+[node name="Scorpion4" parent="Enemies" instance=ExtResource("1_scorpion")]
+position = Vector2(850, 840)
+start_state = 2
+rng_seed = 850
+
+[node name="Scorpion5" parent="Enemies" instance=ExtResource("1_scorpion")]
+position = Vector2(1550, 840)
+start_state = 2
+rng_seed = 1550
+
+[node name="Scorpion6" parent="Enemies" instance=ExtResource("1_scorpion")]
+position = Vector2(1580, 840)
+start_state = 2
+rng_seed = 1580
+
+[node name="Scorpion7" parent="Enemies" instance=ExtResource("1_scorpion")]
+position = Vector2(1610, 840)
+start_state = 2
+rng_seed = 1610
+
+[node name="Scorpion8" parent="Enemies" instance=ExtResource("1_scorpion")]
+position = Vector2(1640, 840)
+start_state = 2
+rng_seed = 1640
+
+[node name="Rudy" parent="." instance=ExtResource("2_rudy")]
+position = Vector2(1200, 840)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(2400, 0)
+shape = SubResource("WorldBoundaryShape2D_right")

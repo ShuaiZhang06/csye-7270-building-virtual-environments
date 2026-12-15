@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/scenario.gd" id="1_scenario"]
+[ext_resource type="Script" path="res://world/ground_block.gd" id="2_ground"]
+[ext_resource type="PackedScene" path="res://stand_in/stand_in.tscn" id="3_rudy"]
+[ext_resource type="PackedScene" path="res://scorpion/scorpion.tscn" id="4_scorpion"]
+
+[node name="E1Wake" type="Node2D"]
+script = ExtResource("1_scenario")
+
+[node name="WestWall" type="StaticBody2D" parent="."]
+position = Vector2(-100, 0)
+script = ExtResource("2_ground")
+size = Vector2(100, 1240)
+color = Color(0.55, 0.47, 0.33, 1)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 840)
+script = ExtResource("2_ground")
+size = Vector2(3000, 400)
+
+[node name="EastWall" type="StaticBody2D" parent="."]
+position = Vector2(3000, 0)
+script = ExtResource("2_ground")
+size = Vector2(100, 1240)
+color = Color(0.55, 0.47, 0.33, 1)
+
+[node name="Rudy" parent="." instance=ExtResource("3_rudy")]
+position = Vector2(1100, 840)
+
+[node name="Scorpion" parent="." instance=ExtResource("4_scorpion")]
+position = Vector2(1500, 840)
+rng_seed = 1500
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Keys" type="Label" parent="Hud"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1896.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
+theme_override_font_sizes/font_size = 30
+text = "E1 - wake and emerge: the scorpion is buried at x 1500
+A/D or Left/Right: run    Space: jump    F3: debug view"
+
+[node name="Title" type="Label" parent="Hud"]
+offset_top = 300.0
+offset_right = 1920.0
+offset_bottom = 460.0
+theme_override_colors/font_color = Color(0.12, 0.12, 0.12, 1)
+theme_override_font_sizes/font_size = 56
+text = "SAND SCORPION
+Press Enter to play"
+horizontal_alignment = 1

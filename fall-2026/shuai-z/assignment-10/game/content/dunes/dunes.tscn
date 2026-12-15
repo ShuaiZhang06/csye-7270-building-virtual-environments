@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://content/level_1/waystone.tscn" id="1_waystone"]
+[ext_resource type="PackedScene" path="res://content/level_1/portal.tscn" id="2_portal"]
+[ext_resource type="PackedScene" path="res://content/sword_pickup/sword_pickup.tscn" id="3_pickup"]
+[ext_resource type="PackedScene" path="res://content/scorpion/scorpion.tscn" id="4_scorpion"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_west"]
+size = Vector2(4100, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_east"]
+size = Vector2(800, 240)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[node name="Dunes" type="Node2D"]
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Colour" type="ColorRect" parent="Sky"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.86, 0.78, 0.62, 1)
+
+[node name="PitShade" type="ColorRect" parent="."]
+offset_top = 840.0
+offset_right = 5100.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.42, 0.33, 0.22, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="West" type="StaticBody2D" parent="Ground"]
+position = Vector2(0, 840)
+
+[node name="Shape" type="CollisionShape2D" parent="Ground/West"]
+position = Vector2(2050, 120)
+shape = SubResource("RectangleShape2D_west")
+
+[node name="Sand" type="ColorRect" parent="Ground/West"]
+offset_right = 4100.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.82, 0.66, 0.4, 1)
+
+[node name="East" type="StaticBody2D" parent="Ground"]
+position = Vector2(4300, 840)
+
+[node name="Shape" type="CollisionShape2D" parent="Ground/East"]
+position = Vector2(400, 120)
+shape = SubResource("RectangleShape2D_east")
+
+[node name="Sand" type="ColorRect" parent="Ground/East"]
+offset_right = 800.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.82, 0.66, 0.4, 1)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="ScorpionA" parent="Enemies" instance=ExtResource("4_scorpion")]
+position = Vector2(1300, 840)
+rng_seed = 1300
+
+[node name="ScorpionB" parent="Enemies" instance=ExtResource("4_scorpion")]
+position = Vector2(2900, 840)
+rng_seed = 2900
+
+[node name="ScorpionC" parent="Enemies" instance=ExtResource("4_scorpion")]
+position = Vector2(3200, 840)
+rng_seed = 3200
+
+[node name="ScorpionD" parent="Enemies" instance=ExtResource("4_scorpion")]
+position = Vector2(3850, 840)
+rng_seed = 3850
+
+[node name="SwordPickup" parent="." instance=ExtResource("3_pickup")]
+position = Vector2(2000, 840)
+
+[node name="Waystone" parent="." instance=ExtResource("1_waystone")]
+position = Vector2(2300, 840)
+
+[node name="Portal" parent="." instance=ExtResource("2_portal")]
+position = Vector2(4800, 840)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(5100, 0)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="StartPoint" type="Marker2D" parent="."]
+position = Vector2(300, 840)
