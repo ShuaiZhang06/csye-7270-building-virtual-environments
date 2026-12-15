@@ -1,0 +1,23 @@
+One fix before I commit 6b. My words: "先修计数" ("fix the count first").
+
+What my gate found. The walk test's fallback, "a level that fails is followed by a fresh Main on the next id", counts one tick short. I broke Level 1's route in a copy outside the repository (its jump over the first cliff removed, so Rudy dies at x 4502). Level 1 then failed LW2-LW5, as it should. The dunes, on a fresh Main, walked their route with 0 hits, but:
+
+    COUNTED: dunes: 477 ticks in play
+    FAIL  LW3.dunes ... (477 ticks; file best 7.96666666666667, ticks / 60 = 7.95; time line Time 7.97 s · Best 7.97 s · New best, expected Time 7.95 s · Best 7.95 s · New best)
+    FAIL  LW4.dunes ... (expected time line Time 7.95 s ...)
+
+Main saved 478 ticks; the test counted 477. Reached by the chain (Enter on Level 1's card), the dunes count 481 on both sides, and every check passes. So a good level after a failed one fails LW3 and LW4, which breaks "each level gets its own verdict" (R5.3). The same happened when Enter replayed Level 1.
+
+Fix only game/tests/test_level_walk.gd, so that its count on a fresh Main is S10's span from the first tick in play, as it already is after a reload:
+- First find why the first tick is missed (for example: when the counter first sees the new Main as current_scene and ready, against when Main's own first PLAYING tick happens, or the order of the two physics callbacks), and say what you found.
+- Do not change scorpion_rule_test.gd, save_game_test.gd, menu_test.gd or any other shared helper or test, and do not read Main's _play_ticks or any other member whose name starts with "_".
+- Do not change LW3's expected value or relax its comparison.
+- If the only fix you can find needs a shared helper changed, stop and tell me.
+
+Then run, under the scratch HOME inside the real-folder bracket:
+    ./scripts/run-test.sh test_real_folder_before.tscn 60
+    HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home ./scripts/run-test.sh test_level_walk.tscn 60 300   (twice)
+    ./scripts/run-test.sh test_real_folder_after.tscn 60
+Both walk runs must still give 11 PASS with the same COUNTED lines as before (level_1 734, dunes 481). Update HANDOFF.md's description of the walk test and its "unverified" list for this fix. I rerun the mutations myself at my gate.
+
+Then stop. Do not commit.

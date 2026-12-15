@@ -1,0 +1,24 @@
+Approved for 6b. My words: "跑 Run 6b" ("run Run 6b").
+
+Run 6a is committed (a38c3847). Build 6b exactly as CHANGE-BRIEF.md Revision 5, R5.3 and R5.4 say; where your plan differs, R5.3 holds. In particular:
+- The walk requires no death. Hits are printed, never asserted.
+- Routes are data, one game/tests/level_routes/<id>.json per id, with the step and condition format of decision 5. Keys A, D, W, SPACE, J, X, LEFT, RIGHT, UP only, each sent with both codes; never Esc, Enter or an F-key in a route. Conditions x_at_least, x_at_most, ticks, on_floor and complete only. A level in the list with no route file fails, naming its id.
+- LW0-LW5 as decision 6, 11 checks today. The walk is the real chain from the title in one process (timeout 300 s): New journey, Level 1, then Enter on each card. A level that fails is followed by a fresh Main on the next id, printed as a FIXTURE:.
+- The save path is set with Progress.use_path() to an emptied ../scratch-home/save-tests/level-walk/, printed as a FIXTURE:.
+- The test's own tick count for LW3 counts the same span as S10 (from the first tick in play on that level to the tick it reaches COMPLETE), per Main, as Run 4's counters in checks.gd and R14 do. Compare best_seconds the way test_menu_end_card and R14.4 already do.
+- It reads only section 2's rows plus Rudy's is_on_floor(). It never calls a handler and never reads a member whose name starts with "_".
+- New files only: the test (.gd, .tscn and the .uid the import makes) and the two route files. No game file, existing test, setting or brief changes.
+
+If the dunes, or Level 1, cannot be walked to its circle without a death using these keys and conditions, stop and tell me what happened (the step, Rudy's position, hearts and the scorpion's state as printed). Do not change a game file, the scorpion, or the conditions to get through.
+
+Tools are as in 6a. python3 tools/make_placeholders.py --self-test (or with -I) stays allowed, so you can rerun 6a's self-test as HANDOFF.md lists it.
+
+At the end:
+- Import once (godot --headless --path game --import), then git status --short: the only new files are the test, its .uid and the two routes.
+- Run test_level_walk.tscn twice under the scratch HOME, inside the real-folder bracket, and say whether both runs printed the same ticks for each level.
+- Rerun everything HANDOFF.md lists, in the same bracket and forms, including 6a's self-test once. Every game test must exit 0 with HANDOFF.md's counts.
+- Rewrite HANDOFF.md for Run 6b. Keep 6a's parts of "How a level session uses the contract" as they are, and add the walk test's steps: the list entry and route file, the six nodes LW1 needs, how to write and tune a route, how to run the walk test, and what done means. Put the walk test into the list of tests with its count.
+
+Budget: earlier runs went past 60 turns. Run independent tests as parallel tool calls, read counts with Grep, and write HANDOFF.md as soon as the final rerun's results are read.
+
+Then stop. Do not commit.

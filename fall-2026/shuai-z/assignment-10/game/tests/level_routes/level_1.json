@@ -1,0 +1,29 @@
+{
+  "level": "level_1",
+  "about": "Level 1, Harvest Fields, from the opening (x 300) with D held: jump the first spikes (1025-1105), goblin A, goblin B, the first cliff (gap 4300-4510), the second spikes (5140-5220), goblin C and the second cliff (gap 6400-6600), then on to the teleport circle at 7200. Each jump is SPACE for 3 frames, then D alone until he lands.",
+  "max_ticks": 1800,
+  "steps": [
+    {"keys": ["D"], "until": {"x_at_least": 905}, "limit": 300},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"x_at_least": 1560}, "limit": 200},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"x_at_least": 3200}, "limit": 300},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"x_at_least": 4190}, "limit": 200},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"x_at_least": 5030}, "limit": 200},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"x_at_least": 5550}, "limit": 200},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"x_at_least": 6290}, "limit": 200},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"complete": true}, "limit": 300}
+  ]
+}

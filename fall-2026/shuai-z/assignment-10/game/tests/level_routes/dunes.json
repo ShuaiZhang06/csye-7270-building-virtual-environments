@@ -1,0 +1,21 @@
+{
+  "level": "dunes",
+  "about": "The desert stretch, from the opening (x 300) with D held: jump over scorpion A (1300) as it emerges, over B (2900), again at once over C (3200), over D (3850), then at once over the gap (4100-4300), and on to the teleport circle at 4800. Each jump is SPACE for 3 frames, then D alone until he lands.",
+  "max_ticks": 1200,
+  "steps": [
+    {"keys": ["D"], "until": {"x_at_least": 1120}, "limit": 300},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"x_at_least": 2720}, "limit": 300},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"x_at_least": 3660}, "limit": 200},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D", "SPACE"], "until": {"ticks": 3}},
+    {"keys": ["D"], "until": {"on_floor": true}, "limit": 90},
+    {"keys": ["D"], "until": {"complete": true}, "limit": 300}
+  ]
+}
