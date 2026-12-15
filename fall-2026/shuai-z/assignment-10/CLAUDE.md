@@ -14,6 +14,8 @@ On 2026-12-15, after Run 4 (`67a5aad3`), Claude Code updated this file at my req
 - the Button facts moved from "Unconfirmed" to "Godot 4 names", since Run 3a's probe verified them inside the game;
 - Quit on the desktop is recorded as my human check, not a test.
 
+On 2026-12-15, after Run 5 (`15a6d3b8`), Claude Code added the export to "Project context" and moved thread support out of "Unconfirmed", at my request.
+
 ## Every run: start from HANDOFF.md, end by writing it
 
 Each agent run does **one** task from `CHANGE-BRIEF.md` section 9.
@@ -38,6 +40,7 @@ Each agent run does **one** task from `CHANGE-BRIEF.md` section 9.
 - **Root.** This folder stands in for the game repository's root. The game is `game/`, and `teach/` sits beside it (`CHANGE-BRIEF.md`, "Starting point"). Run every command from this folder; the wrapper `cd`s here itself (`scripts/run-test.sh:47`).
 - **Godot 4.7.2 stable**, `v4.7.2.stable.official.ed1daf0bf` (first line of every log). Features `"4.7"`, `"GL Compatibility"` (`game/project.godot:16`).
 - **Renderer:** GL Compatibility on desktop and mobile (`game/project.godot:106-107`). **The export target is Web**, which needs it; the renderer does not change (brief section 4). Export templates are not installed and are never downloaded (brief D2).
+- **Export:** one preset, "Web", in `game/export_presets.cfg` (Run 5): `export_filter="all_resources"`, so the dunes, loaded by path, ship; `exclude_filter="tests/*, previews/*"`; `variant/thread_support=false`, which Run 5's probe showed exists on 4.7.2 and defaults to off, so the export asks for the `web_nothreads_*` templates. A command-line export never writes the preset back, so its other keys' defaults are unconfirmed (`HANDOFF.md`). `build/` is ignored. The state claimed is source-ready.
 - **Physics:** 60 ticks/s, Godot's default. `game/project.godot` has no `[physics]` section, and the cost script prints "Physics ticks per second: 60" (`../assignment-9/logs/game_cost_scorpions_60fps.log`).
 - **Viewport** 1920 × 1080, `canvas_items` stretch, 1280 × 720 window (`game/project.godot:25-29`).
 - **User data:** `application/config/name` is "Walker Rudy" (`game/project.godot:13`), so on macOS `user://` is `~/Library/Application Support/Godot/app_userdata/Walker Rudy/`. Godot itself already writes `logs/` there on every run, because file logging is on (brief P2). The save file is `user://progress.json` (brief S1), read and written only by the `Progress` autoload (`game/systems/save/progress.gd`).
@@ -230,6 +233,5 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
 
 ## Unconfirmed
 
-- **Thread support.** Whether 4.7.2's Web preset has a thread-support option (brief section 4). Run 5 checks it.
 - **Web-only behaviour.** Audio before a key press, Quit hidden on the Web, and WebGL 2 particles: none can be checked without templates (brief F10).
 - **Earlier citations.** The citations into `../assignment-7/` and `../assignment-9/` were checked to exist on 2026-12-14; not every cited line was reread.
