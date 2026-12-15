@@ -1,0 +1,14 @@
+Go on with Run 3a. My words: "接着跑 3a" ("go on with 3a"), after I chose your option of changing the key helpers first ("先改按键辅助函数") and accepted the brief's Revision 3 ("接受并提交"), committed in 92c603d7.
+
+First read the end of CHANGE-BRIEF.md: Revision 3, after Revision 2. CLAUDE.md follows it. Do not edit either file. Then do Run 3a in this order:
+
+1. The five key helpers that Revision 3 lists (scorpion_rule_test.gd:161, test_level_flow_pin.gd:184, test_rudy_pin.gd:193, test_rudy_states.gd:182, test_rudy_edges.gd:190) also set keycode to the same key as physical_keycode. Change nothing else in those files. Then, before anything else, rerun every suite HANDOFF.md lists (scratch-HOME form, between the real-folder pair), the audit and the two cost scripts. Every count must equal Run 2b's. If any differs, stop and tell me.
+2. In the probe, the check for events that carry only physical_keycode asserts what you observed: such an event activates no Button and moves no focus. Then the probe must pass. Keep its other checks as they are.
+3. Then the menus, as your plan and Revision 2 say, with decisions A-F.
+
+At the end:
+- Rerun everything your plan's section 6 names, plus the probe and the new tests.
+- The failing set must be exactly R2.3's table "After 3a": each row fails or does not run as it says, and nothing else fails. With full key events, R1.1-R1.3 fail, as R2.3 says. If anything differs, stop and tell me. Do not change an earlier test beyond step 1, and do not change the game to make an earlier test pass.
+- Write HANDOFF.md as your plan's section 6 says, with the tests that fail on purpose listed apart, each with its ids. Record step 1's rerun there, with its counts.
+
+Pipes, $pipestatus and setopt are refused in this session; your "> /dev/null 2>&1 && echo exit 0 || echo NONZERO EXIT" form works. Run independent tests as parallel tool calls. Then stop. Do not start 3b, and do not commit.

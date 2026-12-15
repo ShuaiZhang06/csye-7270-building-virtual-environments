@@ -1,0 +1,6 @@
+You stopped at the turn limit, before the end of Run 3a. Finish Run 3a only, in this order:
+1. Run test_no_progress_anywhere.tscn in the scratch-HOME form, then test_real_folder_after.tscn in the plain form; the final rerun's real-folder "before" already ran.
+2. Import once (godot --headless --path game --import), so that menu_test.gd, test_menu_title.gd and test_menu_pause.gd get their .uid files, then run git status --short.
+3. Read the counts of the final rerun from the logs with Grep (RESULT lines, and the FAIL lines of the tests that fail on purpose). Do not rerun what already ran.
+4. Write HANDOFF.md as my earlier approval and your plan's section 6 say. Include step 1's counts as you read them before the probe, and say that its logs were overwritten by the final rerun.
+Then stop. Do not change any code or test, do not start 3b, and do not commit.

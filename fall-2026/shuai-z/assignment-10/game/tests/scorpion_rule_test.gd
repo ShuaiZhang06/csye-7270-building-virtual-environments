@@ -159,6 +159,7 @@ func mode_name() -> String:
 func key(code: Key, pressed: bool) -> void:
 	var e := InputEventKey.new()
 	e.physical_keycode = code
+	e.keycode = code
 	e.pressed = pressed
 	Input.parse_input_event(e)
 

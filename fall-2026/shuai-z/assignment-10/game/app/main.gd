@@ -6,9 +6,10 @@ extends Node2D
 ## and 4–7):
 ## - TITLE: the game opens on the start of the level with the title on top
 ##   (UI-TITLE) and Rudy idle, out of the player's control; the hearts are
-##   hidden. Enter fades the title out and the hearts in, and play starts on the
-##   same screen. The title shows once each time the game starts: Enter on the
-##   end card plays again without it;
+##   hidden. New journey fades the title out and the hearts in, and play starts
+##   on the same screen. The title shows once each time the game starts, and
+##   again only after the pause menu's Title: Enter on the end card plays again
+##   without it;
 ## - PLAYING;
 ## - DYING: a fall below a cliff, which costs a heart, or a hit that takes his
 ##   last heart. After a fade every monster is back where it started, even the
@@ -43,6 +44,16 @@ extends Node2D
 ## hands that count to Progress, the save module, which decides whether to
 ## write. The title shows Progress's load warning (S5, S6), and the end card
 ## its save warning (S7). Which level comes next is the level list's (Levels).
+##
+## The menus (Assignment 10, Run 3a; CHANGE-BRIEF.md M1-M5): the HUD shows
+## them and reports which button was chosen; Main does what it means. On the
+## title, only its buttons start play: New journey starts the level on the same
+## screen, as Enter did before; Continue runs the first level in the list with
+## no best time, or the last level if all have one, in play with no title.
+## Main no longer reads restart on the title. In the pause menu, Resume is
+## Esc's toggle_pause(); Restart level runs the current level again from its
+## opening, in play; Title goes back to the title over Level 1, with both static
+## variables reset (F5); Quit closes the game. Each acts only in its own state.
 
 signal restart_requested ## only when Main is not the current scene, as in the checks
 
@@ -109,22 +120,43 @@ func _ready() -> void:
 	_rudy.hit.connect(_on_rudy_hit)
 	_rudy.defeated.connect(_on_rudy_defeated)
 	_hud.track(_rudy)
+	_hud.new_journey_chosen.connect(_on_new_journey)
+	_hud.continue_chosen.connect(_on_continue)
+	_hud.resume_chosen.connect(_on_resume)
+	_hud.restart_level_chosen.connect(_on_restart_level)
+	_hud.title_chosen.connect(_on_title)
+	_hud.quit_chosen.connect(_on_quit)
 	Music.start()
 	if not title_shown:
 		state = State.TITLE
 		_rudy.mode = Rudy.Mode.WAITING
 		_hud.show_title()
-		_show_load_warning.call_deferred()
+		_show_title_menu.call_deferred()
 	_show_status()
 
 
-## S5, S6: the title's warning line. Deferred from _ready() because, at the
+## S5, S6: the title's warning line, and M1: Continue, only when a level in
+## the list is completed (decision B). Deferred from _ready() because, at the
 ## game's own launch, Progress loads the save in a call it deferred from its
 ## own _ready(), which ran first; deferred calls run in the order queued, so
 ## this one sees the load's result.
-func _show_load_warning() -> void:
+func _show_title_menu() -> void:
 	if state == State.TITLE:
 		_hud.set_title_warning(Progress.load_warning)
+		_hud.set_continue_shown(_continue_id() != "")
+
+
+## The level Continue runs: the first in the list with no best time, or the
+## last if every level has one; "" when none is completed, so there is nothing
+## to continue (M3, decision B).
+func _continue_id() -> String:
+	var ids := Levels.ids()
+	if not ids.any(func(id: String) -> bool: return Progress.is_completed(id)):
+		return ""
+	for id: String in ids:
+		if not Progress.is_completed(id):
+			return id
+	return ids[-1]
 
 
 func _physics_process(_delta: float) -> void:
@@ -140,8 +172,6 @@ func _process(delta: float) -> void:
 		_shake_left -= delta
 		var shaking := _shake_left > 0.0
 		_camera.offset = Vector2(randf_range(-SHAKE_PX, SHAKE_PX), randf_range(-SHAKE_PX, SHAKE_PX)) if shaking else Vector2.ZERO
-	if state == State.TITLE and Input.is_action_just_pressed(&"restart"):
-		_start_play()
 	if _end_card_shown and Input.is_action_just_pressed(&"restart"):
 		_end_card_shown = false
 		_restart()
@@ -154,7 +184,55 @@ func _process(delta: float) -> void:
 		_restart()
 
 
-## Enter on the title: it fades out, the hearts fade in, and he is the player's.
+## New journey (M3): the title fades out, the hearts fade in, and he is the
+## player's, on the same screen.
+func _on_new_journey() -> void:
+	if state == State.TITLE:
+		_start_play()
+
+
+## Continue (M3): the level _continue_id() names, in play with no title.
+func _on_continue() -> void:
+	if state != State.TITLE:
+		return
+	var id := _continue_id()
+	if id == "":
+		return
+	level_path = Levels.MAIN_OWN_LEVEL if id == Levels.id_of_path(Levels.MAIN_OWN_LEVEL) else Levels.path_of(id)
+	title_shown = true
+	_restart()
+
+
+## Resume (M4): as Esc.
+func _on_resume() -> void:
+	if get_tree().paused:
+		toggle_pause()
+
+
+## Restart level (M5): the current level from its opening, full hearts, in play.
+func _on_restart_level() -> void:
+	if not get_tree().paused:
+		return
+	toggle_pause()
+	_restart()
+
+
+## Title (M5, F5): the title over Level 1, as when the game starts.
+func _on_title() -> void:
+	if not get_tree().paused:
+		return
+	toggle_pause()
+	title_shown = false
+	level_path = Levels.MAIN_OWN_LEVEL
+	_restart()
+
+
+## Quit (M1, M5): never shown on the Web. No test chooses it.
+func _on_quit() -> void:
+	if state == State.TITLE or get_tree().paused:
+		get_tree().quit()
+
+
 func _start_play() -> void:
 	title_shown = true
 	state = State.PLAYING
