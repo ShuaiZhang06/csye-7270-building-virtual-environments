@@ -16,9 +16,11 @@ On 2026-12-15, after Run 4 (`67a5aad3`), Claude Code updated this file at my req
 
 On 2026-12-15, after Run 5 (`15a6d3b8`), Claude Code added the export to "Project context" and moved thread support out of "Unconfirmed", at my request.
 
+On 2026-12-15, after Run 6b (`8298cb14`), Claude Code added the level contract at my request: what a level session does ("Every run"), the placeholder tool and the walk test ("Project context" and the test list), who may change them ("Ownership"), and what is still unchecked about them ("Unconfirmed").
+
 ## Every run: start from HANDOFF.md, end by writing it
 
-Each agent run does **one** task from `CHANGE-BRIEF.md` section 9.
+Each agent run does **one** task from `CHANGE-BRIEF.md` section 9. A level session (brief D6) is a run whose task is one level, in its own worktree: it also follows `HANDOFF.md`'s section "How a level session uses the contract" (brief Revision 5, R5.4).
 
 **Start.**
 1. Read this file, then `README.md` and `GDD.md` if they exist, then `CHANGE-BRIEF.md`, then `HANDOFF.md` if it exists, then `game/project.godot` and every script and test the task touches.
@@ -69,6 +71,11 @@ Each agent run does **one** task from `CHANGE-BRIEF.md` section 9.
 - **The desert stretch:** `game/content/dunes/dunes.tscn`, reached from Level 1's end card by Enter or `go_on`, or from the title by Continue once Level 1 is completed.
   - Scorpions A, B, C and D at x 1300, 2900, 3200 and 3850, each seeded with its start x.
   - The sword at 2000, the waystone at 2300, the gap from 4100 to 4300, the teleport circle at 4800.
+- **The level contract** (brief section 9 and Revision 5), complete after Run 6b:
+  - **the level list**, `game/app/levels.gd`, as above. Saves are keyed by its ids (S2), and Enter on a card follows it (D4);
+  - **placeholder art**, `tools/make_placeholders.py` (Run 6a), Python 3 with Pillow 10.4.0, FreeType 2.13.2 and zlib 1.3.1, outside `game/` so it never ships. A level's manifest is `game/content/<id>/art/placeholders.json`; each PNG has the name the real image will have. A tile's texture width must be a multiple of 32 px, the stripe period, so a ground tile is 448 px wide, not Level 1's 440 (`HANDOFF.md`). A real image must be PNG, RGBA, at the placeholder's size. Every placeholder but a backdrop is imported with `mipmaps/generate=true` (R5.2);
+  - **the walk test**, `game/tests/test_level_walk.tscn` (Run 6b), with one route per id in `game/tests/level_routes/<id>.json`. A route holds keys (A, D, W, SPACE, J, X, LEFT, RIGHT, UP) until conditions hold (`x_at_least`, `x_at_most`, `ticks`, `on_floor`, `complete`); no others exist (R5.3, decision 5). For every id it checks LW0–LW5: the route file, the six nodes Main reads, the walk to the circle with no death (hits are printed, never asserted), the saved time, the card's lines and where Enter leads. A level after a failed one is walked on a fresh Main and gets its own verdict;
+  - **a level session's footprint** (R5.4): one entry in the list, its own scene and art under `game/content/<id>/`, and its own route. A level inserted after Level 1 changes where Level 1's card leads, so R13.6, R13.9, L2, `checks.gd:425`, L3 and R13.4 are re-pinned after a dated revision of the brief, never deleted. LW5 follows the list and needs no re-pin.
 - **Clips:** one `AnimationPlayer`, `Look/AnimationPlayer` (`game/content/rudy/rudy.tscn:69`), on the physics callback, with the library `game/animations/rudy_animations.tres` (`rudy.tscn:7`). Unchanged.
 - **Import a fresh copy first:** `godot --headless --path game --import`, and likewise `teach/solution` and `teach/starter` (`../assignment-7/README.md:24`).
 
@@ -121,7 +128,7 @@ scripts/run-test.sh cost_scorpions.gd 60 300           # PASS budget: about 0.00
 ```
 Each rule test's mutations, which make it fail on purpose, are in `../assignment-9/evidence/step-*/` and `../assignment-9/evidence/r15-territory/`. A test that cannot fail tests nothing.
 
-**The game: this assignment's tests** (Runs 1–4; each one's real result is in `HANDOFF.md`, "Every test, with its result"). Each runs at 60. The order matters: the real-folder pair brackets every save-touching run.
+**The game: this assignment's tests** (Runs 1–6; each one's real result is in `HANDOFF.md`, "Every test, with its result"). Each runs at 60. The order matters: the real-folder pair brackets every save-touching run.
 ```bash
 scripts/run-test.sh test_real_folder_before.tscn 60       # 3 PASS; plain HOME only, before everything else
 scripts/run-test.sh audit_scorpion_after_hit.tscn 60 300  # measures and asserts nothing about P1; its last line, AUDIT DIGEST sha1 3793a39b…, is the same on every run
@@ -131,12 +138,15 @@ scripts/run-test.sh test_save_round_trip_write.tscn 60    # 1 PASS; then test_sa
 scripts/run-test.sh test_save_game_best.tscn 60           # 4 PASS; likewise test_save_game_pause 2, test_save_game_title 5, test_save_game_unwritable 2
 scripts/run-test.sh probe_menu_input.tscn 60              # 8 PASS (P1-P7; P2 in two forms)
 scripts/run-test.sh test_menu_title.tscn 60               # 9 PASS; likewise test_menu_pause 7, test_menu_end_card 9
+HOME=<absolute path of ../scratch-home> scripts/run-test.sh test_level_walk.tscn 60 300   # 11 PASS (1 + 5 per level); COUNTED level_1 734, dunes 481 on every run
 scripts/run-test.sh test_user_dir_probe.gd 60             # 3 PASS; once under the scratch HOME, once plain
 scripts/run-test.sh test_real_folder_after.tscn 60        # 3 PASS; plain HOME only, after everything else
 ```
 - Every suite above and every earlier one also runs as `HOME=<absolute path of ../scratch-home> scripts/run-test.sh …`, except the real-folder pair.
 - No test activates Quit (brief Revision 2). On the desktop, I checked by hand that it closes the game: I pressed it with the keyboard while playing after Run 3b (`logs/human-check-run3/README.md`).
 - Two tests run under the scratch `HOME` only: `test_save_guard.tscn` (4 PASS; GD0 fails at once under the real `HOME`), and `test_no_progress_anywhere.tscn` (2 PASS), run after every other suite (F1).
+- `test_level_walk.tscn` runs under the scratch `HOME` inside the bracket, as R5.3 says. It saves only to `../scratch-home/save-tests/level-walk/`, which it empties first, so it also passes plain (Run 6b's gate). Run it twice: its `COUNTED:` lines must agree. Besides section 2's rows, tests may read Rudy's `is_on_floor()` (R5.3).
+- **The placeholder tool's own check**, outside Godot: `python3 -I tools/make_placeholders.py --self-test` exits 0 and ends `self-test: PASS`. It writes only under `../scratch-home/placeholder-selftest/` and lists `game/` before and after to show nothing there changed. It does not cover the name check's skip of the manifest's own folder; Run 6a's gate checked that by hand (`a38c3847`).
 
 **Assertions changed on purpose: done.** Run 4 (`67a5aad3`) re-pinned every row of brief Revision 2's R2.3 and Revision 4's R4.2, and every earlier test again passes with its count from before Run 3. `HANDOFF.md` ("Every row changed") gives each one's old and new wording. What changed:
 - **re-pinned**, because D4 or a menu rule changed the behaviour: `checks.gd:425`; L1 and L3; R13.3, R13.4 and R13.7; R14.4 and R14.5; GU2;
@@ -167,6 +177,7 @@ GODOT_PROJECT=teach/starter  scripts/run-test.sh test_e1_emerge.tscn 60   # exit
 - `CHANGE-BRIEF.md` changes only by a dated revision added at its end, which I approve. The decisions in its section 0 are mine.
 - `scripts/run-test.sh` stays as committed in `3eaded29` (brief section 8).
 - Clips live as resources in `game/animations/` or in the scene that owns them, never built in code at runtime. A test may damage an in-memory copy for a negative check and never save it (`game/tests/test_rudy_clips.gd:34-38`).
+- `tools/make_placeholders.py`, `game/tests/test_level_walk.gd` and `game/app/levels.gd`'s helpers are shared by every level session. A level session adds its own list entry, scene, art and route, and changes nothing else of these, nor another level's files, without a dated revision of the brief first (R5.3, decision 5; R5.4).
 - Git is read-only for agents: `status`, `diff`, `log` and `show`. No commit, stage, stash, reset, restore, clean, branch switch or file deletion through git. Commits are mine.
 
 ## One authority
@@ -227,11 +238,13 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
   - `game/shaders/`, `scripts/run-test.sh` and `teach/`;
   - every earlier assertion except those listed under "Assertions that change on purpose".
 - The input map. The menus use the built-in `ui_*` actions.
-- Building any level. Every new level is built in a session of its own, after Runs 1–5 and the level contract (brief D6).
-- New generated art or sound. Placeholder art is made by code, and only in the level sessions (D6).
+- Building any level in the session that runs this brief. The level contract is done (Runs 6a and 6b), so each new level is built in a session of its own, in its own worktree: Levels 2 and 3 first, Levels 4–6 only if both are done, and then by a dated revision (brief D6).
+- New generated art or sound. Placeholder art is made by `tools/make_placeholders.py`, and only in the level sessions (D6, R5.2). My real images come later, from prompts written in another separate session.
 - Export templates, a Web build and anything 3D (brief D2, D5).
 
 ## Unconfirmed
 
 - **Web-only behaviour.** Audio before a key press, Quit hidden on the Web, and WebGL 2 particles: none can be checked without templates (brief F10).
+- **Placeholders.** No level uses one yet, so how they look in the game, behind Rudy at game scale, is unchecked. That a real image dropped over a placeholder keeps its `.import` file and uid is unverified until the first one. The same bytes are promised only with the same Pillow, FreeType and zlib (`HANDOFF.md`).
+- **A level between Level 1 and the dunes.** The walk test has run only on today's two-level list, and its fallback on a fresh Main only in Run 6b's gate mutations (`8298cb14`).
 - **Earlier citations.** The citations into `../assignment-7/` and `../assignment-9/` were checked to exist on 2026-12-14; not every cited line was reread.
