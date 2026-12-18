@@ -1,6 +1,6 @@
 # HANDOFF — Level 2, The Ashen Reach (the first level session)
 
-Claude Code (Claude Opus 5.5) wrote this at the end of the Level 2 session, on 2026-12-15, in the worktree `level-2-945f25`, branch `claude/level-2-945f25`, and brought it up to date on 2026-12-16 after Revision 7's work and on 2026-12-17 after Revision 8's. Run 6b's handoff is in git: `git show a9fe6c5c:fall-2026/shuai-z/assignment-10/HANDOFF.md`.
+Claude Code (Claude Opus 5.5) wrote this at the end of the Level 2 session, on 2026-12-15, in the worktree `level-2-945f25`, branch `claude/level-2-945f25`, and brought it up to date on 2026-12-16 after Revision 7's work and on 2026-12-17 after Revision 8's. After the merge, on 2026-12-17, Claude Code in the main session corrected "Committed and merged" and added its check, the main checkout's play command and two notes in "What the next run may rely on". Run 6b's handoff is in git: `git show a9fe6c5c:fall-2026/shuai-z/assignment-10/HANDOFF.md`.
 
 **The task.** Build Level 2, The Ashen Reach, as a level session (brief D6; Revision 5, R5.4), under `CHANGE-BRIEF.md` Revision 6, which this session drafted before any edit and the author accepted: "接受，开始做" ("accept, start").
 
@@ -8,7 +8,7 @@ Claude Code (Claude Opus 5.5) wrote this at the end of the Level 2 session, on 2
 
 **Then Revision 8.** The author played Level 2 with the stand-ins on 2026-12-17. They found the code-drawn art good ("我觉得你用代码画的都挺好的，至少这关可能不需要自己来生图了": good enough that this level may not need generated images), and reported a bug: they could not drink the health pack. The session reproduced it in a copy outside the repository: at 2 hearts the pack healed (2 → 3); at 3 hearts it did nothing, as R6.2 and S-02 *GDD* say. Nothing told the player why. The author chose "满血时给提示" ("show a hint at full hearts"). This session drafted Revision 8, and the author accepted it on 2026-12-17: "接受，开始做". At full hearts the pack is still not taken, but a new touch now shakes the flask and shows "Hearts full" above it for 1 s ("Level 2 as built", "`test_level_2` and its mutations").
 
-**Nothing was committed.** Nothing was merged, pushed or tagged.
+**Committed and merged.** The author committed this work on the worktree branch as `87f8af90` on 2026-12-17 ("提交吧", "commit it"). The main session checked that commit on a clean copy, and on the author's word fast-forwarded `shuai-z/assignment-10` to it, the same day ("The main session's check and merge", below). Nothing was pushed or tagged. (This paragraph said "Nothing was committed" until the main session corrected it after the merge.)
 
 **Where it stands:**
 - Level 2 is in the list, between Level 1 and the dunes, and Level 1's end card leads to it.
@@ -482,6 +482,12 @@ HOME=/Users/eric/csye7270/course-fork/.claude/worktrees/level-2-945f25/fall-2026
 ```
 `../play-home` holds the save from the author's earlier play, moved from `../scratch-home` (then 171 bytes, `6e3f114e…a112e0`); the author's later plays there, on 2026-12-17, have saved into it since. So the title shows Continue if a level was completed. New journey runs Level 1, and its card leads to Level 2. Finishing a level saves into `../play-home` only.
 
+**In the main checkout, after the merge** (added by the main session), the same command uses that checkout's own folder, which starts with no save:
+```bash
+mkdir -p ../play-home
+HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/play-home godot --path game
+```
+
 What to look at:
 - grey goblins that a stomp defeats;
 - beetles that hurt when landed on and die to one cut;
@@ -528,6 +534,33 @@ Anything else needs a dated revision of the brief first, as Revisions 6 and 7 sh
 
 Level 1's card, R13.4, R13.6, R13.8, L2, L3, EC1, EC5, TM6, GU2 and `checks.gd:430` still lead to Level 2 and should not change. The walk test would count 21 checks with four levels.
 
+## The main session's check and merge, 2026-12-17
+
+Claude Code wrote this section in the main session, after the author asked it to look at the commit. Its scripts and logs are outside the repository and are not committed.
+
+**Scope.** All 58 files in `87f8af90` fall under Revisions 6–8:
+- `rudy.gd` only gains `heal()`, 11 added lines and none removed (X1);
+- the eight re-pinned test files keep their number of checks: `checks.gd` 134, `test_scorpion_r13_go_on.gd` 10, and so on, each the same before and after;
+- `scorpion_rule_test.gd` and `levels.gd` only gain lines;
+- `tools/draw_stand_ins.py` is X4;
+- `tools/make_placeholders.py`, the walk test, Main, the HUD, `game/shaders/` and `teach/` are unchanged.
+
+**A clean copy.** `git archive 87f8af90` of this folder was unpacked into a scratch folder, so no uncommitted file from the worktree could help it, and put in a throwaway git repository to show what an import adds:
+
+| Check | Result |
+|---|---|
+| Import of `game`, `teach/solution`, `teach/starter` | exit 0 each, no `ERROR`; `git status --short` shows nothing outside `logs/`, before and after every suite |
+| The walk test, twice under the copy's scratch `HOME` and once plain | `RESULT PASS: 16 checks, 0 failed, 2590 frames` each; `COUNTED:` 734, 931, 481 each time |
+| `test_level_2`, scratch and plain | `RESULT PASS: 17 checks, 0 failed, 1479 frames` each |
+| Every other suite in `CLAUDE.md`'s list, in the bracket | the counts of "Every test, with its result"; the audit's digest `3793a39b…` |
+| The teaching projects | solution 3 of 3 on each exercise; starter fails 2, 1 and 2, on assertions |
+| `make_placeholders.py --self-test`; `draw_stand_ins.py --self-test`; `draw_stand_ins.py --check level_2`; `make_placeholders.py --check` on Level 2's manifest | all exit 0; `counts: 11 stand-in` |
+| Forbidden lines | none. The `ERROR:` lines are only "resources still in use at exit" and WR6's `level_9` line |
+| Costs | scorpions 0.0044 ms (at most 0.0046); effect A +0.0068 ms, apart from its control |
+| The author's real save | unchanged at both ends, `99dac845…389402` |
+
+**The merge.** Asked whether to merge both branches, the author answered "提示词那个分支不用合并了" ("the prompts branch need not be merged"). `shuai-z/assignment-10` was fast-forwarded to `87f8af90`, and one import in the main checkout added no file. The image prompts commit, `17f39aeb` on `claude/xenodochial-jones-9928e8`, stays on its own branch.
+
 ## What the next run may rely on
 
 - **Level 2**, as R6.2 lays it out, between Level 1 and the dunes in the list. Its route passes with 0 hits, 931 ticks, on every run.
@@ -539,7 +572,7 @@ Level 1's card, R13.4, R13.6, R13.8, L2, L3, EC1, EC5, TM6, GU2 and `checks.gd:4
 - **The stand-in driver**, `tools/draw_stand_ins.py`: its three commands, its record, and its self-test (18 PASS). `--check level_2` says `stand-in` for all 11 rows, by the SHA-256s in "The stand-in art".
 - **A PNG drawn over a placeholder keeps its `.import` file and uid** (checked once, on Level 2's 11 images).
 - **The walk test's fresh-Main count fix is now measured.** In route try 1, Level 2 failed, so the dunes ran on a fresh Main. The log showed `FIXTURE: a fresh Main on dunes …`, `COUNTED: dunes: 478`, `EARLY: dunes: 1` and `PASS LW3.dunes`, matching Main's save (`logs/level2-walk-tuning/walk_try1.txt`). Run 6b listed this as unverified.
-- **Stale for the main session to fix in `CLAUDE.md`**, which a level session does not edit:
+- **Stale for the main session to fix in `CLAUDE.md`**, which a level session does not edit. The main session updated `CLAUDE.md` for all of these after the merge (its history line says so):
   - the level list (now three ids);
   - the walk test's count and `COUNTED` lines (16; 734, 931, 481);
   - R13's place in the list;
@@ -547,7 +580,7 @@ Level 1's card, R13.4, R13.6, R13.8, L2, L3, EC1, EC5, TM6, GU2 and `checks.gd:4
   - the new test (17 checks) and `heal()`;
   - Revision 7: the stand-in driver and its commands in "Project context" and the test list; `tools/draw_stand_ins.py` in "Ownership"; "Out of scope", which still says placeholder art is made by `make_placeholders.py` alone; and "Unconfirmed: Placeholders", whose `.import` and uid item is now checked;
   - the play command: `../play-home`, not `../scratch-home`.
-- **For the image prompts session or the main session** (R7.3, decision 11): the prompts file's checking section says `replaced` means a real image. Since the stand-ins, `make_placeholders.py --check` says `replaced` for them too. That section needs a line pointing at `python3 tools/draw_stand_ins.py --check level_2`. The file is on branch `claude/xenodochial-jones-9928e8`, not here.
+- **For the image prompts session or the main session** (R7.3, decision 11): the prompts file's checking section says `replaced` means a real image. Since the stand-ins, `make_placeholders.py --check` says `replaced` for them too. That section needs a line pointing at `python3 tools/draw_stand_ins.py --check level_2`. The file is on branch `claude/xenodochial-jones-9928e8`, not here. The author decided on 2026-12-17 not to merge that branch, so the line is not added; if the prompts are ever used, `draw_stand_ins.py --check` is the check that tells a stand-in from a real image.
 
 ## For the sound work
 

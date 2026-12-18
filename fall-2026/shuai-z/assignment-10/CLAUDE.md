@@ -18,9 +18,16 @@ On 2026-12-15, after Run 5 (`15a6d3b8`), Claude Code added the export to "Projec
 
 On 2026-12-15, after Run 6b (`8298cb14`), Claude Code added the level contract at my request: what a level session does ("Every run"), the placeholder tool and the walk test ("Project context" and the test list), who may change them ("Ownership"), and what is still unchecked about them ("Unconfirmed").
 
+On 2026-12-17, after Level 2 was merged (`87f8af90`, brief Revisions 6–8), Claude Code updated this file at my request:
+- the level list is three ids, and Level 2 has a bullet in "Project context";
+- Rudy's `heal()`, and his citations, which moved 11 lines with it;
+- the stand-in driver (Revision 7) in "Project context", the test list, "Ownership", "Out of scope" and "Unconfirmed";
+- the walk test's count, `test_level_2`, and Level 2's re-pins;
+- the play command, under `../play-home`.
+
 ## Every run: start from HANDOFF.md, end by writing it
 
-Each agent run does **one** task from `CHANGE-BRIEF.md` section 9. A level session (brief D6) is a run whose task is one level, in its own worktree: it also follows `HANDOFF.md`'s section "How a level session uses the contract" (brief Revision 5, R5.4).
+Each agent run does **one** task from `CHANGE-BRIEF.md` section 9. A level session (brief D6) is a run whose task is one level, in its own worktree: it also follows `HANDOFF.md`'s section "How a level session uses the contract" (brief Revision 5, R5.4; Revision 7, R7.4), and its list "What Level 2 learned".
 
 **Start.**
 1. Read this file, then `README.md` and `GDD.md` if they exist, then `CHANGE-BRIEF.md`, then `HANDOFF.md` if it exists, then `game/project.godot` and every script and test the task touches.
@@ -53,11 +60,12 @@ Each agent run does **one** task from `CHANGE-BRIEF.md` section 9. A level sessi
   - `toggle_ai_debug` F3 and `go_on` D/→ (`game/project.godot:31-93`).
 
   `go_on` shares D and → with `move_right`; Main reads it only as a fresh press on Level 1's end card (`game/app/main.gd:186`). On every end card, `restart` (Enter) goes on to the next level (`:180-182`). F9 is read in code (`game/app/vsync_debug.gd:15`), the only key read outside the map. `test_input_map_pin.gd` pins all eleven. **No action is added**: the menus use Godot's built-in `ui_up`, `ui_down`, `ui_accept` and `ui_cancel` (brief section 8). Space and ↑ are also `jump` (brief F6).
-- **Rudy's state machine:** `game/content/rudy/rudy.gd`. `enum Mode` (`rudy.gd:41`), `var mode` (`:83`); `_pick_clip()` (`:299`) returns a clip name each physics tick, played through `RudyLook.play_clip()` (`:241`). The sword's hitbox is `_swing()` (`:247`), which defeats a `Goblin` or a `Scorpion` in its live box (`:254-257`).
-- **Rudy's public API the scorpion uses:** `mode` and `can_be_touched()` (`rudy.gd:83`, `:113`), `take_hit(from)` (`:133`), `bounce()` (`:164`), and his position and `velocity.y`. The goblin uses them the same way (`game/content/goblin/goblin.gd:57-60`).
+- **Rudy's state machine:** `game/content/rudy/rudy.gd`. `enum Mode` (`rudy.gd:41`), `var mode` (`:83`); `_pick_clip()` (`:310`) returns a clip name each physics tick, played through `RudyLook.play_clip()` (`:252`). The sword's hitbox is `_swing()` (`:258`), which defeats a `Goblin` or a `Scorpion` in its live box (`:265-268`). Level 2's grey goblin and beetle extend `Goblin`, so one cut defeats them too.
+- **Rudy's public API the scorpion uses:** `mode` and `can_be_touched()` (`rudy.gd:83`, `:113`), `take_hit(from)` (`:144`), `bounce()` (`:175`), and his position and `velocity.y`. The goblin uses them the same way (`game/content/goblin/goblin.gd:57-60`).
+- **`heal()`** (`rudy.gd:133`; brief Revision 6, X1): while he can be touched and has fewer than `max_hearts`, one heart back, `hearts_changed` emitted, and true; otherwise false. It is the one public way to add a heart, and the only change to `rudy.gd` since Assignment 7. Level 2's health pack calls it.
 - **Main runs one level at a time:** Level 1 by default, or the scene named by `Main.level_path` in its place (`game/app/main.gd:79`, `_take_level()` `:104`). It takes that level's waystone, portal and pickup (`:95-97`). After a death it calls `reset()` on every child of the level's `Enemies` (`:264-265`). `title_shown` and `level_path` are static, so they survive a reload (`:74`, `:79`; brief F5).
 - **What this assignment added to Main** (Runs 2b, 3a and 3b):
-  - **the level list**, `game/app/levels.gd` (`id_of_path()` `:37`, `next_path()` `:48`): `level_1`, then `dunes`;
+  - **the level list**, `game/app/levels.gd` (`id_of_path()` `:38`, `next_path()` `:49`): `level_1`, `level_2`, then `dunes`;
   - **the level's time**, `_play_ticks` (`main.gd:87`), counted only in play (`:169`). It is private, and no test reads it;
   - **the save**: on reaching a teleport circle, Main calls `Progress.record()` (`:324`) and builds the end card's lines (`_end_card_lines()`, `:344`; brief Revision 2, decision F);
   - **the end-card chain**: Enter on an end card goes to the next level in the list, or back to the title over Level 1 after the last (`_go_on_from_card()`, `:358`; brief D4);
@@ -68,14 +76,20 @@ Each agent run does **one** task from `CHANGE-BRIEF.md` section 9. A level sessi
   - Exported `start_state` (`scorpion.gd:74`) and `rng_seed` (`scorpion.gd:78`).
   - Its debug view is `scorpion_debug.gd` on the `AiDebug` node, off at start and flipped by F3.
   - It does not change in this assignment (brief section 1).
-- **The desert stretch:** `game/content/dunes/dunes.tscn`, reached from Level 1's end card by Enter or `go_on`, or from the title by Continue once Level 1 is completed.
+- **Level 2, The Ashen Reach:** `game/content/level_2/level_2.tscn`, laid out as brief Revision 6's R6.2 table says. Level 1's end card leads to it, by Enter or `go_on`, and so does Continue when it is the first level with no best time.
+  - **Grey goblins** (`grey_goblin.gd`) and **beetles** (`beetle.gd`) extend `Goblin`. The beetle replaces `_touch()`, so landing on it is a hit and it is never stomped; it crawls at 60 px/s inside its patrol span.
+  - **Crumbling ledges** (`crumbling_ledge.gd`): SOLID, TOUCHED, CRACKED after 36 ticks, FALLEN 24 ticks later, SOLID again 180 ticks after the fall. `state` is read-only (its setter pushes an error), with `ticks_in_state`.
+  - **The health pack** (`health_pack.gd`) sits under `Enemies`, so Main's `reset()` brings it back after a death. Below 3 hearts it heals through `heal()` and is taken. At 3 hearts it stays, and a new touch shakes it and shows "Hearts full" for 60 ticks (Revision 8).
+  - Its art is stand-ins drawn in code (Revision 7). It still plays the `pickup` sound; a heal sound is left for the sound work (`HANDOFF.md`, "For the sound work").
+- **The desert stretch:** `game/content/dunes/dunes.tscn`, the last level in the list. Level 2's end card leads to it by Enter, and so does Continue once every earlier level has a best time. `go_on` works only on Level 1's card, so it no longer reaches the dunes.
   - Scorpions A, B, C and D at x 1300, 2900, 3200 and 3850, each seeded with its start x.
   - The sword at 2000, the waystone at 2300, the gap from 4100 to 4300, the teleport circle at 4800.
-- **The level contract** (brief section 9 and Revision 5), complete after Run 6b:
-  - **the level list**, `game/app/levels.gd`, as above. Saves are keyed by its ids (S2), and Enter on a card follows it (D4);
+- **The level contract** (brief section 9, Revision 5 and Revision 7), complete after Run 6b, first used by Level 2:
+  - **the level list**, `game/app/levels.gd`, as above. Saves are keyed by its ids (S2), and Enter on a card follows it (D4). Level 3's Giant Wood half, `giant_wood`, goes between `level_2` and `dunes` (section 9);
   - **placeholder art**, `tools/make_placeholders.py` (Run 6a), Python 3 with Pillow 10.4.0, FreeType 2.13.2 and zlib 1.3.1, outside `game/` so it never ships. A level's manifest is `game/content/<id>/art/placeholders.json`; each PNG has the name the real image will have. A tile's texture width must be a multiple of 32 px, the stripe period, so a ground tile is 448 px wide, not Level 1's 440 (`HANDOFF.md`). A real image must be PNG, RGBA, at the placeholder's size. Every placeholder but a backdrop is imported with `mipmaps/generate=true` (R5.2);
+  - **stand-ins drawn in code over the placeholders** (Revision 7), so no level ships with the grey style: the shared driver `tools/draw_stand_ins.py`, one module per level, `tools/stand_ins/<id>.py`, with one drawing function per manifest row, and a record, `game/content/<id>/art/stand_ins.json`. It writes a row only over its grey placeholder or its own last stand-in, so it never overwrites my image. `python3 tools/draw_stand_ins.py <id>` draws; `--check <id>` reports each row as `stand-in`, `placeholder`, `replaced` or `FAIL`. `make_placeholders.py --check` reports a stand-in as `replaced`, so only the driver's check tells a stand-in from my image;
   - **the walk test**, `game/tests/test_level_walk.tscn` (Run 6b), with one route per id in `game/tests/level_routes/<id>.json`. A route holds keys (A, D, W, SPACE, J, X, LEFT, RIGHT, UP) until conditions hold (`x_at_least`, `x_at_most`, `ticks`, `on_floor`, `complete`); no others exist (R5.3, decision 5). For every id it checks LW0–LW5: the route file, the six nodes Main reads, the walk to the circle with no death (hits are printed, never asserted), the saved time, the card's lines and where Enter leads. A level after a failed one is walked on a fresh Main and gets its own verdict;
-  - **a level session's footprint** (R5.4): one entry in the list, its own scene and art under `game/content/<id>/`, and its own route. A level inserted after Level 1 changes where Level 1's card leads, so R13.6, R13.9, L2, `checks.gd:425`, L3 and R13.4 are re-pinned after a dated revision of the brief, never deleted. LW5 follows the list and needs no re-pin.
+  - **a level session's footprint** (R5.4, R7.4): one entry in the list, its own scene and art under `game/content/<id>/` with `art/stand_ins.json`, its own route, and its own drawing module, `tools/stand_ins/<id>.py`. Anything else needs a dated revision first, as Revision 6's X1–X3 and Revision 7's X4 were. A new level changes where the level before it leads, so assertions are re-pinned after a dated revision, never deleted. R5.4 named six for Level 2, but Revision 6's probe found 14 assertions, two fixtures that follow, and WR1's fixture (R6.5). So a level session first runs every suite on a throwaway copy with its level in the list, and gives the probe's stand-in level an enemy that is not a scorpion (`HANDOFF.md`, "What Level 2 learned"). LW5 follows the list and needs no re-pin.
 - **Clips:** one `AnimationPlayer`, `Look/AnimationPlayer` (`game/content/rudy/rudy.tscn:69`), on the physics callback, with the library `game/animations/rudy_animations.tres` (`rudy.tscn:7`). Unchanged.
 - **Import a fresh copy first:** `godot --headless --path game --import`, and likewise `teach/solution` and `teach/starter` (`../assignment-7/README.md:24`).
 
@@ -94,6 +108,7 @@ Each agent run does **one** task from `CHANGE-BRIEF.md` section 9. A level sessi
 - Save-touching tests also run with `HOME` pointed at `../scratch-home`, which is created once with `mkdir -p ../scratch-home`. That this moves `user://` on this Mac was verified in Run 2a by `game/tests/test_user_dir_probe.gd`, which fails if it does not.
 - When a test checks that the real folder is unchanged, it leaves out `logs/` and `shader_cache/`, which Godot writes itself.
 - The real folder may hold my own `progress.json`, from playing the game (brief Revision 4). A test lists it by size and SHA-256 and never reads its contents or writes to it; RF3 checks it is unchanged.
+- **Playing.** `godot --path game` plays on my real save. To play apart from it, `HOME` is `../play-home` (`mkdir -p ../play-home`, then `HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/play-home godot --path game`), never the tests' `../scratch-home`: a play save there fails GD4 and NP2 (`HANDOFF.md`, "The two failures"). A worktree has its own `../play-home` and `../scratch-home`.
 
 **The game: the earlier layers, the baseline** (`CHANGE-BRIEF.md` section 8). Each keeps its count with 0 FAIL; the count is on its log's `RESULT` line or in its PASS lines.
 ```bash
@@ -128,7 +143,7 @@ scripts/run-test.sh cost_scorpions.gd 60 300           # PASS budget: about 0.00
 ```
 Each rule test's mutations, which make it fail on purpose, are in `../assignment-9/evidence/step-*/` and `../assignment-9/evidence/r15-territory/`. A test that cannot fail tests nothing.
 
-**The game: this assignment's tests** (Runs 1–6; each one's real result is in `HANDOFF.md`, "Every test, with its result"). Each runs at 60. The order matters: the real-folder pair brackets every save-touching run.
+**The game: this assignment's tests** (Runs 1–6 and Level 2; the latest real results are in `HANDOFF.md`, "The final rerun, after Revision 8", and its table "Every test, with its result"). Each runs at 60. The order matters: the real-folder pair brackets every save-touching run.
 ```bash
 scripts/run-test.sh test_real_folder_before.tscn 60       # 3 PASS; plain HOME only, before everything else
 scripts/run-test.sh audit_scorpion_after_hit.tscn 60 300  # measures and asserts nothing about P1; its last line, AUDIT DIGEST sha1 3793a39b…, is the same on every run
@@ -138,7 +153,8 @@ scripts/run-test.sh test_save_round_trip_write.tscn 60    # 1 PASS; then test_sa
 scripts/run-test.sh test_save_game_best.tscn 60           # 4 PASS; likewise test_save_game_pause 2, test_save_game_title 5, test_save_game_unwritable 2
 scripts/run-test.sh probe_menu_input.tscn 60              # 8 PASS (P1-P7; P2 in two forms)
 scripts/run-test.sh test_menu_title.tscn 60               # 9 PASS; likewise test_menu_pause 7, test_menu_end_card 9
-HOME=<absolute path of ../scratch-home> scripts/run-test.sh test_level_walk.tscn 60 300   # 11 PASS (1 + 5 per level); COUNTED level_1 734, dunes 481 on every run
+HOME=<absolute path of ../scratch-home> scripts/run-test.sh test_level_walk.tscn 60 300   # 16 PASS (1 + 5 per level); COUNTED level_1 734, level_2 931, dunes 481 on every run
+HOME=<absolute path of ../scratch-home> scripts/run-test.sh test_level_2.tscn 60          # 17 PASS: GG1-GG4, BT1-BT3, CL1-CL4, HP1-HP6 (Revisions 6 and 8)
 scripts/run-test.sh test_user_dir_probe.gd 60             # 3 PASS; once under the scratch HOME, once plain
 scripts/run-test.sh test_real_folder_after.tscn 60        # 3 PASS; plain HOME only, after everything else
 ```
@@ -147,12 +163,21 @@ scripts/run-test.sh test_real_folder_after.tscn 60        # 3 PASS; plain HOME o
 - Two tests run under the scratch `HOME` only: `test_save_guard.tscn` (4 PASS; GD0 fails at once under the real `HOME`), and `test_no_progress_anywhere.tscn` (2 PASS), run after every other suite (F1).
 - `test_level_walk.tscn` runs under the scratch `HOME` inside the bracket, as R5.3 says. It saves only to `../scratch-home/save-tests/level-walk/`, which it empties first, so it also passes plain (Run 6b's gate). Run it twice: its `COUNTED:` lines must agree. Besides section 2's rows, tests may read Rudy's `is_on_floor()` (R5.3).
 - **The placeholder tool's own check**, outside Godot: `python3 -I tools/make_placeholders.py --self-test` exits 0 and ends `self-test: PASS`. It writes only under `../scratch-home/placeholder-selftest/` and lists `game/` before and after to show nothing there changed. It does not cover the name check's skip of the manifest's own folder; Run 6a's gate checked that by hand (`a38c3847`).
+- **The stand-in driver's own checks** (Revision 7): `python3 -I tools/draw_stand_ins.py --self-test` exits 0 and ends `self-test: PASS` (18 PASS lines). It renders Level 2's module and manifest into `../scratch-home/stand-in-selftest/` only, refuses an output folder inside `assignment-10/`, and lists `game/` before and after. `python3 -I tools/draw_stand_ins.py --check level_2` exits 0 with `counts: 11 stand-in` until my images replace them.
+- `test_level_2.tscn` runs under the scratch `HOME` inside the bracket; it also passes plain (the main session's check of `87f8af90`). It extends `scorpion_rule_test.gd` and uses its Level 2 helpers, `level_2_fresh()`, `LEVEL_2`, `LEVEL_2_START` and `NEAR_PORTAL_2`, which any test that reaches Level 2 should use.
 
 **Assertions changed on purpose: done.** Run 4 (`67a5aad3`) re-pinned every row of brief Revision 2's R2.3 and Revision 4's R4.2, and every earlier test again passes with its count from before Run 3. `HANDOFF.md` ("Every row changed") gives each one's old and new wording. What changed:
 - **re-pinned**, because D4 or a menu rule changed the behaviour: `checks.gd:425`; L1 and L3; R13.3, R13.4 and R13.7; R14.4 and R14.5; GU2;
 - **re-pinned** by brief Revision 4: RF1 and RF4 check for no `progress.json.tmp`, and RF4 also that `progress.json` exists after exactly when it did before;
 - **new input**, with the expected value unchanged: the title's taps of `restart` became the Enter key (in `checks.gd`, `invulnerable_tint_checks.gd` and `test_run_dust_state.gd`), and R1 sends W in place of Space;
 - **fixtures, not assertions:** `checks.gd`'s `_start_level()` sets `Main.level_path = ""`; L2, R13.5 and R14.6 start from a printed fixture.
+
+**Level 2's re-pins** (brief Revision 6, R6.5; `87f8af90`), because Level 2 now follows Level 1:
+- **re-pinned**, 14: `checks.gd:425` (its check at `:430`), L2, L3, R13.4, R13.6, R13.8, R13.9, LV1, LV4, EC1, EC5, TM6, TM7 and GU2. Where an old assertion checked four BURIED scorpions on arrival, the re-pin checks `level_2_fresh()`. The scorpions are still checked where the dunes are reached, now through Level 2's card (R13.9, TM7);
+- **follows**, with the expected value unchanged: R13.7 and EC4 reach the dunes through Level 2's card;
+- **a fixture:** WR1's level id "not in the list" is `level_9`, not `level_2`.
+
+`HANDOFF.md` ("The re-pin (R6.5), file by file") gives each one.
 
 No earlier assertion changes any more without a dated revision of the brief first. Never delete a failing assertion, and never weaken an expected value.
 
@@ -177,7 +202,7 @@ GODOT_PROJECT=teach/starter  scripts/run-test.sh test_e1_emerge.tscn 60   # exit
 - `CHANGE-BRIEF.md` changes only by a dated revision added at its end, which I approve. The decisions in its section 0 are mine.
 - `scripts/run-test.sh` stays as committed in `3eaded29` (brief section 8).
 - Clips live as resources in `game/animations/` or in the scene that owns them, never built in code at runtime. A test may damage an in-memory copy for a negative check and never save it (`game/tests/test_rudy_clips.gd:34-38`).
-- `tools/make_placeholders.py`, `game/tests/test_level_walk.gd` and `game/app/levels.gd`'s helpers are shared by every level session. A level session adds its own list entry, scene, art and route, and changes nothing else of these, nor another level's files, without a dated revision of the brief first (R5.3, decision 5; R5.4).
+- `tools/make_placeholders.py`, `tools/draw_stand_ins.py`, `game/tests/test_level_walk.gd` and `game/app/levels.gd`'s helpers are shared by every level session. A level session adds its own list entry, scene, art, `art/stand_ins.json`, route and `tools/stand_ins/<id>.py`, and changes nothing else of these, nor another level's files, without a dated revision of the brief first (R5.3, decision 5; R5.4; R7.4).
 - Git is read-only for agents: `status`, `diff`, `log` and `show`. No commit, stage, stash, reset, restore, clean, branch switch or file deletion through git. Commits are mine.
 
 ## One authority
@@ -186,11 +211,12 @@ Exactly one writer for each piece of state. Never add a second.
 
 | What | Its one writer |
 |---|---|
-| Rudy's `mode`, gear, hearts and position | `rudy.gd`. Main sets `mode` only at the title and at the start of play (`game/app/main.gd:137`, `:244`), as before. Tests place Rudy only as a printed fixture |
+| Rudy's `mode`, gear, hearts and position | `rudy.gd`. Main sets `mode` only at the title and at the start of play (`game/app/main.gd:137`, `:244`), as before. A heart comes back only through `heal()` (`rudy.gd:133`), which Level 2's health pack calls. Tests place Rudy only as a printed fixture |
+| A crumbling ledge's `state` | its own script, `game/content/level_2/crumbling_ledge.gd`; read-only to everything else (its setter pushes an error, `:37-41`) |
 | `Look/Sprite` `frame` and `visible`; `Look/SlashRig` and its rig's keyed properties | `Look/AnimationPlayer`. The texture is set only in `rudy.tscn:34`, and `autoplay` is empty (`rudy.tscn:74`) |
-| `Look`'s `scale.x` (facing) and `modulate.a` (flash) | `Rudy` (`rudy.gd:238-239`) |
-| Which clip plays | `Rudy`, only through `RudyLook.play_clip()` (`rudy.gd:109`, `:241`) |
-| `SwordHitbox/Shape` `disabled` and `position` | `Rudy`'s `_swing()` (`rudy.gd:248-250`); never keyed |
+| `Look`'s `scale.x` (facing) and `modulate.a` (flash) | `Rudy` (`rudy.gd:249-250`) |
+| Which clip plays | `Rudy`, only through `RudyLook.play_clip()` (`rudy.gd:109`, `:252`) |
+| `SwordHitbox/Shape` `disabled` and `position` | `Rudy`'s `_swing()` (`rudy.gd:259-261`); never keyed |
 | The scorpion's `state` | its own script: every transition in `_decide()`, each state's setup in `_enter()`. `state` is read-only to tests and the debug view (its setter pushes an error). `start_state` is set only in scene files |
 | The scorpion's give-up count (`give_up_ticks`, `out_ticks`) and its RNG | its own script, in `_enter()` and `_decide()`. The RNG is seeded from `rng_seed` in `_ready()` and `reset()`, and never `randomize()`d |
 | The scorpion's effect on Rudy | only his public API: it reads `mode`, position and `velocity.y`, and calls `take_hit()` and `bounce()`. It never sets his state, position or hearts |
@@ -236,15 +262,15 @@ No `AnimationTree`, second `AnimationPlayer`, `AnimatedSprite2D` or RESET clip e
   - the scorpion and the dunes;
   - the effects, clips and animations;
   - `game/shaders/`, `scripts/run-test.sh` and `teach/`;
-  - every earlier assertion except those listed under "Assertions that change on purpose".
+  - every earlier assertion, except by a dated revision of the brief ("Assertions changed on purpose: done", above).
 - The input map. The menus use the built-in `ui_*` actions.
-- Building any level in the session that runs this brief. The level contract is done (Runs 6a and 6b), so each new level is built in a session of its own, in its own worktree: Levels 2 and 3 first, Levels 4–6 only if both are done, and then by a dated revision (brief D6).
-- New generated art or sound. Placeholder art is made by `tools/make_placeholders.py`, and only in the level sessions (D6, R5.2). My real images come later, from prompts written in another separate session.
+- Building any level in the session that runs this brief. Each new level is built in a session of its own, in its own worktree: Level 2 is done and merged (`87f8af90`); Level 3's Giant Wood half comes next; Levels 4–6 only if both are done, and then by a dated revision (brief D6).
+- New generated art or sound. A level's art is grey placeholders from `tools/make_placeholders.py` with stand-ins drawn over them by `tools/draw_stand_ins.py`, only in the level sessions (D6, R5.2, Revision 7). My own images may replace them later. For Level 2 I found the stand-ins good enough, and its image prompts stay unmerged on their own branch (`HANDOFF.md`). A heal sound and Level 2's other sounds wait for the sound work.
 - Export templates, a Web build and anything 3D (brief D2, D5).
 
 ## Unconfirmed
 
 - **Web-only behaviour.** Audio before a key press, Quit hidden on the Web, and WebGL 2 particles: none can be checked without templates (brief F10).
-- **Placeholders.** No level uses one yet, so how they look in the game, behind Rudy at game scale, is unchecked. That a real image dropped over a placeholder keeps its `.import` file and uid is unverified until the first one. The same bytes are promised only with the same Pillow, FreeType and zlib (`HANDOFF.md`).
-- **A level between Level 1 and the dunes.** The walk test has run only on today's two-level list, and its fallback on a fresh Main only in Run 6b's gate mutations (`8298cb14`).
+- **Stand-ins in the game.** How Level 2's stand-ins look at game scale, with the outline shader and `flip_h`, was judged only in my play; no test reads pixels. A PNG drawn over a placeholder keeps its `.import` file and uid: checked for Level 2's stand-ins, not yet for one of my own images. The same bytes are promised only with the same Pillow, FreeType and zlib (`HANDOFF.md`).
+- **Level 3's re-pins.** `HANDOFF.md` ("What Level 2 learned") predicts which assertions a level between Level 2 and the dunes changes. They are predictions; Level 3's probe must confirm them.
 - **Earlier citations.** The citations into `../assignment-7/` and `../assignment-9/` were checked to exist on 2026-12-14; not every cited line was reread.
