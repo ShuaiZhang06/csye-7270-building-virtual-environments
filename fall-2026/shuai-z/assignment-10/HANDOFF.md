@@ -1,10 +1,10 @@
 # HANDOFF — Level 3's Giant Wood half (the second level session)
 
-Claude Code (Claude Opus 5.5) wrote this at the end of the Level 3 session, on 2026-12-18. The session ran in the worktree `level-3-72ace0`, on branch `claude/level-3-72ace0`, from `be7b918c`. Level 2's handoff, with the main session's check and merge of it, is in git: `git show be7b918c:fall-2026/shuai-z/assignment-10/HANDOFF.md`. Its sections that a later level session needs are carried forward below, with what this session learned added: "How a level session uses the contract" and "For the sound work".
+Claude Code (Claude Opus 5.5) wrote this at the end of the Level 3 session, on 2026-12-18. The session ran in the worktree `level-3-72ace0`, on branch `claude/level-3-72ace0`, from `be7b918c`. Level 2's handoff, with the main session's check and merge of it, is in git: `git show be7b918c:fall-2026/shuai-z/assignment-10/HANDOFF.md`. Its sections that a later level session needs are carried forward below, with what this session learned added: "How a level session uses the contract" and "For the sound work". After the merge, on 2026-12-18, Claude Code in the main session corrected "Committed and merged", "Where it stands" and the first item of "What is unverified", added its check, the main checkout's play command and a note on the list for `CLAUDE.md`.
 
 **The task.** Build Level 3's Giant Wood half, id `giant_wood`, as a level session (brief D6; Revision 5, R5.4; Revision 7, R7.4). The session worked under `CHANGE-BRIEF.md` Revision 9, which it drafted before any edit. The author accepted Revision 9 on 2026-12-17, taking Claude's recommendation for each of G1–G4: "接受，开始做" ("accept, start").
 
-**Nothing is committed.** Commits are the author's. Nothing was merged, pushed or tagged.
+**Committed and merged.** The author committed this work on the worktree branch as `17319a64` on 2026-12-18 ("提交吧", "commit it"). The main session checked that commit on a clean copy, and on the author's word ("合并", "merge") fast-forwarded `shuai-z/assignment-10` to it, the same day ("The main session's check and merge", below). Nothing was pushed or tagged. (This paragraph said "Nothing is committed" until the main session corrected it after the merge.)
 
 **Where it stands:**
 - **The list:** Giant Wood sits between Level 2 and the dunes, so Level 2's end card leads to it, and its own card leads to the dunes.
@@ -13,7 +13,7 @@ Claude Code (Claude Opus 5.5) wrote this at the end of the Level 3 session, on 2
 - **The re-pins:** every row of R9.5 is re-pinned. Every other suite keeps its count, and only R13's and the end card's frame counts change, each by the one more card it now passes.
 - **RF1–RF4** pass, and the author's real save is unchanged (`99dac845…389402`).
 - **The art:** all 13 images are stand-ins drawn in code (Revision 7). `python3 tools/draw_stand_ins.py --check giant_wood` reports 13 `stand-in`.
-- **Not done yet:** the author has not played Giant Wood. The mock frames in `logs/level3-mock/` are for a look before playing ("How to play it").
+- **Played:** the author played Giant Wood on 2026-12-18, before the commit, and found no obvious problem ("暂时没发现什么明显的问题", "no obvious problem found for now"). The mock frames in `logs/level3-mock/` were for a look before that play. (This item said the author had not played it until the main session corrected it after the merge.)
 
 ## The start of the run
 
@@ -352,6 +352,11 @@ HOME=/Users/eric/csye7270/course-fork/.claude/worktrees/level-3-72ace0/fall-2026
 ```
 - **The worktree's `../play-home` is empty**, so the title shows no Continue. New journey runs Level 1; Enter on its card goes to Level 2, and Enter on Level 2's card goes to Giant Wood.
 - **Finishing a level saves into `../play-home` only.** After Level 1 and Level 2 are done there once, Continue goes straight to Giant Wood.
+**In the main checkout, after the merge** (added by the main session), the same command uses that checkout's own folder, which holds no save:
+```bash
+mkdir -p ../play-home
+HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/play-home godot --path game
+```
 - **`godot --path game` with the real `HOME`** plays on the author's own save. Level 1 and the dunes are completed there, so Continue runs Level 2. Finishing a level there changes the real save's SHA-256; RF1–RF4 allow that.
 
 What to look at:
@@ -412,6 +417,34 @@ Anything else needs a dated revision of the brief first, as Revisions 6, 7 and 9
 
   LW4 and LW5 follow the list. Levels 4–6 need a dated revision first (D6).
 
+## The main session's check and merge, 2026-12-18
+
+Claude Code wrote this section in the main session, after the author asked it to look at the commit ("第3关做完了，你看一下共享笔记", "Level 3 is done, look at the shared notes"). Its scripts and logs are outside the repository and are not committed.
+
+**Scope.** All 55 files in `17319a64` fall under Revision 9:
+- `CHANGE-BRIEF.md` only gains Revision 9 at its end; no earlier line changes;
+- `rudy.gd`, `rudy.tscn`, Main, the HUD, Level 2, the dunes, the walk test, both tools, `game/shaders/` and `teach/` are unchanged (G2, G3; R9.3);
+- `levels.gd` gains one entry, and `scorpion_rule_test.gd` the two constants of X6, with no line removed;
+- the four re-pinned test files keep their number of checks: `test_levels_list.gd` 5, `test_menu_end_card.gd` 10, `test_menu_title.gd` 9, `test_scorpion_r13_go_on.gd` 10, each the same before and after. Their changes are R9.5's rows: LV1, LV4, TM7's fixture, and one more card in R13.9's path and EC4's fixture, with R13.9's label saying "reached from Giant Wood's card";
+- the rest is the footprint (R5.4, R7.4) and X5.
+
+**A clean copy.** `git archive 17319a64` of this folder was unpacked into a scratch folder, so no uncommitted file from the worktree could help it, and put in a throwaway git repository to show what an import adds:
+
+| Check | Result |
+|---|---|
+| Import of `game`, `teach/solution`, `teach/starter` | exit 0 each, no `ERROR`; `git status --short` shows nothing outside `logs/` and `../scratch-home/`, before and after every suite |
+| The walk test, twice under the copy's scratch `HOME` and once plain | `RESULT PASS: 21 checks, 0 failed, 3661 frames` each; `COUNTED:` 734, 931, 926, 481 each time |
+| `test_giant_wood`, scratch and plain | `RESULT PASS: 17 checks, 0 failed, 2997 frames` each |
+| `test_level_2`, scratch and plain | `RESULT PASS: 17 checks, 0 failed, 1479 frames` each |
+| Every other suite in `CLAUDE.md`'s list, in the bracket | the counts of "Every test, with its result": R13 9 PASS in 1328 frames, the end card 9 PASS in 1659; the audit's digest `3793a39b…` |
+| The teaching projects | solution 3 of 3 on each exercise; starter fails 2, 1 and 2, on assertions |
+| `make_placeholders.py --self-test`; `draw_stand_ins.py --self-test`; `draw_stand_ins.py --check` on `level_2` and `giant_wood`; `make_placeholders.py --check` on both manifests | all exit 0; `counts: 11 stand-in` and `counts: 13 stand-in` |
+| Forbidden lines | none. The `ERROR:` lines are only "resources still in use at exit" (49) and WR6's `level_9` line (2) |
+| Costs | scorpions 0.0046 ms (at most 0.0047); effect A +0.0050 ms, effect B +0.0015 ms, each within its control's range |
+| The author's real save | unchanged at both ends, `99dac845…389402` |
+
+**The merge.** Asked whether to fast-forward, the author answered "合并" ("merge"). `shuai-z/assignment-10` was fast-forwarded to `17319a64`, and one import in the main checkout added no file.
+
 ## What the next run may rely on
 
 - **Giant Wood**, as R9.2 lays it out, between Level 2 and the dunes in the list. Its route passes with 0 hits in 926 ticks on every run.
@@ -422,7 +455,7 @@ Anything else needs a dated revision of the brief first, as Revisions 6, 7 and 9
 - **`--check giant_wood`** says `stand-in` for all 13 rows, by the SHA-256s above.
 - **A PNG drawn over a placeholder keeps its `.import` file and uid.** This has now been checked on 24 stand-ins, Level 2's 11 and Giant Wood's 13.
 
-**Stale in `CLAUDE.md`, for the main session to fix** (a level session does not edit it):
+**Stale in `CLAUDE.md`, for the main session to fix** (a level session does not edit it). The main session updated `CLAUDE.md` for all of these after the merge (its history line says so):
 - **The level list:** now four ids, `level_1`, `level_2`, `giant_wood`, `dunes`. That applies to "What this assignment added to Main" and "The level contract". The latter still says Giant Wood "goes between" them, as a plan.
 - **"Project context":**
   - add a Giant Wood bullet: the mushroom, spore, vine plank and quicksand, and the health pack instanced from Level 2;
@@ -451,7 +484,7 @@ Anything else needs a dated revision of the brief first, as Revisions 6, 7 and 9
 
 ## What is unverified
 
-- **Giant Wood in play.** The author has not played it yet. No window was opened in this session, so these are judged only by the tests and the Pillow mock frames:
+- **Giant Wood in play, beyond one session.** The author played it once, on 2026-12-18, and found no obvious problem; no one else has played it. No window was opened in this session, so these were judged by the tests, the Pillow mock frames and that one play only:
   - the planks' feel;
   - the sand front hiding Rudy;
   - the spores' speed against a player's reaction;
