@@ -1112,3 +1112,72 @@ Each re-pinned file's header says what Revision 9 changed. `HANDOFF.md` gives ea
 6. The final rerun, as the start's, inside the bracket, with the walk test twice; then `HANDOFF.md`. `CLAUDE.md` is left to the main session, with a list of what to fix.
 
 Then I play the level, under `../play-home`. Commits are mine.
+
+---
+
+## Revision 10 — 2026-12-18, Levels 4–6 opened, before any of their sessions starts
+
+**Status: accepted on 2026-12-18.** I read the draft and accepted it as written ("接受并提交", "accept and commit"), before any session for Levels 4–6 started.
+
+**Why.** D6 says: "Levels 2 and 3 come first; Levels 4–6 only if both are done, and then by a dated revision." Both are done: Level 2 (`87f8af90`) and Giant Wood (`17319a64`) are merged into this branch, and `CLAUDE.md` and `HANDOFF.md` were brought up to them in `43055b0f`. On 2026-12-18 I said I would go on to Levels 4–6 ("我准备继续做4到6关了", "I am going on to Levels 4 to 6"). This revision opens them and settles what holds for all three. It designs none of them: each level's session probes first and drafts its own revision, as Revisions 6 and 9 did.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-18 in the main session, from:
+- the GDD (`../assignment-8/pitch/GDD.md`): the level tables at :162-164 and :194-196, the levels at :214-220, :222-224 and :226, Rudy's moves M-05 to M-07 at :102-104, the camera M-13 at :110, the enemies at :133-135, the boss S-05 at :137 and :145, the level flow S-06 at :149;
+- my pitch's cut order (`../assignment-8/pitch/PROJECT-BRIEF.md:64`) and the pitch ledger (section 5, items 3–6 and 8);
+- `HANDOFF.md`'s "What Level 3 learned".
+
+Decisions L1 and L2 (R10.2) are mine: for each I chose Claude's recommendation ("按建议起草", "draft as recommended"). Every other value is *proposed*.
+
+### R10.1 What is opened
+
+- **Three level ids**, appended in the GDD's order after `dunes`, the desert half of Level 3: `level_4` (The port and the crossing, GDD :214), `level_5` (The border mountains, :222) and `level_6` (Ambervale, after, :226). The list then reads `level_1`, `level_2`, `giant_wood`, `dunes`, `level_4`, `level_5`, `level_6`.
+- **Each in a session of its own, in its own worktree**, under the level contract (R5.4, R7.4): its list entry, scene, art folder, manifest, stand-in module and route. Anything outside that footprint is an X item in its own revision, before any edit.
+- **Art:** stand-ins drawn in code (R7.3), which my generated images may replace later. **Sound:** none new (D6), unless a later revision says otherwise.
+- **Villagers stay dropped** (section 5, item 7): no baker's boy, no blacksmith, no golden hearts.
+
+### R10.2 Decisions
+
+| # | Question | Recommended, and chosen | Other ways, not chosen |
+|---|---|---|---|
+| L1 | **One at a time, or in parallel** | **One at a time, in order: Level 4, then 5, then 6.** Each session starts from this branch after the level before it is merged. Every level after the dunes changes the same lines: the list in `levels.gd`, LV1, LV4, TM7's fixture, and the rows that read the last level's card. Each session's probe needs the level before it in place. If time runs out, what is left out is cut from the end, Level 6 first, as my pitch's cut order says (`PROJECT-BRIEF.md:64`). A level not merged stays out; nothing half-built is merged | (b) the three in parallel worktrees: faster, but each would re-pin the same rows to different values, and every merge conflict would be mine to decide |
+| L2 | **Rudy's new moves** (GDD M-05 block, M-06 staff bolt, M-07 climb; ledger item 6) | **None.** `rudy.gd`, `rudy.tscn` and Rudy's suites do not change. Each level's revision proposes substitutes within his current moves (walk, jump, stomp, sword), as G1–G4 did for Giant Wood | (b) add the three moves, each a new state in his state machine with edge tests: section 8 freezes Rudy's script and states, the ledger dropped them, and every Rudy suite would have to show that nothing else changed; (c) add climbing only, for Level 4's rigging: the same cost, for one move |
+
+**What L2 means for each level.** These are starting points for each session, not decisions; its own revision decides:
+- **Level 4.** Archers stand where the GDD puts them, on roofs, decks and yards, and Rudy reaches them by jumps, steps or swinging planks, never by ropes. Their arrows are jumped or dodged; an archer can be stomped or cut once (GDD :133). The staff stand, and P1's choice between the sword and the staff (:215), are not built.
+- **Level 5.** Shield guards are beaten from behind with one cut, or by a stomp on the helmet (:134), so no block is needed. The avalanche chase (:223) needs a screen that scrolls on its own, which Main's camera does not do (M-13, :110): either Main changes, as an X item, or the chase becomes a hazard that follows Rudy at 480 px/s inside the level's footprint.
+- **Level 6.** Voss is fought with the sword alone: 2 damage a cut (:135), so 12 cuts for his 24 health (ledger item 5). His bolts and beam, which the GDD lets the block stop, are dodged, and his landing after every third volley (:145) is when he can be cut.
+
+### R10.3 What each session must expect
+
+**Re-pins.** A level after the dunes makes the dunes no longer the last level. `HANDOFF.md`'s "What Level 3 learned" predicts, without a probe, that Level 4 changes:
+- R13.7 and EC4: the dunes' card says "Press Enter to return to the title";
+- R14.4 and R14.5: Enter on the dunes' card returns to the title;
+- TM7: Continue with every level done runs the dunes;
+- LV1 and LV4.
+
+LW4 and LW5 follow the list. R13.7, R14.4 and R14.5 are already among the exceptions R2.3 made to section 1, and the scorpion's code still does not change. Levels 5 and 6 are expected to change only LV1, LV4, TM7's fixture and the rows that read the previous last level's card. Each session first runs every suite on a copy with a stand-in for its level, as Levels 2 and 3 did, and its revision lists exactly what failed. None is deleted, and no expected value is weakened (section 7).
+
+**Changes outside the footprint that may come up**, each an X item in that level's revision, before any edit:
+- Main takes one `Waystone`, one `Portal` and one `SwordPickup` per level (`main.gd:95-97`). The GDD's second waystones, its staff stands, and Level 4's circle that lights only when the last archer falls (:220) would all need Main to change.
+- Level 4's masts and Level 5's slope want a vertical follow, and the avalanche a screen that scrolls on its own (M-13, :110): both are Main's camera.
+- Voss's health shown on screen would be the HUD's.
+- The credits after Level 6 (S-06, :149) would be Main's and the HUD's. Without them, Enter on Level 6's card returns to the title, as D4 says.
+
+### R10.4 The pitch ledger
+
+Items 3, 4 and 5 were predicted "dropped" (section 5). A level merged by the submission becomes "changed": built, with stand-in art, without its villager and without the staff, block or climbing, each with a `FRICTIONAL.md` entry. A level not merged stays "dropped", for my pitch's cut-order reason. Item 6, Rudy's new moves, stays "dropped" (L2). Item 8's "six levels played in order" means the levels that exist, in order.
+
+### R10.5 What does not change
+
+- Everything section 8 freezes: Rudy's script and states, the scorpion, the effects, clips and animations, `game/shaders/`, `scripts/run-test.sh` and `teach/`.
+- Level 1, Level 2, Giant Wood and the dunes, and their tests, except the re-pins a level's own revision lists.
+- The shared tools: `tools/make_placeholders.py`, `tools/draw_stand_ins.py` and the walk test. A change to any of them needs a dated revision first.
+- The save format and its version: adding a level changes neither (S2).
+- How a level session goes (R6.6, R9.6): a probe on a copy, its own revision, the gates, the re-pin, the final rerun inside the real-folder bracket, `HANDOFF.md`, my play under `../play-home`, and commits on my word. The main session then checks the commit on a clean copy, merges only on my word, and brings `CLAUDE.md` and `HANDOFF.md` up to it.
+
+### R10.6 How it goes
+
+1. I accept this revision, and it is committed.
+2. The Level 4 session starts from that commit, in its own worktree. It reruns `HANDOFF.md`'s tests, probes with a stand-in `level_4` after `dunes`, and drafts its own revision before any edit, numbered with the next free number (11, if nothing comes between).
+3. When it is committed, the main session checks it on a clean copy, merges it on my word, and refreshes `CLAUDE.md` and `HANDOFF.md`.
+4. Then Level 5, from that merge, and then Level 6, the same way.
