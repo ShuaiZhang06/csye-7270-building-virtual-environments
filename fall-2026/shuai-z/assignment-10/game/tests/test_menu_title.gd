@@ -15,13 +15,16 @@ extends "res://tests/menu_test.gd"
 ## TM6 M3: Continue then runs Level 2, the first level with no best time, in
 ##     play with no title: 3 hearts, no gear, every enemy and the health pack
 ##     at its start (level_2_fresh());
-## TM7 M3: with every level completed (level_1, level_2, dunes), Continue runs
-##     the last level, the dunes, with four BURIED scorpions;
+## TM7 M3: with every level completed (level_1, level_2, giant_wood, dunes),
+##     Continue runs the last level, the dunes, with four BURIED scorpions;
 ## TM8 M3: with only the dunes completed, Continue runs Level 1, in play;
 ## TM9 B: a save whose only level is not in the list hides Continue.
 ## The Level 2 session (CHANGE-BRIEF.md Revision 6, R6.5) re-pinned TM6, from
 ## the dunes to Level 2, and TM7's fixture, whose "every level" now includes
 ## level_2; TM7's expected value, the dunes, is unchanged.
+## The Level 3 session (CHANGE-BRIEF.md Revision 9, R9.5) re-pinned TM7's
+## fixture again: its "every level" now includes giant_wood, between level_2
+## and dunes. TM7's expected value, the dunes, is unchanged.
 
 
 func _ready() -> void:
@@ -100,7 +103,7 @@ func _ready() -> void:
 	await _continue_to(LEVEL_2, "TM6", "Level 2, the first level with no best time")
 
 	# TM7: every level completed.
-	save_with("menu-title-all", ["level_1", "level_2", "dunes"])
+	save_with("menu-title-all", ["level_1", "level_2", "giant_wood", "dunes"]) # Revision 9, R9.5
 	await fresh_main(LEVEL_1, true)
 	await wait(2)
 	await _continue_to(DUNES, "TM7", "the last level, the dunes, since every level has a best time")

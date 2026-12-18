@@ -26,6 +26,12 @@ extends "res://tests/scorpion_rule_test.gd"
 ## (level_2_fresh()). R13.9's four BURIED scorpions are checked where the dunes
 ## are now reached: after R13.6, a fixture carries Rudy to Level 2's circle, and
 ## Enter on its card goes on to the dunes. R13.7 then runs there, unchanged.
+##
+## The Level 3 session (CHANGE-BRIEF.md Revision 9, R9.5) changed only R13.9's
+## path, a fixture: Giant Wood now follows Level 2, so Enter on Level 2's card
+## goes on to Giant Wood (the test aborts, named, if it does not), a fixture
+## carries Rudy to Giant Wood's circle (NEAR_PORTAL_GW), and Enter on its card
+## goes on to the dunes. R13.9, R13.7 and R13.8 are unchanged.
 
 const NEAR_PORTAL_1 := Vector2(6900, 840) ## Level 1: 300 px left of its circle
 const NEAR_PORTAL_DUNES := Vector2(4500, 840) ## the stretch: past the gap, 300 px left of its circle
@@ -149,7 +155,8 @@ func _ready() -> void:
 		return
 	_check_arrival("R13.6", "the right arrow on Level 1's card starts Level 2 in play, 3 hearts, no gear")
 
-	# R13.9's way to the stretch (Revision 6): Level 2's card, then Enter.
+	# R13.9's way to the stretch (Revision 6; Revision 9, R9.5): Level 2's card,
+	# then Enter to Giant Wood; Giant Wood's card, then Enter to the stretch.
 	if not await _to_card(NEAR_PORTAL_2, "Level 2"):
 		return
 	id = main.get_instance_id()
@@ -157,8 +164,18 @@ func _ready() -> void:
 	if not await follow_reload(id, 30):
 		abort("Enter on Level 2's card did not reload the scene")
 		return
+	if level_file() != GIANT_WOOD:
+		abort("Enter on Level 2's card did not go on to Giant Wood (level %s)" % level_file())
+		return
+	if not await _to_card(NEAR_PORTAL_GW, "Giant Wood"):
+		return
+	id = main.get_instance_id()
+	await taps(KEY_ENTER, 1)
+	if not await follow_reload(id, 30):
+		abort("Enter on Giant Wood's card did not reload the scene")
+		return
 	if level_file() != DUNES:
-		abort("Enter on Level 2's card did not go on to the stretch (level %s)" % level_file())
+		abort("Enter on Giant Wood's card did not go on to the stretch (level %s)" % level_file())
 		return
 
 	# R13.9 (step 4a) The stretch arrives with its four scorpions, each BURIED where the layout puts it.
@@ -170,7 +187,7 @@ func _ready() -> void:
 				and is_equal_approx(s.global_position.x, SCORPION_STARTS.get(String(s.name), -1.0)) \
 				and is_equal_approx(s.global_position.y, GROUND_Y)
 	check("R13.9", found.size() == SCORPION_STARTS.size() and all_buried,
-			"the stretch, reached from Level 2's card, has its four scorpions, every one BURIED at its place",
+			"the stretch, reached from Giant Wood's card, has its four scorpions, every one BURIED at its place",
 			", ".join(found),
 			"dunes.tscn places A, B, C and D on the ground line, and every scorpion starts BURIED")
 

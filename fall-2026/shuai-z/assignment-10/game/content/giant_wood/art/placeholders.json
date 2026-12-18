@@ -1,0 +1,16 @@
+{"format": "walker-rudy.placeholders", "version": 1, "level": "giant_wood",
+ "assets": [
+  {"name": "ENV-GIANT-WOOD-SKY", "kind": "ENV", "game_size": [1920, 1080], "density": 1, "origin": [0, 0], "shape": "backdrop"},
+  {"name": "ENV-FOREST-GROUND-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-SAND-GROUND-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-QUICKSAND-TILE", "kind": "ENV", "game_size": [224, 256], "density": 2, "origin": [0, 32], "shape": "tile"},
+  {"name": "ENV-FALLEN-LOG", "kind": "ENV", "game_size": [256, 200], "density": 2, "origin": [16, 32], "shape": "rect"},
+  {"name": "ENV-CANOPY-BRANCH", "kind": "ENV", "game_size": [512, 64], "density": 2, "origin": [32, 16], "shape": "rect"},
+  {"name": "ENV-VINE-PLANK", "kind": "ENV", "game_size": [192, 48], "density": 2, "origin": [192, 16], "shape": "rect"},
+  {"name": "ENV-VINE", "kind": "ENV", "game_size": [16, 272], "density": 2, "origin": [16, 8], "shape": "rect"},
+  {"name": "ENEMY-MUSHROOM-IDLE", "kind": "ENEMY", "game_size": [150, 150], "density": 2, "origin": [150, 288], "shape": "ellipse"},
+  {"name": "ENEMY-MUSHROOM-SWELL", "kind": "ENEMY", "game_size": [150, 150], "density": 2, "origin": [150, 288], "shape": "ellipse"},
+  {"name": "ENEMY-MUSHROOM-PUFF", "kind": "ENEMY", "game_size": [150, 150], "density": 2, "origin": [150, 288], "shape": "ellipse"},
+  {"name": "ENEMY-MUSHROOM-SQUASH", "kind": "ENEMY", "game_size": [150, 150], "density": 2, "origin": [150, 288], "shape": "ellipse"},
+  {"name": "PROP-SPORE", "kind": "PROP", "game_size": [40, 40], "density": 2, "origin": [40, 40], "shape": "ellipse"}
+ ]}

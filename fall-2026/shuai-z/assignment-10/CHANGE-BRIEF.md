@@ -891,3 +891,224 @@ Nothing else changes: not `rudy.gd`, Main, the HUD, the walk test or its route, 
 5. `HANDOFF.md` updated.
 
 Then I play the level again: the line's look and timing are judged in play, as the tests cannot judge them. Commits are mine.
+
+---
+
+## Revision 9 — 2026-12-17, Level 3's Giant Wood half, before its session edits anything
+
+**Status: accepted on 2026-12-17.** I read the draft, with Claude's layout sketch (`logs/level3-probe/giant_wood_layout.png`, not committed), and accepted it as written, with Claude's recommendation for each of G1–G4 ("接受，开始做", "accept, start"), before the Level 3 session edited anything.
+
+**Why.** Level 3's Giant Wood half, id `giant_wood`, is the second level session (D6; Revision 5, R5.4; Revision 7, R7.4). Its start rerun passed: every suite at the counts of `HANDOFF.md`'s "The final rerun, after Revision 8", the walk test 16 PASS twice (Level 1 734, Level 2 931, the dunes 481), RF1–RF4 on my save (`99dac845…389402`). Before planning, the session ran every suite on a throwaway copy with a stand-in `giant_wood` between `level_2` and `dunes` (R9.1), as `HANDOFF.md`'s "What Level 2 learned" says. It confirmed that list's prediction. It also probed, outside the repository, how vine planks and quicksand can move Rudy without a change to `rudy.gd`. This revision lists the level, every change outside the footprint and every re-pin before any edit. Where it and R5.4 or R7.4 differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-17 in the Level 3 session, from:
+- the GDD (`../assignment-8/pitch/GDD.md`): the level tables at :161 and :193, Level 3 at :210-212, the looks at :279 and :290, S-04 at :125-131, M-02 at :99, M-05 at :102, M-10 at :107, the tells at :295, SFX-SPORE at :345, F-03 at :378;
+- the pitch ledger (section 5, items 2, 6 and 7);
+- this folder's code, and the two probes in R9.1.
+
+Values marked *GDD* are the GDD's; every other value is *proposed*. Decisions G1–G4 (R9.2) are mine: for each I chose Claude's recommendation, the first of its options.
+
+### R9.1 The probes
+
+**The suites.**
+- **The copy:** this folder's `game/`, `scripts/` and `tools/`, copied to the session's scratchpad, outside the repository. `levels.gd` gained `{"id": "giant_wood", …}` between `level_2` and `dunes`. The stand-in `content/giant_wood/giant_wood.tscn` has one flat ground from 0 to 6400, the sword at 2000, the waystone at 2300, its circle at 6000 (not the dunes' 4800, so that no fixture reaches it by chance) and `Bounds/Right` at 6400. Under `Enemies` it has two things that are not scorpions, as "What Level 2 learned" asks: Level 1's goblin and Level 2's health pack, both at y 400, out of Rudy's way. Its route holds D. Everything ran under the copy's own scratch `HOME`, through the copy's own wrapper, never with the real-folder pair.
+- **What passed:** every suite but the four below, at its count, frame counts included. The audit's digest is unchanged (`3793a39b…`). The walk test gave `RESULT PASS: 21 checks, 0 failed, 3345 frames` twice, with the same `COUNTED:` lines: `level_1: 734`, `level_2: 931`, `giant_wood: 610`, `dunes: 481`.
+- **What failed:**
+
+  | Suite | Result | How |
+  |---|---|---|
+  | `test_levels_list` | 5 checks, 2 failed | LV1 (`["level_1", "level_2", "giant_wood", "dunes"]`) and LV4 (`level_2.tscn -> res://content/giant_wood/giant_wood.tscn`) |
+  | `test_menu_title` | 9 checks, 1 failed | TM7: with its fixture's "every level" (`level_1`, `level_2`, `dunes`), Continue ran `giant_wood`, the first level with no best time |
+  | `test_scorpion_r13_go_on` | 6 checks, then an abort | after R13.6: `setup: Enter on Level 2's card did not go on to the stretch (level res://content/giant_wood/giant_wood.tscn)`. R13.9, R13.7 and R13.8 did not run |
+  | `test_menu_end_card` | 2 checks, then an abort | after EC1, EC4's fixture went through Level 2's card to Giant Wood, then placed Rudy at the dunes' `NEAR_PORTAL_DUNES` (4500) there: `setup: Rudy did not reach the dunes's circle (at (5596.686, 840.0))`. EC4, EC3, EC5 and EC6.1–EC6.4 did not run |
+
+- **No error line:** no `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource` anywhere. The goblin and the pack under `Enemies` tripped no helper, because Level 2's re-pins read scorpions only on the dunes and Level 2's things only on Level 2.
+- **Nothing passes that stops testing what it says.** Checked by reading: LV2 and LV3 name `level_1`, `dunes` and `level_9`; TM8 (only the dunes completed) still runs Level 1; WR1's id not in the list is `level_9`; `checks.gd:430`, L2, L3, R13.4, R13.6, R13.8, EC1, EC5, TM6 and GU2 lead from Level 1's card to Level 2, which does not change.
+- **`HANDOFF.md`'s prediction holds:** R13.9 and EC4's fixture, LV1, LV4 and TM7's fixture, with the walk test at 21 checks. Two precisions: R13.7 and R13.8 follow R13.9's abort, and EC3, EC5 and EC6.1–EC6.4 follow EC4's.
+
+**How things move Rudy** (G2, G3). A probe scene in the same copy, run through the real Main with `rudy.gd` and `rudy.tscn` unchanged:
+- **A plank** hung from vines: an `AnimatableBody2D` 160 × 24 px, one-way, kept level, its position set each physics tick to a 260 px pendulum swinging 25° with a 180-tick period. Rudy placed on it, with no input, for 400 ticks: on the floor every tick, his x minus the plank's x never changed (0.00 px), his soles on its top (0.00 px). The plank's top speed was 256 px/s. Godot's `CharacterBody2D` carries a body standing on a moving floor by itself, in `move_and_slide()`.
+- **Jumping off it** at its fastest, with no direction key: his `velocity.x` was −256 px/s on the jump's first tick (the engine adds the floor's velocity when a body leaves it, its default `platform_on_leave`), −162, −69, then 0 on the fourth tick, by his own 5600 px/s² acceleration. That moved him about 4 px. The rest of the jump was his own.
+- **A sinking floor:** an `AnimatableBody2D` that moves down 2/3 px a tick (40 px/s) while he stands on it. He stayed on the floor and went down with it, his soles at its top every tick: 40.0 px after 60 ticks. At 120 px it turned its collision off; he fell through, as off any ledge.
+- **A jump from that floor** 40 px down: he rose 278.7 px, and his highest point was 240 px above the bank. On flat ground he rose 293.9 px. So the sinking floor does not halve his jump (G2).
+
+### R9.2 Giant Wood as it will be built
+
+**The GDD's forest beats** (`GDD.md:210-211`), and what is built:
+
+| # | GDD | Built |
+|---|---|---|
+| 1 | the first mushroom faces a wall, so its swell and spore are seen from safety | Mushroom A stands just past a fallen log. It aims at Rudy, and its spores burst on the log, so he sees the swell and the puff from behind it. On the log's top he is above the spores' line |
+| 2 | a mushroom ahead of Rudy, whose spores the shield blocks (blocking is new here) | Mushroom B on open ground, after the sword. There is no shield (G1) |
+| 3 | swaying vine planks: pendulums with a 3 s period and a 25° swing *GDD* | Planks A and B across a chasm (G3). A fall costs a heart |
+| 4 | the shepherd girl, high in the canopy, reached by vines past a mushroom | Plank C swings up to a canopy branch guarded by Mushroom C. The branch holds the level's health pack in her place (G4) |
+| 5 | waystone 1 at the forest's edge | the level's one `Waystone`, where the forest ends |
+| 6 | the desert's quicksand pits: Rudy sinks at 40 px/s and jumps only half as high *GDD* | two quicksand pits on the first sand past the waystone, then the circle (G2) |
+
+**My decisions** (Claude's recommendation, which I chose, first in each row):
+
+| # | Question | Recommended, and chosen | Other ways, not chosen |
+|---|---|---|---|
+| G1 | **Spores without the shield.** The GDD's answer to a spore is the block (M-05), which the ledger dropped (item 6) | Dodge or remove: a spore flies level at chest height, slowly enough to **jump over**; or **stomp** the mushroom, or **cut** it once (S-04 *GDD*: stomp yes, sword 1). Spores burst on walls and **cannot be cut** (*GDD*). The tell is the cap's 0.5 s swell, so the player times a jump or a dash against it | (b) build the shield block: a new Rudy state with edge tests, which the ledger dropped and section 8 forbids; (c) spores that drift down onto him, which a jump could not answer |
+| G2 | **Quicksand.** The dunes do not change (section 9), and how Rudy moves must not change (section 8) | **In `giant_wood`, at the forest's edge, with no change to `rudy.gd`:** the sand under him sinks at 40 px/s *GDD* and carries him down (R9.1); at 120 px, after 3 s, it swallows him, which is a fall (M-10 *GDD*: sinking all the way into quicksand counts as a fall). His jump stays full: the deeper he is, the higher the bank above him, but he can jump out until it swallows him. The GDD's "jumps only half as high" is **not built** | (b) the GDD's rule exactly, by a dated exception X7 to `rudy.gd`: a public jump scale that the sand sets while he stands in it. It changes how he jumps, gives his movement a second writer, and every Rudy suite would have to show it changes nothing else. Claude does not recommend it; (c) drop quicksand: the level ends at the waystone, about 3500 px shorter |
+| G3 | **The swaying vine planks** | **Level planks that the engine carries him on:** each is an `AnimatableBody2D` set to its pendulum position every physics tick, kept level, one-way. His own `move_and_slide()` rides it (R9.1: 0.00 px of drift). Jumping off adds the plank's velocity for at most 3 ticks, about 4 px, by Godot's default. `rudy.gd` and `rudy.tscn` do not change | (b) planks that tilt with the swing: he would slide on them, which his code does not handle; (c) still planks, which drop the GDD's swing |
+| G4 | **The canopy detour** with the shepherd girl gone | **Keep it, with the health pack on the branch:** F-03 lists a health pack for Level 3; the GDD put it on a dune crest, and the dunes do not change. The detour is safe to miss: the ground under plank C is solid | (b) drop the detour, plank C and Mushroom C, and put the pack on the ground |
+
+**Not built, and why:**
+- the shield block (ledger item 6), the shepherd girl (item 7) and "up to 4 hearts on entry" (item 7);
+- a second sword stand and a second waystone: Main takes one `SwordPickup` and one `Waystone` (`main.gd:95-97`). The GDD's waystone 2 is the dunes' own;
+- scorpions under ripples, quicksand and scorpions together, the dune-crest health pack and the oasis: the desert half is the dunes, unchanged (section 9);
+- the half-height jump in quicksand (G2);
+- SFX-SPORE and SFX-SAND (D6: new sound only if time remains). Their visual twins are built: the swell and the spore, the sinking;
+- shafts of light, except in the backdrop;
+- the GDD's 3 minutes, which is for the finished level. This one should take about 20 s at full speed; the route measures it.
+
+**The layout.** The walk line is y 840, as in every level, except where a row says otherwise. A ground block's x is its left end. Every placement the tests use comes from this table; the route may move a jump, never a node, and a layout change needs a dated amendment.
+
+| Node | Where |
+|---|---|
+| `StartPoint` | (300, 840) |
+| `Ground/West` (forest floor) | x 0 to 3500 |
+| `Ground/Log` (a fallen log) | x 1400 to 1640; its top at y 660, 180 px above the walk line |
+| `Enemies/MushroomA` | x 1840, facing left at the start |
+| `SwordPickup` | x 2300 |
+| `Enemies/MushroomB` | x 3100, facing left at the start |
+| the chasm | x 3500 to 4400, no ground |
+| `Swings/PlankA` | pivot (3720, 560), vines 260 px: at rest its top at (3720, 820); phase 0 |
+| `Swings/PlankB` | pivot (4180, 560): at rest its top at (4180, 820); half a period (90 ticks) behind A, so the two swing toward and away from each other |
+| `Ground/Middle` (forest floor) | x 4400 to 5800 |
+| `Swings/PlankC` | pivot (4620, 360): at rest its top at (4620, 620); phase 0 |
+| `Ground/Branch` (one-way) | x 4780 to 5260, walk line y 420 |
+| `Enemies/MushroomC` | (4980, 420), on the branch, facing left at the start |
+| `Enemies/HealthPack` | (5180, 420), on the branch |
+| `Waystone` | x 5600 |
+| `Ground/SandA` (sand from here) | x 5800 to 6200 |
+| `Hazards/QuicksandA` | x 6200 to 6720 |
+| `Ground/SandB` | x 6720 to 7200 |
+| `Hazards/QuicksandB` | x 7200 to 7960 |
+| `Ground/SandC` | x 7960 to 9100 |
+| `Portal` | x 8700; the 300 px before it are flat sand, for the tests' fixture `NEAR_PORTAL_GW` (8400, 840) |
+| `Bounds/Right` | x 9100 |
+
+Each plank sweeps 110 px either way of its pivot (260 × sin 25°) and rises 24 px at each end. The branch, 420 px above the walk line, is out of a jump's reach (294 px *GDD* M-02) from the ground and in reach from plank C. The camera stays at y 540 (`main.tscn:29`), so the branch and Mushroom C are on screen.
+
+**The things:**
+
+| Thing | Rule |
+|---|---|
+| Mushroom (`mushroom.gd`) | Its script extends `Goblin`, which does not change, and replaces `_patrol()` (it never walks), `_touch()`, `_show_frame()` and `reset()`. **Rooted.** States **IDLE**, **SWELLING**, **PUFFING**; defeated is the goblin's `dead`. `state` is read-only (its setter pushes an error), with `ticks_in_state`. **Awake** while Rudy is within 900 px of it in x. In IDLE it turns to face him. When IDLE has lasted at least 108 ticks and he is in range: **SWELLING** for exactly 30 ticks (0.5 s *GDD*; the cap swells, its tell), facing fixed; then **PUFFING** for 12 ticks, its spore leaving on PUFFING's first tick; then IDLE. So while he stays in range a spore leaves every **150 ticks** (2.5 s *GDD*). Box **72 × 104 px**. **Landing on it from above defeats it** with one stomp sound and bounces Rudy, measured from its own 104 px top (S-04 *GDD*: stomp yes); any other touch is a hit. **One sword cut defeats it** (*GDD*), through Rudy's `_swing()`, which defeats every `Goblin`. Its squashed frame shows for the goblin's 0.4 s, then it is hidden. Main's `reset()` brings it back: alive, IDLE, facing left, its spore gone |
+| Spore (`spore.gd`, one per mushroom, its child, drawn in world space) | Leaves 40 px in front of the mushroom's centre, 64 px above its feet. Flies **level**, the way the mushroom faced, **6 px a tick** (360 px/s), for at most **900 px** (so one spore at a time). Box **28 × 28 px**. It **bursts**, hidden, on the first tick it touches: Rudy while he can be touched (then `take_hit()`: the sword first, then a heart, M-09 *GDD*); any terrain body (the ground, the log, the branch, a plank); or at 900 px. **It cannot be cut** (*GDD*): it is not a `Goblin`, so Rudy's swing ignores it. A defeated mushroom's spore already in the air flies on |
+| Vine plank (`vine_plank.gd`) | An `AnimatableBody2D`, **160 × 24 px, one-way**, its top at the node's origin, hung from two vines 128 px apart, each **260 px** long. Each physics tick its angle is **25° × sin(2π (ticks + phase) / 180)** (3 s, 25° *GDD*), and its position is pivot + 260 × (sin, cos) of that angle. It stays level: `rotation` is always 0. The vines are drawn rotated by the same angle about their tops. `ticks` counts physics ticks since the level loaded: nothing moves while paused, and a death does not reset it. The engine carries Rudy on it (G3) |
+| Quicksand (`quicksand.gd`) | An `AnimatableBody2D`, a sand floor filling its pit between two banks, its top on the walk line. States **STILL**, **SINKING**, **RISING**, **SWALLOWED**, read-only (its setter pushes an error), with `depth` in px. **SINKING** while Rudy stands on it (on the floor, his soles on its top, his x at least 20 px inside the pit, his capsule's radius): it moves down **40 px/s** *GDD* (2/3 px a tick) and carries him. At **120 px** (3 s) it is **SWALLOWED**: no collision, so he falls through to Main's kill line, a fall (M-10 *GDD*): a heart, then back at the last lit waystone. **RISING** whenever he is not on it: up **80 px/s** to the walk line, then STILL. After a swallow it is back, STILL at the walk line, 90 ticks later, on the first tick he is not inside its box. A **sand front** (`Front`, `z_index` 1) is drawn over Rudy from 16 px above the walk line to the bottom of the view, so the deeper he sinks the less of him shows. Not under `Enemies`, like Level 2's ledges: it recovers by itself |
+| Health pack | Level 2's `health_pack.tscn`, instanced as it is, under `Enemies`, with Revisions 6 and 8's rules: below 3 hearts it heals through `heal()` and is taken; at 3 hearts it stays, shakes and shows "Hearts full" |
+| Ground, log and branch (`wood_ground.gd`) | A `@tool` `StaticBody2D` that sizes its box and draws its tile texture along its width, as Level 2's `ash_ground.gd` does (which cannot be reused: its texture is a constant). It takes the texture as an export, and a `one_way` flag for the branch. The log and the branch have one sprite each |
+
+**Art** (`game/content/giant_wood/art/placeholders.json`, made by `tools/make_placeholders.py`, then drawn over by `tools/stand_ins/giant_wood.py` through `tools/draw_stand_ins.py`, Revision 7; each name is the real image's):
+
+| Name | Kind, shape | Texture px | Density | Origin | Like (R5.1), or why not | Stand-in look (R7.3, decision 8) |
+|---|---|---|---|---|---|---|
+| `ENV-GIANT-WOOD-SKY` | ENV, backdrop | 1920 × 1080 | 1 | 0, 0 | as `ENV-ASHEN-SKY`, a still layer | green shade; giant trunks far apart, with lit mist between them behind Rudy's band (y 600–840); shafts of light; the dark canopy only in the top quarter (GDD:290); opaque |
+| `ENV-FOREST-GROUND-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | as `ENV-ASH-GROUND-TILE` | moss and leaf litter over dark loam, small roots; a straight top at row 194; seamless at 448 px |
+| `ENV-SAND-GROUND-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | the same | pale sand with low ripples and a few pebbles, darker below; seamless |
+| `ENV-QUICKSAND-TILE` | ENV, tile | 448 × 512 | 2 | 0, 32 | the pit's front: 16 px above the walk line to the bottom of the view (240 px) | darker, wetter sand with swirl lines and a rippled lip; opaque below the lip, so a sinking Rudy is hidden; seamless |
+| `ENV-FALLEN-LOG` | ENV, rect | 512 × 400 | 2 | 16, 32 | none like it: its box is 240 × 180, with 8 px of bark either side and 16 px of moss above | a giant fallen trunk seen side on, bark ridges, moss on top, a cut end |
+| `ENV-CANOPY-BRANCH` | ENV, rect | 1024 × 128 | 2 | 32, 16 | none like it: its box is 480 × 32, with 16 px either end | a thick branch, bark and moss, leaves hanging below |
+| `ENV-VINE-PLANK` | ENV, rect | 384 × 96 | 2 | 192, 16 | none like it: its box is 160 × 24, with the vines' knots at its ends | a lashed board of three planks, rope knots |
+| `ENV-VINE` | ENV, rect | 32 × 544 | 2 | 16, 8 | one vine, 260 px, drawn twice per plank | a twisted green vine with a few leaves |
+| `ENEMY-MUSHROOM-IDLE`, `-SWELL`, `-PUFF`, `-SQUASH` | ENEMY, ellipse | 300 × 300 | 2 | 150, 288 | goblin-scale, around its 72 × 104 box, feet at row 288 | a squat, pale stalk under a broad ridged cap, olive to ochre, with a dark spore vent and two small eye slits under the rim. SWELL: the cap visibly larger and rounder (the tell is a shape, GDD:295); PUFF: the cap squeezed down and a burst at the vent; SQUASH: flattened. No spots, no walking feet: nothing that recalls a well-known game's mushroom |
+| `PROP-SPORE` | PROP, ellipse | 80 × 80 | 2 | 40, 40 | a 40 px puff around its 28 px box | a pale yellow-green puffball with a dark outline and a faint trail |
+
+That is 13 rows. Mipmaps are on for every row but `ENV-GIANT-WOOD-SKY` (R5.2). The health pack, the waystone, the circle and the sword are the scenes Level 2 uses, and their art does not change.
+
+### R9.3 Changes outside a level session's footprint
+
+| # | What changes | Why |
+|---|---|---|
+| X5 | A new test, `game/tests/test_giant_wood.tscn` and `.gd` (R9.4) | The walk test shows only that the level can be crossed. R9.2's rules need checks of their own |
+| X6 | The re-pins in R9.5, in four test files, and two constants added to `game/tests/scorpion_rule_test.gd`: `GIANT_WOOD` (its scene path) and `NEAR_PORTAL_GW` (8400, 840) | Inserting Giant Wood changes where Level 2's card and Continue lead |
+
+**Used, not changed:** Level 1's `goblin.gd` (the mushroom extends it), `waystone.tscn`, `portal.tscn` and the sword pickup; Level 2's `health_pack.tscn`. No file of theirs changes.
+
+Nothing else outside the footprint changes: not `rudy.gd` or `rudy.tscn` (G2, G3), Main, the HUD, the goblin, the scorpion, the dunes, Level 2, the save module, the walk test, `tools/make_placeholders.py`, `tools/draw_stand_ins.py`, `game/shaders/`, the wrapper or `teach/`.
+
+### R9.4 What the tests read, and `test_giant_wood`'s checks
+
+**Section 2's table gains a row:**
+
+| What | Tests read | Tests never |
+|---|---|---|
+| Giant Wood's things | a mushroom's `dead`, `facing`, `visible`, `state`, `ticks_in_state`, position, and its `Art` texture path; its `Spore`'s `visible` and position; a plank's position, `rotation` and `ticks`; a quicksand pit's `state`, `depth` and position; the health pack's `taken` and `visible`; Rudy's hearts, gear, mode, position, `velocity` and `is_on_floor()`; `Sfx` counts | call `_touch()`, `defeat()`, `reset()`, `heal()` or any handler; set a `state`; read a member whose name starts with `_` |
+
+**`test_giant_wood`** runs the real Main on Giant Wood at 60 fps (it extends `scorpion_rule_test.gd`), drives Rudy only with key events carrying both codes, prints every placement of Rudy as a `FIXTURE:`, and runs in the scratch form inside the bracket. Expected values come from R9.2, never from the scripts' constants.
+
+| ID | Checks |
+|---|---|
+| MU1 | With Rudy more than 900 px from Mushroom B, it stays IDLE and its spore stays hidden for 300 ticks |
+| MU2 | Rudy on the log's top, in Mushroom A's range: SWELLING lasts exactly 30 ticks, then PUFFING, with the spore shown on PUFFING's first tick 40 px in front of the mushroom and 64 px above its feet; each SWELLING starts exactly 150 ticks after the one before, over three cycles |
+| MU3 | Rudy standing 600 px left of Mushroom B, no input: the spore's y never changes and its x falls exactly 6 px a tick; on the tick it reaches him, hearts 3 → 2, one more `hurt` sound, and the spore is hidden |
+| MU4 | A jump clears a spore: Rudy jumps when it is 150 px from him; it passes beneath him; hearts stay 3, no `hurt` sound, and the spore flies on past him |
+| MU5 | Mushroom A's spores burst on the log: over three puffs, no spore's left edge ever passes the log's right face (x 1640), and each is hidden within 1 tick of reaching it |
+| MU6 | Spores cannot be cut: Rudy with the sword, facing Mushroom B's spore, swings so that the live hitbox overlaps it; the spore still reaches him and takes the sword (gear NONE, hearts 3, one more `hurt` sound) |
+| MU7 | Rudy falling onto Mushroom B defeats it: `dead`, one more `stomp` sound, hearts 3, and he rises (`velocity.y` < 0) within 2 ticks |
+| MU8 | With the sword, one cut defeats Mushroom B; its texture is then `ENEMY-MUSHROOM-SQUASH` |
+| MU9 | Its tell: its `Art` texture is `ENEMY-MUSHROOM-IDLE` in IDLE, `-SWELL` on every tick of SWELLING and `-PUFF` in PUFFING, under `res://content/giant_wood/art/` |
+| MU10 | After a death (a fall into the chasm), Mushroom B, defeated before it, is back: alive, visible, IDLE, at x 3100, its spore hidden |
+| VP1 | Plank A over 360 ticks: its position repeats every 180 ticks (within 0.01 px); its x stays within 3720 ± 109.9 px and comes within 1 px of both ends; its `rotation` is always 0 |
+| VP2 | Rudy placed on Plank A with no input rides it for 360 ticks: on the floor every tick, his x minus the plank's x the same within 0.5 px, his soles within 0.5 px of its top |
+| QS1 | Rudy placed on QuicksandA with no input: SINKING within 2 ticks; 60 ticks later its `depth` is 40 ± 0.7 px, his soles are at its top, and he was on the floor every tick |
+| QS2 | A jump from 40 px down still clears the bank: his highest point is at least 200 px above the walk line |
+| QS3 | After a fixture walks Rudy over the waystone, lighting it, he is placed on QuicksandA with no input: 180 ticks after it began sinking it is SWALLOWED; within 60 more ticks Rudy is FALLEN, hearts 3 → 2, and he gets back up at the waystone (x 5600) |
+| QS4 | Once he is off it, it rises back at 80 px/s: left 40 px down, it is STILL with `depth` 0 within 31 ticks of his leaving. After a swallow it is STILL at the walk line within 150 ticks, and a placement on it then holds him |
+| GP1 | The health pack on the branch: at 2 hearts, touching it gives one back and it is taken; after a death it is back, not taken and visible, at (5180, 420) |
+
+That is 17 checks. **Mutations**, run by the session in a copy outside the repository, each of which must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| g1 | the swell lasts 18 ticks | MU2 |
+| g2 | a spore every 120 ticks | MU2 |
+| g3 | spores fly 9 px a tick | MU3 |
+| g4 | spores pass through terrain | MU5 |
+| g5 | a live swing within 80 px bursts a spore | MU6 |
+| g6 | the mushroom cannot be stomped: every touch is a hit | MU7 |
+| g7 | the mushroom keeps the goblin's frames | MU9 |
+| g8 | `reset()` leaves a defeated mushroom dead | MU10 |
+| g9 | the plank swings 35° | VP1 |
+| g10 | the plank tilts with its swing | VP1 |
+| g11 | the sand sinks at 60 px/s | QS1 |
+| g12 | the sand never swallows | QS3 |
+| g13 | the sand never rises back | QS4 |
+| g14 | the pack sits outside `Enemies` | GP1 |
+
+### R9.5 The assertions that change
+
+Section 7's rule stands: none is deleted, and no expected value is weakened. Level 1's card still leads to Level 2, so `checks.gd:430`, L2, L3, R13.4, R13.6, R13.8, EC1, EC5, TM6 and GU2 do not change.
+
+**Re-pinned** (the expected behaviour changes, because Giant Wood now follows Level 2):
+
+| Where | Now | After |
+|---|---|---|
+| LV1 (`test_levels_list.gd:22`) | the list is `level_1`, `level_2`, `dunes` | `level_1`, `level_2`, `giant_wood`, `dunes` |
+| LV4 (`:28`) | after `""` and Level 1 comes Level 2; after Level 2, the dunes; after the dunes, nothing | after `""` and Level 1, Level 2; after Level 2, Giant Wood; after Giant Wood, the dunes; after the dunes, nothing |
+| TM7 (`test_menu_title.gd:103`, `:106`) | with every level completed (fixture `level_1`, `level_2`, `dunes`), Continue runs the last level, the dunes, every scorpion BURIED | the fixture's "every level" becomes `level_1`, `level_2`, `giant_wood`, `dunes`; the expected value, the dunes with every scorpion BURIED, is unchanged |
+
+**Follows** (fails or does not run only because a fixture reaches Giant Wood where it reached the dunes; passes again, its expected value unchanged, once the fixture takes one more card):
+
+| Where | Fails how | What changes |
+|---|---|---|
+| R13.9 (`test_scorpion_r13_go_on.gd:152-175`), and R13.7 and R13.8 after it | the fixture's Enter on Level 2's card reaches Giant Wood, and the test aborts | after Level 2's card, the test aborts, named, unless Enter reached Giant Wood; then a fixture carries Rudy to `NEAR_PORTAL_GW`, D held to its circle, and Enter on Giant Wood's card goes on to the dunes. R13.9, R13.7 and R13.8 are unchanged |
+| EC4's fixture (`test_menu_end_card.gd:117-132`), and EC4, EC3, EC5 and EC6.1–EC6.4 after it | the same: it places Rudy at the dunes' fixture spot in Giant Wood, and aborts | the same extra card: Level 2's card, Giant Wood's (`NEAR_PORTAL_GW`), then the dunes, with the tick count reset after the last Enter. The checks are unchanged |
+
+Each re-pinned file's header says what Revision 9 changed. `HANDOFF.md` gives each row's old and new wording.
+
+**Still passing, as the probe showed:** LW0–LW5, which follow the list (21 checks with four levels); every other assertion in `test_levels_list`, `test_menu_title`, `test_scorpion_r13_go_on` and `test_menu_end_card`; every other suite, at its count.
+
+### R9.6 How the session goes
+
+1. This revision is added to the brief, as accepted, with my choices for G1–G4.
+2. **Giant Wood:** the list entry; the manifest, the placeholders, one import, mipmaps, a second import; `tools/stand_ins/giant_wood.py`, the drawing, `--check giant_wood` (13 `stand-in`), one import, and a listing showing no `.import` file changed; the scenes and scripts; the route. **Gate:** every suite runs; exactly the rows of R9.5 fail or stop, each as R9.1 shows; the walk test passes 21 checks twice, with the same `COUNTED:` lines. Anything else stops the work until I decide.
+3. **A mock screen:** frames composed in Pillow at the scene's positions, kept under `logs/`, for me to look at before I play.
+4. `test_giant_wood` and its mutations g1–g14.
+5. The re-pin, exactly R9.5's rows.
+6. The final rerun, as the start's, inside the bracket, with the walk test twice; then `HANDOFF.md`. `CLAUDE.md` is left to the main session, with a list of what to fix.
+
+Then I play the level, under `../play-home`. Commits are mine.

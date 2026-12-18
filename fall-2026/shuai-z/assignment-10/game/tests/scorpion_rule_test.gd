@@ -37,6 +37,9 @@ const LEVEL_2_STARTS := {"GreyGoblinA": 1100.0, "GreyGoblinB": 1900.0, "BeetleA"
 		"BeetleC": 4250.0, "BeetleD": 7160.0, "BeetleE": 7808.0}
 const LEVEL_2_PACK := Vector2(7396, 620) ## its health pack, on LedgeD
 const LEVEL_2_FRESH := "every grey goblin and beetle alive at its start, the health pack in place"
+## Level 3's Giant Wood half (CHANGE-BRIEF.md Revision 9, R9.3 X6), from R9.2's layout.
+const GIANT_WOOD := "res://content/giant_wood/giant_wood.tscn"
+const NEAR_PORTAL_GW := Vector2(8400, 840) ## 300 px left of its teleport circle at x 8700, on flat sand
 
 # The rules' numbers, from CHANGE-BRIEF.md section 4.2. They are written here
 # and never read from scorpion.gd: a test that took its expected value from the

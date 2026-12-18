@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/giant_wood/mushroom.gd" id="1_mushroom"]
+[ext_resource type="Texture2D" path="res://content/giant_wood/art/ENEMY-MUSHROOM-IDLE.png" id="2_idle"]
+[ext_resource type="Material" path="res://systems/art/outline.tres" id="3_outline"]
+[ext_resource type="Script" path="res://content/giant_wood/spore.gd" id="4_spore"]
+[ext_resource type="Texture2D" path="res://content/giant_wood/art/PROP-SPORE.png" id="5_spore_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(72, 104)
+
+[node name="Mushroom" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+script = ExtResource("1_mushroom")
+patrol_distance = 0.0
+speed = 0.0
+
+[node name="Art" type="Sprite2D" parent="."]
+material = ExtResource("3_outline")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_idle")
+centered = false
+offset = Vector2(-150, -288)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -52)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Spore" type="Node2D" parent="."]
+top_level = true
+visible = false
+script = ExtResource("4_spore")
+
+[node name="Art" type="Sprite2D" parent="Spore"]
+material = ExtResource("3_outline")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_spore_art")
+centered = false
+offset = Vector2(-40, -40)

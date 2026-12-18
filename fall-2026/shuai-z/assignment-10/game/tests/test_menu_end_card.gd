@@ -26,6 +26,12 @@ extends "res://tests/menu_test.gd"
 ## from the dunes to Level 2, which now follows Level 1 in the list. EC4 is
 ## unchanged: a fixture before it carries Rudy to Level 2's circle, resets the
 ## tick count, and Enter on Level 2's card goes on to the dunes.
+## The Level 3 session (CHANGE-BRIEF.md Revision 9, R9.5) gave EC4's fixture
+## one more card: Giant Wood now follows Level 2, so Enter on Level 2's card
+## goes on to Giant Wood (the test aborts, named, if it does not), the fixture
+## carries Rudy to Giant Wood's circle (NEAR_PORTAL_GW), resets the tick count,
+## and Enter on Giant Wood's card goes on to the dunes. EC4, EC3, EC5 and
+## EC6.1-EC6.4 are unchanged.
 
 const GO_ON_LINE := "Press Enter to go on" ## F, line 3
 const TO_TITLE_LINE := "Press Enter to return to the title" ## F, line 3 on the last level
@@ -114,14 +120,13 @@ func _ready() -> void:
 				hud().is_showing_title(), rudy().hearts, Rudy.Gear.keys()[rudy().gear], fresh],
 			"D4: Enter goes to the next level in the list")
 
-	# Fixture (Revision 6): to the dunes as a player now goes, through Level 2's
-	# card. The tick count restarts for the dunes.
+	# Fixture (Revision 6; Revision 9, R9.5): to the dunes as a player now goes,
+	# through Level 2's card and Giant Wood's. The tick count restarts for the dunes.
 	if not await to_circle(NEAR_PORTAL_2, "Level 2"):
 		return
 	if not await wait_for_card():
 		return
 	old_id = main.get_instance_id()
-	ticks = 0
 	if not await accept(KEY_ENTER, "(none)"):
 		abort("something was focused on Level 2's card")
 		return
@@ -129,7 +134,24 @@ func _ready() -> void:
 		abort("Enter on Level 2's card started no new Main")
 		return
 	await wait(2)
-	print("FIXTURE: Level 2's card reached from 300 px left of its circle; Enter on it went on to %s; tick count reset" % level_file())
+	if level_file() != GIANT_WOOD:
+		abort("Enter on Level 2's card did not go on to Giant Wood (level %s)" % level_file())
+		return
+	print("FIXTURE: Level 2's card reached from 300 px left of its circle; Enter on it went on to %s" % level_file())
+	if not await to_circle(NEAR_PORTAL_GW, "Giant Wood"):
+		return
+	if not await wait_for_card():
+		return
+	old_id = main.get_instance_id()
+	ticks = 0
+	if not await accept(KEY_ENTER, "(none)"):
+		abort("something was focused on Giant Wood's card")
+		return
+	if not await follow_reload(old_id, 30):
+		abort("Enter on Giant Wood's card started no new Main")
+		return
+	await wait(2)
+	print("FIXTURE: Giant Wood's card reached from 300 px left of its circle; Enter on it went on to %s; tick count reset" % level_file())
 
 	# EC4: the dunes' card, the last level's.
 	if not await to_circle(NEAR_PORTAL_DUNES, "the dunes"):

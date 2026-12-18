@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/giant_wood/wood_ground.gd" id="1_ground"]
+[ext_resource type="PackedScene" path="res://content/level_1/waystone.tscn" id="2_waystone"]
+[ext_resource type="PackedScene" path="res://content/level_1/portal.tscn" id="3_portal"]
+[ext_resource type="PackedScene" path="res://content/sword_pickup/sword_pickup.tscn" id="4_pickup"]
+[ext_resource type="PackedScene" path="res://content/giant_wood/mushroom.tscn" id="5_mushroom"]
+[ext_resource type="PackedScene" path="res://content/giant_wood/vine_plank.tscn" id="6_plank"]
+[ext_resource type="PackedScene" path="res://content/giant_wood/quicksand.tscn" id="7_sand"]
+[ext_resource type="PackedScene" path="res://content/level_2/health_pack.tscn" id="8_pack"]
+[ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-GIANT-WOOD-SKY.png" id="9_sky"]
+[ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-FOREST-GROUND-TILE.png" id="10_forest"]
+[ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-SAND-GROUND-TILE.png" id="11_sand"]
+[ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-FALLEN-LOG.png" id="12_log"]
+[ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-CANOPY-BRANCH.png" id="13_branch"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[node name="GiantWood" type="Node2D"]
+texture_filter = 4
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Backdrop" type="Sprite2D" parent="Sky"]
+texture = ExtResource("9_sky")
+centered = false
+
+[node name="PitShade" type="ColorRect" parent="."]
+offset_top = 840.0
+offset_right = 9100.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.13, 0.12, 0.09, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="West" type="StaticBody2D" parent="Ground"]
+position = Vector2(0, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("10_forest")
+size = Vector2(3500, 240)
+
+[node name="Log" type="StaticBody2D" parent="Ground"]
+position = Vector2(1400, 660)
+script = ExtResource("1_ground")
+size = Vector2(240, 180)
+
+[node name="Art" type="Sprite2D" parent="Ground/Log"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_log")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Middle" type="StaticBody2D" parent="Ground"]
+position = Vector2(4400, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("10_forest")
+size = Vector2(1400, 240)
+
+[node name="Branch" type="StaticBody2D" parent="Ground"]
+position = Vector2(4780, 420)
+script = ExtResource("1_ground")
+size = Vector2(480, 32)
+one_way = true
+
+[node name="Art" type="Sprite2D" parent="Ground/Branch"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_branch")
+centered = false
+offset = Vector2(-32, -16)
+
+[node name="SandA" type="StaticBody2D" parent="Ground"]
+position = Vector2(5800, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("11_sand")
+size = Vector2(400, 240)
+
+[node name="SandB" type="StaticBody2D" parent="Ground"]
+position = Vector2(6720, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("11_sand")
+size = Vector2(480, 240)
+
+[node name="SandC" type="StaticBody2D" parent="Ground"]
+position = Vector2(7960, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("11_sand")
+size = Vector2(1140, 240)
+
+[node name="Swings" type="Node2D" parent="."]
+
+[node name="PlankA" parent="Swings" instance=ExtResource("6_plank")]
+position = Vector2(3720, 820)
+
+[node name="PlankB" parent="Swings" instance=ExtResource("6_plank")]
+position = Vector2(4180, 820)
+phase_ticks = 90
+
+[node name="PlankC" parent="Swings" instance=ExtResource("6_plank")]
+position = Vector2(4620, 620)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="QuicksandA" parent="Hazards" instance=ExtResource("7_sand")]
+position = Vector2(6200, 840)
+width = 520.0
+
+[node name="QuicksandB" parent="Hazards" instance=ExtResource("7_sand")]
+position = Vector2(7200, 840)
+width = 760.0
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="MushroomA" parent="Enemies" instance=ExtResource("5_mushroom")]
+position = Vector2(1840, 840)
+
+[node name="MushroomB" parent="Enemies" instance=ExtResource("5_mushroom")]
+position = Vector2(3100, 840)
+
+[node name="MushroomC" parent="Enemies" instance=ExtResource("5_mushroom")]
+position = Vector2(4980, 420)
+
+[node name="HealthPack" parent="Enemies" instance=ExtResource("8_pack")]
+position = Vector2(5180, 420)
+
+[node name="SwordPickup" parent="." instance=ExtResource("4_pickup")]
+position = Vector2(2300, 840)
+
+[node name="Waystone" parent="." instance=ExtResource("2_waystone")]
+position = Vector2(5600, 840)
+
+[node name="Portal" parent="." instance=ExtResource("3_portal")]
+position = Vector2(8700, 840)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(9100, 0)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="StartPoint" type="Marker2D" parent="."]
+position = Vector2(300, 840)
