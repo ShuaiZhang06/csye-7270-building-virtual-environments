@@ -14,9 +14,9 @@ extends Node
 ## L1 Level 1's end card shows exactly its lines under Assignment 10's
 ##    decision F, with no save path: "Level complete", "Time <t> s" and "Press
 ##    Enter to go on", where t is the ticks this test counted in play / 60;
-## L2 a fresh press of D on Level 1's card goes on to the desert stretch, in
-##    play (R13.6 and R13.8 cover the right arrow and D in full);
-## L3 Enter on Level 1's card goes on to the dunes (D4): a new Main, in play,
+## L2 a fresh press of D on Level 1's card goes on to Level 2, in play
+##    (R13.6 and R13.8 cover the right arrow and D in full);
+## L3 Enter on Level 1's card goes on to Level 2 (D4): a new Main, in play,
 ##    no title, 3 hearts, no gear;
 ## L4 D during play changes no level;
 ## L5 D on the title changes no level.
@@ -26,6 +26,9 @@ extends Node
 ## Assignment 10, Run 4 (CHANGE-BRIEF.md R2.3) re-pinned L1 and L3. Since Enter
 ## now leaves Level 1 too, a fixture sets Main.level_path back to "" and reloads
 ## before L2's card, as a new start of the game would.
+## The Level 2 session (CHANGE-BRIEF.md Revision 6, R6.5) re-pinned L2 and L3:
+## Level 2 now follows Level 1 in the list, so both lead to Level 2, not the
+## dunes.
 ##
 ## Rules this test keeps:
 ## - Rudy is driven only by InputEventKey events for the project's physical
@@ -39,7 +42,7 @@ extends Node
 const MAIN_SCENE := "res://app/main.tscn"
 const LEVEL_1 := "res://content/level_1/level_1.tscn"
 const GO_ON_LINE := "Press Enter to go on" ## Revision 2, decision F, line 3
-const DUNES := "res://content/dunes/dunes.tscn"
+const LEVEL_2 := "res://content/level_2/level_2.tscn" ## the level after Level 1 (Revision 6)
 const NEAR_PORTAL := Vector2(6900, 840) ## on Segment3, 300 px left of the portal (level_1.tscn)
 
 var _failures := 0
@@ -109,26 +112,26 @@ func _ready() -> void:
 			"lines %s; expected %s from %d ticks counted in play" % [lines, expected, t],
 			"Revision 2, decision F: Level complete, the time alone (no save path, S9), Press Enter to go on")
 
-	# L3: Enter goes on to the dunes (D4).
+	# L3: Enter goes on to Level 2 (D4; Revision 6).
 	await _taps(KEY_ENTER, 1)
 	if not await _until(func() -> bool: return not _same(id), 30):
-		_check("L3", false, "Enter on Level 1's card goes on to the dunes", "same Main after 30 frames: no reload",
+		_check("L3", false, "Enter on Level 1's card goes on to Level 2", "same Main after 30 frames: no reload",
 				"Enter on the end card must load the next level in the list")
 		_finish()
 		return
 	await _wait(3)
 	var fresh: Main = get_tree().current_scene
 	var r := _rudy(fresh)
-	_check("L3", fresh.get_child(0).scene_file_path == DUNES and fresh.state == Main.State.PLAYING
+	_check("L3", fresh.get_child(0).scene_file_path == LEVEL_2 and fresh.state == Main.State.PLAYING
 			and not _hud(fresh).is_showing_title()
 			and r.mode == Rudy.Mode.PLAY and r.hearts == 3 and r.gear == Rudy.Gear.NONE,
-			"Enter on Level 1's card goes on to the dunes",
+			"Enter on Level 1's card goes on to Level 2",
 			"new Main, level %s, state %s, title %s, Rudy %s, hearts %d, gear %s" % [fresh.get_child(0).scene_file_path,
 				Main.State.keys()[fresh.state], _hud(fresh).is_showing_title(), Rudy.Mode.keys()[r.mode], r.hearts,
 				Rudy.Gear.keys()[r.gear]],
 			"D4: after Enter the next level starts in play, with full hearts and no gear")
 
-	# L2: on a second Level 1 card, a fresh press of D goes on to the stretch.
+	# L2: on a second Level 1 card, a fresh press of D goes on to Level 2.
 	id = fresh.get_instance_id()
 	Main.level_path = ""
 	get_tree().reload_current_scene()
@@ -143,15 +146,15 @@ func _ready() -> void:
 	id = fresh.get_instance_id()
 	await _taps(KEY_D, 1)
 	if not await _until(func() -> bool: return not _same(id), 30):
-		_check("L2", false, "a fresh press of D on Level 1's card goes on to the desert stretch, in play",
+		_check("L2", false, "a fresh press of D on Level 1's card goes on to Level 2, in play",
 				"same Main after 30 frames: D did nothing on the card", "D is go_on on Level 1's card (R13)")
 		_finish()
 		return
 	await _wait(3)
 	var next: Main = get_tree().current_scene
-	_check("L2", next.get_child(0).scene_file_path == DUNES and next.state == Main.State.PLAYING
+	_check("L2", next.get_child(0).scene_file_path == LEVEL_2 and next.state == Main.State.PLAYING
 			and not _hud(next).is_showing_title(),
-			"a fresh press of D on Level 1's card goes on to the desert stretch, in play",
+			"a fresh press of D on Level 1's card goes on to Level 2, in play",
 			"new Main, level %s, state %s, title %s" % [next.get_child(0).scene_file_path, Main.State.keys()[next.state],
 				_hud(next).is_showing_title()],
 			"D is go_on on Level 1's card (R13)")

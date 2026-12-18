@@ -1,0 +1,14 @@
+{"format": "walker-rudy.placeholders", "version": 1, "level": "level_2",
+ "assets": [
+  {"name": "ENV-ASHEN-SKY", "kind": "ENV", "game_size": [1920, 1080], "density": 1, "origin": [0, 0], "shape": "backdrop"},
+  {"name": "ENV-ASH-GROUND-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-CRUMBLE-LEDGE", "kind": "ENV", "game_size": [192, 64], "density": 2, "origin": [0, 16], "shape": "rect"},
+  {"name": "ENV-CRUMBLE-LEDGE-CRACKED", "kind": "ENV", "game_size": [192, 64], "density": 2, "origin": [0, 16], "shape": "rect"},
+  {"name": "ENEMY-GOBLIN-GREY-WALK-A", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-GOBLIN-GREY-WALK-B", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-GOBLIN-GREY-SQUASH", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-BEETLE-WALK-A", "kind": "ENEMY", "game_size": [128, 80], "density": 2, "origin": [128, 152], "shape": "ellipse"},
+  {"name": "ENEMY-BEETLE-WALK-B", "kind": "ENEMY", "game_size": [128, 80], "density": 2, "origin": [128, 152], "shape": "ellipse"},
+  {"name": "ENEMY-BEETLE-DEFEAT", "kind": "ENEMY", "game_size": [128, 80], "density": 2, "origin": [128, 152], "shape": "ellipse"},
+  {"name": "PROP-HEALTH-PACK", "kind": "PROP", "game_size": [92, 93], "density": 2, "origin": [92, 93], "shape": "capsule"}
+ ]}

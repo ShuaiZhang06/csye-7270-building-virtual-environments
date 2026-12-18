@@ -5,15 +5,15 @@ extends "res://tests/menu_test.gd"
 ## EC2 M6, F: a first completion of Level 1 shows "Level complete", "Time T s ·
 ##     Best T s · New best" and "Press Enter to go on", T being the test's own
 ##     counted ticks / 60 with two decimals; the file holds that best;
-## EC1 D4: Enter on Level 1's card goes on to the dunes, as R13.6 and R13.9
-##     arrive after go_on: a new Main in play, no title, 3 hearts, no gear,
-##     four BURIED scorpions at their starts;
+## EC1 D4: Enter on Level 1's card goes on to Level 2, as R13.6 arrives after
+##     go_on: a new Main in play, no title, 3 hearts, no gear, every enemy and
+##     the health pack at its start (level_2_fresh());
 ## EC4 D4, M6: the dunes' card ends "Press Enter to return to the title", and
 ##     Enter there gives the title over Level 1, both static variables reset,
 ##     with New journey focused;
 ## EC3 F: a slower second run of Level 1 shows "Time T2 s · Best T1 s", with
 ##     no "New best", and the file keeps T1;
-## EC5 go_on: → on Level 1's card still goes on to the dunes, in play;
+## EC5 go_on: → on Level 1's card still goes on to Level 2, in play;
 ## EC6 F, the cases where Progress saved nothing:
 ##     EC6.1 no save path (S9): "Time T s" alone;
 ##     EC6.2 a newer file (S6): "Time T s" alone, the file unchanged;
@@ -22,6 +22,10 @@ extends "res://tests/menu_test.gd"
 ##     EC6.4 a failed write with no best (S7, S8): "Time T s", S7's line last.
 ## Expected strings are copied from Revision 2, decision F; every time comes
 ## from ticks this test counts itself (save_game_test.gd).
+## The Level 2 session (CHANGE-BRIEF.md Revision 6, R6.5) re-pinned EC1 and EC5
+## from the dunes to Level 2, which now follows Level 1 in the list. EC4 is
+## unchanged: a fixture before it carries Rudy to Level 2's circle, resets the
+## tick count, and Enter on Level 2's card goes on to the dunes.
 
 const GO_ON_LINE := "Press Enter to go on" ## F, line 3
 const TO_TITLE_LINE := "Press Enter to return to the title" ## F, line 3 on the last level
@@ -101,14 +105,31 @@ func _ready() -> void:
 		abort("Enter on Level 1's card started no new Main")
 		return
 	await wait(2)
-	var fresh := scorpions_fresh()
-	check("EC1", level_file() == DUNES and Main.level_path == DUNES and main.state == Main.State.PLAYING and mode_name() == "PLAY"
+	var fresh := level_2_fresh() if level_file() == LEVEL_2 else "not Level 2"
+	check("EC1", level_file() == LEVEL_2 and Main.level_path == LEVEL_2 and main.state == Main.State.PLAYING and mode_name() == "PLAY"
 			and not hud().is_showing_title() and rudy().hearts == 3 and rudy().gear == Rudy.Gear.NONE
-			and fresh == "all four BURIED at their starts",
-			"Enter on Level 1's card goes on to the dunes, in play: no title, 3 hearts, no gear, four BURIED scorpions",
+			and fresh == LEVEL_2_FRESH,
+			"Enter on Level 1's card goes on to Level 2, in play: no title, 3 hearts, no gear, every enemy and the health pack at its start",
 			"level %s, state %s, Rudy %s, title %s, hearts %d, gear %s; %s" % [level_file(), state_name(), mode_name(),
 				hud().is_showing_title(), rudy().hearts, Rudy.Gear.keys()[rudy().gear], fresh],
 			"D4: Enter goes to the next level in the list")
+
+	# Fixture (Revision 6): to the dunes as a player now goes, through Level 2's
+	# card. The tick count restarts for the dunes.
+	if not await to_circle(NEAR_PORTAL_2, "Level 2"):
+		return
+	if not await wait_for_card():
+		return
+	old_id = main.get_instance_id()
+	ticks = 0
+	if not await accept(KEY_ENTER, "(none)"):
+		abort("something was focused on Level 2's card")
+		return
+	if not await follow_reload(old_id, 30):
+		abort("Enter on Level 2's card started no new Main")
+		return
+	await wait(2)
+	print("FIXTURE: Level 2's card reached from 300 px left of its circle; Enter on it went on to %s; tick count reset" % level_file())
 
 	# EC4: the dunes' card, the last level's.
 	if not await to_circle(NEAR_PORTAL_DUNES, "the dunes"):
@@ -160,11 +181,11 @@ func _ready() -> void:
 	print("INPUT: → on Level 1's card")
 	await press_once(KEY_RIGHT)
 	if not await follow_reload(old_id, 30):
-		check("EC5", false, "→ on Level 1's card goes on to the dunes", "no new Main within 30 frames", "R13: go_on")
+		check("EC5", false, "→ on Level 1's card goes on to Level 2", "no new Main within 30 frames", "R13: go_on")
 	else:
 		await wait(2)
-		check("EC5", level_file() == DUNES and main.state == Main.State.PLAYING and not hud().is_showing_title() and rudy().hearts == 3,
-				"→ (go_on) on Level 1's card still goes on to the dunes, in play",
+		check("EC5", level_file() == LEVEL_2 and main.state == Main.State.PLAYING and not hud().is_showing_title() and rudy().hearts == 3,
+				"→ (go_on) on Level 1's card still goes on to Level 2, in play",
 				"level %s, state %s, title %s, hearts %d" % [level_file(), state_name(), hud().is_showing_title(), rudy().hearts],
 				"Assignment 9, R13: go_on, its destination from the level list")
 

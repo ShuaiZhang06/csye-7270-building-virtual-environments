@@ -28,6 +28,15 @@ const LEVEL_1 := "res://content/level_1/level_1.tscn"
 ## Where dunes.tscn puts the scorpions (CHANGE-BRIEF.md section 1, the layout).
 const SCORPION_STARTS := {"ScorpionA": 1300.0, "ScorpionB": 2900.0, "ScorpionC": 3200.0, "ScorpionD": 3850.0}
 const GROUND_Y := 840.0 ## the stretch's ground line, where every scorpion's feet are
+## Level 2, The Ashen Reach (CHANGE-BRIEF.md Revision 6, R6.3 X3), from R6.2's layout.
+const LEVEL_2 := "res://content/level_2/level_2.tscn"
+const LEVEL_2_START := Vector2(300, 840) ## its StartPoint
+const NEAR_PORTAL_2 := Vector2(8700, 840) ## 300 px left of its teleport circle at x 9000
+## Where level_2.tscn puts its grey goblins and beetles; each walks right from there.
+const LEVEL_2_STARTS := {"GreyGoblinA": 1100.0, "GreyGoblinB": 1900.0, "BeetleA": 2800.0, "BeetleB": 3900.0,
+		"BeetleC": 4250.0, "BeetleD": 7160.0, "BeetleE": 7808.0}
+const LEVEL_2_PACK := Vector2(7396, 620) ## its health pack, on LedgeD
+const LEVEL_2_FRESH := "every grey goblin and beetle alive at its start, the health pack in place"
 
 # The rules' numbers, from CHANGE-BRIEF.md section 4.2. They are written here
 # and never read from scorpion.gd: a test that took its expected value from the
@@ -120,6 +129,33 @@ func scorpions() -> Array[Scorpion]:
 	for child in main.get_child(0).get_node("Enemies").get_children():
 		out.append(child as Scorpion)
 	return out
+
+
+## R6.5: Level 2 as it arrives. Every grey goblin and beetle alive and visible,
+## no more than 20 px right of its start (each walks right from it, and this is
+## read within a few ticks of arrival), and the health pack at its place, not
+## taken and visible; nothing else under Enemies. Returns LEVEL_2_FRESH, or
+## what is wrong.
+func level_2_fresh() -> String:
+	var wrong: PackedStringArray = []
+	var enemies := main.get_child(0).get_node("Enemies")
+	for n: String in LEVEL_2_STARTS:
+		var e := enemies.get_node_or_null(n) as Goblin
+		if e == null:
+			wrong.append("%s missing" % n)
+			continue
+		var start: float = LEVEL_2_STARTS[n]
+		var x := e.global_position.x
+		if e.dead or not e.visible or x < start - 0.01 or x > start + 20.0 or not is_equal_approx(e.global_position.y, GROUND_Y):
+			wrong.append("%s dead %s, visible %s, at %s" % [n, e.dead, e.visible, e.global_position])
+	var pack := enemies.get_node_or_null("HealthPack") as HealthPack
+	if pack == null:
+		wrong.append("HealthPack missing")
+	elif pack.taken or not pack.visible or pack.global_position.distance_to(LEVEL_2_PACK) > 0.01:
+		wrong.append("HealthPack taken %s, visible %s, at %s" % [pack.taken, pack.visible, pack.global_position])
+	if enemies.get_child_count() != LEVEL_2_STARTS.size() + 1:
+		wrong.append("%d nodes under Enemies, expected %d" % [enemies.get_child_count(), LEVEL_2_STARTS.size() + 1])
+	return LEVEL_2_FRESH if wrong.is_empty() else "; ".join(wrong)
 
 
 func s_name(s: Scorpion) -> String:

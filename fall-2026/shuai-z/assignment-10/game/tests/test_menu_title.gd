@@ -12,11 +12,16 @@ extends "res://tests/menu_test.gd"
 ##     and Rudy does not jump: his y holds for 30 ticks, with no jump sound;
 ## TM5 M1, B: with only level_1 completed, Continue shows between New journey
 ##     and Quit, and New journey still has the focus;
-## TM6 M3: Continue then runs the dunes, the first level with no best time, in
-##     play with no title: 3 hearts, no gear, four BURIED scorpions;
-## TM7 M3: with every level completed, Continue runs the last level, the dunes;
+## TM6 M3: Continue then runs Level 2, the first level with no best time, in
+##     play with no title: 3 hearts, no gear, every enemy and the health pack
+##     at its start (level_2_fresh());
+## TM7 M3: with every level completed (level_1, level_2, dunes), Continue runs
+##     the last level, the dunes, with four BURIED scorpions;
 ## TM8 M3: with only the dunes completed, Continue runs Level 1, in play;
 ## TM9 B: a save whose only level is not in the list hides Continue.
+## The Level 2 session (CHANGE-BRIEF.md Revision 6, R6.5) re-pinned TM6, from
+## the dunes to Level 2, and TM7's fixture, whose "every level" now includes
+## level_2; TM7's expected value, the dunes, is unchanged.
 
 
 func _ready() -> void:
@@ -92,10 +97,10 @@ func _ready() -> void:
 			"with Level 1 completed, Continue shows between New journey and Quit, and New journey has the focus",
 			"buttons %s; focus %s" % [str(buttons), focus_first],
 			"M1, decision B")
-	await _continue_to(DUNES, "TM6", "the dunes, the first level with no best time")
+	await _continue_to(LEVEL_2, "TM6", "Level 2, the first level with no best time")
 
 	# TM7: every level completed.
-	save_with("menu-title-all", ["level_1", "dunes"])
+	save_with("menu-title-all", ["level_1", "level_2", "dunes"])
 	await fresh_main(LEVEL_1, true)
 	await wait(2)
 	await _continue_to(DUNES, "TM7", "the last level, the dunes, since every level has a best time")
@@ -129,14 +134,22 @@ func _continue_to(expected_level: String, id: String, what: String) -> void:
 		check(id, false, "Continue runs %s" % what, "no new Main within 30 frames", "M3")
 		return
 	await wait(2)
-	var fresh := scorpions_fresh() if expected_level == DUNES else "(no scorpions on Level 1)"
+	# Read the arrival only on the level it is for, so a wrong level fails the
+	# check, named, instead of reading nodes that level does not have.
+	var fresh := "(no scorpions on Level 1)"
+	if expected_level == DUNES:
+		fresh = scorpions_fresh() if level_file() == DUNES else "not the dunes"
+	elif expected_level == LEVEL_2:
+		fresh = level_2_fresh() if level_file() == LEVEL_2 else "not Level 2"
 	var ok := level_file() == expected_level and main.state == Main.State.PLAYING and mode_name() == "PLAY"
 	ok = ok and not hud().is_showing_title() and Main.title_shown and rudy().hearts == 3 and rudy().gear == Rudy.Gear.NONE
 	ok = ok and Main.level_path == ("" if expected_level == LEVEL_1 else expected_level)
 	if expected_level == DUNES:
 		ok = ok and fresh == "all four BURIED at their starts"
+	elif expected_level == LEVEL_2:
+		ok = ok and fresh == LEVEL_2_FRESH
 	check(id, ok, "Continue runs %s, in play with no title: 3 hearts, no gear" % what,
 			"level %s (level_path \"%s\"), state %s, Rudy %s, title showing %s, hearts %d, gear %s; %s" % [
 				level_file(), Main.level_path, state_name(), mode_name(), hud().is_showing_title(), rudy().hearts,
 				Rudy.Gear.keys()[rudy().gear], fresh],
-			"M3; brief section 1: every scorpion BURIED at its start")
+			"M3; brief section 1: every scorpion BURIED at its start; Revision 6: Level 2 arrives fresh")

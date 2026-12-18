@@ -585,3 +585,309 @@ A level is done when LW0–LW5 pass for every id and every other suite keeps its
 - **6a, then 6b.** Each is approved, gated and committed on its own.
 - **New files only.** No game file, test, assertion or setting changes; this extends section 8's list of what may be added, not what may change.
 - **At my gate** I run mutations in a copy outside the repository. For 6b they include: the dunes without `Portal`; the dunes' route without its jump; Enter on a card replaying the level; a third list entry with no route file; the two Enter lines swapped.
+
+---
+
+## Revision 6 — 2026-12-15, Level 2, The Ashen Reach, before its session edits anything
+
+**Status: accepted on 2026-12-15.** I read the draft and accepted it as written ("接受，开始做", "accept, start"), before the Level 2 session edited anything.
+
+**Why.** Level 2 is the first level session (D6; Revision 5, R5.4). Its start rerun passed: every suite at Run 6b's counts, the walk test 11 PASS twice (Level 1 734 ticks, the dunes 481), RF1–RF4 on my save (`99dac845…389402`). Before planning, the session ran every suite on a throwaway copy outside the repository, with a stand-in `level_2` between `level_1` and `dunes` (R6.1). It found that R5.4's list of six assertions is short: 14 assertions fail outright, 2 more fail only because an earlier step reached Level 2 instead of the dunes, and one passes but no longer tests what it says. Level 2 also needs three changes outside a level session's footprint. This revision lists them all before any edit. Where it and R5.4 differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-15 in the Level 2 session, from the GDD (`../assignment-8/pitch/GDD.md`, the level tables at :160 and :192, Level 2 at :200-208, the looks at :278, M-03 at :100, S-02 at :117, S-04 at :130), the pitch ledger (section 5, item 1), this folder's code and the probe in R6.1. Values marked *GDD* are the GDD's; every other value is *proposed*.
+
+### R6.1 The probe
+
+- **The copy:** `game/` copied to the session's scratchpad, outside the repository; `levels.gd` with `{"id": "level_2", …}` between `level_1` and `dunes`; a stand-in `content/level_2/level_2.tscn` (the dunes with no scorpions and no gap, its circle at x 4800) and a route that holds D. It ran under its own scratch `HOME`, never with the real-folder pair, through `GODOT_PROJECT=<copy> scripts/run-test.sh`.
+- **What passed:** every suite but the seven below, at its count; the walk test, `RESULT PASS: 16 checks`, with `COUNTED: level_1: 734`, `level_2: 481`, `dunes: 481`.
+- **What failed:** `checks.tscn` (140 PASS, 1 FAIL), `test_level_flow_pin` (L2, L3), `test_scorpion_r13_go_on` (R13.4, R13.6, R13.7, R13.8, R13.9), `test_levels_list` (LV1, LV4), `test_menu_end_card` (EC1, EC4, then an abort before EC3 and EC5), `test_menu_title` (TM6, TM7), `test_save_game_unwritable` (GU2). Each failure names Level 2's scene where the dunes were expected.
+- **What passed but stops testing what it says:** WR1 (`test_save_write.gd:9`, `:24`): its fixture's "level id not in the list" is `level_2`.
+
+### R6.2 Level 2 as it will be built
+
+**The GDD's beats** (`GDD.md:200-208`), and what is built:
+
+| # | GDD | Built |
+|---|---|---|
+| 1 | open flats with grey goblins | two grey goblins |
+| 2 | the first beetle, alone on flat ground with room to jump it | one beetle |
+| 3 | a sword stand before a pair of beetles | the level's one `SwordPickup`, then two beetles |
+| 4 | the canyon: crumbling ledges over a pit | three crumbling ledges |
+| 5 | waystone 1 | the level's one `Waystone` |
+| 6 | the way down: beetles on narrow ledges, the first health pack on a crumbling detour | two narrow ledges with a beetle each; the health pack on a crumbling ledge above the first |
+| 7 | the miller | dropped: no villagers (section 5, item 7) |
+| 8 | waystone 2, the climb out, the circle on the rim | the circle on the far rim only |
+
+**Not built, and why:** a second sword stand and a second waystone (Main takes one `SwordPickup` and one `Waystone`, `main.gd:95-97`, and Main is outside the footprint); the climb out (the camera follows sideways only, M-13); the horned figure, dead trees and ember flecks; SFX-BEETLE and SFX-CRUMBLE (D6: sound only if time remains). The GDD's 2–3 minutes is for the finished level; this one takes about 20 s at full speed, against Level 1's 13 s.
+
+**The layout.** The walk line is y 840, as in Level 1 and the dunes, except where a ledge says otherwise. A ledge's x is its left end.
+
+| Node | Where |
+|---|---|
+| `StartPoint` | (300, 840) |
+| `Ground/West` | x 0 to 4700 |
+| `Enemies/GreyGoblinA`, `GreyGoblinB` | x 1100 and 1900, patrol 400 px each |
+| `Enemies/BeetleA` | x 2800, patrol 300 |
+| `SwordPickup` | x 3500 |
+| `Enemies/BeetleB`, `BeetleC` | x 3900 and 4250, patrol 250 each |
+| `Hazards/LedgeA`, `LedgeB`, `LedgeC` (crumbling) | x 4880, 5240, 5600; walk lines 840, 780, 840; the pit below |
+| `Ground/Middle` | x 5960 to 6900 |
+| `Waystone` | x 6200 |
+| `Ground/NarrowA`, `Enemies/BeetleD` | x 7100 to 7548; the beetle at 7160, patrol 328 |
+| `Hazards/LedgeD` (crumbling, the detour) | x 7300, walk line 620 |
+| `Enemies/HealthPack` | (7396, 620), on LedgeD |
+| `Ground/NarrowB`, `Enemies/BeetleE` | x 7748 to 8196; the beetle at 7808, patrol 328 |
+| `Ground/East` | x 8396 to 9400 |
+| `Portal` | x 9000 |
+| `Bounds/Right` | x 9400 |
+
+The route may need a jump moved, never a node: a layout change needs a dated amendment, since the tests' expected positions come from this table.
+
+**The things:**
+
+| Thing | Rule |
+|---|---|
+| Grey goblin | Level 1's goblin with its own frames. Its script extends `Goblin`, which does not change, and replaces only `_show_frame()`. So it patrols at 100 px/s, a stomp defeats it, any other touch is a hit, and one cut defeats it, all as the goblin's |
+| Beetle (thorn-back ash beetle) | Its script extends `Goblin` and replaces `_touch()` and `_show_frame()`. It crawls at **60 px/s** between its start and its start + patrol distance, and turns at each end. The layout sets each span inside its ledge or spot, so it never walks off: the GDD's "turns at ledges", by placement, not by sensing the edge. Box **96 × 56 px**. **Landing on it is a hit, like any touch** (M-03 *GDD*): it is never stomped, and no stomp sound plays. **One sword cut defeats it** (S-04 *GDD*), through Rudy's `_swing()`, which already defeats every `Goblin` (`rudy.gd:254-255`). Main's `reset()` brings it back, as a goblin |
+| Crumbling ledge | A platform 192 × 32 px, one-way: Rudy can jump up through it and land on it. States SOLID, TOUCHED, CRACKED, FALLEN. **TOUCHED** starts on the first tick Rudy stands on it (on the floor, his soles on its top). **CRACKED** 36 ticks later (0.6 s *GDD*): the cracked frame and a small shake. **FALLEN** 24 ticks after that (1.0 s after the touch *GDD*): no collision, and its art drops away. **SOLID** again 180 ticks after it fell (3 s *GDD*, read as 3 s after the fall), or on the first tick after that when Rudy is not inside it. Once started, a cycle runs on whether or not he stays. A death does not reset it; it recovers on its own. `state` is read-only (its setter pushes an error), with `ticks_in_state` |
+| Health pack | Under `Enemies`, because Main calls `reset()` on that node's children after every death (`main.gd:264-265`), and M-10 *GDD* says every pickup is back after one. On Rudy's touch, while he can be touched: with fewer than 3 hearts, he gets one heart back through `heal()` (X1), and the pack is taken, hidden, with one `pickup` sound; with 3 hearts, nothing happens and it stays (S-02 *GDD*). `reset()` puts it back, not taken |
+
+**Art** (`game/content/level_2/art/placeholders.json`, made by `tools/make_placeholders.py`; each name is the real image's):
+
+| Name | Kind, shape | Texture px | Density | Origin | Like (R5.1), or why not |
+|---|---|---|---|---|---|
+| `ENV-ASHEN-SKY` | ENV, backdrop | 1920 × 1080 | 1 | 0, 0 | `endcard.jpg`'s size; a still layer behind the play, as the dunes' sky colour, so it needs no scrolling width |
+| `ENV-ASH-GROUND-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | the ground tile, 448 wide (R5.2); origin at the walk line, 97 game px below its top as in Level 1 |
+| `ENV-CRUMBLE-LEDGE`, `ENV-CRUMBLE-LEDGE-CRACKED` | ENV, rect | 384 × 128 | 2 | 0, 16 | no Level 1 piece is like it: the ledge is 192 px wide, with 8 px of crust above its walk line |
+| `ENEMY-GOBLIN-GREY-WALK-A`, `-WALK-B`, `-SQUASH` | ENEMY, capsule | 358 × 282 | 2 | 179, 269 | the goblin's frames, the same origin |
+| `ENEMY-BEETLE-WALK-A`, `-WALK-B`, `-DEFEAT` | ENEMY, ellipse | 256 × 160 | 2 | 128, 152 | lower and wider than the goblin, around its 96 × 56 box |
+| `PROP-HEALTH-PACK` | PROP, capsule | 184 × 186 | 2 | 92, 93 | the pickup's size; origin in the middle |
+
+Mipmaps are on for every row but `ENV-ASHEN-SKY` (R5.2).
+
+### R6.3 Changes outside a level session's footprint
+
+| # | What changes | Why |
+|---|---|---|
+| X1 | `game/content/rudy/rudy.gd` gains one public method, `heal() -> bool`: while he can be touched and has fewer than `max_hearts`, one heart back, `hearts_changed` emitted, and true; otherwise nothing, and false | Rudy's hearts have one writer, `rudy.gd` (`CLAUDE.md`, "One authority"), and it has no way to add a heart. Nothing else in the file changes: no movement, mode, clip, constant or existing method. This is section 8's one exception to "Rudy's script must not change". The Rudy suites must keep their counts |
+| X2 | A new test, `game/tests/test_level_2.tscn` and `.gd` (R6.4) | The walk test shows only that the level can be crossed. The rules in R6.2 need checks of their own |
+| X3 | The re-pins in R6.5, in eight test files, and three constants and one helper added to `game/tests/scorpion_rule_test.gd`: `LEVEL_2`, `LEVEL_2_START` (300, 840), `NEAR_PORTAL_2` (8700, 840), `level_2_fresh()` | Inserting Level 2 changes where Level 1's card, `go_on` and Continue lead |
+
+Nothing else outside the footprint changes: not Main, the HUD, the goblin, the scorpion, the dunes, the save module, the walk test, `tools/`, `game/shaders/`, the wrapper or `teach/`.
+
+### R6.4 What the tests read, and `test_level_2`'s checks
+
+**Section 2's table gains a row:**
+
+| What | Tests read | Tests never |
+|---|---|---|
+| Level 2's things | a grey goblin's or beetle's `dead`, `facing`, `visible` and position, and its `Art` sprite's texture path; a ledge's `state` and `ticks_in_state`; the health pack's `taken` and `visible`; Rudy's hearts, gear, mode, position, `velocity.y` and `is_on_floor()`; `Sfx` counts | call `_touch()`, `defeat()`, `heal()`, `reset()` or any handler; set a ledge's `state`; read a member whose name starts with `_` |
+
+**`test_level_2`** runs the real Main on Level 2 at 60 fps, as the scorpion rule tests do (it extends `scorpion_rule_test.gd`), drives Rudy only with key events carrying both codes, and prints every placement of Rudy as a `FIXTURE:`. It runs in the scratch form inside the bracket. Expected values come from R6.2, never from the scripts' constants.
+
+| ID | Checks |
+|---|---|
+| GG1 | Rudy falling onto a grey goblin defeats it: `dead`, one more `stomp` sound, hearts still 3, and he rises (`velocity.y` < 0) within 2 ticks |
+| GG2 | A grey goblin walking into Rudy from the side costs a heart (3 → 2), one more `hurt` sound; it is not defeated |
+| GG3 | With the sword, one cut defeats a grey goblin |
+| GG4 | A grey goblin shows its own frames: its `Art` texture is `ENEMY-GOBLIN-GREY-WALK-A` or `-WALK-B` under `res://content/level_2/art/` while it walks, and `-SQUASH` once defeated |
+| BT1 | Rudy falling onto a beetle, with no gear, is hit: hearts 3 → 2, mode HURT, one more `hurt` sound, no `stomp` sound; the beetle is not defeated |
+| BT2 | With the sword, one cut defeats a beetle; its texture is then `ENEMY-BEETLE-DEFEAT` |
+| BT3 | BeetleD moves exactly 1 px per tick (60 px/s), turns at 7160 and 7488 and never passes them, so its 96 px box stays on NarrowA (7100–7548), over 400 ticks |
+| CL1 | A ledge nobody touches stays SOLID (LedgeA, 300 ticks with Rudy at the start) |
+| CL2 | Rudy placed above LedgeA, with no input, lands on it; TOUCHED starts within 1 tick of his landing; CRACKED exactly 36 ticks after TOUCHED; FALLEN exactly 24 ticks after CRACKED |
+| CL3 | When it falls, Rudy standing on it falls too: off the floor within 2 ticks, and 10 px below its walk line within 10 ticks |
+| CL4 | SOLID exactly 180 ticks after FALLEN, and solid again: Rudy placed above it lands on it at its walk line |
+| HP1 | At 3 hearts, touching the pack changes nothing: hearts 3, not taken, visible, no `pickup` sound |
+| HP2 | At 2 hearts (after a fall), touching it gives one back: hearts 3, taken, hidden, one `pickup` sound |
+| HP3 | After a death, it is back: not taken, visible |
+
+That is 14 checks. **Mutations**, run by the session in a copy outside the repository, each of which must make its check fail: the beetle keeps the goblin's `_touch()` (BT1); the ledge falls at 48 ticks (CL2); `heal()` ignores the 3-heart limit (HP1); the grey goblin keeps the goblin's frames (GG4); the pack sits outside `Enemies` (HP3); the beetle crawls at 100 px/s (BT3).
+
+### R6.5 The assertions that change
+
+Section 7's rule stands: none is deleted, and no expected value is weakened. Where an old assertion also checked that the level it reached arrived fresh (four BURIED scorpions), its re-pin checks Level 2's counterpart, `level_2_fresh()`: every grey goblin and beetle alive and visible, no more than 20 px right of its start in R6.2 (each walks right from its start, and the check runs within a few ticks of arrival), and the health pack at (7396, 620), not taken and visible. The four BURIED scorpions are still checked where the dunes are reached, now from Level 2's card.
+
+**Re-pinned** (the expected behaviour changes, because Level 2 now follows Level 1):
+
+| Where | Now | After |
+|---|---|---|
+| `checks.gd:425` (the tap; the check at `:430`) | Enter on Level 1's card: one restart request, and `Main.level_path` is the dunes' scene | the same, with `Main.level_path` Level 2's scene |
+| L3 (`test_level_flow_pin.gd:122`) | Enter on Level 1's card goes on to the dunes: a new Main, in play, no title, 3 hearts, no gear | the same, to Level 2 |
+| L2 (`:152`) | a fresh press of D on Level 1's card goes on to the desert stretch, in play | the same, to Level 2 |
+| R13.4 (`test_scorpion_r13_go_on.gd:112`) | Enter on Level 1's card goes on to the dunes, arriving as `go_on` does: in play, at (300, 840), 3 hearts, no gear, four BURIED scorpions | Enter goes on to Level 2, arriving as `go_on` does: in play, at `LEVEL_2_START`, 3 hearts, no gear, and `level_2_fresh()` |
+| R13.6 (`:161`, via `_check_arrival` `:232`) | → on Level 1's card starts the stretch: in play, at its start, 3 hearts, no gear | the same, to Level 2 |
+| R13.8 (`:212`, via `:232`) | D on Level 1's card starts the stretch, as R13.6 | the same, to Level 2 |
+| R13.9 (`:171`) | `go_on`'s stretch has its four scorpions, each BURIED at its place | unchanged expected value, reached as a player reaches the dunes now: after R13.6, a fixture carries Rudy to `NEAR_PORTAL_2`, D held to the circle, then Enter on Level 2's card |
+| LV1 (`test_levels_list.gd:19`) | the list is `level_1`, `dunes` | `level_1`, `level_2`, `dunes` |
+| LV4 (`:25`) | after `""` and Level 1 comes the dunes; after the dunes, nothing | after `""` and Level 1 comes Level 2; after Level 2, the dunes; after the dunes, nothing |
+| EC1 (`test_menu_end_card.gd:105`) | Enter on Level 1's card goes on to the dunes: in play, no title, 3 hearts, no gear, four BURIED scorpions | to Level 2: in play, no title, 3 hearts, no gear, and `level_2_fresh()` |
+| EC5 (`:166`) | → on Level 1's card goes on to the dunes, in play | the same, to Level 2 |
+| TM6 (`test_menu_title.gd:95`) | with only Level 1 completed, Continue runs the dunes, with every scorpion BURIED | Continue runs Level 2, the first level with no best time, and `level_2_fresh()` |
+| TM7 (`:98`, `:101`) | with every level completed (fixture `level_1`, `dunes`), Continue runs the last level, the dunes | the fixture's "every level" becomes `level_1`, `level_2`, `dunes`; the expected value, the dunes with every scorpion BURIED, is unchanged |
+| GU2 (`test_save_game_unwritable.gd:36`) | after a failed save, Enter on the card goes on to the dunes, in play | the same, to Level 2 |
+
+**Follows** (fails only because an earlier step reached Level 2; passes again, its expected value unchanged, once that step does):
+
+| Where | Fails how | What changes |
+|---|---|---|
+| R13.7 (`test_scorpion_r13_go_on.gd:186`) | its fixture puts Rudy at the dunes' `NEAR_PORTAL_DUNES` while the level is Level 2 | nothing in the check: it runs in the dunes again, reached as R13.9 says |
+| EC4 (`test_menu_end_card.gd:128`), and EC3 and EC5 after it | the same fixture, on Level 2; the abort then stops the test | before EC4, a fixture carries Rudy to `NEAR_PORTAL_2` and to Level 2's card, the tick count is reset, and Enter goes on to the dunes |
+
+**A fixture that stops testing what it says:** WR1's level id "not in the list" (`test_save_write.gd:9`, `:24-25`) is `level_2`, which is now in the list. It becomes `level_9`, the id the other tests already use for a level not in the list (LV2, WR6, TM9). Its expected values, kept unchanged and written back, three entries, are unchanged.
+
+**Still passing, as the probe showed:** LW0–LW5, which follow the list (16 checks with three levels); LV2, LV3; TM5, TM8, TM9; EC2, EC3, EC6.1–EC6.4 once EC4 runs; L1, L4, L5; R13.1–R13.3, R13.5; R14; every save test but WR1's fixture; every earlier layer.
+
+### R6.6 How the session goes
+
+1. This revision is added to the brief, as accepted.
+2. Level 2: the list entry, the art, the scenes and scripts, `heal()`, the route. **Gate:** every suite runs; exactly the rows of R6.5's "Re-pinned" and "Follows" fail, each as its row says; the walk test passes 16 twice, with the same `COUNTED:` lines. Anything else stops the work until I decide.
+3. `test_level_2` and its mutations.
+4. The re-pin, exactly R6.5's rows.
+5. The final rerun, as the start's, inside the bracket, and `HANDOFF.md`.
+
+Then I play the level by hand. Commits are mine.
+
+---
+
+## Revision 7 — 2026-12-16, stand-in art drawn in code, before the Level 2 session edits anything
+
+**Status: accepted on 2026-12-16.** I read the draft, with Claude's mock screen and contact sheet of the eleven stand-ins, and accepted it as written ("接受，开始做", "accept, start"), before the Level 2 session drew any stand-in in the repository.
+
+**Why.** I played Level 2 after its session's final rerun (Revision 6). The grey labelled placeholders gave me no feel of play. What I meant by D6's "placeholder art made by code" is images drawn by code that look like the GDD's characters and places, which my generated images replace later, and that for every level. R5.2's decision 3, one grey striped style for every placeholder, was Claude's proposal, and I accepted it; it narrowed D6. This revision changes it for every level session from Level 2 on. Where it and R5.2 or R5.4 differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-16 in the Level 2 session. The looks in R7.2 follow the image prompts for Level 2 (`art-prompts/level_2.md`, commit `17f39aeb` on branch `claude/xenodochial-jones-9928e8`, not merged), which follow the GDD (`../assignment-8/pitch/GDD.md:200`, `:130`, `:278`). Before drafting, Claude drew all eleven in a throwaway prototype outside the repository and composed a mock game screen from them at game scale, with Rudy's idle frame for scale (R7.1).
+
+### R7.1 The prototype
+
+- **Where:** the Level 2 session's scratchpad, outside the repository. It read Level 1's goblin frames, Rudy's idle frame and the HUD's heart from `game/`, and wrote nothing there.
+- **What it showed:** every image at its manifest size and in RGBA; a mock screen in which the grey goblin, the beetle, the ledges and the health pack all read clearly against the pale ash ground and sky. Copies of the mock screen and the contact sheet are beside this draft in the notes folder.
+- **Time:** about 5 s for all eleven, after Claude limited each shading step to its part's bounding box (the first version took 88 s on the ground tile alone).
+- **Fixed in the prototype:** a blur on transparent pixels drew dark rims around the sun and the far ridges; blurring with premultiplied alpha removed them.
+
+### R7.2 Level 2's stand-ins
+
+Each has its manifest row's name, texture size and origin (R6.2), so no scene changes. "Drawn" means built from shapes with Pillow: flat base colours, one flat shadow tone, a dark-brown outline (`#3A2A24`), supersampled 4× and scaled down.
+
+| Name | How | Look |
+|---|---|---|
+| `ENV-ASHEN-SKY` | drawn | pale overcast haze; a pale sun upper right; two faint layers of flat-topped mesas; three small pale dead trees; sparse ember flecks above the band behind Rudy (y 600–840), which stays pale and calm; fine grain. Opaque. No figure (the horned figure is not built) |
+| `ENV-ASH-GROUND-TILE` | drawn | a pale ash crust with a straight top edge at the walk line (row 194); low drifts, pebbles and two charred twigs above it, none higher than row 146; grey-brown rock below, darkening to about 60 %, with embedded stones, dark fissures and ember flecks. Seamless at 448 px: every feature near an edge is drawn again one tile to the left and right |
+| `ENV-CRUMBLE-LEDGE` | drawn | a slab of the same rock, its top level at row 16 across the full 384 px; a thin ash crust; solid to row 80; ragged hanging chunks below, to row 118 at most; hairline cracks |
+| `ENV-CRUMBLE-LEDGE-CRACKED` | drawn | the same slab, the same bytes underneath, with three deep jagged cracks, each with an ember line inside, and crumbs falling below |
+| `ENEMY-GOBLIN-GREY-WALK-A`, `-WALK-B`, `-SQUASH` | recoloured | Level 1's goblin frames (`game/content/goblin/frames/`), pixel by pixel: green skin to ash grey with a faint cool tint, the brown tunic and rope to soot charcoal, the outline kept. The same pose, canvas and anchor, so the frames line up with the goblin's code exactly. The image prompts give this as their own fallback |
+| `ENEMY-BEETLE-WALK-A`, `-WALK-B` | drawn | a low, wide charcoal shell dusted with ash; five thorns standing up along the back with ember tips (the "do not stomp" tell, by shape, not only colour, GDD:295); two ember seams; a small head with mandibles; six short legs. WALK-B swaps the legs' step; the shell and thorns do not move. Feet on row 152 |
+| `ENEMY-BEETLE-DEFEAT` | drawn | collapsed flat, legs splayed, thorns drooping back, eye shut, a pale sword crack across the shell; lowest point on row 152, no wider than 240 px |
+| `PROP-HEALTH-PACK` | drawn | a round red flask (the heart's red, `#C84034`, read from `UI-HEART-FULL.png`), corked, with a linen strip at the neck and a linen label with a red heart; a faint warm glow, at least 12 px inside the canvas |
+
+### R7.3 The decisions
+
+| # | Decision |
+|---|---|
+| 8 | **A stand-in for every row.** From Level 2 on, each manifest row gets a stand-in drawn in code: a PNG with the row's name, texture size and origin, in RGBA, that looks like what the row is, from the GDD and the level's image prompts where they exist. The grey placeholder stays the first step (the manifest, `tools/make_placeholders.py`, the `.import` files with mipmaps, R5.2), and the stand-in is drawn over it. R5.2's decisions 1, 2 and 4 stand. Decision 3's grey style now describes only that first step: a level no longer ships with it |
+| 9 | **The tool.** A new shared driver, `tools/draw_stand_ins.py`, and one module per level, `tools/stand_ins/<level_id>.py`, which holds one drawing function per manifest row and nothing else. Both are outside `game/`, so they never ship. `tools/make_placeholders.py` does not change: the driver imports its manifest reading, its validation and its PNG writing (no metadata, only `IHDR`, `IDAT` and `IEND`). Python 3 with Pillow, as R5.1 |
+| 10 | **It never overwrites my image.** The driver writes a row's file only when the file is that row's grey placeholder (the same bytes `make_placeholders.py` renders) or the stand-in the driver last wrote, recorded by name and SHA-256 in `game/content/<level_id>/art/stand_ins.json`. Anything else is my real image: it is reported `replaced, kept` and never touched. Every row is validated, and every drawing is checked for size and mode, before any file is written |
+| 11 | **`--check` says which is which.** `python3 tools/draw_stand_ins.py --check <level_id>` reports each row as `stand-in`, `placeholder`, `replaced` (my image, a PNG in RGBA at the right size) or `FAIL`, naming the problem, and exits 1 on any `FAIL`. `make_placeholders.py --check` still passes every row, but it reports a stand-in as `replaced`, so it can no longer tell a stand-in from my image. The image prompts file's checking section, which says `replaced` means a real image, needs a line pointing at this check; that file is not on this branch, so the change is left to the prompts session or the main session |
+| 12 | **The same bytes for the same code**, promised only with the same Pillow and zlib versions, which the driver prints with each file's name, size and SHA-256. Randomness comes only from `random.Random` with a fixed seed per drawing |
+| 13 | **Disclosure.** The stand-ins are drawn by Claude's code; the grey goblin's are recoloured from my Level 1 goblin frames. When the project is submitted, the README and `SOURCES` list which files are still stand-ins, from `--check`. A film that shows a stand-in says so on screen |
+
+**The self-test**, `python3 -I tools/draw_stand_ins.py --self-test`, writes only under `../scratch-home/stand-in-selftest/`, refuses any output folder inside `assignment-10/`, and shows:
+- two renders of every Level 2 drawing give the same bytes;
+- a grey placeholder is replaced by its stand-in, and `--check` then says `stand-in`;
+- a rerun over its own stand-in writes it again, unchanged;
+- a different RGBA PNG of the right size, standing for my image, survives a rerun as `replaced, kept`, and `--check` says `replaced`;
+- a module missing a row's function, or with a function for a name not in the manifest, is refused, naming it, and nothing is written;
+- a drawing of the wrong size, or in RGB, is refused, naming it, and nothing is written;
+- every file under `game/` is unchanged.
+
+### R7.4 A level session's footprint
+
+R5.4's decision 7 gains two files per level: `tools/stand_ins/<level_id>.py` and `game/content/<level_id>/art/stand_ins.json`. The driver `tools/draw_stand_ins.py` is shared by every level session, as `tools/make_placeholders.py` is: after this session, a change to it needs a dated revision first. For Level 2 the driver is new, so this revision adds it to R6.3 as **X4**.
+
+### R7.5 What does not change
+
+- No scene, script, test or assertion changes; names, sizes and origins stay as R6.2 has them. GG4 and BT2 read texture paths, which do not change. The walk test and `test_level_2` do not read pixels.
+- The `.import` files are expected to stay as they are, uids included. That a replaced image keeps its `.import` file and uid is still unconfirmed in `CLAUDE.md`; this session checks it with `git diff` after the import.
+- Level 1, the dunes and their art.
+
+### R7.6 How the session goes
+
+1. This revision is added to the brief, as accepted.
+2. The driver and `tools/stand_ins/level_2.py`, from the prototype; the self-test passes.
+3. Level 2's stand-ins drawn; `--check` reports 11 `stand-in`; `make_placeholders.py --check` exits 0; one import; `git diff` shows no `.import` change.
+4. A mock screen made from the stand-ins, kept under `logs/`, for me to look at before playing.
+5. Every suite rerun inside the real-folder bracket, at the final rerun's counts; the walk test twice, with the same `COUNTED:` lines.
+6. `HANDOFF.md` updated: the stand-ins' SHA-256s, the new tool and its commands, what a later level session does. `CLAUDE.md` is left to the main session.
+
+Then I play the level again. Commits are mine.
+
+---
+
+## Revision 8 — 2026-12-17, the health pack answers a touch at full hearts, before the Level 2 session edits anything
+
+**Status: accepted on 2026-12-17.** I read the draft and accepted it as written ("接受，开始做", "accept, start"), before the Level 2 session changed anything for it.
+
+**Why.** I played Level 2 with its stand-ins (Revision 7). I touched the health pack, nothing happened, and I reported it as a bug: "我喝不了，没有办法交互". The session reproduced both cases in a copy outside the repository, through the real Main:
+- with 2 hearts, after BeetleD's hit, a jump into the flask from NarrowA took it: hearts 2 → 3, the pack hidden, one `pickup` sound;
+- with 3 hearts, the same jump reached the flask's circle on the jump's fifth tick, and nothing happened.
+
+So the pack works as R6.2 and S-02 *GDD* say: "a health pack restores one, and does nothing at full health". What is missing is any sign of why: at full hearts a player cannot tell "not now" from "broken". Of the three ways the session offered, I chose "满血时给提示" ("show a hint at full hearts"). The rule stays: at full hearts the pack is not taken and gives nothing. Only what the player sees changes. Where this revision and R6.2 or R6.4 differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-17 in the Level 2 session, from my report, its reproduction, `game/content/level_2/health_pack.gd` and `.tscn`, and the HUD's label style (`game/ui/hud.tscn`). The choice is mine; every value below is *proposed*.
+
+### R8.1 The rule, replacing R6.2's "with 3 hearts, nothing happens and it stays"
+
+| Case | What happens |
+|---|---|
+| A **new touch** at full hearts: Rudy can be touched, his body overlaps the pack's circle on this tick, and it did not on the tick before | The pack stays: not taken, no heart, no `pickup` sound. **The flask shakes:** its `Art` moves side to side, never more than 6 px from its place, for 18 ticks (0.3 s), and is back at x 0 on the 18th. **A line appears above it:** a `Label` named `FullHint`, child of the pack, reading `Hearts full`, in the HUD's style (cream `Color(1, 0.96, 0.86)`, dark-brown outline `Color(0.16, 0.06, 0.05)`, size 28, outline 10), centred about 90 px above the flask's top. It rises 24 px and fades out over its life, and is hidden exactly 60 ticks (1.0 s) after it appeared |
+| Rudy **stays** in the circle | Nothing more: the shake and the line run once per touch, not again on every tick of contact |
+| Rudy **leaves and comes back** at full hearts | A new touch: both run again from the start |
+| A touch with **fewer than 3 hearts** | As R6.2: one heart back through `heal()`, the pack taken and hidden, one `pickup` sound. No shake, no line |
+| The pack is **taken**, or **`reset()`** runs (after a death) | The line is hidden, the shake stopped, `Art` back at x 0, and the pack forgets the last touch |
+
+- "Full hearts" is read as `rudy.hearts >= rudy.max_hearts`, before `heal()` is called. `heal()` and `rudy.gd` do not change.
+- Every count runs in `_physics_process`, so a test at 60 fps measures it exactly. The flask's bob stays in `_process` and moves only `Art`'s y; the shake moves only its x.
+- No new sound (D6), no new art, no new input. The text is a `Label`, never `draw_string` (as M7 asks of menu text).
+
+### R8.2 What the tests read
+
+R6.4's row "Level 2's things" gains: the health pack's `FullHint` Label's `visible` and `text`, and its `Art` sprite's `position.x`. It still never calls `reset()` or any handler, and never reads a member whose name starts with `_`.
+
+### R8.3 `test_level_2`'s new checks
+
+HP1–HP3 do not change. HP1 still holds as written: it measures hearts, `taken`, `visible` and the `pickup` count, none of which the hint changes. Three checks are added, so `test_level_2` has 17. Expected values come from R8.1, never from the script's constants.
+
+| ID | Checks |
+|---|---|
+| HP4 | At 3 hearts, Rudy placed in the pack's circle (`PACK_TOUCH`, standing on LedgeD): `FullHint` becomes visible within 2 ticks, reading `Hearts full`; it stays visible for exactly 60 ticks, although he is still in the circle for nearly all of them; `Art`'s x leaves 0, never passes 6 px either way, and is back at 0 within 18 ticks of the line appearing; all the while hearts 3, not taken, visible, no `pickup` sound |
+| HP5 | At 2 hearts (after a fall), the touch that takes the pack never shows the line: `FullHint` is not visible on any tick from the placement to 10 ticks after it is taken; hearts 3, taken |
+| HP6 | At 3 hearts, after the line from HP4's touch is gone, Rudy placed away from the pack for 5 ticks and then in its circle again: the line shows again within 2 ticks |
+
+**Mutations**, run by the session in a copy outside the repository, each of which must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| m7 | the line never shows | HP4 |
+| m8 | "full hearts" read as `hearts >= max_hearts - 1`, so at 2 hearts the line shows and nothing heals | HP5 |
+| m9 | the line restarts on every tick of contact | HP4 |
+| m10 | the line shows only on the first touch since the level started (never re-armed) | HP6 |
+| m11 | the line never hides | HP4 |
+| m12 | the flask does not shake | HP4 |
+
+### R8.4 A level session's footprint
+
+Only three files change, all Level 2's own: `game/content/level_2/health_pack.gd`, `game/content/level_2/health_pack.tscn` (one `Label`, `FullHint`) and `game/tests/test_level_2.gd`.
+
+Nothing else changes: not `rudy.gd`, Main, the HUD, the walk test or its route, any other test or assertion, the art or `tools/`.
+- The walk test does not read the pack. If its route's jump past LedgeD at x 7420 grazes the circle at 3 hearts, the line shows there and changes nothing it measures.
+- `level_2_fresh()` reads the pack's position, `taken` and `visible`, which do not change.
+
+### R8.5 How the session goes
+
+1. This revision is added to the brief, as accepted.
+2. The rule in `health_pack.gd` and `FullHint` in `health_pack.tscn`; one import; `git status` shows no file but these two changed.
+3. HP4–HP6 in `test_level_2`, then mutations m7–m12 in a copy outside the repository.
+4. Every suite rerun inside the real-folder bracket at the last rerun's counts, `test_level_2` at 17; the walk test twice, with the same `COUNTED:` lines (Level 1 734, Level 2 931, the dunes 481).
+5. `HANDOFF.md` updated.
+
+Then I play the level again: the line's look and timing are judged in play, as the tests cannot judge them. Commits are mine.

@@ -5,24 +5,28 @@ extends "res://tests/save_test.gd"
 ## completion writes S2's object with ticks / 60; WR3 a slower or equal time
 ## writes nothing; WR4 a faster one replaces it; WR5 a corrupt file is
 ## replaced by the next save; WR6 an id not in the level list is refused.
+## The Level 2 session (CHANGE-BRIEF.md Revision 6, R6.5) changed WR1's fixture
+## id from level_2, which is now in the list, to level_9, the id the other
+## tests use for a level not in the list (LV2, WR6, TM9). Its expected values
+## are unchanged.
 
-const WITH_LEVEL_2 := "{\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}, \"level_2\": {\"best_seconds\": 30.5, \"beetles\": 4}}}"
+const WITH_LEVEL_9 := "{\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}, \"level_9\": {\"best_seconds\": 30.5, \"beetles\": 4}}}"
 
 
 func _ready() -> void:
 	var p := setup_dir("write") + "/progress.json"
 	var tmp := p + ".tmp"
 
-	write_fixture(p, WITH_LEVEL_2)
-	var fixture_levels: Dictionary = JSON.parse_string(WITH_LEVEL_2)["levels"]
+	write_fixture(p, WITH_LEVEL_9)
+	var fixture_levels: Dictionary = JSON.parse_string(WITH_LEVEL_9)["levels"]
 	Progress.use_path(p)
 	var st := Progress.load_progress()
 	var r := Progress.record(DUNES, 1200)
 	var data: Variant = parsed(p)
 	var levels: Dictionary = data["levels"] if data is Dictionary and data.get("levels") is Dictionary else {}
 	print("WRITTEN: top-level keys %s; %s" % [str(data.keys()) if data is Dictionary else "-", text_of(p).c_escape()])
-	check("WR1", "level_2, not in the list, is kept and written back unchanged beside level_1 and the new dunes",
-		st == Progress.Load.LOADED and r == Progress.Save.WRITTEN and levels.get("level_2") == fixture_levels["level_2"] and levels.get("level_1") == fixture_levels["level_1"] and levels.get("dunes", {}).get("best_seconds") == 1200 / TICKS_PER_S and levels.size() == 3 and not FileAccess.file_exists(tmp),
+	check("WR1", "level_9, not in the list, is kept and written back unchanged beside level_1 and the new dunes",
+		st == Progress.Load.LOADED and r == Progress.Save.WRITTEN and levels.get("level_9") == fixture_levels["level_9"] and levels.get("level_1") == fixture_levels["level_1"] and levels.get("dunes", {}).get("best_seconds") == 1200 / TICKS_PER_S and levels.size() == 3 and not FileAccess.file_exists(tmp),
 		"loaded %s, record %s, levels %s, tmp %s" % [load_name(st), save_name(r), str(levels), FileAccess.file_exists(tmp)])
 
 	p = setup_dir("write-first") + "/progress.json"

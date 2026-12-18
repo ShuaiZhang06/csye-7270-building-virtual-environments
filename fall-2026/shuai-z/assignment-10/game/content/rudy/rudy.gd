@@ -127,6 +127,17 @@ func equip_sword() -> void:
 	gear = Gear.SWORD
 
 
+## A health pack (CHANGE-BRIEF.md Revision 6, X1): one heart back, while he
+## can be touched and has fewer than max_hearts; returns whether it did. At
+## full hearts it does nothing (GDD S-02).
+func heal() -> bool:
+	if not can_be_touched() or hearts >= max_hearts:
+		return false
+	hearts += 1
+	hearts_changed.emit(hearts)
+	return true
+
+
 ## A hit from something at `from`. It knocks his gear away if he has any, and
 ## otherwise costs a heart, unless he cannot be touched or is still
 ## invulnerable; returns whether it did.

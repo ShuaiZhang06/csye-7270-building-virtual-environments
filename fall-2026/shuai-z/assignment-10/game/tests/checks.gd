@@ -55,7 +55,7 @@ extends Node
 ## as leaked at exit.
 
 const MAIN := preload("res://app/main.tscn")
-const DUNES_SCENE := "res://content/dunes/dunes.tscn" ## the desert stretch (CHANGE-BRIEF.md section 1), where Level 1's card leads (D4)
+const LEVEL_2_SCENE := "res://content/level_2/level_2.tscn" ## Level 2, The Ashen Reach, where Level 1's card leads (D4; re-pinned from the dunes by CHANGE-BRIEF.md Revision 6, R6.5)
 const REQUIRED_NODES := {
 	"res://app/main.tscn": ["Level1", "Rudy", "Camera", "Hud", "Level1/Waystone", "Level1/Portal"],
 	"res://content/rudy/rudy.tscn": ["Body", "Look", "SwordHitbox/Shape"],
@@ -427,8 +427,8 @@ func _run_1b() -> void:
 		"portal sounds %d" % Sfx.count(&"portal"))
 	await _tap(&"restart")
 	await _frames(5)
-	_check("Enter on Level 1's end card goes on to the dunes: one restart request, and Main.level_path is now the dunes' scene",
-		_restart_requests == 1 and Main.level_path == DUNES_SCENE,
+	_check("Enter on Level 1's end card goes on to Level 2: one restart request, and Main.level_path is now Level 2's scene",
+		_restart_requests == 1 and Main.level_path == LEVEL_2_SCENE,
 		"restart requests %d, level_path \"%s\"" % [_restart_requests, Main.level_path])
 
 	# A fresh level from the opening, the way Enter starts it: the whole route, timed.

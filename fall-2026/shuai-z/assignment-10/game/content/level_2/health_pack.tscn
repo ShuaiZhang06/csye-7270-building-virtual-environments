@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/level_2/health_pack.gd" id="1_pack"]
+[ext_resource type="Texture2D" path="res://content/level_2/art/PROP-HEALTH-PACK.png" id="2_art"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pack"]
+radius = 40.0
+
+[node name="HealthPack" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("1_pack")
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(0, -60)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_art")
+centered = false
+offset = Vector2(-92, -93)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("CircleShape2D_pack")
+
+[node name="FullHint" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_left = -120.0
+offset_top = -216.0
+offset_right = 120.0
+offset_bottom = -176.0
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.16078432, 0.05882353, 0.050980393, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 28
+text = "Hearts full"
+horizontal_alignment = 1
+vertical_alignment = 1

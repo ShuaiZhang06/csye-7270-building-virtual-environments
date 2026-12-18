@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/level_2/ash_ground.gd" id="1_ground"]
+[ext_resource type="PackedScene" path="res://content/level_1/waystone.tscn" id="2_waystone"]
+[ext_resource type="PackedScene" path="res://content/level_1/portal.tscn" id="3_portal"]
+[ext_resource type="PackedScene" path="res://content/sword_pickup/sword_pickup.tscn" id="4_pickup"]
+[ext_resource type="PackedScene" path="res://content/level_2/grey_goblin.tscn" id="5_grey_goblin"]
+[ext_resource type="PackedScene" path="res://content/level_2/beetle.tscn" id="6_beetle"]
+[ext_resource type="PackedScene" path="res://content/level_2/crumbling_ledge.tscn" id="7_ledge"]
+[ext_resource type="PackedScene" path="res://content/level_2/health_pack.tscn" id="8_pack"]
+[ext_resource type="Texture2D" path="res://content/level_2/art/ENV-ASHEN-SKY.png" id="9_sky"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[node name="Level2" type="Node2D"]
+texture_filter = 4
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Backdrop" type="Sprite2D" parent="Sky"]
+texture = ExtResource("9_sky")
+centered = false
+
+[node name="PitShade" type="ColorRect" parent="."]
+offset_top = 840.0
+offset_right = 9400.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.2, 0.19, 0.19, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="West" type="StaticBody2D" parent="Ground"]
+position = Vector2(0, 840)
+script = ExtResource("1_ground")
+size = Vector2(4700, 240)
+
+[node name="Middle" type="StaticBody2D" parent="Ground"]
+position = Vector2(5960, 840)
+script = ExtResource("1_ground")
+size = Vector2(940, 240)
+
+[node name="NarrowA" type="StaticBody2D" parent="Ground"]
+position = Vector2(7100, 840)
+script = ExtResource("1_ground")
+size = Vector2(448, 240)
+
+[node name="NarrowB" type="StaticBody2D" parent="Ground"]
+position = Vector2(7748, 840)
+script = ExtResource("1_ground")
+size = Vector2(448, 240)
+
+[node name="East" type="StaticBody2D" parent="Ground"]
+position = Vector2(8396, 840)
+script = ExtResource("1_ground")
+size = Vector2(1004, 240)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="LedgeA" parent="Hazards" instance=ExtResource("7_ledge")]
+position = Vector2(4880, 840)
+
+[node name="LedgeB" parent="Hazards" instance=ExtResource("7_ledge")]
+position = Vector2(5240, 780)
+
+[node name="LedgeC" parent="Hazards" instance=ExtResource("7_ledge")]
+position = Vector2(5600, 840)
+
+[node name="LedgeD" parent="Hazards" instance=ExtResource("7_ledge")]
+position = Vector2(7300, 620)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="GreyGoblinA" parent="Enemies" instance=ExtResource("5_grey_goblin")]
+position = Vector2(1100, 840)
+
+[node name="GreyGoblinB" parent="Enemies" instance=ExtResource("5_grey_goblin")]
+position = Vector2(1900, 840)
+
+[node name="BeetleA" parent="Enemies" instance=ExtResource("6_beetle")]
+position = Vector2(2800, 840)
+patrol_distance = 300.0
+
+[node name="BeetleB" parent="Enemies" instance=ExtResource("6_beetle")]
+position = Vector2(3900, 840)
+patrol_distance = 250.0
+
+[node name="BeetleC" parent="Enemies" instance=ExtResource("6_beetle")]
+position = Vector2(4250, 840)
+patrol_distance = 250.0
+
+[node name="BeetleD" parent="Enemies" instance=ExtResource("6_beetle")]
+position = Vector2(7160, 840)
+patrol_distance = 328.0
+
+[node name="BeetleE" parent="Enemies" instance=ExtResource("6_beetle")]
+position = Vector2(7808, 840)
+patrol_distance = 328.0
+
+[node name="HealthPack" parent="Enemies" instance=ExtResource("8_pack")]
+position = Vector2(7396, 620)
+
+[node name="SwordPickup" parent="." instance=ExtResource("4_pickup")]
+position = Vector2(3500, 840)
+
+[node name="Waystone" parent="." instance=ExtResource("2_waystone")]
+position = Vector2(6200, 840)
+
+[node name="Portal" parent="." instance=ExtResource("3_portal")]
+position = Vector2(9000, 840)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(9400, 0)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="StartPoint" type="Marker2D" parent="."]
+position = Vector2(300, 840)
