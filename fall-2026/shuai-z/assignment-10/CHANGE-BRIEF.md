@@ -1580,3 +1580,351 @@ a1–a20 are rerun as well; AR1–AR10, PG1, SW1, SW2 and GC1–GC3 are expected
 4. The final rerun, covering Revisions 12 and 13, inside the real-folder bracket, with the walk test twice; `HANDOFF.md` updated.
 
 Then I play the level again, under `../play-home`. Commits are mine.
+
+---
+
+## Revision 14 — 2026-12-18, Level 3 as one level: Giant Wood and the dunes, before anything is edited
+
+**Status: accepted on 2026-12-18.** I read the draft, with Claude's layout sketch (`logs/l3one-plan/level_3_layout.png`, not committed), and accepted it as written, with Claude's recommendation for each of J1–J6 ("接受，开始做", "accept, start"), before anything was edited for it.
+
+**Why.** On 2026-12-18 I played Level 4 under `../play-home` and said that the dunes feel odd standing alone as a level (Revision 12, "Why", item 3). The GDD makes Level 3 one level, "Giant Wood to the dunes": "forest, then desert, to an oasis" (`../assignment-8/pitch/GDD.md:161`, `:193`, `:210-212`). The game has it as two list entries, `giant_wood` and `dunes`, each with its own end card, time and save entry. Three earlier decisions led there:
+- Revision 1's section 9 made Giant Wood "an entry of its own, so the dunes, their scorpions and their tests stay as they are";
+- Revision 9's G2 put the quicksand at Giant Wood's end for the same reason;
+- section 1 foresaw this change: "If the dunes become the desert half of Level 3, they move in the level order. The scorpion's code does not change" (`CHANGE-BRIEF.md:54`).
+
+Revision 10's L1 runs the levels one at a time. This change belongs between Level 4's merge (`c90413de`) and Level 5. The shield session waits for it, since both touch Giant Wood. This revision lays out the options, lists every assertion that changes, and says what happens to section 1, the audit, R15, my save and Assignment 9's frozen tests.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-18 in a session of its own, from these sources:
+- the GDD (`:161`, `:193`, `:210-212`, the look at `:279`);
+- sections 1, 6 (P1), 8 and 9, and Revisions 2 (R2.3), 4, 5, 9, 10, 11 and 12;
+- this folder's code at `c90413de`;
+- the probes in R14.1.
+
+Every value is *proposed*. Decisions J1–J6 (R14.2) are mine: for each I chose Claude's recommendation, the first of its options.
+
+### R14.1 The probes
+
+**The start rerun** (`logs/l3one-start/rerun/`; the script is `logs/l3one-gate/run_all.sh`, Level 4's with its paths taken from the environment). Every test `HANDOFF.md` lists was rerun inside the real-folder bracket, in its form, after a fresh import of the three projects (exit 0 each):
+- every game test exited 0 with `HANDOFF.md`'s counts: R13 9 PASS in 1328 frames, R14 6 PASS in 842, the end card 9 PASS in 1664, `test_giant_wood` 17 PASS in 2997 and `test_level_4` 19 PASS in 3051, scratch and plain;
+- the walk test passed 26 checks twice, with the same `COUNTED:` lines: Level 1 734, Level 2 931, Giant Wood 926, the dunes 481, Level 4 1205; 0 hits;
+- the audit's digest was `3793a39b…`, unchanged;
+- RF1–RF4 passed on my `progress.json`: 168 bytes, `99dac845…389402`, unchanged;
+- the solution passed 3/3 on each exercise, and the starter failed 2, 1 and 2, on assertions;
+- both self-tests passed, and `--check` gave 11, 13 and 20 `stand-in`;
+- no `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource`. The only `ERROR:` lines were "N resources still in use at exit" and WR6's `level_9`.
+
+The cost scripts are not asserted and differ by noise: 0.0045 ms per scorpion (at most 0.0048), and effect B +0.0025 ms, with ranges apart this time.
+
+**The suite probe** (`logs/l3one-probe/suites/`; the candidate's diff is `logs/l3one-probe/candidate/candidate.diff`).
+- **The copy:** this folder's `game/`, `scripts/`, `tools/` and `teach/`, copied to the session's scratchpad, outside the repository, and imported there.
+- **The candidate is option (a)'s level** (R14.3), without new art:
+  - `dunes` leaves `levels.gd`'s list;
+  - `giant_wood.tscn` grows the desert half: SandC to x 9460, QuicksandC from 9460 to 9980, SandD from 9980 to 11760, the gap, then SandE from 11960 to 12760;
+  - ScorpionA–D are instanced from `scorpion.tscn` at 8960, 10560, 10860 and 11510, with the dunes' seeds;
+  - `Enemies/SwordStand` at 5850;
+  - the circle moves to 12460 and the right bound to 12760;
+  - Giant Wood's route gains the desert steps: the dunes' route moved 7660 px, with two hops through QuicksandC.
+- **How it ran:** every suite, in the start rerun's order, under the copy's own scratch `HOME`, through the copy's own wrapper, never with the real-folder pair.
+
+**What passed:** every suite but the seven below, at its count, frame counts included:
+- `test_giant_wood`, 17 PASS in 2997 frames;
+- R1–R12 and R15;
+- the audit, digest `3793a39b…`;
+- `test_menu_pause`, TP5 and TP6 on the dunes;
+- `test_save_read`, `test_save_newer` and the round trip;
+- every earlier layer, and the teaching projects.
+
+The walk test gave `RESULT PASS: 21 checks, 0 failed, 4787 frames` twice, with the same `COUNTED:` lines: `level_1: 734`, `level_2: 931`, `giant_wood: 1329`, `level_4: 1205`. Level 3 had 0 hits and 3 hearts at the circle. The extended route worked on its first run.
+
+**What failed:**
+
+| Suite | Result | How |
+|---|---|---|
+| `test_levels_list` | 5 checks, 4 failed | LV1 (`["level_1", "level_2", "giant_wood", "level_4"]`); LV2 and LV3, whose sample id is `dunes` (`path_of("dunes")` and `id_of_path(dunes.tscn)` now give `""`); LV4 (`giant_wood.tscn -> level_4.tscn`, `dunes.tscn -> ""`) |
+| `test_menu_title` | 9 checks, 1 failed | TM8: its fixture's only completed level is `dunes`, now an id outside the list. Continue is then hidden, as decision B and TM9 say, so "focus Quit after ↓". TM7 passes: its fixture also holds `dunes`, but every id in the list has a best, so Continue runs Level 4 |
+| `test_scorpion_r13_go_on` | 6 checks, then an abort | `setup: Rudy did not reach Giant Wood's circle (at (9208.447, 839.9322))`. `NEAR_PORTAL_GW` (8400) is now 4060 px from the circle, and scorpion A stands between. R13.9, R13.7 and R13.8 did not run |
+| `test_scorpion_r14_flow` | 6 checks, 2 failed | R14.4: the dunes' card now ends `Press Enter to return to the title`. R14.5: Enter there gave the title over Level 1, not Level 4. Main treats a scene the list does not hold as the last level (`levels.gd:51-56`, `main.gd:351`, `:359-362`). R14.1–R14.3 and R14.6 pass |
+| `test_menu_end_card`, scratch and plain | 2 checks, then an abort | the same fixture: `setup: Rudy did not reach Giant Wood's circle`. EC4, EC3, EC5 and EC6.1–EC6.4 did not run |
+| `test_save_game_best` | 4 checks, 1 failed | SG4: a finished dunes Main records under `id_of_path(dunes.tscn)`, which is now `""`. `Progress.record()` refuses it (`progress.gd:198-200`), with a new line, `ERROR: Progress.record:  is not in the level list`, and the file has no `dunes` key |
+| `test_save_write` | 6 checks, 1 failed | WR1: `Progress.record("dunes", 1200)` gives `UNKNOWN_LEVEL`, with `ERROR: Progress.record: dunes is not in the level list` |
+
+No `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource` appeared in any output.
+
+**Passes, but stops testing what it says:** NW2 (`test_save_newer.gd:25-29`). It records `level_1` and `dunes` on a newer-version file and asserts that neither is written. A record of `dunes` can no longer be written in any case, so its half of NW2 now tests nothing. The `level_1` half still does. Found by reading.
+
+**The fixture, moved** (`logs/l3one-probe/step2/`). With `NEAR_PORTAL_GW` alone moved to (12160, 840), 300 px left of the new circle, the next failures were:
+- R13: `setup: Enter on Giant Wood's card did not go on to the stretch (level res://content/level_4/level_4.tscn)`;
+- the end card: `setup: Rudy did not reach the dunes's circle (at (5308.484, 839.9322))`, placed at the dunes' fixture spot on Level 4.
+
+Both are R14.6's rows, as predicted.
+
+**The stretch is the dunes, moved** (`probe_equiv.gd` and `.tscn` in `logs/l3one-probe/step2/`). A probe scene loaded `dunes.tscn`, and the candidate's `giant_wood.tscn` 4000 px lower, side by side with no Main. It cast a ray at every 2 px, from 10 px above the walk line to 10 px below, on the world layer, as the scorpion's own ground probe does (`scorpion.gd:67-68`, `:288`). It found:
+- each of ScorpionA–D at its dunes twin's x + 7660, on y 840, with the twin's `rng_seed`;
+- the same ground at all 341 points under each scorpion's territory, ±340 px;
+- the same ground at all 2071 points from x 960 to 5100 in the dunes (8620 to 12760 in Level 3);
+- no quicksand pit within any territory, widened by the scorpion's 36 px half-width;
+- the circle and the right bound each at the dunes' + 7660.
+
+Three mutations, each applied alone, were each caught: D's seed set to its new x, QuicksandC moved into A's territory, and the gap's far bank 20 px closer. The last one was caught only after the comparison was widened from the territories to the whole stretch.
+
+A still quicksand pit reads as ground to such a ray, so the whole-stretch comparison passes over QuicksandC. That is why the pits are checked by position.
+
+**A new id** (`logs/l3one-probe/step2/id_level_3_tools.txt`). With the list's `giant_wood` renamed `level_3` in the copy, both tools refused Giant Wood's manifest:
+- `python3 tools/draw_stand_ins.py --check giant_wood` exited 1, with `FAIL manifest: level 'giant_wood' is not in game/app/levels.gd's list`;
+- `make_placeholders.py --check` did the same (`make_placeholders.py:182-184`).
+
+### R14.2 The decisions
+
+| # | Question | Recommended, and chosen | Other ways, not chosen |
+|---|---|---|---|
+| J1 | **What "one level" is** | **(a) One scene.** Giant Wood's scene grows the desert half. ScorpionA–D are instanced from `scorpion.tscn`, whose code does not change. QuicksandC lies between scorpions A and B, so quicksand and scorpions come together. The circle stands by an oasis (GDD :212). `dunes` leaves the list. `dunes.tscn` stays, unchanged, as the stage of Assignment 9's rule tests R1–R15 and the audit. No change to Main, Rudy, the HUD, the save module, the walk test or the tools. The probe shows what fails (R14.1) | **(b) Two scenes, one level.** Giant Wood's circle hands over to the dunes with no end card, and the time, the save and the card come once, at the oasis. It needs X items to Main, to `levels.gd`'s shared helpers and to the walk test, and either a way to carry hearts and gear through a reload or a refill at the seam (R14.8). **(c) Keep both entries**, and change only what the two cards say (R14.8). Not probed |
+| J2 | **The level's id** | **Keep `giant_wood`,** with its folder, art, stand-in module, record and route. The id is never shown to the player. A save written before this change that completed the forest-only level keeps that best, about 15.4 s, against the new level's 22.2 s. So "New best" would never show for it. My real save has no `giant_wood` entry: Revision 4 records `level_1` and `dunes`, and its SHA-256 has not changed since. Only the `../play-home` saves have one; deleting a play-home folder is my call | (b) **a new id, `level_3`:** every old save would rightly show Level 3 as not done. But the probe shows that both tools refuse Giant Wood's manifest once `giant_wood` leaves the list. So the folder, the manifest's `level`, `tools/stand_ins/giant_wood.py`, `art/stand_ins.json`, the route, `GIANT_WOOD` and every `.import` file's paths would move too, and TM7's fixture would re-pin |
+| J3 | **What the desert half is** | **The dunes' stretch, copied 7660 px right,** from scorpion A's territory to the right bound, with the dunes' seeds and the dunes' gap. QuicksandC fills the 1000 px between A's and B's territories, where the dunes had their sword and waystone. Every relative distance the rule tests, the audit and R15 measured on the dunes holds there, and DS1 asserts it (R14.5). It plays as the dunes do, which my route shows: the same jumps at the same offsets reach the circle with 0 hits | (b) **a new desert,** with quicksand inside scorpions' territories, the GDD's "together" taken literally. A scorpion's ground ray reads a still pit as ground (R14.1), so it would chase onto the sand and stop once the sand sinks more than 10 px under its feet. That is untested. Neither the rule tests nor the audit would then describe anything in play. (c) **the stretch copied without QuicksandC**, which drops the GDD's "then quicksand and scorpions together" |
+| J4 | **The sword after a fall in the desert** | **A second stand, `Enemies/SwordStand`, at x 5850,** 130 px right of the waystone's `SpawnPoint` (x 5720). It is Level 1's `sword_pickup.tscn`, unchanged, under `Enemies`, so Main's reset brings it back: Level 4's Revision 12 pattern. The GDD gives Level 3 two sword stands (:193). A Rudy who still has the sword passes it and leaves it | (b) **none:** after any fall past the waystone, he faces four scorpions with no sword, unless he walks back 3500 px. (c) **at the dunes' sword place** (2000 + 7660 = 9660), which is QuicksandC under J3 |
+| J5 | **How the desert looks** | **Two new stand-ins in Giant Wood's manifest,** drawn by `tools/stand_ins/giant_wood.py`. `ENV-DUNES-SKY` is a hard bright noon over dunes, with palms far off (GDD :279). `ENV-OASIS` is palms and a pool, drawn behind the circle as art only. A small script in Giant Wood's folder, `backdrop_fade.gd`, fades the desert sky in over the forest's as the camera passes x 5800 to 6400. It reads the viewport's camera and writes only its two sprites' `modulate.a`. No test reads pixels; I judge it in play | (b) **keep the forest sky over the desert,** as Giant Wood's sand has it now. (c) **only the oasis,** without a second sky |
+| J6 | **R14 on the dunes' stage** | **R14 stays on the stage, and R14.4 and R14.5 re-pin to what Main does at the end of a scene outside the list.** The card says `Press Enter to return to the title`, and Enter gives the title over Level 1, with New journey focused and Rudy WAITING. That is Run 4's wording, and the code's rule for any path not in the list (`levels.gd:51-56`). Level 3's card, a middle level's, is read by R13.7, EC4, LW4 and LW5 | (b) **move R14.4 and R14.5 to Level 3:** a fixture starts Level 3 near its circle, while R14.1–R14.3 and R14.6 stay on the stage. R14 would then run on two scenes for one rule. (c) **put the dunes back in the list after Level 3:** the stage would be a level again, which is the opposite of J1 |
+
+### R14.3 Level 3 as it will be built (J1 (a), J3–J5)
+
+**The GDD's beats** (`GDD.md:210-212`), and what is built. The forest is Revision 9's, unchanged:
+
+| # | GDD | Built |
+|---|---|---|
+| 1 | the forest; waystone 1 at the forest's edge | as Revision 9 built it, x 0 to 5800, with the waystone at 5600 |
+| 2 | quicksand pits, where Rudy sinks at 40 px/s | QuicksandA and B, as Revision 9 built them; the half-height jump stays unbuilt (G2) |
+| 3 | scorpions under ripples in the sand | ScorpionA, alone, at 8960 |
+| 4 | then quicksand and scorpions together | QuicksandC, right after A's territory; then B and C together, and D before the gap, as in the dunes |
+| 5 | a health pack on a dune crest | not built: the level's pack stays on the canopy branch (G4) |
+| 6 | waystone 2 | not built: Main takes one `Waystone` (`main.gd:95`). The second sword stand (J4) stands by waystone 1 instead |
+| 7 | the teleport circle by the oasis water | the circle at 12460, with `ENV-OASIS` behind it (J5) |
+
+**The layout.** This revision changes only these rows of R9.2's table and adds rows. Every other node stays where R9.2 put it. The walk line is y 840.
+
+| Node | Was (R9.2) | Now |
+|---|---|---|
+| `Ground/SandC` | x 7960 to 9100 | x 7960 to 9460 |
+| `Hazards/QuicksandC` (Giant Wood's `quicksand.tscn`, unchanged) | — | x 9460 to 9980, width 520 |
+| `Ground/SandD` | — | x 9980 to 11760 |
+| the gap | — | x 11760 to 11960, no ground; a fall |
+| `Ground/SandE` | — | x 11960 to 12760 |
+| `Enemies/SwordStand` (`sword_pickup.tscn`) | — | x 5850 |
+| `Enemies/ScorpionA`, `B`, `C`, `D` (`scorpion.tscn`) | — | x 8960, 10560, 10860, 11510; `rng_seed` 1300, 2900, 3200, 3850, the dunes' |
+| `Portal` | x 8700 | x 12460 |
+| `Bounds/Right` | x 9100 | x 12760 |
+| `PitShade` | to x 9100 | to x 12760 |
+| art only | — | `ENV-OASIS` behind the circle, from x 12560; `Sky/DunesBackdrop` faded in from x 5800 to 6400 |
+
+**The dunes' nodes, moved 7660 px.** Scorpion A's 1300 becomes 8960, and its territory 8660–9260. B's 2900 becomes 10560, C's 3200 becomes 10860, and D's 3850 becomes 11510, with D's territory 11210–11810. The gap at 4100–4300 becomes 11760–11960, the circle at 4800 becomes 12460, and the bound at 5100 becomes 12760.
+
+The dunes' sword at 2000 and waystone at 2300 are not copied. That space holds QuicksandC, 200 px clear of A's territory and 280 px clear of B's.
+
+`logs/l3one-plan/level_3_layout.png` draws the whole level, its desert half, and the dunes under it, lined up.
+
+**The things:**
+
+| Thing | Rule |
+|---|---|
+| Scorpion | `scorpion.tscn`, as the dunes instance it, with `rng_seed` set in the scene. `scorpion.gd`, `scorpion.tscn` and `scorpion_debug.gd` do not change (section 1). Its rules are R1–R15, measured on the dunes' stage |
+| Quicksand C | Giant Wood's `quicksand.tscn`, unchanged, with Revision 9's rule |
+| Second sword stand | Level 1's `sword_pickup.tscn`, unchanged, under `Enemies` (J4) |
+| Desert sky (`backdrop_fade.gd`, Giant Wood's folder) | A second `Sprite2D` in `Sky`, `DunesBackdrop`, with `ENV-DUNES-SKY`. Each frame its `modulate.a` is 0 left of camera x 5800, 1 right of 6400, and linear between. It reads `get_viewport().get_camera_2d()` and writes nothing else |
+| The route | `game/tests/level_routes/giant_wood.json` gains the desert's steps, as the probe ran them: the dunes' route moved 7660 px, with two hops through QuicksandC. `max_ticks` becomes 2600 and its `about` says so. The probe counted 1329 ticks |
+
+**Art** (two rows added to `game/content/giant_wood/art/placeholders.json`, made and drawn as Revision 9's were):
+
+| Name | Kind, shape | Texture px | Density | Origin | Stand-in look |
+|---|---|---|---|---|---|
+| `ENV-DUNES-SKY` | ENV, backdrop | 1920 × 1080 | 1 | 0, 0 | a hard, bright noon: pale hot sky; low dune ridges; a few palms far off; heat shimmer; the band behind Rudy (y 600–840) calm; opaque |
+| `ENV-OASIS` | ENV, rect | 800 × 560 | 2 | 0, 520 | two or three palms and a still pool, its bottom edge on the walk line, drawn behind the circle |
+
+That makes 15 rows. Mipmaps are on for `ENV-OASIS` and off for the sky (R5.2). `--check giant_wood` then gives 15 `stand-in`.
+
+### R14.4 Changes outside a level session's footprint
+
+| # | What changes | Why |
+|---|---|---|
+| X9 | `game/app/levels.gd`: the `dunes` entry leaves the list, and Giant Wood's comment says it is Level 3, Giant Wood to the dunes. The helpers do not change | A level session adds an entry; removing one changes the shared list (R5.4) |
+| X10 | `test_giant_wood` gains DS1–DS3 (R14.5) | Level 3's desert half needs checks of its own, and DS1 ties it to the stage the rule tests use |
+| X11 | The re-pins of R14.6, in eight test files: `test_levels_list`, `test_menu_title`, `test_scorpion_r13_go_on`, `test_scorpion_r14_flow`, `test_menu_end_card`, `test_save_game_best`, `test_save_write` and `test_save_newer` | Removing the dunes from the list changes where Giant Wood's card leads, what the stage's card says, and which ids can be saved |
+| X12 | `game/tests/scorpion_rule_test.gd`: `NEAR_PORTAL_GW` becomes (12160, 840), 300 px left of the new circle. New: `LEVEL_3_SCORPIONS`, ScorpionA–D's x in R14.3, and `level_3_scorpions()`, the `Scorpion` children of the running level's `Enemies`. `scorpions()` (`:142`) casts every child and stays as it is, for the dunes | Tests that reach Level 3's circle or read its scorpions |
+
+**Used, not changed:** `scorpion.tscn`; Giant Wood's `quicksand.tscn` and `wood_ground.gd`; Level 1's `sword_pickup.tscn`, `waystone.tscn` and `portal.tscn`.
+
+**Nothing else changes:**
+- the scorpion's three files;
+- `dunes.tscn`, its positions and seeds (section 1);
+- `game/tests/level_routes/dunes.json`, which stays, unused by the walk test, as the record of how the stage is crossed;
+- Main, `rudy.gd` and `rudy.tscn` (L2), the HUD, the save module and its format;
+- the walk test, `tools/make_placeholders.py` and `tools/draw_stand_ins.py`;
+- Level 1, Level 2, Level 4;
+- `game/shaders/`, the wrapper and `teach/`.
+
+### R14.5 What the tests read, and `test_giant_wood`'s new checks
+
+**R9.4's row "Giant Wood's things" gains:**
+- a scorpion's `state`, position, `visible` and exported `rng_seed`;
+- a quicksand pit's exported `width`;
+- the stand's `taken` and `visible`;
+- ray queries against the world layer, as the scorpion's own probe makes them;
+- for DS1 only, `dunes.tscn` loaded beside `giant_wood.tscn` with no Main, read the same way.
+
+Tests still never call a scorpion's `_decide()` or `_enter()`, never set a `state`, and never read a member whose name starts with `_`.
+
+| ID | Checks |
+|---|---|
+| DS1 | **The desert half is the dunes' stretch, moved 7660 px.** ScorpionA–D are each at the dunes twin's x + 7660, on y 840, with the twin's `rng_seed`. From the dunes' x 960 to 5100, every 2 px (2071 points), a ray from 10 px above the walk line to 10 px below finds ground in Level 3 exactly where it does in the dunes. No quicksand pit overlaps any scorpion's start ± 336 px. The circle and the right bound are each at the dunes' + 7660 |
+| DS2 | **After a fall, Level 3 is fresh.** Rudy walks to scorpion A until it is CHASING; then a fixture puts him 100 px left of the gap and D held drops him into it. Once he is up again, every scorpion is BURIED, visible and at its start, and every mushroom, the pack and the stand are back. This is Main's reset over an `Enemies` that holds all four kinds |
+| DS3 | **The second stand.** A fixture walks Rudy past the waystone, lighting it, and he falls into the gap. He gets up at x 5720 with no gear, and the stand is not taken and visible. D held: he takes its sword before x 5950, with one more `pickup` sound. After a second fall the stand is back: not taken, visible, at (5850, 840) |
+
+That makes 20 checks. **Mutations**, in a copy outside the repository, each of which must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| j1 | ScorpionD 50 px right | DS1 |
+| j2 | D's seed set to its new x, 11510 | DS1 (the probe caught it) |
+| j3 | QuicksandC moved into A's territory, at 9200 | DS1 (the probe caught it) |
+| j4 | the gap's far bank 20 px closer | DS1 (the probe caught it, over the whole stretch) |
+| j5 | ScorpionB a child of the level, not of `Enemies` | DS2 |
+| j6 | the stand a child of the level, not of `Enemies` | DS3 |
+| j7 | no stand | DS3 |
+
+### R14.6 The assertions that change
+
+Section 7's rule stands: none is deleted, and no expected value is weakened. R13.7, R13.9, R14.4 and R14.5 are within R2.3's exceptions to section 1 (R13.3–R13.9, R14.4–R14.6).
+
+**Re-pinned**, because the dunes leave the list and Level 3 holds the scorpions:
+
+| Where | Now | After |
+|---|---|---|
+| LV1 (`test_levels_list.gd:28`) | `level_1`, `level_2`, `giant_wood`, `dunes`, `level_4` | `level_1`, `level_2`, `giant_wood`, `level_4` |
+| LV2 (`:29`) | `path_of`: Level 1's path; the dunes' path for `dunes`; `""` for `level_9` | Level 1's path; Giant Wood's for `giant_wood`; `""` for `dunes` and for `level_9` |
+| LV3 (`:31`) | `id_of_path`: `""` and Level 1's path are `level_1`; `dunes.tscn` is `dunes`; `main.tscn` is no level | the same, except that `giant_wood.tscn` is `giant_wood`, and `dunes.tscn`, the stage, is no level |
+| LV4 (`:34-38`) | … after Giant Wood, the dunes; after the dunes, Level 4; after Level 4, nothing | … after Giant Wood, Level 4; after Level 4, nothing; after `dunes.tscn`, nothing |
+| R13.9 (`test_scorpion_r13_go_on.gd:187-198`) | the stretch, reached from Giant Wood's card, has its four scorpions, every one BURIED at `SCORPION_STARTS` | Level 3, reached from Level 2's card, has its four scorpions, every one BURIED and visible at `LEVEL_3_SCORPIONS` on the ground line, read through `level_3_scorpions()` |
+| R13.7 (`:200-214`) | the dunes' card: `Level complete`, the time, `Press Enter to go on`; → and D do nothing there | Level 3's card, reached from `NEAR_PORTAL_GW`: the same lines, and → and D do nothing there. The expected value is unchanged; the card it reads changes |
+| R14.4 (`test_scorpion_r14_flow.gd:96-112`) | the dunes' card has a middle level's lines | the dunes, a scene outside the list, end as the last level does: `Level complete`, the time, `Press Enter to return to the title` (J6) |
+| R14.5 (`:114-131`) | Enter there goes on to Level 4, with `level_4_fresh()` | Enter there gives the title over Level 1: a new Main, `Main.level_path` `""`, `title_shown` false, New journey focused, Rudy WAITING, 3 hearts, no gear. That is Run 4's wording (J6) |
+| EC4 (`test_menu_end_card.gd:166-190`) | the dunes' card: `Time · Best · New best` and `Press Enter to go on`; Enter goes on to Level 4, with `level_4_fresh()` | Level 3's card: the same lines, and the same arrival in Level 4, with `level_4_fresh()` |
+| SG4 (`test_save_game_best.gd:59-71`) | completing the dunes writes its best under `dunes`, and Level 1's stays | completing Level 3, from `NEAR_PORTAL_GW` on a fresh Giant Wood Main, writes its best under `giant_wood`, and Level 1's stays |
+
+**Fixtures:**
+
+| Where | Now | After |
+|---|---|---|
+| R13.9's path (`test_scorpion_r13_go_on.gd:164-185`) | Level 2's card, Enter, Giant Wood from `NEAR_PORTAL_GW`, its card, Enter, then the dunes | Level 2's card, Enter, then Level 3. The Giant Wood card step goes. R13.8 runs after R13.7 as before |
+| EC4's path (`test_menu_end_card.gd:133-164`) | Level 2's card, Giant Wood's card (tick count reset), then the dunes from `NEAR_PORTAL_DUNES` | Level 2's card, then Level 3 (tick count reset), then its circle from `NEAR_PORTAL_GW`. EC3, EC5 and EC6 start from the printed fixture as before |
+| TM8 (`test_menu_title.gd:116-120`) | only `dunes` completed; Continue runs Level 1 | only `giant_wood` completed; Continue runs Level 1, the expected value unchanged |
+| WR1 (`test_save_write.gd:24-30`) | `record("dunes", 1200)`; the file keeps `level_9` and `level_1` beside the new `dunes` | `record("giant_wood", 1200)`; the same, beside the new `giant_wood`. Three entries |
+| NW2 (`test_save_newer.gd:26`) | the second record is `dunes` | `giant_wood`, so that both halves can be written but for the newer file |
+
+**Follows,** with no change of its own: R13.7 and R13.8 follow R13.9's path, and EC4, EC3, EC5 and EC6.1–EC6.4 follow EC4's fixture (R14.1).
+
+**Still passing, as the probe showed:**
+- LV5;
+- LW0–LW5, which follow the list: 21 checks with four levels;
+- TM7. Its fixture's `dunes` is now an id outside the list, as in my own save, and Continue still runs Level 4 with `level_4_fresh()`;
+- R13.1–R13.6, and R14.1–R14.3 and R14.6 on the stage;
+- R1–R12, R15 and the audit on the stage;
+- TP5 and TP6;
+- `test_save_read` and the round trip. They ask `is_completed("dunes")`, which reads the file's entries whatever the list holds (`progress.gd:123-124`);
+- `test_giant_wood`'s 17 checks;
+- every other suite, at its count.
+
+**`level_4_fresh()`'s callers:** TM7 and EC4 still call it; R14.5 no longer does. `scorpions_fresh()` (`menu_test.gd:97`) stays in use: TP5 and TP6 read it on the stage (`test_menu_pause.gd:119`).
+
+**Left in place, unused afterwards:**
+- `NEAR_PORTAL_DUNES` (`save_game_test.gd:20`, `test_scorpion_r13_go_on.gd:43`);
+- the dunes branch of `test_menu_title.gd`'s `_continue_to()` (`:148-149`, `:157`), already unused since Level 4 re-pinned TM7;
+- Level 4's leftover `TO_TITLE_LINE` and `NEW_JOURNEY`, which R14.4 and R14.5 use again in `test_scorpion_r14_flow.gd`.
+
+### R14.7 What this means for section 1, the audit, R15, my save and Assignment 9's tests
+
+**Section 1** says that since Assignment 9 the scorpion "has lived in the desert stretch, `game/content/dunes/dunes.tscn`, which the real `Main` (`game/app/main.gd`) runs in Level 1's place". Under J1 (a), that becomes:
+- the scorpion plays in Level 3's desert half, `giant_wood.tscn`, as ScorpionA–D, the dunes' four moved 7660 px with the dunes' seeds;
+- `dunes.tscn` is the stage of the rule tests, which load it by path. It is unchanged and no longer in the list, so a player never reaches it;
+- the dunes' positions and seeds do not change, and neither does the scorpion's code. The copy has the dunes' seeds, not its own start x.
+
+Section 1's table changes in three rows:
+
+| Row | Becomes |
+|---|---|
+| Continue | goes into Level 3 at its start, not into the scorpions |
+| The end-card chain | Enter on Level 2's card enters Level 3 |
+| Persistence | finishing Level 3 saves it under `giant_wood` |
+
+The row "Later levels (D6)" is what this revision does.
+
+**The audit (P1)** measures the stage: its digest is unchanged, `3793a39b…`. Its part (b) is about D's territory reaching the gap, where a hit from D's side can knock Rudy in. DS1 asserts that Level 3's D and gap have exactly that geometry, so what the audit found holds in play by construction. Under J3 (b), a new desert, it would not.
+
+**R15** (a territory of 300 px either side) is measured on the stage. DS1 makes Level 3's territories the same, with the same ground under each.
+
+**My real save** holds a `dunes` key; its contents are never read, by me or by a test (Revision 4, RF1–RF4).
+- Under (a), `dunes` becomes an id outside the list. S3 keeps such an id and writes it back unchanged on my next save; WR1 has checked that since Run 2a.
+- Continue still shows, because `level_1` is completed, and it runs Level 2, as now.
+- The dunes' best stays in the file, unused. `giant_wood` has no entry, so my first Level 3 time is a first completion.
+- RF1–RF4 keep listing the file by size and SHA-256 only.
+
+**What Assignment 9's frozen tests still cover:**
+- R1–R12 and R15, the scorpion's every rule;
+- the audit;
+- R14.1–R14.3 and R14.6: falls, the waystone and a defeat, on the stage.
+
+None of these run on the level a player plays any more. What ties them to play is DS1, which shows that every scorpion in Level 3 has the stage twin's ground under its territory and the twin's seed. Then for the same Rudy relative to it, the scorpion's state, motion and give-up draws are the same. That is an inference from the code, which reads only Rudy's distance, the ground ray, its territory and its seed: `scorpion.gd:54`, `:203`, `:268-293`. In Level 3 itself, these measure it directly:
+- R13.9 (all four BURIED on arrival);
+- DS2 (fresh after a fall);
+- the walk test (crossed with 0 hits).
+
+### R14.8 The other two options, not chosen and not probed
+
+**(b) Two scenes, one level.** The list gains a second part for Giant Wood, so `id_of_path(dunes.tscn)` gives `giant_wood`. Giant Wood's circle loads the dunes with no card.
+
+**X items:**
+- **`levels.gd`'s helpers:** a part's next path, and an id for both parts. These are shared by every level session.
+- **Main:**
+  - no record, card or celebration at a first part's circle;
+  - `_play_ticks` and the lit waystone carried through the reload, as static state;
+  - M-11 restarting the level at Giant Wood's start after the last heart goes in the dunes;
+  - Restart level (M5) and Continue (M3) going to the first part.
+- **Hearts and gear through the seam.** Rudy's hearts and gear have one writer, `rudy.gd`, and `heal()` only adds one. Carrying them needs a new public method on Rudy, which section 8 and L2 freeze; otherwise Level 3 refills his hearts and empties his hands mid-level.
+- **The walk test:** a route that crosses a reload (R5.3, decision 5).
+
+**Re-pins, predicted from reading:**
+- LV1–LV4;
+- TM8, WR1 and NW2, as in (a);
+- R13.9's path and EC4's fixture, through a seam instead of a card;
+- SG4, under `giant_wood`.
+
+R13.7, R14.4 and R14.5 would stand as written, since the dunes' card would be Level 3's, a middle level's. So would `level_4_fresh()`'s three callers.
+
+**What it keeps.** Section 1 stays literally true. The rule tests, the audit and R15 measure the scenes a player plays. My save is as in (a).
+
+**What it costs.** Main and the shared helpers change for one level, and so does Rudy or the hearts rule. The fade at the seam stays.
+
+**(c) Keep both entries, change only the cards.** For example, the list gains a display name, Giant Wood's card reads "Level 3 · Giant Wood" and "Press Enter to go on to the dunes", and the dunes' card reads "Level 3 · The dunes".
+- **X items:** `levels.gd`'s entries and Main's `_end_card_lines()` (`main.gd:344`).
+- **Re-pins:** every check that reads those two cards' lines exactly. That is LW4 for both, which then needs a rule per level (a change to the walk test), R13.7, R14.4 and EC4; and more if the first line changes for every level.
+- **What stays:** two cards, two times, two saves and two list entries. Section 1, the audit, R15, the rule tests and my save are unchanged.
+
+It relabels Level 3. It does not make it one level, which is what I asked about.
+
+### R14.9 How the session goes (under J1 (a))
+
+1. This revision is added to the brief, as accepted, with my choices for J1–J6.
+2. **Level 3, in this session's worktree, from `c90413de`:**
+   - X9 in `levels.gd`;
+   - the two art rows: the manifest, `make_placeholders.py`, one import, mipmaps, a second import;
+   - the two drawings in `tools/stand_ins/giant_wood.py`, then `--check giant_wood` (15 `stand-in`), one import, and a listing showing no `.import` file changed;
+   - the scene's rows in R14.3 and `backdrop_fade.gd`;
+   - the route.
+
+   **Gate:** every suite runs. Exactly R14.1's failures appear, each as it shows. The walk test passes 21 checks twice, with the same `COUNTED:` lines and Level 3 at about 1329 ticks. Anything else stops the work until I decide.
+3. **A mock screen:** frames of the desert half, the oasis and the sky's fade, composed in Pillow at the scene's positions, kept under `logs/` for me to look at before I play.
+4. DS1–DS3 in `test_giant_wood`, then mutations j1–j7.
+5. The re-pin, exactly R14.6's rows, with X12's constant and helper. Each re-pinned file's header says what Revision 14 changed.
+6. The final rerun, inside the bracket, with the walk test twice. Then `HANDOFF.md`:
+   - "How a level session uses the contract", carried forward;
+   - what this session learned;
+   - what is stale in `CLAUDE.md`: the list, "Project context"'s dunes and Giant Wood bullets, the test list, and section 1's claim;
+   - a prediction for Level 5: LV1, LV4 and TM7 only, as Level 4's handoff predicts, with Level 3 now after Level 2.
+
+Then I play Level 3 under `../play-home`; that folder's old `giant_wood` best is stale (J2). Commits are mine. The shield session starts after this is merged.

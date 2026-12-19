@@ -12,5 +12,7 @@
   {"name": "ENEMY-MUSHROOM-SWELL", "kind": "ENEMY", "game_size": [150, 150], "density": 2, "origin": [150, 288], "shape": "ellipse"},
   {"name": "ENEMY-MUSHROOM-PUFF", "kind": "ENEMY", "game_size": [150, 150], "density": 2, "origin": [150, 288], "shape": "ellipse"},
   {"name": "ENEMY-MUSHROOM-SQUASH", "kind": "ENEMY", "game_size": [150, 150], "density": 2, "origin": [150, 288], "shape": "ellipse"},
-  {"name": "PROP-SPORE", "kind": "PROP", "game_size": [40, 40], "density": 2, "origin": [40, 40], "shape": "ellipse"}
+  {"name": "PROP-SPORE", "kind": "PROP", "game_size": [40, 40], "density": 2, "origin": [40, 40], "shape": "ellipse"},
+  {"name": "ENV-DUNES-SKY", "kind": "ENV", "game_size": [1920, 1080], "density": 1, "origin": [0, 0], "shape": "backdrop"},
+  {"name": "ENV-OASIS", "kind": "ENV", "game_size": [400, 280], "density": 2, "origin": [0, 520], "shape": "rect"}
  ]}

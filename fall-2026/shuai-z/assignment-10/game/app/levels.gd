@@ -12,8 +12,10 @@ extends RefCounted
 const LIST := [
 	{"id": "level_1", "path": "res://content/level_1/level_1.tscn"}, ## Level 1, Harvest Fields
 	{"id": "level_2", "path": "res://content/level_2/level_2.tscn"}, ## Level 2, The Ashen Reach (brief Revision 6)
-	{"id": "giant_wood", "path": "res://content/giant_wood/giant_wood.tscn"}, ## Level 3's Giant Wood half (brief Revision 9)
-	{"id": "dunes", "path": "res://content/dunes/dunes.tscn"}, ## the desert stretch (Assignment 9)
+	{"id": "giant_wood", "path": "res://content/giant_wood/giant_wood.tscn"}, ## Level 3, Giant Wood to the dunes (brief Revisions 9 and 14)
+	## The dunes (res://content/dunes/dunes.tscn) left the list in Revision 14:
+	## their stretch is Level 3's desert half, and the scene stays as the stage
+	## of Assignment 9's rule tests, which load it by path.
 	{"id": "level_4", "path": "res://content/level_4/level_4.tscn"}, ## Level 4, The port and the crossing (brief Revision 11)
 ]
 const MAIN_OWN_LEVEL := "" ## Main.level_path when Main runs its own Level1

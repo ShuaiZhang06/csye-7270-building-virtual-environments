@@ -13,6 +13,10 @@
 [ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-SAND-GROUND-TILE.png" id="11_sand"]
 [ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-FALLEN-LOG.png" id="12_log"]
 [ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-CANOPY-BRANCH.png" id="13_branch"]
+[ext_resource type="PackedScene" path="res://content/scorpion/scorpion.tscn" id="14_scorpion"]
+[ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-DUNES-SKY.png" id="15_dunes_sky"]
+[ext_resource type="Script" path="res://content/giant_wood/backdrop_fade.gd" id="16_fade"]
+[ext_resource type="Texture2D" path="res://content/giant_wood/art/ENV-OASIS.png" id="17_oasis"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
 normal = Vector2(1, 0)
@@ -30,12 +34,25 @@ layer = -1
 texture = ExtResource("9_sky")
 centered = false
 
+[node name="DunesBackdrop" type="Sprite2D" parent="Sky"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("15_dunes_sky")
+centered = false
+script = ExtResource("16_fade")
+
 [node name="PitShade" type="ColorRect" parent="."]
 offset_top = 840.0
-offset_right = 9100.0
+offset_right = 12760.0
 offset_bottom = 1080.0
 mouse_filter = 2
 color = Color(0.13, 0.12, 0.09, 1)
+
+[node name="Oasis" type="Sprite2D" parent="."]
+position = Vector2(12560, 840)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_oasis")
+centered = false
+offset = Vector2(0, -520)
 
 [node name="Ground" type="Node2D" parent="."]
 
@@ -90,7 +107,19 @@ size = Vector2(480, 240)
 position = Vector2(7960, 840)
 script = ExtResource("1_ground")
 tile = ExtResource("11_sand")
-size = Vector2(1140, 240)
+size = Vector2(1500, 240)
+
+[node name="SandD" type="StaticBody2D" parent="Ground"]
+position = Vector2(9980, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("11_sand")
+size = Vector2(1780, 240)
+
+[node name="SandE" type="StaticBody2D" parent="Ground"]
+position = Vector2(11960, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("11_sand")
+size = Vector2(800, 240)
 
 [node name="Swings" type="Node2D" parent="."]
 
@@ -114,6 +143,10 @@ width = 520.0
 position = Vector2(7200, 840)
 width = 760.0
 
+[node name="QuicksandC" parent="Hazards" instance=ExtResource("7_sand")]
+position = Vector2(9460, 840)
+width = 520.0
+
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="MushroomA" parent="Enemies" instance=ExtResource("5_mushroom")]
@@ -128,6 +161,25 @@ position = Vector2(4980, 420)
 [node name="HealthPack" parent="Enemies" instance=ExtResource("8_pack")]
 position = Vector2(5180, 420)
 
+[node name="SwordStand" parent="Enemies" instance=ExtResource("4_pickup")]
+position = Vector2(5850, 840)
+
+[node name="ScorpionA" parent="Enemies" instance=ExtResource("14_scorpion")]
+position = Vector2(8960, 840)
+rng_seed = 1300
+
+[node name="ScorpionB" parent="Enemies" instance=ExtResource("14_scorpion")]
+position = Vector2(10560, 840)
+rng_seed = 2900
+
+[node name="ScorpionC" parent="Enemies" instance=ExtResource("14_scorpion")]
+position = Vector2(10860, 840)
+rng_seed = 3200
+
+[node name="ScorpionD" parent="Enemies" instance=ExtResource("14_scorpion")]
+position = Vector2(11510, 840)
+rng_seed = 3850
+
 [node name="SwordPickup" parent="." instance=ExtResource("4_pickup")]
 position = Vector2(2300, 840)
 
@@ -135,7 +187,7 @@ position = Vector2(2300, 840)
 position = Vector2(5600, 840)
 
 [node name="Portal" parent="." instance=ExtResource("3_portal")]
-position = Vector2(8700, 840)
+position = Vector2(12460, 840)
 
 [node name="Bounds" type="StaticBody2D" parent="."]
 
@@ -143,7 +195,7 @@ position = Vector2(8700, 840)
 shape = SubResource("WorldBoundaryShape2D_left")
 
 [node name="Right" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(9100, 0)
+position = Vector2(12760, 0)
 shape = SubResource("WorldBoundaryShape2D_right")
 
 [node name="StartPoint" type="Marker2D" parent="."]

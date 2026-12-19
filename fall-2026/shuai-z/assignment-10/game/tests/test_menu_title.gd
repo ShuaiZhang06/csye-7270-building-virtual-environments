@@ -18,7 +18,7 @@ extends "res://tests/menu_test.gd"
 ## TM7 M3: with every level completed (level_1, level_2, giant_wood, dunes,
 ##     level_4), Continue runs the last level, Level 4, every archer and pirate
 ##     goblin at its start and the circle locked (level_4_fresh());
-## TM8 M3: with only the dunes completed, Continue runs Level 1, in play;
+## TM8 M3: with only giant_wood completed, Continue runs Level 1, in play;
 ## TM9 B: a save whose only level is not in the list hides Continue.
 ## The Level 2 session (CHANGE-BRIEF.md Revision 6, R6.5) re-pinned TM6, from
 ## the dunes to Level 2, and TM7's fixture, whose "every level" now includes
@@ -30,6 +30,12 @@ extends "res://tests/menu_test.gd"
 ## fixture's "every level" now includes level_4, after dunes, and Continue runs
 ## the last level, which is now Level 4, arriving as level_4_fresh() checks.
 ## Before, it ran the dunes with four BURIED scorpions.
+## The Revision 14 session (CHANGE-BRIEF.md Revision 14, R14.6) re-pinned TM8's
+## fixture: its only completed level was dunes, which left the list (Level 3
+## is one level now), so Continue was hidden (decision B, as TM9 checks). It is
+## now giant_wood; the expected value, Level 1, is unchanged. TM7 is unchanged:
+## its fixture still holds dunes, now an id outside the list, as the author's
+## own save does, and every id in the list has a best time.
 
 
 func _ready() -> void:
@@ -113,8 +119,8 @@ func _ready() -> void:
 	await wait(2)
 	await _continue_to(LEVEL_4, "TM7", "the last level, Level 4, since every level has a best time")
 
-	# TM8: only the dunes completed.
-	save_with("menu-title-dunes", ["dunes"])
+	# TM8: only Level 3 completed (Revision 14, R14.6).
+	save_with("menu-title-giant-wood", ["giant_wood"])
 	await fresh_main(LEVEL_1, true)
 	await wait(2)
 	await _continue_to(LEVEL_1, "TM8", "Level 1, the first level with no best time")

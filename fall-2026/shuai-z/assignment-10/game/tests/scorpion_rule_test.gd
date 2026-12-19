@@ -39,7 +39,13 @@ const LEVEL_2_PACK := Vector2(7396, 620) ## its health pack, on LedgeD
 const LEVEL_2_FRESH := "every grey goblin and beetle alive at its start, the health pack in place"
 ## Level 3's Giant Wood half (CHANGE-BRIEF.md Revision 9, R9.3 X6), from R9.2's layout.
 const GIANT_WOOD := "res://content/giant_wood/giant_wood.tscn"
-const NEAR_PORTAL_GW := Vector2(8400, 840) ## 300 px left of its teleport circle at x 8700, on flat sand
+## Revision 14, X12: 300 px left of Level 3's teleport circle, now at x 12460,
+## on flat sand past the gap (SandE). Before, (8400, 840), when the circle was
+## at 8700.
+const NEAR_PORTAL_GW := Vector2(12160, 840)
+## Level 3's desert half (CHANGE-BRIEF.md Revision 14, R14.4 X12), from R14.3's
+## layout: the dunes' four scorpions in giant_wood.tscn, moved 7660 px right.
+const LEVEL_3_SCORPIONS := {"ScorpionA": 8960.0, "ScorpionB": 10560.0, "ScorpionC": 10860.0, "ScorpionD": 11510.0}
 ## Level 4, The port and the crossing (CHANGE-BRIEF.md Revision 11, R11.3 X8), from R11.2's layout.
 const LEVEL_4 := "res://content/level_4/level_4.tscn"
 ## Where level_4.tscn puts its archers (each rooted, at its feet) and its
@@ -143,6 +149,17 @@ func scorpions() -> Array[Scorpion]:
 	var out: Array[Scorpion] = []
 	for child in main.get_child(0).get_node("Enemies").get_children():
 		out.append(child as Scorpion)
+	return out
+
+
+## Revision 14, X12: the Scorpion children of the running level's Enemies. In
+## Level 3 they sit beside mushrooms, a health pack and a sword stand, which
+## scorpions() would cast to Scorpion as nulls.
+func level_3_scorpions() -> Array[Scorpion]:
+	var out: Array[Scorpion] = []
+	for child in main.get_child(0).get_node("Enemies").get_children():
+		if child is Scorpion:
+			out.append(child as Scorpion)
 	return out
 
 

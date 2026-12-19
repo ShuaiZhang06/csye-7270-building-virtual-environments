@@ -1,316 +1,209 @@
-# HANDOFF — Level 4, The port and the crossing (the third level session)
+# HANDOFF — Level 3 as one level, Giant Wood to the dunes (brief Revision 14)
 
-Claude Code (Claude Opus 5.5) wrote this at the end of the Level 4 session, on 2026-12-18. The session ran in the worktree `level-4-1fa5d7`, on branch `claude/level-4-1fa5d7`, from `495c6916` (brief Revision 10). Level 3's handoff, with the main session's check and merge of it, is in git: `git show 43055b0f:fall-2026/shuai-z/assignment-10/HANDOFF.md`. Its sections that a later level session needs are carried forward below, with what this session learned added: "How a level session uses the contract" and "For the sound work".
+Claude Code (Claude Opus 5.5) wrote this at the end of the "Level 3 as one level" session, on 2026-12-18. The session ran in the worktree `recursing-fermi-cc2587`, on branch `claude/recursing-fermi-cc2587`, from `c90413de` (Level 4, merged). Level 4's handoff is in git: `git show c90413de:fall-2026/shuai-z/assignment-10/HANDOFF.md`. Its sections that a later level session needs are carried forward below, with what this session learned added: "How a level session uses the contract" and "For the sound work".
 
-**The task.** Build Level 4, The port and the crossing, id `level_4`, as a level session (brief D6; Revision 5, R5.4; Revision 7, R7.4; Revision 10). The session worked under `CHANGE-BRIEF.md` Revision 11, which it drafted before any edit. The author accepted Revision 11 on 2026-12-18, taking Claude's recommendation for each of H1–H6: "接受，开始做" ("accept, start").
+**The task.** On 2026-12-18 the author played Level 4 and said that the dunes feel odd standing alone as a level. The GDD's Level 3 is "Giant Wood to the dunes", one level (`../assignment-8/pitch/GDD.md:161`, `:193`, `:210-212`). The session was asked to plan, probe and draft a dated revision of `CHANGE-BRIEF.md` that makes the game's Level 3 one level, and to edit nothing in the repository until the author accepted it. The author accepted Revision 14 on 2026-12-18, taking Claude's recommendation for each of J1–J6: "接受，开始做" ("accept, start").
 
-**After the author's first play** (2026-12-18, under `../play-home`), two more revisions, each drafted by the session and accepted by the author before any edit for it:
-- **Revision 12:** the sword at x 500, at the start, and a second sword stand, `Enemies/SwordStand`, at x 3950 by the waystone. Losing the last heart still starts the level over from its opening: that is GDD M-11, built since Level 1, which the author had taken for a bug (the session's probe, R12.1). Accepted with "接受" ("accept").
-- **Revision 13:** an archer aims only from 15° above level to 75° below it; outside that it does not draw, and a Rudy who leaves it during a draw gets an arrow along the nearer edge. The author had seen arrows shot straight up into the sky. Accepted with "接受，开始做" ("accept, start").
-- **Not for this session:** the author also found the dunes odd as a level of their own. The GDD's Level 3 is Giant Wood and the dunes together. A session of its own, "Level 3 as one level", was proposed for it; it stopped at its first step because Level 4 is not merged yet, and waits for that merge.
-
-**Committed on the author's word** ("提交", "commit"), on this branch, after the author's second play. Nothing was merged, pushed or tagged.
+**Committed on the author's word** ("玩过了没有问题可以提交", "played it, no problem, it can be committed"), on this branch, after the author's play. Nothing was merged, pushed or tagged.
 
 **Where it stands:**
-- **The list:** Level 4 is the last id, after the dunes. The dunes' end card now leads to it, and its own card returns to the title.
-- **The walk test** passes 26 checks twice, with the same `COUNTED:` lines both times: Level 1 734, Level 2 931, Giant Wood 926, the dunes 481, Level 4 1205. There are 0 hits on every level.
-- **`test_level_4`** passes its 19 checks (R11.4's 14, R12.3's SW1 and SW2, R13.3's AR11–AR13), in the scratch form and plain. Each of the 24 mutations, a1–a24, fails its named check ("`test_level_4` and its mutations", below).
-- **The re-pins:** every row of R11.5 is re-pinned, with X8's constants and helper. Every other suite keeps its count; only the end card's frame count changes (1659 → 1664), by the fixture R11.5 adds.
+- **One level.** Giant Wood's scene goes on into the desert: the dunes' stretch, from scorpion A's territory to the right bound, moved 7660 px, with QuicksandC between A's and B's territories, a second sword stand by the waystone, and the circle at x 12460 by an oasis. The dunes left the level list. `dunes.tscn` is unchanged and stays as the stage of Assignment 9's rule tests, which load it by path.
+- **The list:** `level_1`, `level_2`, `giant_wood`, `level_4`. Giant Wood's card leads to Level 4.
+- **The walk test** passes 21 checks twice, with the same `COUNTED:` lines both times: Level 1 734, Level 2 931, Giant Wood 1329, Level 4 1205. There are 0 hits on every level.
+- **`test_giant_wood`** passes 20 checks (Revision 9's 17, with Revision 14's DS1–DS3), in the scratch form and plain. Each of the 7 mutations, j1–j7, fails its named check.
+- **The re-pins:** every row of R14.6 is re-pinned, with X12's constant and helper.
 - **RF1–RF4** pass, and the author's real save is unchanged (`99dac845…389402`).
-- **The art:** all 20 images are stand-ins drawn in code (Revision 7). `python3 tools/draw_stand_ins.py --check level_4` reports 20 `stand-in`.
-- **Played twice.** The author played Level 4 once before Revisions 12 and 13, and reported what those revisions answer. After them the author played it again and found no problem ("玩过了，没有问题", "played it, no problem"). The mock frames in `logs/level4-mock/` show the sword at R11.2's x 2300 and no second stand: they were not redrawn.
+- **The art:** `--check giant_wood` reports 15 `stand-in`, the two new rows among them.
+- **Played once.** The author played Level 3 under this worktree's `../play-home` after the final rerun and found no problem.
 
 ## The start of the run
 
-Before any edit, the session reran every test in Level 3's handoff, in its bracket and forms (`logs/level4-start/rerun/`, script `logs/level4-start/run_all.sh`):
+Before planning, the session reran every test in Level 4's handoff, in its bracket and forms, on `c90413de` (`logs/l3one-start/rerun/`, summary `logs/l3one-start/summary.txt`; the script is `logs/l3one-gate/run_all.sh`, Level 4's with its paths taken from the environment):
 - the three imports exited 0;
-- every game test exited 0 with that handoff's counts: R13 9 PASS in 1328 frames, R14 6 PASS in 842, the menu title 9 PASS in 123, the end card 9 PASS in 1659;
-- the walk test passed 21 checks twice: Level 1 734, Level 2 931, Giant Wood 926, the dunes 481;
+- every game test exited 0 with Level 4's counts: R13 9 PASS in 1328 frames, R14 6 PASS in 842, the menu title 9 PASS in 123, the end card 9 PASS in 1664, `test_giant_wood` 17 PASS in 2997, `test_level_4` 19 PASS in 3051;
+- the walk test passed 26 checks twice: Level 1 734, Level 2 931, Giant Wood 926, the dunes 481, Level 4 1205;
+- the audit's digest was `3793a39b…`, unchanged;
 - RF1–RF4 passed on the author's `progress.json`: 168 bytes, `99dac8451bc736a55e8b20406f55f4ef12eb9dc6f1d3dbbaf36f2bb7db389402`;
 - no forbidden line appeared;
 - the solution passed 3/3 on each exercise, and the starter failed 2, 1 and 2, each on an assertion;
-- both self-tests, `--check level_2` (11 `stand-in`) and `--check giant_wood` (13 `stand-in`) exited 0.
+- both self-tests, and `--check` for `level_2` (11), `giant_wood` (13) and `level_4` (20), exited 0.
 
-**Two probes**, both on throwaway copies outside the repository, before the plan (Revision 11, R11.1):
-- **The suite probe** (`logs/level4-probe/suites/`, its stand-in level and route in `logs/level4-probe/stand-in-level/`) used a stand-in `level_4` after the dunes, with Level 1's goblin and Giant Wood's mushroom under `Enemies`. It failed as R10.3 predicted: LV1, LV4, TM7, R13.7, R14.4, R14.5 and EC4. **One correction:** EC3, EC5 and EC6.1–EC6.4 then did not run, because EC3 starts from the title that Enter on the dunes' card used to give.
-- **The mechanics probe** (`logs/level4-probe/mechanics/`) showed, with Main, `portal.gd`, `goblin.gd` and `rudy.gd` unchanged:
-  - an arrow aimed at release passes through a one-way yard and hits a Rudy who stands still;
-  - a Rudy who runs from the release tick is missed, and the arrow bursts on the solid deck;
-  - a subclass of `Portal` with a list of guards ignores Rudy while a guard lives, and gives COMPLETE within 5 frames once the last falls;
-  - a jump from a step at y 700 lands on a one-way yard at y 560.
+**The probes,** on throwaway copies outside the repository, are R14.1 in the brief (`logs/l3one-probe/`):
+- **the suites** on the candidate (`logs/l3one-probe/candidate/candidate.diff`) failed exactly LV1–LV4, TM8, R13 (an abort at `NEAR_PORTAL_GW`), R14.4, R14.5, EC4's fixture (the same abort), SG4 and WR1; NW2 passed but half of it no longer tested anything;
+- **with `NEAR_PORTAL_GW` alone moved** to (12160, 840), the next failures were exactly the R14.6 rows that remain;
+- **the stretch is the dunes, moved:** the ground, the seeds and the places agreed at 2071 sample points, and three deliberate breakages were each caught (`logs/l3one-probe/step2/`);
+- **a new id:** with `giant_wood` renamed `level_3`, both art tools refused Giant Wood's manifest, which is why J2 keeps the id.
 
 ## Files changed
 
-`git status --short .`, run from this folder after the final rerun and one more import (`godot --headless --path game --import`, exit 0, no `ERROR:` or `WARNING:` line, `logs/level4-gate/final-r13/import_after.log`). `HANDOFF.md` is listed because this file is it:
+`git status --short .`, run from this folder after the final rerun. `HANDOFF.md` is listed because this file is it:
 ```
  M CHANGE-BRIEF.md
  M HANDOFF.md
  M game/app/levels.gd
+ M game/content/giant_wood/art/placeholders.json
+ M game/content/giant_wood/art/stand_ins.json
+ M game/content/giant_wood/giant_wood.tscn
+ M game/tests/level_routes/giant_wood.json
  M game/tests/scorpion_rule_test.gd
+ M game/tests/test_giant_wood.gd
  M game/tests/test_levels_list.gd
  M game/tests/test_menu_end_card.gd
  M game/tests/test_menu_title.gd
+ M game/tests/test_save_game_best.gd
+ M game/tests/test_save_newer.gd
+ M game/tests/test_save_write.gd
  M game/tests/test_scorpion_r13_go_on.gd
  M game/tests/test_scorpion_r14_flow.gd
-?? game/content/level_4/
-?? game/tests/level_routes/level_4.json
-?? game/tests/test_level_4.gd
-?? game/tests/test_level_4.gd.uid
-?? game/tests/test_level_4.tscn
+ M tools/stand_ins/giant_wood.py
+?? game/content/giant_wood/art/ENV-DUNES-SKY.png
+?? game/content/giant_wood/art/ENV-DUNES-SKY.png.import
+?? game/content/giant_wood/art/ENV-OASIS.png
+?? game/content/giant_wood/art/ENV-OASIS.png.import
+?? game/content/giant_wood/backdrop_fade.gd
+?? game/content/giant_wood/backdrop_fade.gd.uid
 ?? logs/
-?? tools/stand_ins/level_4.py
 ```
-`logs/` and `../scratch-home/` are untracked, as in the main checkout, and are not for committing. Every new script has its `.uid`, and every PNG has its `.png.import`, so a fresh clone's import should create nothing outside `.godot/` (P3).
+`logs/` and `../scratch-home/` are untracked, as in the main checkout, and are not for committing. The new script has its `.uid`, and each new PNG its `.png.import`, so a fresh clone's import should create nothing outside `.godot/` (P3).
 
 | File | Change |
 |---|---|
-| `CHANGE-BRIEF.md` | Revisions 11, 12 and 13 appended, each word for word as drafted, with its status line saying it was accepted |
-| `game/app/levels.gd` | one list entry, `{"id": "level_4", "path": "res://content/level_4/level_4.tscn"}`, after `dunes` |
-| `game/content/level_4/` (55 files) | the level: `level_4.tscn` (with Revision 12's sword at x 500 and `Enemies/SwordStand`); `archer.gd` (with Revision 13's aim) and `.tscn`, `arrow.gd`, `gated_portal.gd` and `.tscn`, `pirate_goblin.gd` and `.tscn`, `rope_swing.tscn`, each script with its `.uid`; `art/placeholders.json`, 20 PNGs (the stand-ins) with their `.import` files, and `art/stand_ins.json`, the driver's record |
-| `tools/stand_ins/level_4.py` | Level 4's drawings: one `draw_` function per manifest row, and its own helpers |
-| `game/tests/level_routes/level_4.json` | the route; Revision 12 changed only its `about` text |
-| `game/tests/test_level_4.tscn`, `.gd`, `.gd.uid` | X7 (R11.3): 19 checks, R11.4's 14, R12.3's SW1 and SW2, R13.3's AR11–AR13 |
-| `game/tests/scorpion_rule_test.gd` | X8: `LEVEL_4` (the scene path), `LEVEL_4_STARTS` (each archer's and pirate goblin's start), `LEVEL_4_SWORDS` (Revision 12: both swords' places), `LEVEL_4_FRESH` and `level_4_fresh()`, which also checks both swords and counts 10 nodes under `Enemies`. No line from before this session changed |
-| `test_levels_list.gd`, `test_menu_title.gd`, `test_scorpion_r13_go_on.gd`, `test_scorpion_r14_flow.gd`, `test_menu_end_card.gd` | X8: the re-pins of R11.5, below |
+| `CHANGE-BRIEF.md` | Revision 14 appended, as drafted, with its status line saying it was accepted and three wording changes that follow from that: "Who wrote what" says the choices are the author's, the table's column reads "Recommended, and chosen", and R14.8 is "not chosen and not probed" |
+| `game/app/levels.gd` | X9: the `dunes` entry replaced by a comment saying why it left and that the scene stays as the rule tests' stage; Giant Wood's comment says it is Level 3, Giant Wood to the dunes. The helpers do not change |
+| `game/content/giant_wood/giant_wood.tscn` | R14.3's rows: SandC to 9460, `Hazards/QuicksandC` (9460, width 520), SandD, the gap (11760–11960), SandE; `Enemies/SwordStand` (5850); `Enemies/ScorpionA`–`D` from `scorpion.tscn` at 8960, 10560, 10860, 11510 with seeds 1300, 2900, 3200, 3850; `Portal` 12460; `Bounds/Right` and `PitShade` to 12760; `Sky/DunesBackdrop` with `backdrop_fade.gd`; `Oasis` at (12560, 840) |
+| `game/content/giant_wood/backdrop_fade.gd`, `.gd.uid` | new: the desert sky's alpha, 0 left of camera x 5800, 1 right of 6400, linear between. It reads the viewport's camera and writes only its own `modulate.a` |
+| `game/content/giant_wood/art/` | two manifest rows, `ENV-DUNES-SKY` (backdrop, 1920 × 1080, density 1) and `ENV-OASIS` (rect, 800 × 560, density 2, origin (0, 520)); their PNGs (stand-ins) and `.import` files, mipmaps off for the sky and on for the oasis; `stand_ins.json` records the two new SHA-256s |
+| `tools/stand_ins/giant_wood.py` | `draw_env_dunes_sky` and `draw_env_oasis`, with their colours and a `_palm()` helper. The 13 older drawings are unchanged, byte for byte (the driver reported each `unchanged`) |
+| `game/tests/level_routes/giant_wood.json` | the desert's steps: the dunes' route moved 7660 px, with two hops through QuicksandC; `max_ticks` 2600 (was 2000); the `about` text says so. 48 steps |
+| `game/tests/scorpion_rule_test.gd` | X12: `NEAR_PORTAL_GW` is (12160, 840), with a comment that it was (8400, 840); new `LEVEL_3_SCORPIONS` and `level_3_scorpions()` |
+| `game/tests/test_giant_wood.gd` | X10: DS1–DS3 and their helpers, after GP1; the header says what they check and who added them |
+| the eight re-pinned tests | X11: R14.6's rows, below. Each file's header says what Revision 14 changed |
 
 Nothing else changed. In particular, none of these:
-- `rudy.gd` or `rudy.tscn` (L2);
-- Main, its camera (H3), the HUD, the goblin, `portal.gd`, the scorpion, the dunes, Level 2 or Giant Wood;
-- the save module or the walk test;
-- `tools/make_placeholders.py` or `tools/draw_stand_ins.py`;
+- `scorpion.gd`, `scorpion.tscn` or `scorpion_debug.gd` (section 1);
+- `dunes.tscn`, its positions and seeds, or `game/tests/level_routes/dunes.json`;
+- Main, `rudy.gd`, `rudy.tscn`, the HUD, the save module or its format;
+- the walk test, `tools/make_placeholders.py` or `tools/draw_stand_ins.py`;
+- Level 1, Level 2, Level 4, or Giant Wood's forest;
 - `game/shaders/`, the wrapper or `teach/`.
 
-Level 1's goblin, portal, waystone and sword pickup, and Giant Wood's `vine_plank.gd` and `wood_ground.gd`, are used as they are.
+Giant Wood's `quicksand.tscn` and `wood_ground.gd`, `scorpion.tscn`, and Level 1's `sword_pickup.tscn` are used as they are.
 
-## Level 4 as built
+## Level 3 as built
 
-The layout is R11.2's table, node for node, as Revision 12 amends it: `SwordPickup` at x 500 (not 2300) and `Enemies/SwordStand` at x 3950. No node moved while the route was tuned. A playthrough on the route takes 1205 ticks in play, 20.1 s, before and after Revisions 12 and 13.
+The layout is R14.3's table, node for node; the forest is Revision 9's, unchanged. No node moved while the route was tuned. A playthrough on the route takes 1329 ticks in play, 22.2 s (the forest half alone took 926).
 
-**The things**, each as R11.2 says:
-- **The archer** (`archer.gd`, `class_name Archer`) extends `Goblin`. It replaces:
-  - `_patrol()`, its state machine;
-  - `_show_frame()`;
-  - `reset()`: alive, IDLE, facing left, its arrow burst.
+- **The scorpions** are `scorpion.tscn`, instanced as the dunes instance it, with `rng_seed` set in the scene to the dunes' values. Their territories are 8660–9260 (A), 10260–10860 (B), 10560–11160 (C) and 11210–11810 (D). QuicksandC (9460–9980) lies 200 px clear of A's and 280 px clear of B's.
+- **The second sword stand** is Level 1's `sword_pickup.tscn` under `Enemies`, at x 5850, 130 px right of the waystone's `SpawnPoint` (x 5720). It is Level 4's Revision 12 pattern: Main's reset of `Enemies` brings it back.
+- **The desert sky** fades in over the forest's as the camera passes x 5800 to 6400. Main's camera stops at `Bounds/Right` (`main.gd:121`), so at the circle the view spans x 10840–12760.
+- **The oasis** is art only, behind the circle, from x 12560.
+- **`Enemies` holds 9 nodes:** three mushrooms, the health pack, the second stand and four scorpions.
 
-  The goblin's own `_touch()` and its 40 × 118 px box give the stomp; Rudy's `_swing()` defeats it as any `Goblin`. How it behaves:
-  - States IDLE, DRAWING and SHOOTING, with `state` read-only (its setter pushes an error) and `ticks_in_state`.
-  - Awake while Rudy is within 900 px of it in x. In IDLE and DRAWING it turns to face him.
-  - After at least 72 ticks in IDLE, with Rudy in range and within its aim, it draws for 36, then shoots for 12, launching its arrow on SHOOTING's first tick. While he stays in range and within its aim, that makes one arrow every 120 ticks.
-  - **Its aim** (Revision 13): the line from its bow to his chest, ahead of the bow on the side it faces, from 15° above level to 75° below it (`AIM_UP_DEG`, `AIM_DOWN_DEG`; `_aim_angle()`, `_in_cone()`). Outside it no draw starts; it waits in IDLE, still facing him. If he leaves it during a draw, the arrow leaves along the nearer edge. A shot inside it is computed exactly as before (`(chest - from).normalized()`), so AR3's line still passes 0.000 px from his chest.
-- **The arrow** (`arrow.gd`, `class_name Arrow`) is the archer's child `Arrow`, `top_level`.
-  - It appears at the bow, 30 px in front of the archer and 72 px above its feet, aimed at Rudy's chest (64 px above his feet) as he is on that tick, held within the archer's aim. It stays still that tick, then flies 9 px a tick along that line, turned to it, for at most 1080 px.
-  - Each tick it asks the physics space (layers 1 and 2) with its 24 × 12 box. It skips a one-way shape: `shape_find_owner()` and `shape_owner_get_owner()` give the `CollisionShape2D`, whose `one_way_collision` says which it is (R11.1). It bursts on solid terrain, on a Rudy who can be touched (then `take_hit()`), or at 1080 px.
-  - It is on no physics layer and is not a `Goblin`, so Rudy's swing never finds it.
-  - It bursts when its archer is hidden, 0.4 s after a defeat, as R11.2 says. (A `top_level` child is hidden with its parent: Level 3's fact 1.)
-- **The gated circle** (`gated_portal.gd`, `class_name GatedPortal`) extends `Portal`. `gated_portal.tscn` has `portal.tscn`'s children, plus `LockHint` (a `Label` in `FullHint`'s style) and `Ring` (drawn by code). Its `guards` are `../Enemies/ArcherC`, `ArcherD` and `ArcherE`.
-  - `unlocked` is read-only and derived on every tick: true exactly when every guard is `dead`.
-  - Locked: dim (`modulate` Color(0.45, 0.45, 0.5)); a new touch shows `N archers left` (or `1 archer left`) for exactly 60 ticks, rising 24 px and fading.
-  - When it unlocks: `modulate` white, and the ring spreads once over 40 ticks.
-  - Unlocked: it emits `reached` once, on the first tick Rudy is in it, also if he was already standing in it.
-  - Main's reset brings the guards back, so it is dim and locked again, and the hint forgets the last touch.
-  - It reads whether Rudy is inside with a shape query on the Player layer each physics tick, and overrides `Portal`'s `_on_body_entered()` to do nothing, so standing in it when the last guard falls still counts.
-- **The pirate goblin** (`pirate_goblin.gd`) extends `Goblin` and replaces only `_show_frame()`, as Level 2's grey goblin does.
-- **The two swords** (Revision 12) are Level 1's `sword_pickup.tscn`, unchanged: the level's `SwordPickup` at x 500, 200 px right of the start, and `Enemies/SwordStand` at x 3950, 130 px right of the waystone's `SpawnPoint` (x 3820). The stand is under `Enemies`, so Main's reset after a death brings it back, as it does Level 2's health pack; Main needs nothing for it. A Rudy who already has the sword passes it and leaves it.
-- **The rope swings** (`rope_swing.tscn`) are Giant Wood's `vine_plank.gd` under Level 4's rope art, at R11.2's pivots.
-- **The ground** is Giant Wood's `wood_ground.gd` with Level 4's textures: solid for the wharf, gangplank, decks, crates, warehouse and cargo; one-way for the ratlines and yards.
+### The art
 
-**One difference from R11.2's numbers:** the masts' origin is (200, 1712), not R11.2's (200, 1720). `tools/make_placeholders.py` refused 1720, because an origin must lie inside the canvas, and the canvas is 1720 px high (rows 0 to 1719). The scene's offset is (−200, −1712) to match, so the masts stand 4 game px lower than R11.2's numbers say. No test reads it. Whether to note it in a dated amendment is the author's call.
+- `python3 tools/make_placeholders.py game/content/giant_wood/art/placeholders.json` wrote the 2 new placeholders and reported the 13 existing stand-ins `replaced, kept`.
+- One import (exit 0), mipmaps set on `ENV-OASIS`, a second import (exit 0).
+- `python3 tools/draw_stand_ins.py giant_wood` wrote 2 and left 13 `unchanged`. `--check giant_wood`: `counts: 15 stand-in`. `make_placeholders.py --check`: exit 0.
+- An import after drawing changed no `.import` file (compared with the listing taken after the second import, `logs/l3one-build/imports_after_2nd.txt`).
+- The new stand-ins' SHA-256s:
+  - `ENV-DUNES-SKY.png` `07a358da21537449677c32471e241e48761ce85b5d67a3eb92b8434f017cec38`
+  - `ENV-OASIS.png` `1ecba8c4ccc0c0c0e7c9fb738ca0ff9484dc72443640b7334311e28e3003b03e`
+- **A fix while drawing:** the first oasis drawing clipped a palm's fronds at the image's left edge, which would show beside the circle. The palms moved to x 214, 356 and 600; columns 0 and 799 are now transparent from row 0 to 470.
 
-### The placeholder art, then the stand-ins
+### The mock frames
 
-The commands, in order, each with its output in `logs/level4-build/`:
-1. `python3 -I tools/make_placeholders.py game/content/level_4/art/placeholders.json` exited 0 with 20 rows `written` (`01_placeholders.txt`).
-2. One import (`02_import1.log`). Then `mipmaps/generate=true` went into every `.png.import` but the sky's, and a second import (`03_import2.log`). Both exited 0.
-3. `--check` gave every row `placeholder` (`04_placeholders_check.txt`).
-4. Every non-PNG file under `game/content/level_4/` was listed by SHA-256 (`05_nonpng_before.txt`).
-5. `python3 tools/draw_stand_ins.py level_4` exited 0 (`06_draw.txt`):
-```
-Pillow 10.4.0, FreeType 2.13.2, zlib 1.3.1 (Python's runtime zlib 1.2.13)
-level level_4: 20 rows in …/assignment-10/game/content/level_4/art
-name                             texture  status          sha256
-ENV-PORT-DUSK-SKY            1920 x 1080  written         29ce64906fd75ac0dd246f764cd0c2d3918a56a88694bd7ac32d0db8b751f9b4
-ENV-WHARF-TILE                 448 x 676  written         1d4ca61bc6939f239692736a516e517a047486b005c38c7d13d9460c2ed1b64f
-ENV-DECK-TILE                  448 x 676  written         5ac408b92e5f0b6717a444dac64953d93e9df7a9bd1f4fb63b3b602423e27840
-ENV-PIRATE-DECK-TILE           448 x 676  written         24c8d7222b2269a961acaa3ea9be8ebbc768e1ff4b58ce10991259877c6cb63f
-ENV-SPAR-TILE                   448 x 64  written         1d3ecb4111e0deb85c5119c7a8f4187e99595eb71b8bb36865ea792d3405634f
-ENV-WAREHOUSE                 1232 x 600  written         1b518dd78b0d3cc9386722e7b9c8648cf89e7ff66543aaac9fba82f2f0283623
-ENV-CRATE                      256 x 256  written         b4fb96ac394a75bae8c4b4ca0b53a6e0ca7bc63498e3b7ef5794c9a39456839d
-ENV-MAST-A                    400 x 1720  written         b4ce39d80e477fe5f56e442f134f89239b5938d85b96de0bd926f03b609139a4
-ENV-MAST-B                    400 x 1720  written         2e45f812a9e52c13c31c59f71e5727e546733c616ff5c7b1013a6ec6d96558c1
-ENV-ROPE                        32 x 544  written         a5d2cb339dada04ea101e17dc9e6575cd9817252022ee1907520aed0ab20d7d2
-ENV-ROPE-PLANK                  384 x 96  written         06596a0eab723ebbd925b4eb11e3ed93707bbb43f8d8f199fba90650dbe602fe
-ENV-BOOM                       1800 x 64  written         c4a78289f5ead770c94687581e18b23fbd6c68b60384117d384fcd394f35c20e
-ENEMY-ARCHER-IDLE              358 x 282  written         7e190dbd3f768d4d64d09a4e07dd71fedbda7bafefd8f70fe7214835cbd1d039
-ENEMY-ARCHER-DRAW              358 x 282  written         47e3b01ffe72f71a19c31770e6d03c699dedbb6a4c7405fe46071afc5bb356d2
-ENEMY-ARCHER-SHOOT             358 x 282  written         7e7139d95f43e5730a04bbb0671dd607652adf9ffcca95717dc0453c4d574e30
-ENEMY-ARCHER-SQUASH            358 x 282  written         a2c3d2df87c65d2e459e9d2a2d9e109d62780fa9e85b6371401ebb22f28cef70
-ENEMY-GOBLIN-PIRATE-WALK-A     358 x 282  written         b3f2f689d94464b7618e845c0b6a85f4fed276e9c4bd5343526b7001b6687042
-ENEMY-GOBLIN-PIRATE-WALK-B     358 x 282  written         92eb84534876c8601dd0f244a258072dea6c126f393fa9693197ebf9049ead7f
-ENEMY-GOBLIN-PIRATE-SQUASH     358 x 282  written         898a8398e2d887e986edaada3fc3bdfdba0144bd7a9af8be5208e0235ee1d717
-PROP-ARROW                      112 x 32  written         67b80519f24bd0eca6809fe41c74f61f454f00129dfd12de17d8af115feaedb3
-counts: 20 written
-```
-6. `--check level_4` gave `counts: 20 stand-in` (`07_check.txt`). `make_placeholders.py --check` exited 0, with every row `replaced`, as R7.3's decision 11 says it must (`08_mp_check.txt`).
-7. One import (`09_import3.log`, exit 0). Then the same listing again (`10_nonpng_after.txt`). The only difference is the new `art/stand_ins.json` (`e8b53b56…fd37`): **no `.import` file and no uid changed.** The 20 PNGs in the folder now have exactly the SHA-256s above.
+`logs/l3one-build/mock_frames.py` composes four frames from the scene's positions and the stand-ins, at game scale, with Rudy's idle frame: `mock_1_fade.png` (the sky half faded in), `mock_2_scorpion_a.png`, `mock_3_bcd_gap.png` and `mock_4_oasis.png`, and a contact sheet, `mock_sheet.png`. They are for the author to look at before playing; no test reads pixels.
 
-The looks are R11.2's Art table. The archers and pirate goblins are recoloured from Level 1's goblin frames, with the bow, bandana and shirt drawn in code over them; the rest is drawn. `logs/level4-build/contact_sheet.png` shows all 20.
-
-**The mock frames**, for the author to look at before playing, are in `logs/level4-mock/`: `frame_1_docks.png`, `frame_2_deck_a.png`, `frame_3_crossing.png`, `frame_4_rigging_locked.png`, `frame_5_circle_lit.png`, and all five on `frames_sheet.png`.
-- `mock_frames.py`, beside them, composes them in Pillow. It reads `game/` only and places each sprite at the scene's real position and offset, at half scale.
-- They are not screenshots, since no window was opened. They have no outline shader, no animation and no HUD. The lock hint and the ring in frames 4 and 5 are drawn by the mock, after the game's rules.
-
-### The route
-
-`game/tests/level_routes/level_4.json`: `max_ticks` 2000, 43 steps, only R5.3's keys and conditions. Its `about`:
-
-> Level 4, the port and the crossing, from the opening (x 300) with D held: take the sword at 500 (Revision 12) on the way; jump at 560 over pirate goblin A; jump at 980 onto the crates, and at once from them onto the warehouse roof; from the roof at once a jump with D for 25 ticks, then no key, that comes down on archer A, a stomp; jump at 2460 over pirate goblin B; across the gangplank, past the waystone and the second sword stand at 3950 (he has the sword, so it stays), jump at 5120 over pirate goblin C, under archer B on yard A; stop at the gap's edge (from 6120), stand 65 ticks while rope A swings near, then jump onto it, from it at once onto rope B, and from that at once onto the cargo; cut archer C from 7320; jump at 7600 onto ratline B, from it at once onto yard B1, and cut archer D at once; jump straight up onto yard B2, walk to 8510 and cut archer E, so the circle lights; walk off yard B2 onto pirate goblin D, a stomp, and on to the circle at 9600. …
-
-Revision 12 changed only these words: the keys and steps are the same, and the walk still counts 1205 ticks with 0 hits. Revision 13 changed neither.
-
-**How it was tuned.** A scratch walker in a copy of `game/`, outside the repository, generated routes from a short step language and ran them. The rope wait reaches the cargo for any wait from 50 to 80 ticks: with 55 an arrow hit him later, and 65 and 75 were clean, so the route uses 65. The jump onto ratline B is clean from 7580 to 7620 (from 7640, archer D's arrow hit him), so the route uses 7600. Hits are printed, never asserted (R5.3).
+**One thing they show:** at the circle, only the oasis's left half is on screen. It starts at x 12560, and the view ends at the bound, 12760. R14.3 put it there, and it was kept as accepted. Moving it left, or the circle and the bound right, would be a dated amendment.
 
 ## The gate, after the level and before the re-pin
 
-R11.6, step 2. Every suite ran in the bracket (`logs/level4-gate/gate/`; the script is `logs/level4-gate/run_all.sh`, the start's plus `--check level_4`, `test_level_4` in the batch once it exists, and `test_level_4` plain after the bracket). Exactly R11.5's rows failed, each as R11.1 showed:
+`bash logs/l3one-gate/run_all.sh logs/l3one-gate/build`, the whole bracket, after the level, its art, its scene and its route (R14.9, step 2). It failed exactly as R14.1 says, and nothing else failed:
+- `test_levels_list`: LV1–LV4;
+- `test_menu_title`: TM8 (9 checks, 1 failed, 116 frames);
+- `test_scorpion_r13_go_on`: 6 checks, 1 failed, then an abort, `Rudy did not reach Giant Wood's circle (at (9208.447…))`;
+- `test_scorpion_r14_flow`: R14.4 and R14.5;
+- `test_menu_end_card`, scratch and plain: 2 checks, 1 failed, 646 frames, the same abort;
+- `test_save_game_best`: SG4; `test_save_write`: WR1;
+- the starter: 2, 1 and 2, as designed.
 
-| Suite | Result |
-|---|---|
-| `test_levels_list` | `RESULT FAIL: 5 checks, 2 failed`: LV1 and LV4 |
-| `test_menu_title` | `RESULT FAIL: 9 checks, 1 failed, 123 frames`: TM7, Continue ran `level_4` |
-| `test_scorpion_r13_go_on` | `RESULT FAIL: 9 checks, 1 failed, 1328 frames`: R13.7, the dunes' card ends `Press Enter to go on` |
-| `test_scorpion_r14_flow` | `RESULT FAIL: 6 checks, 2 failed, 842 frames`: R14.4 (the same line) and R14.5 (Enter ran `level_4`, in play) |
-| `test_menu_end_card`, scratch and plain | `RESULT FAIL: 3 checks, 2 failed, 878 frames`: EC4, then `setup: New journey did not have the focus` |
-| `test_level_walk`, twice | `RESULT PASS: 26 checks, 0 failed, 5010 frames`; `COUNTED:` 734, 931, 926, 481, 1205; 0 hits |
+Everything else kept the start rerun's counts: `test_giant_wood` 17 PASS in 2997 frames and `test_level_4` 19 in 3051, scratch and plain; the audit `3793a39b…`; the walk test 21 PASS twice, 4787 frames, with Level 3 at 1329 ticks and 0 hits; `--check giant_wood` 15 `stand-in`. No forbidden line. RF1–RF4 passed. The `ERROR:` lines were the exit-time "resources still in use" lines, and three that the failures above explain: `Progress.record:  is not in the level list` (SG4's dunes Main), `dunes is not in the level list` (WR1) and `level_9` (WR6, on purpose).
 
-- Every other suite gave the start rerun's `RESULT` line, the audit's digest included.
-- No `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource` line appeared.
-- `--check level_4` gave `counts: 20 stand-in`.
+## DS1–DS3 and their mutations
 
-## `test_level_4` and its mutations
+`HOME=<this worktree's ../scratch-home> scripts/run-test.sh test_giant_wood.tscn 60 300`: `RESULT PASS: 20 checks, 0 failed, 3430 frames`. They run after GP1, in the order DS2, DS3, DS1, because DS1 ends the test (it frees Main):
+- **DS2:** scorpion A was CHASING at x 8955.7 before the fall into the gap; afterwards every scorpion was BURIED, visible and at its start, and every mushroom, the pack and the stand were back.
+- **DS3:** up at x 5720.0 with no gear, the stand not taken and visible; D held, the sword at x 5808.7 with 1 `pickup` sound; after a second fall the stand was back at (5850, 840).
+- **DS1:** the four scorpions at their twins' x + 7660 with their twins' seeds; the ground the same at 2071 points, every 2 px from the dunes' x 960 to 5100; 3 pits, none within 336 px of a scorpion's start; the circle and the bound at the dunes' + 7660.
 
-`HOME=<scratch> ./scripts/run-test.sh test_level_4.tscn 60 300` gives `RESULT PASS: 19 checks, 0 failed, 3051 frames`, and so does the plain form. A sample, from the final rerun (`logs/level4-gate/final-r13/level_4.txt`); AR2 to GC2 are as they were before Revisions 12 and 13:
-```
-PASS  SW1 with no input at the start he has no sword; walking right he takes it before x 600  (after 30 ticks at x 300: gear NONE, taken false; D held: gear SWORD at x 454, taken true, pickup sounds +1)
-PASS  SW2 after a fall past the waystone he gets up without gear by the second stand and takes its sword; after another fall it is back  (stand untouched on the first pass true; up at x 3820, gear NONE, stand taken false, visible true; D held: sword true at x 3909, pickup sounds +1; after the second fall: taken false, visible true, at (3950.0, 840.0))
-PASS  AR13 Rudy below the aim: Archer D, awake and facing him, never draws  (300 frames with Rudy at (8420.0, 840.0): states ["IDLE"], arrow shown false, faced him throughout true)
-PASS  AR11 Rudy above the aim: Archer D, awake and facing him, never draws; inside it, it draws at once  (300 frames with Rudy at (8600.0, 380.0): states ["IDLE"], arrow shown false, faced him throughout true; then at (9100.0, 840.0): DRAWING on frame 0)
-PASS  AR12 Rudy gone above the aim during the draw: the arrow leaves along its upper edge, 15 degrees above level, and flies straight  (launched at (8410.0, 488.0), -15.000 degrees from level; off its line at most 0.0001 px; 9 px a tick true; Rudy at (8600.0, 380.0), hearts 3, hurt sounds +0)
-PASS  AR2 DRAWING lasts exactly 36 ticks, then SHOOTING with the arrow shown at the bow (1930, 488); a draw every 120 ticks  (draws start at frames [68, 188, 308, 428] (gaps [120, 120, 120]), last [36, 36, 36, 36] ticks, then SHOOTING true; arrow on SHOOTING's first tick ["true at (1930.00, 488.00)", …] …)
-PASS  AR3 aimed at release: its line passes Rudy's chest where he was then, 9 px a tick, through yard A, and on reaching him he loses a heart  (launched at (4870.00, 488.00); its line passes 0.000 px from (4500, 776); bad steps []; crosses y 560 at x 4777.5; seen below yard A true; hidden on tick 48 after launch, hearts then 2; hurt sounds +1)
-PASS  AR4 running dodges an arrow: it flies on through yard A and ratline A and bursts on the deck  (its line crosses y 560 at x 4727.5 and y 700 at x 4450.4; seen past the ratline true; hidden 85 ticks after launch at y 833.0; Rudy at x 3595, hearts 3, hurt sounds +0)
-PASS  AR6 a swing through an arrow does not cut it: it reaches Rudy and takes the sword  (arrow hidden on frame 5 after the press, sword lost on frame 5; gear NONE, hearts 3, hurt sounds +1)
-PASS  GC1 locked, the circle ignores Rudy, shows 3 archers left for 60 ticks, and is dim  (120 frames: Main PLAYING throughout true, locked throughout true; hint shown on frame 1 reading 3 archers left, hidden on frame 61; Art modulate (0.45, 0.45, 0.5, 1.0))
-PASS  GC3 after a fall the guards are back and the circle is locked and dim again  (guards alive and visible true; locked true, Art modulate (0.45, 0.45, 0.5, 1.0); a touch: hint 3 archers left, Main PLAYING throughout true)
-PASS  GC2 with two guards down the circle says 1 archer left and stays shut; the last one down lights it, and then it ends the level  (C, D down, on the circle 30 frames: PLAYING and locked true, hint 1 archer left; E down: unlocked after 0 frames, Art white true, Ring shown true; on a fresh Main with all three down: unlocked true, COMPLETE on frame 1 after the placement)
-```
-The test reads only R11.4's new row in section 2 (Revision 12's checks read each sword's `taken`, `visible` and position, as Level 2's health pack checks do), and every placement of Rudy is a `FIXTURE:` line.
+**Mutations,** each in a copy outside the repository (`/private/tmp/claude-501/s/388168014239/scratchpad/probe-j/`, `mutate.py` and `run_mutations.sh`), each exiting 1. Diffs and outputs are in `logs/l3one-build/mutations/`:
 
-**Where it differs from the revisions' wording.** The test's header says each of these:
-- **SW1 and SW2 run first.** a19 (the sword back at x 2300) at first aborted in AR6's fixture, which takes the sword at `SWORD_X`, before SW1 ran. With SW1 and SW2 first, a19 fails SW1.
-- **SW2 finds the stand by name** (`find_child("SwordStand")`), so a20, which moves it out of `Enemies`, fails SW2 on its reset, not on a missing node. That it sits under `Enemies` is checked by `level_4_fresh()`.
-- **AR13, AR11 and AR12 run in that order on one fresh Main**, after Archer E is stomped, since E stands on yard B2 where the fixtures put Rudy.
-- **GC2 is split in two, with GC3 between.** COMPLETE ends the level, and GC3 needs the circle unlocked and the level still running. So GC2's first part defeats C, D and E and checks the lock, the white art and the ring; GC3 then falls into the water and checks the relock; GC2's second part defeats C, D and E again on a fresh Main and checks COMPLETE within 5 ticks of the placement. GC2 passes only if both parts do.
-- **GC2 reports early if the level ends with a guard alive.** After C and D fall, Rudy stands on the circle for 30 ticks. If Main is no longer PLAYING then, GC2 fails at once with what it saw, instead of aborting later on Archer E's stomp. Mutation a13 found this.
-- **AR3's move** happens when `ticks_in_state` reads 19 in DRAWING, which is the draw's 20th tick (it counts from 0).
-- **AR6's swing** is pressed when the arrow is 90 px or less from Rudy, so the live hitbox (56 × 70 at 50 px in front) overlaps it.
-- **`_landed()`** waits one frame before it waits for the floor (Level 3's fact 3).
-
-**The mutations.** Each was applied alone to a copy of `game/` in the session's scratchpad, outside the repository. It ran under its own scratch `HOME`, through the copy's own wrapper, and the copy was restored after each. The script (`mutations.py`), its runner, its summary and every log are in `logs/level4-mutations/`.
-
-**After Revisions 12 and 13** the whole set, a0–a24, ran again on the final code and the final test (`logs/level4-mutations-r13/`: `mutations.py`, `one.sh`, `summary.txt` and every output). The first run, against R11.4's 14 checks, stays in `logs/level4-mutations/`. One match changed: a3's now names the launch's line in `_enter()`, since `_aim_angle()` computes the same chest.
-
-| # | Mutation | Result (final run) |
+| # | Mutation | Failed |
 |---|---|---|
-| a0 | none (the control) | `RESULT PASS: 19 checks, 0 failed, 3051 frames` |
-| a1 | the draw lasts 24 ticks | `FAIL ['AR2']` |
-| a2 | an arrow every 90 ticks | `FAIL ['AR2']` |
-| a3 | the arrow aims at Rudy as he was when the draw began | `FAIL ['AR3']` |
-| a4 | arrows fly 12 px a tick | `FAIL ['AR3', 'AR12']` |
-| a5 | arrows burst on one-way shapes | `FAIL ['AR3', 'AR4', 'setup:']` (8 checks, then "Archer B's arrow never came within 90 px of Rudy") |
-| a6 | arrows pass through solid terrain | `FAIL ['AR2', 'AR5', 'AR4']` |
-| a7 | a live swing within 80 px bursts an arrow | `FAIL ['AR6']` |
-| a8 | the archer cannot be stomped: every touch is a hit | `FAIL ['AR7', 'setup:']` (13 checks, then "Rudy's fall did not defeat Archer E") |
-| a9 | the archer keeps the goblin's frames | `FAIL ['AR9', 'AR8']` |
-| a10 | `reset()` leaves a defeated archer dead | `FAIL ['AR10', 'GC3']` |
-| a11 | the circle completes while locked | `FAIL ['GC1', 'GC2']` |
-| a12 | the circle never unlocks | `FAIL ['GC2']` |
-| a13 | the circle unlocks when any one guard falls | `FAIL ['GC2']` |
-| a14 | no hint | `FAIL ['GC1', 'GC3', 'GC2']` |
-| a15 | the pirate goblin keeps the goblin's frames | `FAIL ['PG1']` |
-| a16 | the circle stays unlocked once unlocked | `FAIL ['GC3']` |
-| a17 | the archer is awake at any distance | `FAIL ['AR1', 'AR13', 'AR11', 'AR12']` |
-| a18 | the arrow turns toward Rudy on every tick | `FAIL ['AR4', 'AR12']` |
-| a19 (R12.3) | `SwordPickup` back at x 2300 | `FAIL ['SW1', 'setup:']` (8 checks, then AR6's "Rudy did not take the sword") |
-| a20 (R12.3) | the stand a child of the level, not of `Enemies` | `FAIL ['SW2']` |
-| a21 (R13.3) | no aim limit at all (R11.2's archer) | `FAIL ['AR13', 'AR11', 'AR12']` |
-| a22 (R13.3) | 30° up in place of 15° | `FAIL ['AR12']` |
-| a23 (R13.3) | it draws whatever the angle, and clamps at release | `FAIL ['AR13', 'AR11', 'setup:']` (15 checks, then "Archer D did not draw at Rudy inside its aim") |
-| a24 (R13.3) | no lower limit (90°) | `FAIL ['AR13', 'AR11', 'AR12']` |
+| j1 | ScorpionD 50 px right | DS2 and DS1 |
+| j2 | D's seed set to its new x, 11510 | DS1 |
+| j3 | QuicksandC moved into A's territory, at 9200 | DS1 (the pit within A's territory; the ground differs at 129 points) |
+| j4 | the gap's far bank 20 px closer | DS1 (10 points differ, from the dunes' x 4280) |
+| j5 | ScorpionB a child of the level, not of `Enemies` | DS2 and DS1 |
+| j6 | the stand a child of the level, not of `Enemies` | DS2 and DS3 |
+| j7 | no stand | DS2 and DS3 (`Level 3 has no SwordStand`) |
 
-No mutated run had a `SCRIPT ERROR` line. In the first run a13 aborted in setup instead of failing GC2: with the circle open after one guard, Rudy's 30 ticks on it completed the level, and the later stomp on Archer E found no level. The test was changed to report GC2 there (above). In the second, a19 aborted in AR6's fixture before SW1 ran, and SW1 and SW2 were moved first (above).
+R14.5 named one check per mutation; each named check failed, and j1 and j5–j7 also failed DS2, which counts the nodes under `Enemies` and their places.
 
-## The re-pin (R11.5), file by file
+## The re-pin (R14.6), file by file
 
-No assertion was deleted, and no expected value was weakened. Each file's header now says what Revision 11 changed. Each file keeps its number of checks. Right after the re-pin, the five files passed alone under the scratch `HOME` (`logs/level4-repin/`): 5, 9, 9 (1328 frames), 6 (842 frames) and 9 (1664 frames) checks.
+Each file's header says what Revision 14 changed. None is deleted, and no expected value is weakened.
 
-| Where | Was | Now |
-|---|---|---|
-| LV1 (`test_levels_list.gd`) | "the list is level_1, level_2, giant_wood, then dunes": `[LEVEL_1, LEVEL_2, GIANT_WOOD_ID, DUNES]` | "the list is level_1, level_2, giant_wood, dunes, then level_4": `[…, DUNES, LEVEL_4_ID]` |
-| LV4 | … after Giant Wood, the dunes; after the dunes, nothing | … after Giant Wood, the dunes; after the dunes, Level 4; after Level 4, nothing. Two constants added for it: `LEVEL_4_ID` and `L4_PATH` |
-| TM7 (`test_menu_title.gd`) | fixture `level_1`, `level_2`, `giant_wood`, `dunes`; "Continue runs the last level, the dunes", every scorpion BURIED | fixture gains `level_4`; "Continue runs the last level, Level 4", in play with no title, 3 hearts, no gear, and `level_4_fresh()`. `_continue_to()` gained a branch for Level 4 |
-| R13.7 (`test_scorpion_r13_go_on.gd`) | the dunes' card is `Level complete`, the time, `Press Enter to return to the title` (`TO_TITLE_LINE`); → and D do nothing there | the dunes' card is `Level complete`, the time, `Press Enter to go on` (`GO_ON_LINE`); → and D still do nothing there. Its label, "the stretch's card has no go_on line, and the right arrow and D do nothing there", is still true and unchanged |
-| R14.4 (`test_scorpion_r14_flow.gd`) | "the teleport circle shows the end card, with the last level's lines": last line `TO_TITLE_LINE` | "… with a middle level's lines": last line `GO_ON_LINE` (a new constant in this file) |
-| R14.5 | "Enter on the dunes' card returns to the title over Level 1, New journey focused": Level 1, TITLE, New journey focused, Rudy WAITING, 3 hearts, no gear, checkpoint start | "Enter on the dunes' card goes on to Level 4, in play at its start, with 3 hearts and no gear, everything fresh": `level_4.tscn`, `Main.level_path` Level 4, PLAYING, no title, Rudy PLAY within 2 px of `LEVEL_4_START` (300, 840, a new constant in this file), checkpoint start, and `level_4_fresh()` |
-| EC4 (`test_menu_end_card.gd`) | "the dunes' card says Press Enter to return to the title, and Enter there gives the title over Level 1 with New journey focused" (`level_path` "", `title_shown` false) | "the dunes' card says Press Enter to go on, and Enter there goes on to Level 4, in play with no title, 3 hearts, no gear, everything fresh": `level_4.tscn`, `Main.level_path` Level 4, `title_shown` true, PLAYING, and `level_4_fresh()`. The time line, `Time · Best · New best`, is unchanged |
-| EC3, EC5, EC6.1–EC6.4's start, a fixture | they started from the title that EC4's Enter gave | after EC4, `await fresh_main(LEVEL_1, true)`, printed as `FIXTURE: a fresh Main on the title over Level 1 (Main.level_path "", title_shown false), as a new start of the game, for EC3, EC5 and EC6`. The checks are unchanged; the end card now runs 1664 frames (1659) |
+| File | Rows | What changed | Result alone, scratch `HOME` |
+|---|---|---|---|
+| `test_levels_list.gd` | LV1–LV4 | LV1 `level_1, level_2, giant_wood, level_4`. LV2 `path_of("giant_wood")` is Giant Wood's path; `dunes` and `level_9` give `""`. LV3 `id_of_path(giant_wood.tscn)` is `giant_wood`; `dunes.tscn` is no level. LV4 Giant Wood → Level 4 → `""`, and `dunes.tscn` → `""` | 5 PASS |
+| `test_menu_title.gd` | TM8's fixture | only `giant_wood` completed; Continue runs Level 1, unchanged | 9 PASS, 123 frames |
+| `test_scorpion_r13_go_on.gd` | R13.9's path, R13.9, R13.7 | Level 2's card, Enter, Level 3 (the Giant Wood card step is gone); R13.9 reads `level_3_scorpions()` against `LEVEL_3_SCORPIONS`; R13.7 reads Level 3's card from `NEAR_PORTAL_GW` | 9 PASS, 1150 frames (was 1328) |
+| `test_scorpion_r14_flow.gd` | R14.4, R14.5 | the stage's card ends `Press Enter to return to the title`; Enter there gives the title over Level 1, `Main.level_path` `""`, New journey focused, Rudy WAITING, 3 hearts, no gear (J6, Run 4's wording) | 6 PASS, 842 frames |
+| `test_menu_end_card.gd` | EC4's path, EC4 | Level 2's card (tick count 0 before Enter), Level 3, its circle from `NEAR_PORTAL_GW`; the same lines and the same arrival in Level 4 | 9 PASS, 1488 frames (was 1664) |
+| `test_save_game_best.gd` | SG4 | a fresh Giant Wood Main, `NEAR_PORTAL_GW`, the best under `giant_wood` (37 ticks, 0.6167 s), Level 1's kept | 4 PASS, 386 frames |
+| `test_save_write.gd` | WR1's id | `record("giant_wood", 1200)`; `level_9` and `level_1` kept beside it, three entries | 6 PASS |
+| `test_save_newer.gd` | NW2's second id | `giant_wood`; both records now `BLOCKED` by the newer file | 3 PASS |
+| `scorpion_rule_test.gd` | X12 | `NEAR_PORTAL_GW` (12160, 840); `LEVEL_3_SCORPIONS`; `level_3_scorpions()` | — |
 
-**Left in place, now unused:** `TO_TITLE_LINE` in `test_scorpion_r13_go_on.gd` and `test_menu_end_card.gd`, and `TO_TITLE_LINE` and `NEW_JOURNEY` in `test_scorpion_r14_flow.gd`. No log shows a warning for them, and removing them was not one of R11.5's rows. Whether to remove them is for the main session or the author.
-
-Unchanged, as R11.5 says: every row that reads Level 1's, Level 2's or Giant Wood's card (`checks.gd:430`, L2, L3, R13.4, R13.6, R13.8, R13.9, EC1, EC5, TM6, GU2), and R14.6, which starts on a fresh dunes.
+**Left in place, unused afterwards** (R14.6): `NEAR_PORTAL_DUNES` (`save_game_test.gd:20`, `test_scorpion_r13_go_on.gd:43`), and the dunes branch of `test_menu_title.gd`'s `_continue_to()`. `save_test.gd`'s `DUNES` id is still used by `test_save_read` and the round trip, which ask `is_completed("dunes")` of a file.
 
 ## The final rerun
 
-After Revisions 12 and 13 (R12.4 and R13.4, step 4), on 2026-12-18. The bracket opened at 22:17:32 and closed at 22:17:51, the times of `real_folder_before.txt` and `real_folder_after.txt` (headless runs at fixed fps are fast). The outputs, `status.txt`, copies of the game's logs and both walk logs are in `logs/level4-gate/final-r13/`; the script is `logs/level4-gate/run_all.sh`, run as `bash logs/level4-gate/run_all.sh logs/level4-gate/final-r13`. Before it, one import (`logs/level4-build/15_import_r13.log`, exit 0, no `ERROR:` or `WARNING:` line).
-
-The first final rerun, after the re-pin and before Revisions 12 and 13 (R11.6, step 6; bracket 18:16:50–18:17:08), is in `logs/level4-gate/final/`. This one was compared with it, output by output.
-
-**The order**, from this folder (Level 3's, with `test_level_4` added):
-1. `./scripts/run-test.sh test_real_folder_before.tscn 60` (plain `HOME`).
-2. `HOME=/Users/eric/csye7270/course-fork/.claude/worktrees/level-4-1fa5d7/fall-2026/shuai-z/scratch-home ./scripts/run-test.sh test_level_walk.tscn 60 300`, twice. Each log is copied to `game_test_level_walk_60fps.run1.log` and `.run2.log`.
-3. Every other frame-counted suite in the same scratch form, six at a time: the audit, `test_level_2.tscn`, `test_giant_wood.tscn 60 300` and `test_level_4.tscn 60 300` among them. `checks.tscn` and the audit ran with `300`.
-4. Round trip write, then read; dust config at `realtime`; `cost_scorpions.gd 60 300`, then `cost_effects.gd 60 300`, each alone.
-5. Scratch `test_user_dir_probe.gd 60`, then `test_no_progress_anywhere.tscn 60`.
-6. Plain `test_menu_end_card.tscn 60`, `test_real_folder_after.tscn 60`, `test_user_dir_probe.gd 60`; then plain `test_giant_wood.tscn 60 300` and `test_level_4.tscn 60 300`.
-7. `GODOT_PROJECT=teach/solution` and then `teach/starter`, each with `test_e1_emerge.tscn`, `test_e2_give_up.tscn` and `test_e3_ledge.tscn` at 60.
-8. Tool checks:
-   - `python3 -I tools/make_placeholders.py --self-test`;
-   - `python3 -I tools/draw_stand_ins.py --self-test`;
-   - `python3 tools/draw_stand_ins.py --check level_2`, `--check giant_wood` and `--check level_4`.
+After the re-pin (R14.9, step 6), on 2026-12-18. Before it, one import (`godot --headless --path game --import`, exit 0, no `ERROR:` or `WARNING:` line, `logs/l3one-build/import_final.log`). Then, from this folder:
+```bash
+bash logs/l3one-gate/run_all.sh logs/l3one-gate/final
+bash logs/l3one-gate/summarize.sh logs/l3one-gate/final > logs/l3one-gate/final_summary.txt
+```
+The script is Level 4's `run_all.sh` with its paths taken from the environment, so the order is Level 4's: the real-folder pair brackets everything; the walk test twice under the scratch `HOME`; every other suite in the scratch form; the round trip, the dust config at `realtime` and the two cost scripts alone; the scratch probe and `test_no_progress_anywhere`; plain `test_menu_end_card`, `test_real_folder_after`, the plain probe, then plain `test_giant_wood` and `test_level_4`; the teaching projects; the tool checks. The bracket opened at 23:20:40 and closed at 23:20:58, the times of `real_folder_before.txt` and `real_folder_after.txt`. Outputs, `status.txt` and both walk logs are in `logs/l3one-gate/final/`, the summary in `logs/l3one-gate/final_summary.txt`.
 
 **What it showed:**
-- **Exit status.** Every game test exited 0. The three solution checks exited 0, and the three starter checks exited 1, as designed. Both self-tests and the three checks exited 0.
-- **Forbidden lines.** A grep of every output and log for `SCRIPT ERROR`, `SHADER ERROR`, `Failed loading resource` and `couldn't resolve track` found **none**.
-- **Counts.** A scratch script compared every output's `RESULT` line (or its suite's summary line, the audit's digest, the walk test's `COUNTED:` lines and the tools' lines) with the first final rerun's, across 76 outputs. All are the same, except:
-  - `test_level_4`, both forms: `RESULT PASS: 19 checks, 0 failed, 3051 frames` (14 checks, 1943 frames), with the same PASS lines in both;
-  - the cost scripts' timings, below.
+- **Exit status.** Every game test exited 0. The three solution checks exited 0, and the three starter checks exited 1, as designed, each on assertions (E1.2, E1.3; E2.3; E3.2, E3.3). Both self-tests and the three `--check`s exited 0.
+- **Forbidden lines.** A grep of every output for `SCRIPT ERROR`, `SHADER ERROR`, `Failed loading resource` and `couldn't resolve track` found **none**.
+- **Counts.** Compared line by line with the start rerun's summary (`logs/l3one-start/summary.txt`), every line is the same except these, each as Revision 14 says, and the cost scripts' timings:
 
-  Against the start rerun, as the first final rerun showed: the walk test now has five levels, `RESULT PASS: 26 checks, 0 failed, 5010 frames` (21 checks, 3661 frames at the start); `test_menu_end_card`, both forms, runs 1664 frames (1659), because of the fixture after EC4; `--check level_4` is new, `counts: 20 stand-in`.
-- **RF1–RF4** passed. The author's real save was 168 bytes, `99dac845…389402`, at both ends, and still is after the run.
+  | Output | Start (`c90413de`) | Final |
+  |---|---|---|
+  | `test_giant_wood`, scratch and plain | 17 checks, 2997 frames | 20 checks, 3430 frames |
+  | the walk test, both runs | 26 checks, 5010 frames | 21 checks, 4787 frames |
+  | `test_menu_end_card`, scratch and plain | 9 checks, 1664 frames | 9 checks, 1488 frames |
+  | R13 | 9 checks, 1328 frames | 9 checks, 1150 frames |
+  | `--check giant_wood` | 13 `stand-in` | 15 `stand-in` |
+
+- **RF0–RF4** passed. The author's real save was 168 bytes, `99dac845…389402`, at both ends, and still is after the run.
 - **GD4 and NP2.** GD4 found only `home_probe.txt`, and NP2 found nothing.
 
 ### The walk test, both runs
 ```
-HITS: level_1: 0 hurt sounds; hearts at the circle 3        (both runs)
 COUNTED: level_1: 734 ticks in play                          (both runs)
 COUNTED: level_2: 931 ticks in play                          (both runs)
-COUNTED: giant_wood: 926 ticks in play                       (both runs)
-COUNTED: dunes: 481 ticks in play                            (both runs)
+COUNTED: giant_wood: 1329 ticks in play                      (both runs)
 COUNTED: level_4: 1205 ticks in play                         (both runs)
 EARLY: 0 for every level, both runs
 HITS: 0 hurt sounds and 3 hearts at the circle, every level, both runs
-RESULT PASS: 26 checks, 0 failed, 5010 frames                (both runs)
+RESULT PASS: 21 checks, 0 failed, 4787 frames                (both runs)
 ```
-The `HITS`, `COUNTED`, `EARLY` and `RESULT` lines of the two runs are identical (`diff` of the two).
+Every `COUNTED`, `EARLY`, `HITS` and `RESULT` line appears exactly twice, once per run.
 
 ### The real folder at both ends of the bracket
 ```
@@ -324,21 +217,21 @@ PASS  RF4 the real folder has no progress.json.tmp, and progress.json exists aft
 Both exited 0 in the bracket:
 ```
 PASS  budget: 0.0043 ms per scorpion per frame (at most 0.0046) <= 0.05 ms, at 8 scorpions CHASING, view off
-  effect_a           - game_off           +0.0053 ms  (round-mean ranges apart)
-  effect_b           - game_off_running   +0.0018 ms  (round-mean ranges overlap: not told apart)
+  effect_a           - game_off           +0.0076 ms  (round-mean ranges apart)
+  effect_b           - game_off_running   +0.0010 ms  (round-mean ranges overlap: not told apart)
 ```
-- Effect A is told apart from its control, close to the baseline's +0.0058 ms (+0.0056 in the first final rerun).
-- Effect B is not told apart from its control, as in Level 2's and Level 3's reruns (+0.0015 ms at the baseline).
-- Neither script loads Level 4.
+- Effect A is told apart from its control (+0.0058 ms at the baseline, +0.0065 at this session's start).
+- Effect B is not told apart from its control here; at this session's start it was (+0.0025 ms). It has gone both ways across the level sessions' reruns (+0.0015 ms at the baseline).
+- Neither script loads Level 3: the scorpion cost runs in its own arena (`cost_scorpions_arena.tscn`).
 
 ### Every test, with its result
 
 | Test | Result |
 |---|---|
 | `test_real_folder_before` / `_after` (plain) | `RESULT PASS: 3 checks, 0 failed` each |
-| `test_level_walk.tscn 60 300`, twice | `RESULT PASS: 26 checks, 0 failed, 5010 frames` each |
+| `test_level_walk.tscn 60 300`, twice | `RESULT PASS: 21 checks, 0 failed, 4787 frames` each |
+| `test_giant_wood.tscn 60 300`, scratch then plain | `RESULT PASS: 20 checks, 0 failed, 3430 frames` each |
 | `test_level_4.tscn 60 300`, scratch then plain | `RESULT PASS: 19 checks, 0 failed, 3051 frames` each |
-| `test_giant_wood.tscn 60 300`, scratch then plain | `RESULT PASS: 17 checks, 0 failed, 2997 frames` each |
 | `test_level_2.tscn` | `RESULT PASS: 17 checks, 0 failed, 1479 frames` |
 | clips / states / edges 60 / edges 30 / pin | `RESULT PASS`: 51 / 99 (6933 ticks) / 108 (6517 ticks) / 66 (642 ticks) / 20 (953 ticks) |
 | `checks.tscn 60 300` | 141 PASS, `all checks passed` |
@@ -346,71 +239,67 @@ PASS  budget: 0.0043 ms per scorpion per frame (at most 0.0046) <= 0.05 ms, at 8
 | slash sparks config / state | `PASS  test_slash_sparks_config: 0 failure(s)` / 14 PASS |
 | run dust config at 60 and realtime / state | `0 failure(s)` each / 14 PASS |
 | input map / level flow | 4 / 5 (496 frames), `RESULT PASS` |
-| R1–R15 | 3, 3, 4, 7, 2, 2, 3, 4, 3, 2, 3, 3, 9 (1328 frames), 6 (842 frames), 3, each `RESULT PASS` |
+| R1–R15 | 3, 3, 4, 7, 2, 2, 3, 4, 3, 2, 3, 3, 9 (1150 frames), 6 (842 frames), 3, each `RESULT PASS` |
 | audit | `AUDIT DIGEST sha1 3793a39b6d0533e388e9a8d72abb973856f16193`, unchanged |
 | levels list / save read / newer / write / unwritable | 5 / 20 / 3 / 6 / 3, each `RESULT PASS` |
 | round trip write, then read | 1, then 2, `RESULT PASS` |
 | `test_save_guard` | `RESULT PASS: 4 checks, 0 failed` |
 | game best / pause / title / unwritable | 4 (386 frames) / 2 (239) / 5 (216) / 2 (176), `RESULT PASS` |
 | probe / menu title / menu pause | 8 / 9 (123 frames) / 7 (203 frames), `RESULT PASS` |
-| `test_menu_end_card`, scratch then plain | `RESULT PASS: 9 checks, 0 failed, 1664 frames` each |
+| `test_menu_end_card`, scratch then plain | `RESULT PASS: 9 checks, 0 failed, 1488 frames` each |
 | `test_user_dir_probe.gd`, scratch then plain | 3 PASS each |
 | `test_no_progress_anywhere` | `RESULT PASS: 2 checks, 0 failed` |
 | `cost_scorpions.gd 60 300` | budget PASS, 0.0043 ms per scorpion per frame (at most 0.0046) |
-| `cost_effects.gd 60 300` | effect_a − game_off +0.0053 ms (ranges apart); effect_b − game_off_running +0.0018 ms (overlap) |
+| `cost_effects.gd 60 300` | effect_a − game_off +0.0076 ms (ranges apart); effect_b − game_off_running +0.0010 ms (overlap) |
 | solution E1 / E2 / E3 | `RESULT PASS: 3 checks, 0 failed` each |
 | starter E1 / E2 / E3 | `RESULT FAIL`: 2 / 1 / 2 failed, on assertions, as designed |
 | `make_placeholders.py --self-test` | `self-test: PASS` |
 | `draw_stand_ins.py --self-test` | `self-test: PASS` (18 PASS lines) |
-| `draw_stand_ins.py --check level_2` / `giant_wood` / `level_4` | `counts: 11 stand-in` / `counts: 13 stand-in` / `counts: 20 stand-in`, exit 0 each |
+| `draw_stand_ins.py --check level_2` / `giant_wood` / `level_4` | `counts: 11 stand-in` / `counts: 15 stand-in` / `counts: 20 stand-in`, exit 0 each |
 
 ## `ERROR:` and `WARNING:` lines, and what they mean
 
-From the final rerun's outputs (`logs/level4-gate/final-r13/`):
-- **`ERROR: N resources still in use at exit`**, 40 lines (42 in the first final rerun), with ObjectDB leak warnings. This is exit-time noise, as at every gate, and the wrapper does not match it.
-- **`ERROR: Progress.record: level_9 is not in the level list`**, once, in `test_save_write`. WR6 checks it on purpose.
+From the final rerun's outputs (`logs/l3one-gate/final/`):
+- **`ERROR: N resources still in use at exit`**, 41 lines, with ObjectDB leak warnings. This is exit-time noise, as at every gate, and the wrapper does not match it.
+- **`ERROR: Progress.record: level_9 is not in the level list`**, once, in `test_save_write`. WR6 checks it on purpose. The gate's two other `Progress.record` lines (SG4's and WR1's) are gone with their re-pins.
 - **`WARNING: Progress: …`** in the save tests (their fixtures' unreadable, newer and unwritable files), and **`WARNING: Exponent too high`** in `test_save_read`. These are their fixtures' warnings, as before.
-- No other `ERROR:` line appears. The imports in `logs/level4-build/` have no `ERROR:` or forbidden line.
+- No other `ERROR:` line appears. The imports in `logs/l3one-build/` have no `ERROR:` or forbidden line.
 
 ## How to play it
 
 The author plays the level by hand; this session never opened a window. Run it from this folder (`fall-2026/shuai-z/assignment-10` in the worktree), with a `HOME` of its own, never the tests' `../scratch-home`:
 ```bash
 mkdir -p ../play-home
-HOME=/Users/eric/csye7270/course-fork/.claude/worktrees/level-4-1fa5d7/fall-2026/shuai-z/play-home godot --path game
+HOME=/Users/eric/csye7270/course-fork/.claude/worktrees/recursing-fermi-cc2587/fall-2026/shuai-z/play-home godot --path game
 ```
-- **The worktree's `../play-home` is empty**, so the title shows no Continue. New journey runs Level 1, and Enter on each card goes on: Level 2, Giant Wood, the dunes, then Level 4. Enter on Level 4's card returns to the title.
-- **Finishing a level saves into `../play-home` only.** After Levels 1, 2, Giant Wood and the dunes are done there once, Continue goes straight to Level 4.
-- **`godot --path game` with the real `HOME`** plays on the author's own save, where Level 1 and the dunes are completed, so Continue runs Level 2. Finishing a level there changes the real save's SHA-256; RF1–RF4 allow that.
+- **This worktree's `../play-home` was empty before the author's play**, so the title showed no Continue. New journey runs Level 1, and Enter on each card goes on: Level 2, Level 3 (Giant Wood to the dunes), then Level 4. Enter on Level 4's card returns to the title.
+- **A `giant_wood` best saved before Revision 14,** in another `play-home` or in the real save, is the forest-only time and now stale (J2). It stays as it is until a faster time replaces it, which the full level will not give.
+- **`godot --path game` with the real `HOME`** plays on the author's own save. Its `dunes` entry is now an id outside the list, kept and written back unchanged (S3). Continue still runs Level 2. Finishing a level there changes the real save's SHA-256; RF1–RF4 allow that.
 
 What to look at:
-- **The sword at the start** (Revision 12): a few steps right of where Rudy appears. After a fall past the waystone he gets up without it, beside the second stand.
-- **Where the archers aim** (Revision 13): from 15° above level to 75° below. Standing above an archer, or right under it, it waits and does not draw. Leave its aim during the 0.6 s draw and the arrow still comes, along the nearer edge.
-- **Archer A on the warehouse roof:** the bow bends for 0.6 s (the tell), then the arrow flies straight at where Rudy stood. From the wharf below, its arrows burst on the roof's edge. Up the crates, a jump from the roof comes down on it.
-- **Dodging:** keep running and an arrow misses; on the same level, jump it. A swing does not cut an arrow: it still hits.
-- **Deck A:** Archer B on yard A shoots down through the yard. The ratline foothold leads up to it, or walk under it fast.
-- **The crossing:** two rope swings over open water, as Giant Wood's planks. A fall costs a heart and brings every archer back.
-- **The pirates' ship:** Archer C on the cargo, Archer D on yard B1 and Archer E on yard B2. The circle stays dim while any of them lives; touching it shows how many are left. When the last falls, it lights with a ring.
-- **The stand-ins at game scale,** especially the bow poses (IDLE, DRAW, SHOOT) and whether the dusk sky and dark sea read well behind the decks.
-- **The masts and the boom** are scenery; nothing stands on them.
+- **The seam:** past the waystone (5600) and the second stand (5850), the sky fades from forest to desert between camera x 5800 and 6400, over QuicksandA and B.
+- **Scorpion A alone,** then QuicksandC, then B and C together, then D before the gap: the dunes' stretch, with the dunes' seeds.
+- **The second stand** after a fall past the waystone: Rudy gets up without the sword, and it is a few steps right.
+- **The circle by the oasis,** and whether the oasis cut at the right edge reads well (the mock frames' note).
+- **The length:** about 22 s on the route at full speed, against the forest's 15.
 
 ## How a level session uses the contract
 
-This is Level 3's section, still true, with what this session learned added. A level session adds only:
+This is Level 4's section, still true, with what this session learned added. A level session adds only:
 - one entry in `game/app/levels.gd`'s list;
 - its scene and art under `game/content/<id>/`, with the stand-ins' record `art/stand_ins.json` (R7.4);
 - its route, `game/tests/level_routes/<id>.json`;
 - its drawing module, `tools/stand_ins/<id>.py` (R7.4).
 
-Anything else needs a dated revision of the brief first, as Revisions 6, 7, 9 and 11 show. `tools/draw_stand_ins.py` and `tools/make_placeholders.py` are shared: a change to either needs a dated revision first.
+Anything else needs a dated revision of the brief first, as Revisions 6, 7, 9, 11 and 14 show. `tools/draw_stand_ins.py` and `tools/make_placeholders.py` are shared: a change to either needs a dated revision first.
 
 **Steps** (Run 6b's handoff gives each in full: `git show a9fe6c5c:fall-2026/shuai-z/assignment-10/HANDOFF.md`):
 1. **The list entry.**
 2. **The art.** Write the manifest, run the script, import, set mipmaps on everything but backdrops, then import again. Then **the stand-ins** (R7.3):
    - write `tools/stand_ins/<id>.py`, with one `draw_<name>` function per manifest row, each looking like the GDD and the level's image prompts. Import the shared helpers with `from draw_stand_ins import …`;
    - run `python3 tools/draw_stand_ins.py <id>`, then `--check <id>`, which must say `stand-in` for every row;
-   - import once, and check that no `.import` file changed. For files git does not track yet, compare SHA-256 listings before and after, as `logs/level4-build/05_…` and `10_…` do;
-   - compose mock frames at the scene's positions for the author to look at before playing (`logs/level4-mock/mock_frames.py` is Level 4's; Giant Wood's is `logs/level3-mock/mock_frames.py` in Level 3's worktree, `level-3-72ace0`, untracked like every log).
+   - import once, and check that no `.import` file changed. For files git does not track yet, compare SHA-256 listings before and after;
+   - compose mock frames at the scene's positions for the author to look at before playing (`logs/l3one-build/mock_frames.py` is this session's; Level 4's is `logs/level4-mock/mock_frames.py` in its worktree, `level-4-1fa5d7`, untracked like every log).
 3. **The scene,** with the six nodes LW1 needs: `StartPoint`, `Bounds/Right`, `Enemies`, `Waystone`, `Portal` and `SwordPickup`. Every child of `Enemies` needs `reset()`.
 4. **The route.** Tune it from the `STEP` lines until it reaches the circle with no death.
 5. **Every suite in the bracket,** with the walk test twice.
@@ -438,77 +327,83 @@ Anything else needs a dated revision of the brief first, as Revisions 6, 7, 9 an
 
 **What Level 4 learned:**
 - **R10.3's prediction held, with one correction.** Appending a level after the last one re-pins the list rows, TM7, and every row that read the old last level's card or where its Enter led (R13.7, R14.4, R14.5, EC4). Checks that ran after such a row and started from the title it gave (EC3, EC5, EC6.1–EC6.4) need a printed fixture that starts a fresh Main on the title.
-- **H6: once a level is a middle level, keep it a middle level.** The dunes' rows now read a middle level's card. The last card's rule lives in LW4 and LW5, which follow the list, so the next level appended does not re-pin those rows again.
-- **A "follows" row can fail on its setup, not its own assertion.** EC3 aborted with `setup: New journey did not have the focus`; the probe must read the abort line, not only the failed check IDs.
-- **Main's single `Portal` can still be gated.** A subclass of `Portal` in the level's own folder, with its own `_physics_process`, holds the circle shut without touching Main (R11.1, P3). Read Rudy's presence with a shape query every tick, so standing in it when the guards fall still counts.
+- **H6: once a level is a middle level, keep it a middle level.** The last card's rule lives in LW4 and LW5, which follow the list, so the next level appended does not re-pin those rows again.
+- **A "follows" row can fail on its setup, not its own assertion.** The probe must read the abort line, not only the failed check IDs.
+- **Main's single `Portal` can still be gated.** A subclass of `Portal` in the level's own folder holds the circle shut without touching Main (R11.1, P3).
 - **One-way terrain and projectiles.** `intersect_shape()` returns one-way shapes too. To let a projectile pass them, find the shape's `CollisionShape2D` with `shape_find_owner()` and `shape_owner_get_owner()`, and read its `one_way_collision`.
-- **A test that ends the level cannot check what comes after in the same Main.** COMPLETE ends play, so a rule after "the circle opens" needs its own fresh Main (GC2's two parts).
-- **A guard on the setup turns a mutation's abort into a named failure.** a13 aborted until GC2 checked Main's state before going on; the fixed test reports GC2 with what it saw.
-- **`make_placeholders.py` wants an origin strictly inside the canvas.** A sprite whose anchor is its bottom edge needs an origin one row up from the canvas height (the masts' 1712, against 1720).
-- **Tune a route with a scratch walker and a step language.** Measure the window that works (the rope wait 50–80, the ratline jump 7580–7620), then pick its middle; the route's `about` records the window.
-- **A second pickup needs no change to Main.** Main takes one *named* `SwordPickup`, but a second instance of `sword_pickup.tscn` under `Enemies` gives the sword by itself and comes back after a death through Main's reset of `Enemies` (Revision 12, R12.1). The GDD's second stands in later levels can be built the same way. Remember that `level_4_fresh()`-style helpers count the nodes under `Enemies`.
-- **"I got up at the start" is usually M-11, not a bug.** Losing the last heart starts the level over from its opening, with the waystone dark; a fall with hearts left gets up at the waystone. In a long level with ranged enemies that happens often. Probe it (R12.1's three falls) before changing anything.
-- **Aim a projectile at the player only within a range of angles.** A straight arrow aimed anywhere ends up shot into the sky. Limit the angle at the bow, start no attack outside it, and send a shot whose target left the range along its nearer edge, so the tell still ends in a shot (Revision 13). Keep the inside-the-range computation exactly as it was, so earlier checks on it do not move.
-- **Run a pickup's own checks before any fixture that uses that pickup**, or a mutation that moves it aborts in the fixture instead of failing its check (a19). Find a node by name when a mutation may move it (a20).
+- **A test that ends the level cannot check what comes after in the same Main.** COMPLETE ends play, so a rule after "the circle opens" needs its own fresh Main.
+- **A guard on the setup turns a mutation's abort into a named failure.**
+- **`make_placeholders.py` wants an origin strictly inside the canvas.**
+- **Tune a route with a scratch walker and a step language,** and pick the middle of the window that works.
+- **A second pickup needs no change to Main.** A second instance of `sword_pickup.tscn` under `Enemies` gives the sword by itself and comes back after a death through Main's reset of `Enemies` (Revision 12). Remember that `level_4_fresh()`-style helpers count the nodes under `Enemies`.
+- **"I got up at the start" is usually M-11, not a bug.** Probe it before changing anything.
+- **Aim a projectile at the player only within a range of angles** (Revision 13).
+- **Run a pickup's own checks before any fixture that uses that pickup.** Find a node by name when a mutation may move it.
 
-**Level 5, predicted** (not probed; its session's probe decides). With `level_5` appended after `level_4`, under H6:
+**What Revision 14 learned:**
+- **A level can grow without a new scene system.** Moving a frozen scene's stretch into another scene, node for node, keeps its rules: the scorpion's code and the dunes stayed frozen, and DS1 ties the copy to the original by its seeds, places and ground. The frozen scene stays useful as a test stage, loaded by path.
+- **Removing an id from the list is a bigger change than adding one.** Besides the list rows and the cards, it reaches the save tests (SG4, WR1, NW2), whose ids must be in the list to be written, and fixtures whose only completed level was that id (TM8, which then hid Continue).
+- **A test that passes can stop testing anything.** NW2 still passed with `dunes`, because a record of an id outside the list is refused anyway; only reading found it.
+- **A scene outside the list ends as the last level** (`next_path()` gives `""`), so rows that run on a stage read the last card's lines. That makes R14.4 and R14.5 independent of the list from now on.
+- **Keep an id the tools know.** Renaming `giant_wood` would have made both art tools refuse its manifest, whose `level` must be in the list (J2).
+- **A ray that starts inside a `WorldBoundaryShape2D`'s half-plane does not hit it** (`hit_from_inside` is false). DS1 can load the dunes and Giant Wood side by side, 4000 px apart in y, and cast the scorpion's own ray in each without either seeing the other's boundary.
+- **A still quicksand pit reads as ground to the scorpion's ray.** DS1 compares the ground, so it also counts the pits and keeps them out of every territory.
+- **Rename a variable with care in a long test.** A regex rename of `stand` to `second_stand` also changed two message strings and a comment; they were put back by hand.
+- **Look at the art where the camera stops.** The camera stops at the bound, so art placed near it is cut; mock frames at the real camera positions show it.
+
+**Level 5, predicted** (not probed; its session's probe decides). With `level_5` appended after `level_4`:
 - **re-pinned:** LV1 and LV4 (the list), and TM7: its fixture's "every level" gains `level_5`, and Continue then runs the last level, Level 5, so its expected value and its arrival check (`level_4_fresh()` today) change to Level 5's;
-- **unchanged:** R13.7, R14.4, R14.5 and EC4, which read the dunes' card and lead to Level 4, as now; `test_level_4`, which never presses Enter on Level 4's card; every row that reads Level 1's, Level 2's or Giant Wood's card;
-- **follows the list, no re-pin:** LW4 and LW5. The walk test then has 31 checks;
+- **unchanged:** R13.7 and EC4, which read Level 3's card and lead to Level 4; R14.4 and R14.5, which read the stage, a scene outside the list, and end as the last level does whatever the list holds; `test_level_4`, which never presses Enter on Level 4's card; every row that reads Level 1's or Level 2's card; SG4, WR1 and NW2;
+- **follows the list, no re-pin:** LW4 and LW5. The walk test then has 26 checks;
 - **unknown until probed:** whether Level 5 needs an X item for Main, as R10.3 warns (the avalanche's scrolling screen, a vertical follow on the slope).
 
 ## What the next run may rely on
 
-- **Level 4**, as R11.2 lays it out (the masts' origin 1712, above), with Revision 12's two swords (x 500, and `Enemies/SwordStand` at x 3950) and Revision 13's aim (15° up to 75° down), last in the list after the dunes. Its route passes with 0 hits in 1205 ticks on every run.
-- **`test_level_4`**: 19 PASS, 3051 frames, scratch and plain. Each of the 24 mutations (R11.4's a1–a18, R12.3's a19–a20, R13.3's a21–a24) fails its check.
-- **The walk test**: 26 PASS, with Level 1 734, Level 2 931, Giant Wood 926, the dunes 481 and Level 4 1205 on both runs.
-- **`LEVEL_4`, `LEVEL_4_STARTS`, `LEVEL_4_FRESH` and `level_4_fresh()`** in `scorpion_rule_test.gd`, for any test that reaches Level 4. `level_4_fresh()` checks every archer alive, visible, IDLE and at its place, every pirate goblin alive, visible and no more than 20 px right of its start, both swords not taken, visible and in place (`SwordPickup` at (500, 840), `Enemies/SwordStand` at (3950, 840)), the circle a locked `GatedPortal`, and exactly 10 children under `Enemies`.
+- **Level 3**, Giant Wood to the dunes, as R9.2 and R14.3 lay it out, between Level 2 and Level 4. Its route passes with 0 hits in 1329 ticks on every run.
+- **`test_giant_wood`**: 20 PASS, 3430 frames, scratch and plain. Each of the 7 mutations j1–j7 fails its check, as do Revision 9's g1–g14 (Level 3's handoff).
+- **The walk test**: 21 PASS, with Level 1 734, Level 2 931, Giant Wood 1329 and Level 4 1205 on both runs.
+- **`GIANT_WOOD`, `NEAR_PORTAL_GW` (12160, 840), `LEVEL_3_SCORPIONS` and `level_3_scorpions()`** in `scorpion_rule_test.gd`, for any test that reaches Level 3 or its scorpions. `scorpions()` still reads the dunes' stage.
+- **`dunes.tscn`** is unchanged and loaded by path by R1–R15, the audit, TP5 and TP6, and DS1. It is in no list; a Main that runs it ends on the last card's lines.
 - **Every documented test passes** in its bracket (the final rerun), and the author's real save was unchanged at both ends.
-- **`--check level_4`** says `stand-in` for all 20 rows, by the SHA-256s above.
-- **A PNG drawn over a placeholder keeps its `.import` file and uid.** This has now been checked on 44 stand-ins: Level 2's 11, Giant Wood's 13 and Level 4's 20.
+- **`--check giant_wood`** says `stand-in` for all 15 rows.
+- **A PNG drawn over a placeholder keeps its `.import` file and uid.** This has now been checked on 46 stand-ins: Level 2's 11, Giant Wood's 15 and Level 4's 20.
 
 **Stale in `CLAUDE.md`, for the main session to fix** (a level session does not edit it):
-- **"Every run":** a level session also follows "What Level 4 learned", beside the lists for Levels 2 and 3.
-- **The level list:** now five ids, `level_1`, `level_2`, `giant_wood`, `dunes`, `level_4`. That applies to "What this assignment added to Main" and "The level contract".
+- **"Every run":** a level session also follows "What Revision 14 learned", beside the lists for Levels 2–4.
+- **The level list:** now four ids, `level_1`, `level_2`, `giant_wood`, `level_4`. That applies to "What this assignment added to Main" (which also cites `levels.gd`'s lines) and "The level contract".
 - **"Project context":**
-  - add a Level 4 bullet: the archer, its aim (Revision 13: 15° up to 75° down) and its arrow, the gated circle, the pirate goblin, the two swords (x 500, and `Enemies/SwordStand` at x 3950, Revision 12), the rope swings (Giant Wood's `vine_plank.gd`) and the ground (Giant Wood's `wood_ground.gd`); no health pack;
-  - in the dunes' bullet, "the last level in the list" is no longer true: the dunes' card leads to Level 4 by Enter, and Continue reaches Level 4 once every earlier level has a best time.
+  - Giant Wood's bullet becomes Level 3, Giant Wood to the dunes: the desert half (R14.3), the four scorpions with the dunes' seeds, QuicksandC, the second stand at 5850, the desert sky's fade, the oasis, the circle at 12460 and the bound at 12760; "between Level 2 and the dunes" becomes "between Level 2 and Level 4"; 15 stand-ins;
+  - the desert stretch's bullet: no longer a level, but the rule tests' stage, loaded by path; not in the list, so no card leads to it and Continue never runs it;
+  - the scorpion's bullet: it plays in Level 3's desert half; its code does not change.
 - **The test list:**
-  - the walk test, 26 PASS with `COUNTED` 734, 931, 926, 481 and 1205;
-  - `test_level_4`, 19 PASS: SW1, SW2, AR1–AR13, PG1, GC1–GC3, under the scratch `HOME` inside the bracket, and also plain;
-  - `test_menu_end_card`, 9 PASS in 1664 frames (was 1659);
-  - `--check level_4`, `counts: 20 stand-in`;
-  - `LEVEL_4`, `LEVEL_4_STARTS`, `LEVEL_4_SWORDS`, `LEVEL_4_FRESH` and `level_4_fresh()` for tests that reach Level 4.
-- **The re-pin blocks:** add "Level 4's re-pins": LV1, LV4, TM7, R13.7, R14.4, R14.5 and EC4 re-pinned; EC3, EC5 and EC6.1–EC6.4 start from a printed fixture (the table above). Note the unused `TO_TITLE_LINE` and `NEW_JOURNEY` constants.
-- **"One authority":**
-  - an archer's `state`, only by `archer.gd`, read-only to everything else;
-  - a gated circle's `unlocked` is derived from its guards' `dead`, never written.
-- **"Godot 4 names":** the one-way shape test in "What Level 4 learned" (`shape_find_owner()`, `shape_owner_get_owner()`, `one_way_collision`).
-- **"Out of scope":** Levels 4–6 are opened by Revision 10; Level 4 is done on this branch, pending the author's play, commit and merge. "A level after the dunes would make them no longer the last level" is now done, by Revision 11.
-- **"Unconfirmed":** Level 4 in play, as below.
+  - the walk test, 21 PASS with `COUNTED` 734, 931, 1329 and 1205;
+  - `test_giant_wood`, 20 PASS: MU1–MU10, VP1, VP2, QS1–QS4, GP1, DS1–DS3, 3430 frames;
+  - R13 9 PASS in 1150 frames; `test_menu_end_card` 9 PASS in 1488 frames;
+  - `--check giant_wood`, `counts: 15 stand-in`;
+  - `NEAR_PORTAL_GW` (12160, 840), `LEVEL_3_SCORPIONS` and `level_3_scorpions()` for tests that reach Level 3.
+- **The re-pin blocks:** add "Revision 14's re-pins": LV1–LV4, R13.9, R13.7, R14.4, R14.5, EC4 and SG4 re-pinned; R13.9's path, EC4's path, TM8, WR1 and NW2 as fixtures (the table above). Note the unused `NEAR_PORTAL_DUNES` and the dunes branch of `_continue_to()`.
+- **Section 1's claim**, as `CLAUDE.md` repeats it ("Out of scope": "the scorpion and the dunes"): the dunes are frozen as a stage; the scorpion plays in Level 3. R14.7 gives the new wording of section 1's three rows.
+- **"Godot 4 names":** `hit_from_inside` on a `WorldBoundaryShape2D` (above).
+- **"Unconfirmed":** Level 3 in play, as below.
 - **The play command** for this worktree is the one above. The main checkout's stays as `CLAUDE.md` gives it.
 
 ## For the sound work
 
 - **A heal sound** (from Level 2). The GDD's sound table (`../assignment-8/pitch/GDD.md:336-355`) needs a row for it, say SFX-HEAL, and `game/systems/audio/sfx.gd` an entry. Then `health_pack.gd` plays it in place of `Sfx.play(&"pickup")`. That change re-pins HP1, HP2, HP4 and HP5, which count `pickup` sounds, so it needs a dated revision first. GP1 does not count sounds.
 - **Designed for Level 2 and not built:** SFX-BEETLE and SFX-CRUMBLE (R6.2).
-- **Designed for Giant Wood and not built:** SFX-SPORE (`GDD.md:345`) and SFX-SAND (R9.2).
-- **Designed for Level 4 and not built:** SFX-ARROW (`GDD.md:346`). Its visual twins are built: the draw pose and the arrow. A sound on SHOOTING's first tick, when the arrow leaves, would be the place for it; a sound for the circle lighting would go where its ring starts. No test counts a sound there yet; AR3 and AR6 count `hurt` sounds only, and AR7 `stomp`.
+- **Designed for Level 3 and not built:** SFX-SPORE (`GDD.md:345`) and SFX-SAND (R9.2). DS3 counts `pickup` sounds at the second stand; a new pickup sound would re-pin it too.
+- **Designed for Level 4 and not built:** SFX-ARROW (`GDD.md:346`). A sound on SHOOTING's first tick, when the arrow leaves, would be the place for it.
 
 ## What is unverified
 
-- **Level 4 in play.** The author played it twice, the second time after Revisions 12 and 13, and found no problem then. No window was opened in this session, and no test judges these; they rest on that play:
-  - the sword at the start and the second stand by the waystone (Revision 12);
-  - whether 15° up and 75° down feel like a reasonable aim, and whether an archer that waits while Rudy stands above it reads clearly (Revision 13);
-  - whether a 0.6 s draw is enough warning, and whether 540 px/s arrows are fair to dodge;
-  - the rope swings over water, and the feel of jumping to the cargo;
-  - the circle's dim, hint and ring;
-  - the stand-ins at game scale with the outline shader.
-- **The masts' origin**, 1712 against R11.2's 1720: a wording question for a dated amendment, if the author wants one.
-- **The mock frames** in `logs/level4-mock/` were not redrawn for Revision 12: they show the sword at x 2300 and no second stand.
-- **The aim at the other archers.** AR11–AR13 measure Archer D only. Every archer runs the same script, and R13.1's arithmetic says Archer C still reaches yard B1 (about 13° up); no test measures C, A, B or E at the edges of their aim.
-- **The route** is one way across. It stomps Archer A from the roof, walks under Archer B without defeating it, and never takes the ratline A foothold up to yard A. AR7 and AR8 defeat Archer B from fixtures; no test climbs to yard A through play.
-- **Arrows from two archers at once** (C and D, or D and E, can both be awake): each is checked alone; together they were seen only in the route, which takes 0 hits.
-- **The cost scripts** ran once each in the bracket, not in three fresh processes. Neither loads Level 4.
+- **Level 3 in play.** The author played it once and found no problem. No window was opened in this session, and no test judges these; they rest on that play:
+  - the seam between forest and desert, and whether the fade reads well;
+  - the level's new length, about 22 s at full speed;
+  - the oasis cut at the right edge of the view;
+  - the two new stand-ins at game scale with the outline shader.
+- **The mock frames** were composed in Pillow from the scene's numbers, not captured from the game.
+- **The canopy detour** is still not walked by any test: the route skips it, and GP1 places Rudy on the branch.
+- **The route** is one way across. It jumps over every scorpion and never fights one; DS2 wakes only scorpion A.
+- **The cost scripts** ran once each in the bracket, not in three fresh processes. The scorpion cost runs in its own arena, not in Level 3, so the cost of Level 3 as a whole (four scorpions, three mushrooms, three pits and two backdrops in one scene) is not measured.
 - **The same bytes on another machine,** for both tools, as before. Mipmaps in play are also unchecked, as before.
 - **Level 5's prediction,** above, is not probed.

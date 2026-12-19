@@ -2,6 +2,8 @@ extends "res://tests/scorpion_rule_test.gd"
 ## Giant Wood's things (CHANGE-BRIEF.md Revision 9, R9.2 and R9.4): the spore
 ## mushroom and its spore, the swaying vine plank, the quicksand and the health
 ## pack on the canopy branch, each in the real Giant Wood run by the real Main.
+## Since Revision 14, giant_wood.tscn is all of Level 3, Giant Wood to the
+## dunes, and DS1-DS3 check its desert half (R14.5).
 ##   HOME=../scratch-home ./scripts/run-test.sh test_giant_wood.tscn 60
 ##
 ## MU1 With Rudy more than 900 px from Mushroom B, it stays IDLE and its spore
@@ -54,14 +56,36 @@ extends "res://tests/scorpion_rule_test.gd"
 ## GP1 The health pack on the branch: at 2 hearts, touching it gives one back
 ##     and it is taken; after a death it is back, not taken and visible, at
 ##     (5180, 420).
+## DS1 The desert half is the dunes' stretch, moved 7660 px (dunes.tscn loaded
+##     beside giant_wood.tscn, 4000 px apart, with no Main): ScorpionA-D are
+##     each at the dunes twin's x + 7660, on y 840, with the twin's rng_seed and
+##     start_state. From the dunes' x 960 to 5100, every 2 px (2071 points), a
+##     ray from 10 px above the walk line to 10 px below, on the world layer, as
+##     the scorpion's own ground probe, finds ground in Level 3 exactly where it
+##     does in the dunes. No quicksand pit overlaps any scorpion's start
+##     +/- 336 px. The circle and the right bound are each at the dunes' + 7660.
+## DS2 After a fall, Level 3 is fresh: Rudy walks to scorpion A until it is
+##     CHASING; then a fixture puts him 100 px left of the gap and D held runs
+##     him into it. Once he is up again, every scorpion is BURIED, visible and at
+##     its start, every mushroom alive, visible and IDLE at its start, and the
+##     pack and the stand in place, not taken and visible: Main's reset over an
+##     Enemies that holds all four kinds.
+## DS3 The second stand: a fixture walks Rudy past the waystone, lighting it,
+##     and he falls into the gap. He gets up at x 5720 with no gear, and the
+##     stand is not taken and visible. D held: he takes its sword before x 5950,
+##     with one more pickup sound. After a second fall the stand is back: not
+##     taken, visible, at (5850, 840).
 ##
-## Rules it keeps (R9.4): it drives Rudy only with key events carrying both
+## Rules it keeps (R9.4, and R14.5 for DS1-DS3): it drives Rudy only with key events carrying both
 ## codes (the base's key()), and every placement of Rudy is a printed FIXTURE.
 ## It reads a mushroom's dead, facing, visible, state, ticks_in_state and
 ## position and its Art texture path; its Spore's visible and position; a
 ## plank's position and rotation; a quicksand pit's state, depth and position;
 ## the health pack's taken and visible; Rudy's hearts, gear, mode, position,
-## velocity and is_on_floor(); Sfx counts; Main's state. It never calls
+## velocity and is_on_floor(); Sfx counts; Main's state. For DS1-DS3 also: a
+## scorpion's state, position, visible and exported rng_seed and start_state; a
+## quicksand pit's exported width; the stand's taken and visible; and ray
+## queries against the world layer, as the scorpion's own probe makes them. It never calls
 ## _touch(), defeat(), reset(), heal() or any handler, never sets a state, and
 ## never reads a member whose name starts with _.
 ## Every frame of this test is one physics tick (--fixed-fps 60), and it reads
@@ -69,7 +93,9 @@ extends "res://tests/scorpion_rule_test.gd"
 ## changes are exact. Each part that needs fresh things starts a fresh Main,
 ## printed as a FIXTURE. Expected values come from Revision 9, never from the
 ## scripts' constants.
-## Written by Claude Code (Claude Opus 5.5) in the Level 3 session, 2026-12-18.
+## Written by Claude Code (Claude Opus 5.5) in the Level 3 session, 2026-12-18;
+## DS1-DS3 added by Claude Code (Claude Opus 5.5) in the Revision 14 session,
+## 2026-12-18. Their expected values come from Revision 14, R14.3 and R14.5.
 
 const ART := "res://content/giant_wood/art/" ## R9.2, Art
 const TEX_IDLE := "ENEMY-MUSHROOM-IDLE.png"
@@ -109,6 +135,20 @@ const WAYSTONE_X := 5600.0 ## R9.2
 const WAYSTONE_SPAWN_X := WAYSTONE_X + 120.0
 const PACK_AT := Vector2(5180, 420) ## R9.2: on the branch
 const EPS := 0.01 ## px
+## Level 3's desert half (Revision 14, R14.3).
+const DESERT_DX := 7660.0 ## the dunes' stretch, moved this far right
+const STAND_AT := Vector2(5850, 840) ## Enemies/SwordStand
+const STAND_TAKEN_BY := 5950.0 ## R14.5 DS3: he has its sword before this x
+const GAP := Vector2(11760, 11960) ## no ground between SandD and SandE
+const GAP_FALL := Vector2(11860, 600) ## over the gap's middle
+const MUSHROOM_STARTS := {"MushroomA": Vector2(1840, 840), "MushroomB": Vector2(3100, 840), "MushroomC": Vector2(4980, 420)}
+const LEVEL_3_ENEMIES := 9 ## three mushrooms, the pack, the stand and four scorpions
+const STRETCH := Vector2(960, 5100) ## R14.5 DS1: the dunes' x, from A's territory to the right bound
+const STRETCH_STEP := 2.0 ## px between rays
+const RAY_REACH := 10.0 ## R14.5 DS1: above and below the walk line
+const WORLD_MASK := 1 ## the world layer
+const TERRITORY_WIDE := 336.0 ## R15's 300 px, widened by the scorpion's 36 px half-width
+const SIDE_BY_SIDE_DY := 4000.0 ## DS1: giant_wood.tscn this far below dunes.tscn
 
 
 func _ready() -> void:
@@ -535,6 +575,136 @@ func _ready() -> void:
 			"hearts %d -> %d, taken %s; after a death: taken %s, visible %s, at %s" % [
 				before, hearts_after, taken, pack.taken, pack.visible, pack.global_position],
 			"R9.2, G4: Level 2's pack, under Enemies")
+
+	# --- DS2: after a fall, Level 3 is fresh (Revision 14) ---
+	await _fresh("Rudy at its start")
+	if aborted:
+		return
+	var scorpion_a := main.get_child(0).get_node_or_null("Enemies/ScorpionA") as Scorpion
+	if scorpion_a == null:
+		abort("Level 3 has no Enemies/ScorpionA")
+		return
+	place(Vector2(float(LEVEL_3_SCORPIONS["ScorpionA"]) - 360.0, GROUND_Y), "360 px left of scorpion A, beyond its wake radius")
+	print("INPUT: D held until scorpion A leaves BURIED")
+	if not await wake_by_walking(scorpion_a, 120):
+		abort("scorpion A did not wake")
+		return
+	if not await until(func() -> bool: return scorpion_a.state == Scorpion.State.CHASING, 60):
+		abort("scorpion A did not start chasing (%s)" % s_name(scorpion_a))
+		return
+	var a_chasing_at := scorpion_a.global_position.x
+	place(Vector2(GAP.x - 100.0, GROUND_Y), "100 px left of the gap, scorpion A CHASING at x %.1f" % a_chasing_at)
+	await wait(1)
+	print("INPUT: D held until Rudy is off the ground past the gap's edge")
+	if not await hold_until(KEY_D, func() -> bool:
+			return not rudy().is_on_floor() and rudy().global_position.x > GAP.x, 60):
+		abort("Rudy did not run off into the gap")
+		return
+	if not await _back_up_after_fall():
+		return
+	var fresh_wrong := _level_3_wrong()
+	check("DS2", fresh_wrong.is_empty(),
+			"after a fall, every scorpion, mushroom, the pack and the stand in Level 3 are back as at its start",
+			"scorpion A was CHASING at x %.1f before the fall; after it: %s" % [a_chasing_at,
+				"all as at the start" if fresh_wrong.is_empty() else "; ".join(fresh_wrong)],
+			"R14.3: every one is under Enemies, so Main's reset brings it back")
+
+	# --- DS3: the second sword stand (Revision 14, J4) ---
+	await _fresh("Rudy at its start")
+	if aborted:
+		return
+	var second_stand := main.get_child(0).find_child("SwordStand", true, false) as SwordPickup
+	if second_stand == null:
+		check("DS3", false, "the second sword stand, by the waystone, gives the sword after a fall and is back after the next",
+				"Level 3 has no SwordStand", "R14.3, J4: Enemies/SwordStand at x 5850")
+	else:
+		place(Vector2(WAYSTONE_X - 80.0, GROUND_Y), "80 px left of the waystone")
+		print("INPUT: D held until 80 px past the waystone")
+		if not await hold_until(KEY_D, func() -> bool: return rudy().global_position.x >= WAYSTONE_X + 80.0, 60):
+			abort("Rudy did not walk over the waystone")
+			return
+		await wait(10)
+		var taken_before := second_stand.taken
+		if not await _fall_in_gap():
+			return
+		var up_x := rudy().global_position.x
+		var up_gear := rudy().gear
+		var up_taken := second_stand.taken
+		var up_visible := second_stand.visible
+		var pickups := sfx(&"pickup")
+		print("INPUT: D held until Rudy carries a sword")
+		var got := await hold_until(KEY_D, func() -> bool: return rudy().gear == Rudy.Gear.SWORD, 60)
+		var got_x := rudy().global_position.x
+		var picked := sfx(&"pickup") - pickups
+		var taken_after := second_stand.taken
+		await wait(10)
+		if not await _fall_in_gap():
+			return
+		check("DS3", not taken_before and absf(up_x - WAYSTONE_SPAWN_X) <= 1.0 and up_gear == Rudy.Gear.NONE
+				and not up_taken and up_visible and got and got_x < STAND_TAKEN_BY and picked == 1 and taken_after
+				and not second_stand.taken and second_stand.visible and second_stand.global_position.distance_to(STAND_AT) < EPS,
+				"the second sword stand, by the waystone, gives the sword after a fall and is back after the next",
+				"up at x %.1f with gear %s, the stand taken %s, visible %s; D held: sword %s at x %.1f, %d pickup sound(s), the stand taken %s; after a second fall: taken %s, visible %s, at %s" % [
+					up_x, Rudy.Gear.keys()[up_gear], up_taken, up_visible, got, got_x, picked, taken_after,
+					second_stand.taken, second_stand.visible, second_stand.global_position],
+				"R14.3, J4: Level 1's sword_pickup.tscn under Enemies at x 5850, so Main's reset brings it back")
+
+	# --- DS1: the desert half is the dunes' stretch, moved 7660 px (Revision 14) ---
+	main.queue_free()
+	await wait(1)
+	var dunes := (load(DUNES) as PackedScene).instantiate() as Node2D
+	var level_3 := (load(GIANT_WOOD) as PackedScene).instantiate() as Node2D
+	level_3.position = Vector2(0.0, SIDE_BY_SIDE_DY)
+	add_child(dunes)
+	add_child(level_3)
+	print("FIXTURE: dunes.tscn at (0, 0) and giant_wood.tscn at (0, %.0f), side by side, with no Main and no Rudy" % SIDE_BY_SIDE_DY)
+	await wait(3)
+	var space := get_viewport().world_2d.direct_space_state
+	var ds1_wrong: PackedStringArray = []
+	var pits: Array[Vector2] = []
+	for h in level_3.get_node("Hazards").get_children():
+		var pit := h as Quicksand
+		if pit != null:
+			pits.append(Vector2(pit.position.x, pit.position.x + pit.width))
+	for n: String in LEVEL_3_SCORPIONS:
+		var twin := dunes.get_node_or_null("Enemies/" + n) as Scorpion
+		var s3 := level_3.get_node_or_null("Enemies/" + n) as Scorpion
+		if twin == null or s3 == null:
+			ds1_wrong.append("%s missing (dunes %s, Level 3 %s)" % [n, twin != null, s3 != null])
+			continue
+		var at := s3.global_position - level_3.global_position
+		if absf(at.x - (twin.global_position.x + DESERT_DX)) > EPS or absf(s3.position.x - (twin.position.x + DESERT_DX)) > EPS \
+				or absf(at.y - GROUND_Y) > EPS or absf(twin.global_position.y - GROUND_Y) > EPS:
+			ds1_wrong.append("%s at %s, its twin at %s" % [n, at, twin.global_position])
+		if s3.rng_seed != twin.rng_seed or s3.start_state != twin.start_state:
+			ds1_wrong.append("%s seed %d, start %d; its twin's %d, %d" % [n, s3.rng_seed, s3.start_state, twin.rng_seed, twin.start_state])
+		for p in pits:
+			if p.y > at.x - TERRITORY_WIDE and p.x < at.x + TERRITORY_WIDE:
+				ds1_wrong.append("%s: a pit from %.0f to %.0f inside %.0f +/- %.0f" % [n, p.x, p.y, at.x, TERRITORY_WIDE])
+	var points := 0
+	var differs: Array[float] = []
+	var x := STRETCH.x
+	while x <= STRETCH.y + EPS:
+		points += 1
+		if _ground_at(space, Vector2(x, GROUND_Y)) != _ground_at(space, Vector2(x + DESERT_DX, GROUND_Y + SIDE_BY_SIDE_DY)):
+			differs.append(x)
+		x += STRETCH_STEP
+	if not differs.is_empty():
+		ds1_wrong.append("the ground differs at %d of %d points, from dunes x %s" % [differs.size(), points, str(differs.slice(0, 6))])
+	for path in ["Portal", "Bounds/Right"]:
+		var d_x := (dunes.get_node(path) as Node2D).position.x
+		var l_x := (level_3.get_node(path) as Node2D).position.x
+		if absf(l_x - (d_x + DESERT_DX)) > EPS:
+			ds1_wrong.append("%s at %.0f, the dunes' at %.0f" % [path, l_x, d_x])
+	check("DS1", ds1_wrong.is_empty() and points == 2071,
+			"Level 3's desert half is the dunes' stretch moved 7660 px: the scorpions, their seeds, the ground and no pit in a territory",
+			"4 scorpions; ground compared at %d points every %.0f px from dunes x %.0f to %.0f; %d pits; %s" % [
+				points, STRETCH_STEP, STRETCH.x, STRETCH.y, pits.size(),
+				"all the same" if ds1_wrong.is_empty() else "; ".join(ds1_wrong)],
+			"R14.3, J3: what the rule tests, the audit and R15 measure on the dunes holds in Level 3 only if this does")
+	dunes.queue_free()
+	level_3.queue_free()
+	await wait(1)
 	finish()
 
 
@@ -564,6 +734,66 @@ func _fall_once() -> bool:
 		abort("Rudy did not get back up after the fall (state %s, %s)" % [state_name(), mode_name()])
 		return false
 	return true
+
+
+## A fixture over the gap (R14.3), then the fall, until he is back in play.
+func _fall_in_gap() -> bool:
+	place(GAP_FALL, "over the gap's middle, with no input")
+	return await _back_up_after_fall()
+
+
+## Waits for the fall out of the level, then for Rudy back in play.
+func _back_up_after_fall() -> bool:
+	if not await until(func() -> bool: return main.state == Main.State.DYING, 120):
+		abort("Rudy did not fall out of the level")
+		return false
+	if not await until(func() -> bool: return main.state == Main.State.PLAYING and rudy().mode == Rudy.Mode.PLAY, 300):
+		abort("Rudy did not get back up after the fall (state %s, %s)" % [state_name(), mode_name()])
+		return false
+	return true
+
+
+## DS2: what in the running Level 3 is not as at its start (R14.3): every
+## scorpion BURIED, visible, at its start on the ground line; every mushroom
+## alive, visible, IDLE, at its start; the pack and the stand in place, not
+## taken, visible; and nothing else under Enemies.
+func _level_3_wrong() -> PackedStringArray:
+	var wrong: PackedStringArray = []
+	var level := main.get_child(0)
+	var found := {}
+	for s3 in level_3_scorpions():
+		found[String(s3.name)] = s3
+	for n: String in LEVEL_3_SCORPIONS:
+		if not found.has(n):
+			wrong.append("%s missing under Enemies" % n)
+			continue
+		var s3: Scorpion = found[n]
+		if s3.state != Scorpion.State.BURIED or not s3.visible or absf(s3.global_position.x - float(LEVEL_3_SCORPIONS[n])) > EPS \
+				or absf(s3.global_position.y - GROUND_Y) > EPS:
+			wrong.append("%s %s, visible %s, at %s" % [n, s_name(s3), s3.visible, s3.global_position])
+	for n: String in MUSHROOM_STARTS:
+		var m := level.get_node_or_null("Enemies/" + n) as Mushroom
+		if m == null:
+			wrong.append("%s missing under Enemies" % n)
+		elif m.dead or not m.visible or m.state != Mushroom.State.IDLE or m.global_position.distance_to(MUSHROOM_STARTS[n]) > EPS:
+			wrong.append("%s dead %s, visible %s, %s, at %s" % [n, m.dead, m.visible, Mushroom.State.keys()[m.state], m.global_position])
+	var pack := level.get_node_or_null("Enemies/HealthPack") as HealthPack
+	if pack == null or pack.taken or not pack.visible or pack.global_position.distance_to(PACK_AT) > EPS:
+		wrong.append("HealthPack %s" % ("missing under Enemies" if pack == null else "taken %s, visible %s, at %s" % [pack.taken, pack.visible, pack.global_position]))
+	var stand := level.get_node_or_null("Enemies/SwordStand") as SwordPickup
+	if stand == null or stand.taken or not stand.visible or stand.global_position.distance_to(STAND_AT) > EPS:
+		wrong.append("SwordStand %s" % ("missing under Enemies" if stand == null else "taken %s, visible %s, at %s" % [stand.taken, stand.visible, stand.global_position]))
+	var count := level.get_node("Enemies").get_child_count()
+	if count != LEVEL_3_ENEMIES:
+		wrong.append("%d nodes under Enemies, expected %d" % [count, LEVEL_3_ENEMIES])
+	return wrong
+
+
+## DS1: a ray from 10 px above `at` to 10 px below, on the world layer, as the
+## scorpion's own ground probe casts it (R5).
+func _ground_at(space: PhysicsDirectSpaceState2D, at: Vector2) -> bool:
+	var q := PhysicsRayQueryParameters2D.create(at - Vector2(0.0, RAY_REACH), at + Vector2(0.0, RAY_REACH), WORLD_MASK)
+	return not space.intersect_ray(q).is_empty()
 
 
 func mushroom(node_name: String) -> Mushroom:

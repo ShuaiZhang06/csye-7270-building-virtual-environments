@@ -1,11 +1,14 @@
 extends "res://tests/save_test.gd"
 ## The level list (CHANGE-BRIEF.md section 9, "The level contract"; Run 2a).
 ##   ./scripts/run-test.sh test_levels_list.tscn 60
-## Expected: level_1, level_2, giant_wood, dunes, then level_4 (section 9; Level 2 inserted by
+## Expected: level_1, level_2, giant_wood, then level_4 (section 9; Level 2 inserted by
 ## CHANGE-BRIEF.md Revision 6, which re-pinned LV1 and LV4; Level 3's Giant Wood half
 ## inserted by Revision 9, whose R9.5 re-pinned LV1 and LV4 again; Level 4 appended after
-## the dunes by Revision 11, whose R11.5 re-pinned LV1 and LV4 once more). The dunes' path is section 1's;
-## Level 1's is the scene Main holds as Level1 (main.tscn, as R13 prints it).
+## the dunes by Revision 11, whose R11.5 re-pinned LV1 and LV4 once more). Revision 14
+## made Level 3 one level: the dunes left the list, their stretch now Giant Wood's desert
+## half, and its R14.6 re-pinned LV1-LV4. dunes.tscn stays, the rule tests' stage, which
+## the list no longer names: LV2-LV4 check that it is no level. The dunes' path is
+## section 1's; Level 1's is the scene Main holds as Level1 (main.tscn, as R13 prints it).
 ## Main runs Level 1 when Main.level_path is "" (main.gd:57, :79), so "" is
 ## Level 1 too. Each scene must have the nodes Main reads (main.gd:70-78).
 
@@ -25,17 +28,20 @@ const NODES_MAIN_READS := ["StartPoint", "Bounds/Right", "Enemies", "Waystone", 
 
 func _ready() -> void:
 	var ids := Levels.ids()
-	check("LV1", "the list is level_1, level_2, giant_wood, dunes, then level_4", ids == [LEVEL_1, LEVEL_2, GIANT_WOOD_ID, DUNES, LEVEL_4_ID], str(ids))
-	check("LV2", "each id has its scene path", Levels.path_of(LEVEL_1) == L1_PATH and Levels.path_of(DUNES) == DUNES_PATH and Levels.path_of("level_9") == "",
-		"level_1 %s, dunes %s, level_9 \"%s\"" % [Levels.path_of(LEVEL_1), Levels.path_of(DUNES), Levels.path_of("level_9")])
-	check("LV3", "\"\" and Level 1's path are level_1; the dunes' path is dunes; main.tscn, a scene that is no level, is no level",
-		Levels.id_of_path("") == LEVEL_1 and Levels.id_of_path(L1_PATH) == LEVEL_1 and Levels.id_of_path(DUNES_PATH) == DUNES and Levels.id_of_path(NOT_A_LEVEL) == "",
-		"\"\" -> %s, level_1.tscn -> %s, dunes.tscn -> %s, main.tscn -> \"%s\"" % [Levels.id_of_path(""), Levels.id_of_path(L1_PATH), Levels.id_of_path(DUNES_PATH), Levels.id_of_path(NOT_A_LEVEL)])
-	check("LV4", "after \"\" and after Level 1 comes Level 2; after Level 2, Giant Wood; after Giant Wood, the dunes; after the dunes, Level 4; after Level 4, nothing",
+	check("LV1", "the list is level_1, level_2, giant_wood, then level_4", ids == [LEVEL_1, LEVEL_2, GIANT_WOOD_ID, LEVEL_4_ID], str(ids))
+	check("LV2", "each id has its scene path; dunes, no longer in the list, has none", Levels.path_of(LEVEL_1) == L1_PATH and Levels.path_of(GIANT_WOOD_ID) == GW_PATH
+				and Levels.path_of(DUNES) == "" and Levels.path_of("level_9") == "",
+		"level_1 %s, giant_wood %s, dunes \"%s\", level_9 \"%s\"" % [Levels.path_of(LEVEL_1), Levels.path_of(GIANT_WOOD_ID), Levels.path_of(DUNES), Levels.path_of("level_9")])
+	check("LV3", "\"\" and Level 1's path are level_1; Giant Wood's path is giant_wood; dunes.tscn, the stage, and main.tscn are no level",
+		Levels.id_of_path("") == LEVEL_1 and Levels.id_of_path(L1_PATH) == LEVEL_1 and Levels.id_of_path(GW_PATH) == GIANT_WOOD_ID
+				and Levels.id_of_path(DUNES_PATH) == "" and Levels.id_of_path(NOT_A_LEVEL) == "",
+		"\"\" -> %s, level_1.tscn -> %s, giant_wood.tscn -> %s, dunes.tscn -> \"%s\", main.tscn -> \"%s\"" % [Levels.id_of_path(""), Levels.id_of_path(L1_PATH),
+				Levels.id_of_path(GW_PATH), Levels.id_of_path(DUNES_PATH), Levels.id_of_path(NOT_A_LEVEL)])
+	check("LV4", "after \"\" and after Level 1 comes Level 2; after Level 2, Giant Wood; after Giant Wood, Level 4; after Level 4, nothing; after dunes.tscn, nothing",
 		Levels.next_path("") == L2_PATH and Levels.next_path(L1_PATH) == L2_PATH and Levels.next_path(L2_PATH) == GW_PATH
-				and Levels.next_path(GW_PATH) == DUNES_PATH and Levels.next_path(DUNES_PATH) == L4_PATH and Levels.next_path(L4_PATH) == "",
-		"\"\" -> %s, level_1.tscn -> %s, level_2.tscn -> %s, giant_wood.tscn -> %s, dunes.tscn -> %s, level_4.tscn -> \"%s\"" % [Levels.next_path(""),
-				Levels.next_path(L1_PATH), Levels.next_path(L2_PATH), Levels.next_path(GW_PATH), Levels.next_path(DUNES_PATH), Levels.next_path(L4_PATH)])
+				and Levels.next_path(GW_PATH) == L4_PATH and Levels.next_path(L4_PATH) == "" and Levels.next_path(DUNES_PATH) == "",
+		"\"\" -> %s, level_1.tscn -> %s, level_2.tscn -> %s, giant_wood.tscn -> %s, level_4.tscn -> \"%s\", dunes.tscn -> \"%s\"" % [Levels.next_path(""),
+				Levels.next_path(L1_PATH), Levels.next_path(L2_PATH), Levels.next_path(GW_PATH), Levels.next_path(L4_PATH), Levels.next_path(DUNES_PATH)])
 	var missing := []
 	for id: String in ids:
 		var scene := load(Levels.path_of(id)) as PackedScene

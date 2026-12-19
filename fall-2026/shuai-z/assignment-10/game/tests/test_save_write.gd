@@ -9,7 +9,13 @@ extends "res://tests/save_test.gd"
 ## id from level_2, which is now in the list, to level_9, the id the other
 ## tests use for a level not in the list (LV2, WR6, TM9). Its expected values
 ## are unchanged.
+## Revision 14 (CHANGE-BRIEF.md, R14.6) changed WR1's recorded id from dunes,
+## which left the level list, to giant_wood, Level 3's id: a record of an id not
+## in the list is refused (WR6), so WR1 needs one that is in it. Its expected
+## values are unchanged: level_9 and level_1 kept, the new entry beside them,
+## three entries. Changed by Claude Code (Claude Opus 5.5) in that session.
 
+const LEVEL_3_ID := "giant_wood" ## Level 3's id in the level list (R14.2, J2)
 const WITH_LEVEL_9 := "{\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}, \"level_9\": {\"best_seconds\": 30.5, \"beetles\": 4}}}"
 
 
@@ -21,12 +27,12 @@ func _ready() -> void:
 	var fixture_levels: Dictionary = JSON.parse_string(WITH_LEVEL_9)["levels"]
 	Progress.use_path(p)
 	var st := Progress.load_progress()
-	var r := Progress.record(DUNES, 1200)
+	var r := Progress.record(LEVEL_3_ID, 1200)
 	var data: Variant = parsed(p)
 	var levels: Dictionary = data["levels"] if data is Dictionary and data.get("levels") is Dictionary else {}
 	print("WRITTEN: top-level keys %s; %s" % [str(data.keys()) if data is Dictionary else "-", text_of(p).c_escape()])
-	check("WR1", "level_9, not in the list, is kept and written back unchanged beside level_1 and the new dunes",
-		st == Progress.Load.LOADED and r == Progress.Save.WRITTEN and levels.get("level_9") == fixture_levels["level_9"] and levels.get("level_1") == fixture_levels["level_1"] and levels.get("dunes", {}).get("best_seconds") == 1200 / TICKS_PER_S and levels.size() == 3 and not FileAccess.file_exists(tmp),
+	check("WR1", "level_9, not in the list, is kept and written back unchanged beside level_1 and the new giant_wood",
+		st == Progress.Load.LOADED and r == Progress.Save.WRITTEN and levels.get("level_9") == fixture_levels["level_9"] and levels.get("level_1") == fixture_levels["level_1"] and levels.get(LEVEL_3_ID, {}).get("best_seconds") == 1200 / TICKS_PER_S and levels.size() == 3 and not FileAccess.file_exists(tmp),
 		"loaded %s, record %s, levels %s, tmp %s" % [load_name(st), save_name(r), str(levels), FileAccess.file_exists(tmp)])
 
 	p = setup_dir("write-first") + "/progress.json"

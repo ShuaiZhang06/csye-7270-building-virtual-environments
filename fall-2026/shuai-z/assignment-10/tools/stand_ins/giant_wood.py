@@ -10,7 +10,8 @@ Each draw_ function returns its row's image, RGBA, at the row's texture size,
 with the row's origin where the scene's Sprite2D offset points. The looks
 follow the GDD (../assignment-8/pitch/GDD.md:210-211, :279, :290, :295): green
 shade with shafts of light, giant bark, moss and mushroom caps, then sand at
-the forest's edge. No image prompts exist for this level. Names starting with
+the forest's edge. Revision 14 added the desert half's two rows, the dunes'
+noon sky and the oasis (:212, :279). No image prompts exist for this level. Names starting with
 "_" are helpers for these drawings. Characters are drawn facing right; the
 game mirrors them (flip_h) when they face left.
 
@@ -611,3 +612,181 @@ def draw_env_giant_wood_sky(asset):
     r_, g_, b_, a_ = sky.split()
     r_, g_, b_ = (ImageChops.add(c, noise, 1.0, -128) for c in (r_, g_, b_))
     return Image.merge("RGBA", (r_, g_, b_, a_))
+
+
+# --- The desert half (CHANGE-BRIEF.md, Revision 14, R14.3, J5) ---
+# Drawn by Claude Code (Claude Opus 5.5) in the Level 3 session, 2026-12-18.
+
+WATER = (92, 172, 178, 255)
+WATER_SHADE = (60, 132, 148, 255)
+WATER_LIGHT = (196, 234, 226, 255)
+PALM_BARK = (150, 112, 74, 255)
+PALM_BARK_SHADE = (112, 82, 56, 255)
+FROND = (96, 150, 64, 255)
+FROND_SHADE = (66, 112, 48, 255)
+
+
+def draw_env_dunes_sky(asset):
+    """A hard, bright noon over low dunes, faded in over the forest's sky past
+    the waystone (backdrop_fade.gd). The band behind Rudy (y 600-840) stays
+    pale and calm; below the walk line it is dark sand, as PitShade is."""
+    W, H = 1920, 1080
+    rng = random.Random(320)
+    sky = Image.new("RGB", (W, H))
+    px = sky.load()
+    stops = [(0, (128, 182, 220)), (260, (176, 210, 228)), (520, (236, 232, 212)), (640, (244, 232, 200)),
+             (840, (236, 216, 170)), (880, (112, 92, 62)), (1080, (52, 42, 30))]
+    for y in range(H):
+        for i in range(len(stops) - 1):
+            if stops[i][0] <= y <= stops[i + 1][0]:
+                (y0, c0), (y1, c1) = stops[i], stops[i + 1]
+                t = (y - y0) / (y1 - y0)
+                t = t * t * (3 - 2 * t)
+                c = tuple(int(c0[k] + (c1[k] - c0[k]) * t) for k in range(3))
+                break
+        for x in range(W):
+            px[x, y] = c
+    sky = sky.convert("RGBA")
+
+    def layer():
+        return Image.new("RGBA", (W, H), (0, 0, 0, 0))
+
+    # the sun, small and white, high up, with a wide glare
+    glare = layer()
+    gd = ImageDraw.Draw(glare)
+    for r, a in ((260, 40), (170, 60), (100, 90)):
+        gd.ellipse((1380 - r, 150 - r, 1380 + r, 150 + r), fill=(255, 252, 236, a))
+    sky = Image.alpha_composite(sky, blur(glare, 40))
+    sun = layer()
+    ImageDraw.Draw(sun).ellipse((1380 - 46, 150 - 46, 1380 + 46, 150 + 46), fill=(255, 255, 248, 255))
+    sky = Image.alpha_composite(sky, blur(sun, 2))
+
+    def ridge(base, amp, waves, tone, seed, blur_r):
+        r = random.Random(seed)
+        phases = [r.uniform(0, 2 * math.pi) for _ in waves]
+        lay = layer()
+        pts = [(-10, H)]
+        for x in range(-10, W + 11, 8):
+            y = base - sum(a * (0.5 + 0.5 * math.sin(2 * math.pi * x / w + p))
+                           for a, w, p in zip(amp, waves, phases))
+            pts.append((x, y))
+        pts.append((W + 10, H))
+        ImageDraw.Draw(lay).polygon(pts, fill=tone)
+        return blur(lay, blur_r), pts
+
+    # far dunes, pale and hazy, then nearer ones, still pale: the band stays calm
+    far, far_pts = ridge(600, (40, 18), (900, 330), (222, 200, 160, 170), 1, 2.5)
+    sky = Image.alpha_composite(sky, far)
+    near, _ = ridge(690, (34, 12), (1300, 420), (232, 208, 160, 210), 2, 1.5)
+    sky = Image.alpha_composite(sky, near)
+    # sunlit crests on the far dunes
+    crest = layer()
+    ImageDraw.Draw(crest).line(far_pts[1:-1], fill=(250, 238, 206, 120), width=3, joint="curve")
+    sky = Image.alpha_composite(sky, blur(crest, 1.5))
+    # a few palms far off, small and hazy, standing on the far ridge
+    palms = layer()
+    pd = ImageDraw.Draw(palms)
+    for x0 in (260, 330, 1610, 1680, 1730):
+        yb = min(y for x, y in far_pts if abs(x - x0) <= 8) + 4
+        hgt = rng.uniform(46, 64)
+        lean = rng.uniform(-10, 10)
+        top = (x0 + lean, yb - hgt)
+        pd.line([(x0, yb), ((x0 + top[0]) / 2 + lean * 0.3, yb - hgt / 2), top], fill=(150, 140, 110, 190), width=4,
+                joint="curve")
+        for k in range(6):
+            a = math.pi * (0.1 + 0.8 * k / 5)
+            tip = (top[0] - math.cos(a) * 24, top[1] - math.sin(a) * 10 + 9)
+            pd.line([top, ((top[0] + tip[0]) / 2, top[1] - 6), tip], fill=(122, 138, 100, 190), width=3,
+                    joint="curve")
+    sky = Image.alpha_composite(sky, blur(palms, 0.8))
+    # heat shimmer: faint wavy light lines just above the far dunes
+    shimmer = layer()
+    sd = ImageDraw.Draw(shimmer)
+    for k in range(7):
+        y0 = 520 + k * 11
+        ph = rng.uniform(0, 6.3)
+        pts = [(x, y0 + 2.2 * math.sin(2 * math.pi * x / 70 + ph)) for x in range(-10, W + 11, 10)]
+        sd.line(pts, fill=(255, 250, 230, 46), width=2, joint="curve")
+    sky = Image.alpha_composite(sky, blur(shimmer, 1.2))
+    # fine grain
+    noise = Image.frombytes("L", (W, H), bytes(125 + (b % 7) for b in rng.randbytes(W * H)))
+    r_, g_, b_, a_ = sky.split()
+    r_, g_, b_ = (ImageChops.add(c, noise, 1.0, -128) for c in (r_, g_, b_))
+    return Image.merge("RGBA", (r_, g_, b_, a_))
+
+
+OW, OH, OLINE = 800, 560, 520  # the oasis: its walk line at row 520
+
+
+def _palm(img, x, lean, height, rng):
+    """One palm: a curved, ringed trunk from the walk line and a crown of fronds."""
+    base = (x, OLINE + 4)
+    top = (x + lean, OLINE - height)
+    mid = (x + lean * 0.25, OLINE - height * 0.55)
+    pts = []
+    for k in range(13):
+        t = k / 12
+        pts.append(((1 - t) ** 2 * base[0] + 2 * (1 - t) * t * mid[0] + t * t * top[0],
+                    (1 - t) ** 2 * base[1] + 2 * (1 - t) * t * mid[1] + t * t * top[1]))
+    widths = [26 - 10 * k / 12 for k in range(13)]
+    trunk = mask(OW, OH)
+    td = ImageDraw.Draw(trunk)
+    for (x0, y0), (x1, y1), w in zip(pts, pts[1:], widths):
+        td.line(sc([(x0, y0), (x1, y1)]), fill=255, width=int(w * S))
+        td.ellipse(box((x1 - w / 2, y1 - w / 2, x1 + w / 2, y1 + w / 2)), fill=255)
+    part(img, trunk, PALM_BARK, PALM_BARK_SHADE, light=(-1, -1), shade_depth=6, outline=2.5)
+    d = ImageDraw.Draw(img)
+    for (x0, y0), w in zip(pts[1:-1], widths[1:-1]):  # the rings
+        d.line(sc([(x0 - w * 0.45, y0 + 2), (x0 + w * 0.45, y0 - 2)]), fill=PALM_BARK_SHADE, width=int(2 * S))
+    # fronds: long drooping leaves around the crown
+    for k in range(7):
+        a = math.pi * (-0.05 + 1.1 * k / 6) + rng.uniform(-0.08, 0.08)
+        reach = rng.uniform(120, 160)
+        tip = (top[0] - math.cos(a) * reach, top[1] - math.sin(a) * reach * 0.35 + reach * 0.45)
+        bend = (top[0] - math.cos(a) * reach * 0.55, top[1] - math.sin(a) * reach * 0.5 - 10)
+        upper, lower = [], []
+        for j in range(11):
+            t = j / 10
+            cx = (1 - t) ** 2 * top[0] + 2 * (1 - t) * t * bend[0] + t * t * tip[0]
+            cy = (1 - t) ** 2 * top[1] + 2 * (1 - t) * t * bend[1] + t * t * tip[1]
+            half = 15 * math.sin(math.pi * min(1.0, t * 1.15)) + 1
+            upper.append((cx, cy - half))
+            lower.append((cx, cy + half * 0.6))
+        part(img, poly_mask(OW, OH, upper + lower[::-1]), FROND, FROND_SHADE, light=(-1, -1), shade_depth=4,
+             outline=2)
+        d.line(sc(upper[:1] + [((u[0] + l[0]) / 2, (u[1] + l[1]) / 2) for u, l in zip(upper, lower)][1:]),
+               fill=FROND_SHADE, width=int(1.5 * S))
+    for dx, dy in ((-8, 8), (6, 10), (-1, 15)):  # dates under the crown
+        part(img, ellipse_mask(OW, OH, (top[0] + dx - 6, top[1] + dy - 6, top[0] + dx + 6, top[1] + dy + 6)),
+             (168, 106, 52, 255), (128, 76, 38, 255), outline=1.5, shade_depth=2)
+
+
+def draw_env_oasis(asset):
+    """Palms and a still pool, drawn behind the teleport circle (R14.3). The
+    scene puts its left edge at x 12560, so the right bound (12760) shows only
+    its left half: the palms stand there, and the pool runs on off the screen."""
+    rng = random.Random(330)
+    img = blank(OW, OH)
+    # the pool: a still sheet of water lying on the walk line, with a sandy rim
+    rim = poly_mask(OW, OH, [(40, OLINE + 40), (70, OLINE - 22), (140, OLINE - 44), (OW + 10, OLINE - 46),
+                             (OW + 10, OLINE + 40)])
+    part(img, rim, SAND, SAND_SHADE, light=(-1, -1), shade_depth=4, outline=2)
+    water = poly_mask(OW, OH, [(78, OLINE + 40), (100, OLINE - 14), (160, OLINE - 34), (OW + 10, OLINE - 36),
+                               (OW + 10, OLINE + 40)])
+    part(img, water, WATER, WATER_SHADE, light=(1, -1), shade_depth=8, outline=1.8)
+    d = ImageDraw.Draw(img)
+    for k in range(6):  # still-water glints
+        y = OLINE - 26 + k * 7
+        x0 = 150 + rng.uniform(0, 60) + k * 18
+        d.line(sc([(x0, y), (x0 + rng.uniform(60, 140), y)]), fill=WATER_LIGHT, width=int(2 * S))
+    for x in (96, 118, 132, 520, 548):  # reeds at the water's edge
+        for k in range(3):
+            tip = (x + k * 5 - 5 + rng.uniform(-4, 4), OLINE - 40 - rng.uniform(20, 46))
+            part(img, line_mask(OW, OH, [(x + k * 4, OLINE - 8), tip], 2.4), (132, 150, 76, 255), None, outline=1)
+    # three palms: two on the visible left half, one leaning over the far water
+    _palm(img, 214, -22, 400, rng)
+    _palm(img, 356, 34, 460, rng)
+    _palm(img, 600, 16, 340, rng)
+    # sand below the walk line, under the ground tile
+    fill(img, clip(mask(OW, OH).point(lambda _v: 255), (0, OLINE + 6, OW, OH)), SAND_SHADE)
+    return down(img, OW, OH)

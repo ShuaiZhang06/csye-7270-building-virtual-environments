@@ -5,9 +5,17 @@ extends "res://tests/save_game_test.gd"
 ##     and the end card has no save line;
 ## SG2 a slower completion writes nothing;
 ## SG3 a faster one replaces the best;
-## SG4 the dunes save under their own id, beside Level 1's best.
+## SG4 Level 3 saves under its own id, giant_wood, beside Level 1's best.
 ## Each run starts straight in play (no title), idles a fixed number of
 ## counted ticks, then a fixture near the circle and D held.
+## Revision 14 (CHANGE-BRIEF.md, R14.6) re-pinned SG4: the dunes left the level
+## list and their stretch is now Level 3's desert half, so a finished dunes Main
+## saves nothing (its scene has no id). SG4 completes Level 3 instead, from
+## NEAR_PORTAL_GW on a fresh Giant Wood Main, and expects its best under
+## "giant_wood"; Level 1's best must stay, as before. Re-pinned by Claude Code
+## (Claude Opus 5.5) in the Revision 14 session.
+
+const LEVEL_3_ID := "giant_wood" ## Level 3's id in the level list (R14.2, J2)
 
 
 func _ready() -> void:
@@ -57,15 +65,15 @@ func _ready() -> void:
 			"S7: a better time is written")
 
 	ticks = 0
-	await fresh_main(DUNES, false)
+	await fresh_main(GIANT_WOOD, false)
 	await until(func() -> bool: return ticks >= 12, 120)
-	if not await to_circle(NEAR_PORTAL_DUNES, "the stretch"):
+	if not await to_circle(NEAR_PORTAL_GW, "Level 3"):
 		return
 	var t4 := ticks
-	var best4: Variant = file_best(p, "dunes")
-	print("COUNTED: the dunes: %d ticks; file: %s" % [t4, text_of(p).c_escape()])
+	var best4: Variant = file_best(p, LEVEL_3_ID)
+	print("COUNTED: Level 3: %d ticks; file: %s" % [t4, text_of(p).c_escape()])
 	check("SG4", best4 == t4 / 60.0 and file_best(p, "level_1") == t3 / 60.0,
-			"completing the dunes writes its own best under \"dunes\", and Level 1's stays",
-			"%d ticks; dunes %s, ticks / 60 = %s; level_1 %s" % [t4, str(best4), str(t4 / 60.0), str(file_best(p, "level_1"))],
+			"completing Level 3 writes its own best under \"giant_wood\", and Level 1's stays",
+			"%d ticks; giant_wood %s, ticks / 60 = %s; level_1 %s" % [t4, str(best4), str(t4 / 60.0), str(file_best(p, "level_1"))],
 			"saves are keyed by the level list's ids (S2)")
 	finish()

@@ -27,6 +27,18 @@ extends "res://tests/scorpion_rule_test.gd"
 ## checks. Before, the card said "Press Enter to return to the title" and Enter
 ## gave the title over Level 1. That rule is now checked on whichever level is
 ## last by the walk test's LW4 and LW5 (R11.5, "What this gives up").
+##
+## The Revision 14 session (CHANGE-BRIEF.md Revision 14, R14.6, J6) re-pinned
+## R14.4 and R14.5 again: Level 3 is one level now, and the dunes left the list,
+## their stretch moved into Giant Wood's desert half. dunes.tscn stays as the
+## rule tests' stage, and R14 runs on it as before. Main treats a scene the list
+## does not hold as the last level (levels.gd's next_path() gives "" for it), so
+## the stage's card shows "Level complete", the time and "Press Enter to return
+## to the title", and Enter there gives the title over Level 1: a new Main,
+## Main.level_path "", New journey focused, Rudy WAITING, 3 hearts, no gear.
+## That is Run 4's wording, back. Level 3's card, a middle level's, is read by
+## R13.7 and EC4. R14.1-R14.3 and R14.6 are unchanged. LEVEL_4_START is no
+## longer used.
 
 const START := Vector2(300, 840) ## dunes.tscn StartPoint
 const BEFORE_GAP := Vector2(4000, 840) ## 100 px left of the gap (4100 to 4300)
@@ -103,32 +115,33 @@ func _ready() -> void:
 		return
 	await wait(2)
 	var t: int = _ticks_of.get(main.get_instance_id(), 0)
-	var expected := ["Level complete", "Time %.2f s" % (t / 60.0), GO_ON_LINE] # Revision 11, R11.5: a middle level's lines
+	var expected := ["Level complete", "Time %.2f s" % (t / 60.0), TO_TITLE_LINE] # Revision 14, R14.6: a scene outside the list ends as the last level
 	check("R14.4", main.state == Main.State.COMPLETE and rudy().mode == Rudy.Mode.CELEBRATING
 			and card_lines() == expected,
-			"the teleport circle shows the end card, with a middle level's lines under decision F",
+			"the teleport circle shows the end card, with the last level's lines under decision F, as for any scene outside the list",
 			"state %s, Rudy %s, lines %s; expected %s from %d ticks counted in play, two falls included" % [state_name(),
 				mode_name(), card_lines(), expected, t],
-			"decision F on a middle level: Level complete, the time alone (no save path), Press Enter to go on; S10: falls and respawns count")
+			"decision F on the last level: Level complete, the time alone (no save path), Press Enter to return to the title; the stage is outside the list (Revision 14, J6); S10: falls and respawns count")
 
-	# R14.5 Enter on the dunes' card goes on to Level 4 (D4; Revision 11, R11.5).
+	# R14.5 Enter on the stage's card returns to the title over Level 1 (D4; Revision 14, R14.6).
 	var id := main.get_instance_id()
 	await taps(KEY_ENTER, 1)
 	if not await follow_reload(id, 30):
-		check("R14.5", false, "Enter on the dunes' card goes on to Level 4", "same Main after 30 frames: no reload",
-				"Enter on a middle level's card must reload the scene with the next level")
+		check("R14.5", false, "Enter on the dunes' card returns to the title over Level 1", "same Main after 30 frames: no reload",
+				"Enter on the last level's card must reload the scene with the title")
 		finish()
 		return
 	r = rudy()
-	# Read Level 4's things only on Level 4, so a wrong level fails the check, named.
-	var fresh := level_4_fresh() if level_file() == LEVEL_4 else "not Level 4"
-	check("R14.5", level_file() == LEVEL_4 and Main.level_path == LEVEL_4 and main.state == Main.State.PLAYING
-			and not hud().is_showing_title() and r.mode == Rudy.Mode.PLAY and r.hearts == 3 and r.gear == Rudy.Gear.NONE
-			and r.global_position.distance_to(LEVEL_4_START) < 2.0 and main.checkpoint_name == "start" and fresh == LEVEL_4_FRESH,
-			"Enter on the dunes' card goes on to Level 4, in play at its start, with 3 hearts and no gear, everything fresh",
-			"level %s, state %s, title %s, Rudy %s at %s, hearts %d, gear %s, checkpoint %s; %s" % [level_file(), state_name(),
-				hud().is_showing_title(), mode_name(), r.global_position, r.hearts, Rudy.Gear.keys()[r.gear], main.checkpoint_name, fresh],
-			"D4: Enter on a level's card goes on to the next level in the list, which is Level 4 after the dunes (Revision 11)")
+	var focus := get_viewport().gui_get_focus_owner()
+	var focus_text: String = (focus as Button).text if focus is Button else "(none)"
+	check("R14.5", level_file() == LEVEL_1 and Main.level_path == "" and main.state == Main.State.TITLE and hud().is_showing_title()
+			and focus_text == NEW_JOURNEY and r.mode == Rudy.Mode.WAITING and r.hearts == 3 and r.gear == Rudy.Gear.NONE
+			and main.checkpoint_name == "start",
+			"Enter on the dunes' card returns to the title over Level 1, New journey focused",
+			"level %s (level_path \"%s\"), state %s, title %s, focus %s, Rudy %s, hearts %d, gear %s, checkpoint %s" % [level_file(),
+				Main.level_path, state_name(), hud().is_showing_title(), focus_text, mode_name(), r.hearts, Rudy.Gear.keys()[r.gear],
+				main.checkpoint_name],
+			"D4: Enter on the last level's card returns to the title over Level 1 (M1: New journey focused; M2: Rudy WAITING); the stage is outside the list (Revision 14, J6)")
 
 	# R14.6 (step 4a) Defeated by scorpion A before the waystone: back at the
 	# start with 3 hearts, and every scorpion back where it started, BURIED.

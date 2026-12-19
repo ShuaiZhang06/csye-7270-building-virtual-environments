@@ -38,6 +38,16 @@ extends "res://tests/scorpion_rule_test.gd"
 ## card's last line is "Press Enter to go on", not "Press Enter to return to the
 ## title". The right arrow and D still do nothing there: go_on is Level 1's
 ## card's only. The rest of R13.7 is unchanged.
+##
+## The Revision 14 session (CHANGE-BRIEF.md Revision 14, R14.6) re-pinned R13.9
+## and R13.7: Level 3 is one level now, Giant Wood to the dunes, and the dunes'
+## four scorpions stand in its desert half (R14.3). R13.9's path loses Giant
+## Wood's card: Enter on Level 2's card goes on to Level 3, which arrives with
+## its four scorpions, every one BURIED and visible at LEVEL_3_SCORPIONS on the
+## ground line, read through level_3_scorpions() (X12). R13.7 then reads Level
+## 3's card, reached from NEAR_PORTAL_GW, now 300 px left of its circle at
+## 12460: the same lines, a middle level's, and the right arrow and D do
+## nothing there. R13.8 is unchanged. NEAR_PORTAL_DUNES is no longer used.
 
 const NEAR_PORTAL_1 := Vector2(6900, 840) ## Level 1: 300 px left of its circle
 const NEAR_PORTAL_DUNES := Vector2(4500, 840) ## the stretch: past the gap, 300 px left of its circle
@@ -161,8 +171,8 @@ func _ready() -> void:
 		return
 	_check_arrival("R13.6", "the right arrow on Level 1's card starts Level 2 in play, 3 hearts, no gear")
 
-	# R13.9's way to the stretch (Revision 6; Revision 9, R9.5): Level 2's card,
-	# then Enter to Giant Wood; Giant Wood's card, then Enter to the stretch.
+	# R13.9's way to the scorpions (Revision 6; Revision 14, R14.6): Level 2's
+	# card, then Enter to Level 3, whose desert half holds them.
 	if not await _to_card(NEAR_PORTAL_2, "Level 2"):
 		return
 	id = main.get_instance_id()
@@ -171,47 +181,37 @@ func _ready() -> void:
 		abort("Enter on Level 2's card did not reload the scene")
 		return
 	if level_file() != GIANT_WOOD:
-		abort("Enter on Level 2's card did not go on to Giant Wood (level %s)" % level_file())
-		return
-	if not await _to_card(NEAR_PORTAL_GW, "Giant Wood"):
-		return
-	id = main.get_instance_id()
-	await taps(KEY_ENTER, 1)
-	if not await follow_reload(id, 30):
-		abort("Enter on Giant Wood's card did not reload the scene")
-		return
-	if level_file() != DUNES:
-		abort("Enter on Giant Wood's card did not go on to the stretch (level %s)" % level_file())
+		abort("Enter on Level 2's card did not go on to Level 3 (level %s)" % level_file())
 		return
 
-	# R13.9 (step 4a) The stretch arrives with its four scorpions, each BURIED where the layout puts it.
+	# R13.9 (step 4a; Revision 14) Level 3 arrives with its four scorpions, each BURIED where the layout puts it.
 	var found := []
 	var all_buried := true
-	for s in scorpions():
+	for s in level_3_scorpions():
 		found.append("%s %s at %.0f" % [s.name, s_name(s), s.global_position.x])
 		all_buried = all_buried and s.state == Scorpion.State.BURIED and s.visible \
-				and is_equal_approx(s.global_position.x, SCORPION_STARTS.get(String(s.name), -1.0)) \
+				and is_equal_approx(s.global_position.x, LEVEL_3_SCORPIONS.get(String(s.name), -1.0)) \
 				and is_equal_approx(s.global_position.y, GROUND_Y)
-	check("R13.9", found.size() == SCORPION_STARTS.size() and all_buried,
-			"the stretch, reached from Giant Wood's card, has its four scorpions, every one BURIED at its place",
+	check("R13.9", found.size() == LEVEL_3_SCORPIONS.size() and all_buried,
+			"Level 3, reached from Level 2's card, has its four scorpions, every one BURIED at its place",
 			", ".join(found),
-			"dunes.tscn places A, B, C and D on the ground line, and every scorpion starts BURIED")
+			"giant_wood.tscn places A, B, C and D on the ground line of its desert half (Revision 14, R14.3), and every scorpion starts BURIED")
 
-	# R13.7 The stretch's own card has no go_on line, and go_on does nothing there.
-	if not await _to_card(NEAR_PORTAL_DUNES, "the stretch"):
+	# R13.7 Level 3's card has no go_on line, and go_on does nothing there.
+	if not await _to_card(NEAR_PORTAL_GW, "Level 3"):
 		return
 	id = main.get_instance_id()
 	var lines := card_lines()
-	var dunes_card := _expected_card(GO_ON_LINE) # Revision 11, R11.5: a middle level's card
+	var level_3_card := _expected_card(GO_ON_LINE) # Revision 11, R11.5; Revision 14, R14.6: a middle level's card
 	await taps(KEY_RIGHT, 2)
 	await taps(KEY_D, 2)
 	await wait(10)
 	var stayed := same_main(id) # if not, main is freed: read nothing from it
-	check("R13.7", lines == dunes_card and stayed and hud().is_showing_end_card() and main.state == Main.State.COMPLETE,
-			"the stretch's card has no go_on line, and the right arrow and D do nothing there",
-			("lines %s (expected %s), same Main true, end card %s" % [lines, dunes_card, hud().is_showing_end_card()]) if stayed
-				else "lines %s (expected %s), same Main false: the scene was replaced" % [lines, dunes_card],
-			"go_on is only for Level 1's card; a middle level's card says Press Enter to go on (decision F; Revision 11)")
+	check("R13.7", lines == level_3_card and stayed and hud().is_showing_end_card() and main.state == Main.State.COMPLETE,
+			"Level 3's card has no go_on line, and the right arrow and D do nothing there",
+			("lines %s (expected %s), same Main true, end card %s" % [lines, level_3_card, hud().is_showing_end_card()]) if stayed
+				else "lines %s (expected %s), same Main false: the scene was replaced" % [lines, level_3_card],
+			"go_on is only for Level 1's card; a middle level's card says Press Enter to go on (decision F; Revisions 11 and 14)")
 	if not stayed:
 		finish()
 		return
