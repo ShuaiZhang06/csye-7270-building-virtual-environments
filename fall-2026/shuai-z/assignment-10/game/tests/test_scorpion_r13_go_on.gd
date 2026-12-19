@@ -32,6 +32,12 @@ extends "res://tests/scorpion_rule_test.gd"
 ## goes on to Giant Wood (the test aborts, named, if it does not), a fixture
 ## carries Rudy to Giant Wood's circle (NEAR_PORTAL_GW), and Enter on its card
 ## goes on to the dunes. R13.9, R13.7 and R13.8 are unchanged.
+##
+## The Level 4 session (CHANGE-BRIEF.md Revision 11, R11.5) re-pinned R13.7:
+## Level 4 now follows the dunes, so the dunes are a middle level, and their
+## card's last line is "Press Enter to go on", not "Press Enter to return to the
+## title". The right arrow and D still do nothing there: go_on is Level 1's
+## card's only. The rest of R13.7 is unchanged.
 
 const NEAR_PORTAL_1 := Vector2(6900, 840) ## Level 1: 300 px left of its circle
 const NEAR_PORTAL_DUNES := Vector2(4500, 840) ## the stretch: past the gap, 300 px left of its circle
@@ -196,7 +202,7 @@ func _ready() -> void:
 		return
 	id = main.get_instance_id()
 	var lines := card_lines()
-	var dunes_card := _expected_card(TO_TITLE_LINE)
+	var dunes_card := _expected_card(GO_ON_LINE) # Revision 11, R11.5: a middle level's card
 	await taps(KEY_RIGHT, 2)
 	await taps(KEY_D, 2)
 	await wait(10)
@@ -205,7 +211,7 @@ func _ready() -> void:
 			"the stretch's card has no go_on line, and the right arrow and D do nothing there",
 			("lines %s (expected %s), same Main true, end card %s" % [lines, dunes_card, hud().is_showing_end_card()]) if stayed
 				else "lines %s (expected %s), same Main false: the scene was replaced" % [lines, dunes_card],
-			"go_on is only for Level 1's card; the last level's card says Press Enter to return to the title (decision F)")
+			"go_on is only for Level 1's card; a middle level's card says Press Enter to go on (decision F; Revision 11)")
 	if not stayed:
 		finish()
 		return

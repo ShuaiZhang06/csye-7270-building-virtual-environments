@@ -1,0 +1,23 @@
+{"format": "walker-rudy.placeholders", "version": 1, "level": "level_4",
+ "assets": [
+  {"name": "ENV-PORT-DUSK-SKY", "kind": "ENV", "game_size": [1920, 1080], "density": 1, "origin": [0, 0], "shape": "backdrop"},
+  {"name": "ENV-WHARF-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-DECK-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-PIRATE-DECK-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-SPAR-TILE", "kind": "ENV", "game_size": [224, 32], "density": 2, "origin": [0, 16], "shape": "tile"},
+  {"name": "ENV-WAREHOUSE", "kind": "ENV", "game_size": [616, 300], "density": 2, "origin": [16, 32], "shape": "rect"},
+  {"name": "ENV-CRATE", "kind": "ENV", "game_size": [128, 128], "density": 2, "origin": [8, 8], "shape": "rect"},
+  {"name": "ENV-MAST-A", "kind": "ENV", "game_size": [200, 860], "density": 2, "origin": [200, 1712], "shape": "rect"},
+  {"name": "ENV-MAST-B", "kind": "ENV", "game_size": [200, 860], "density": 2, "origin": [200, 1712], "shape": "rect"},
+  {"name": "ENV-ROPE", "kind": "ENV", "game_size": [16, 272], "density": 2, "origin": [16, 8], "shape": "rect"},
+  {"name": "ENV-ROPE-PLANK", "kind": "ENV", "game_size": [192, 48], "density": 2, "origin": [192, 16], "shape": "rect"},
+  {"name": "ENV-BOOM", "kind": "ENV", "game_size": [900, 32], "density": 2, "origin": [0, 16], "shape": "rect"},
+  {"name": "ENEMY-ARCHER-IDLE", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-ARCHER-DRAW", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-ARCHER-SHOOT", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-ARCHER-SQUASH", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-GOBLIN-PIRATE-WALK-A", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-GOBLIN-PIRATE-WALK-B", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-GOBLIN-PIRATE-SQUASH", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "PROP-ARROW", "kind": "PROP", "game_size": [56, 16], "density": 2, "origin": [56, 16], "shape": "rect"}
+ ]}

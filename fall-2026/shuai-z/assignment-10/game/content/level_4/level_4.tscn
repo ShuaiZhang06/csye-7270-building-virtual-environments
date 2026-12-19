@@ -1,0 +1,248 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/giant_wood/wood_ground.gd" id="1_ground"]
+[ext_resource type="PackedScene" path="res://content/level_1/waystone.tscn" id="2_waystone"]
+[ext_resource type="PackedScene" path="res://content/level_4/gated_portal.tscn" id="3_portal"]
+[ext_resource type="PackedScene" path="res://content/sword_pickup/sword_pickup.tscn" id="4_pickup"]
+[ext_resource type="PackedScene" path="res://content/level_4/archer.tscn" id="5_archer"]
+[ext_resource type="PackedScene" path="res://content/level_4/pirate_goblin.tscn" id="6_pirate"]
+[ext_resource type="PackedScene" path="res://content/level_4/rope_swing.tscn" id="7_rope"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-PORT-DUSK-SKY.png" id="8_sky"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-WHARF-TILE.png" id="9_wharf"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-DECK-TILE.png" id="10_deck"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-PIRATE-DECK-TILE.png" id="11_pdeck"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-SPAR-TILE.png" id="12_spar"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-WAREHOUSE.png" id="13_warehouse"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-CRATE.png" id="14_crate"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-MAST-A.png" id="15_mast_a"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-MAST-B.png" id="16_mast_b"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENV-BOOM.png" id="17_boom"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[node name="Level4" type="Node2D"]
+texture_filter = 4
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Backdrop" type="Sprite2D" parent="Sky"]
+texture = ExtResource("8_sky")
+centered = false
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="MastA" type="Sprite2D" parent="Scenery"]
+position = Vector2(4800, 840)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_mast_a")
+centered = false
+offset = Vector2(-200, -1712)
+
+[node name="MastB" type="Sprite2D" parent="Scenery"]
+position = Vector2(8370, 840)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_mast_b")
+centered = false
+offset = Vector2(-200, -1712)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Wharf" type="StaticBody2D" parent="Ground"]
+position = Vector2(0, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("9_wharf")
+size = Vector2(3100, 240)
+
+[node name="Crates" type="StaticBody2D" parent="Ground"]
+position = Vector2(1100, 720)
+script = ExtResource("1_ground")
+size = Vector2(240, 120)
+
+[node name="Crate1" type="Sprite2D" parent="Ground/Crates"]
+position = Vector2(0, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_crate")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Crate2" type="Sprite2D" parent="Ground/Crates"]
+position = Vector2(120, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_crate")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Warehouse" type="StaticBody2D" parent="Ground"]
+position = Vector2(1400, 560)
+script = ExtResource("1_ground")
+size = Vector2(600, 280)
+
+[node name="Art" type="Sprite2D" parent="Ground/Warehouse"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_warehouse")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Gangplank" type="StaticBody2D" parent="Ground"]
+position = Vector2(3100, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("12_spar")
+art_top = -8.0
+size = Vector2(300, 24)
+
+[node name="DeckA" type="StaticBody2D" parent="Ground"]
+position = Vector2(3400, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("10_deck")
+size = Vector2(2800, 240)
+
+[node name="RatlineA" type="StaticBody2D" parent="Ground"]
+position = Vector2(4420, 700)
+script = ExtResource("1_ground")
+tile = ExtResource("12_spar")
+art_top = -8.0
+size = Vector2(160, 24)
+one_way = true
+
+[node name="YardA" type="StaticBody2D" parent="Ground"]
+position = Vector2(4620, 560)
+script = ExtResource("1_ground")
+tile = ExtResource("12_spar")
+art_top = -8.0
+size = Vector2(360, 24)
+one_way = true
+
+[node name="DeckB" type="StaticBody2D" parent="Ground"]
+position = Vector2(7100, 840)
+script = ExtResource("1_ground")
+tile = ExtResource("11_pdeck")
+size = Vector2(2900, 240)
+
+[node name="Cargo" type="StaticBody2D" parent="Ground"]
+position = Vector2(7100, 720)
+script = ExtResource("1_ground")
+size = Vector2(360, 120)
+
+[node name="Crate1" type="Sprite2D" parent="Ground/Cargo"]
+position = Vector2(0, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_crate")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Crate2" type="Sprite2D" parent="Ground/Cargo"]
+position = Vector2(120, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_crate")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Crate3" type="Sprite2D" parent="Ground/Cargo"]
+position = Vector2(240, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_crate")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RatlineB" type="StaticBody2D" parent="Ground"]
+position = Vector2(7880, 700)
+script = ExtResource("1_ground")
+tile = ExtResource("12_spar")
+art_top = -8.0
+size = Vector2(160, 24)
+one_way = true
+
+[node name="YardB1" type="StaticBody2D" parent="Ground"]
+position = Vector2(8080, 560)
+script = ExtResource("1_ground")
+tile = ExtResource("12_spar")
+art_top = -8.0
+size = Vector2(360, 24)
+one_way = true
+
+[node name="YardB2" type="StaticBody2D" parent="Ground"]
+position = Vector2(8300, 380)
+script = ExtResource("1_ground")
+tile = ExtResource("12_spar")
+art_top = -8.0
+size = Vector2(360, 24)
+one_way = true
+
+[node name="Swings" type="Node2D" parent="."]
+
+[node name="RopeA" parent="Swings" instance=ExtResource("7_rope")]
+position = Vector2(6420, 820)
+
+[node name="RopeB" parent="Swings" instance=ExtResource("7_rope")]
+position = Vector2(6880, 820)
+phase_ticks = 90
+
+[node name="Boom" type="Sprite2D" parent="."]
+position = Vector2(6200, 548)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_boom")
+centered = false
+offset = Vector2(0, -16)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="PirateGoblinA" parent="Enemies" instance=ExtResource("6_pirate")]
+position = Vector2(700, 840)
+patrol_distance = 300.0
+
+[node name="PirateGoblinB" parent="Enemies" instance=ExtResource("6_pirate")]
+position = Vector2(2550, 840)
+patrol_distance = 300.0
+
+[node name="PirateGoblinC" parent="Enemies" instance=ExtResource("6_pirate")]
+position = Vector2(5200, 840)
+patrol_distance = 400.0
+
+[node name="ArcherA" parent="Enemies" instance=ExtResource("5_archer")]
+position = Vector2(1900, 560)
+
+[node name="ArcherB" parent="Enemies" instance=ExtResource("5_archer")]
+position = Vector2(4900, 560)
+
+[node name="ArcherC" parent="Enemies" instance=ExtResource("5_archer")]
+position = Vector2(7400, 720)
+
+[node name="ArcherD" parent="Enemies" instance=ExtResource("5_archer")]
+position = Vector2(8380, 560)
+
+[node name="ArcherE" parent="Enemies" instance=ExtResource("5_archer")]
+position = Vector2(8600, 380)
+
+[node name="PirateGoblinD" parent="Enemies" instance=ExtResource("6_pirate")]
+position = Vector2(8700, 840)
+patrol_distance = 260.0
+
+[node name="SwordStand" parent="Enemies" instance=ExtResource("4_pickup")]
+position = Vector2(3950, 840)
+
+[node name="SwordPickup" parent="." instance=ExtResource("4_pickup")]
+position = Vector2(500, 840)
+
+[node name="Waystone" parent="." instance=ExtResource("2_waystone")]
+position = Vector2(3700, 840)
+
+[node name="Portal" parent="." instance=ExtResource("3_portal")]
+position = Vector2(9600, 840)
+guards = Array[NodePath]([NodePath("../Enemies/ArcherC"), NodePath("../Enemies/ArcherD"), NodePath("../Enemies/ArcherE")])
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(10000, 0)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="StartPoint" type="Marker2D" parent="."]
+position = Vector2(300, 840)

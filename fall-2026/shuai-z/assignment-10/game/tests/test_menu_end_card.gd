@@ -8,9 +8,9 @@ extends "res://tests/menu_test.gd"
 ## EC1 D4: Enter on Level 1's card goes on to Level 2, as R13.6 arrives after
 ##     go_on: a new Main in play, no title, 3 hearts, no gear, every enemy and
 ##     the health pack at its start (level_2_fresh());
-## EC4 D4, M6: the dunes' card ends "Press Enter to return to the title", and
-##     Enter there gives the title over Level 1, both static variables reset,
-##     with New journey focused;
+## EC4 D4, M6: the dunes' card ends "Press Enter to go on" (Revision 11), and
+##     Enter there goes on to Level 4: in play, no title, 3 hearts, no gear,
+##     every archer and pirate goblin at its start (level_4_fresh());
 ## EC3 F: a slower second run of Level 1 shows "Time T2 s · Best T1 s", with
 ##     no "New best", and the file keeps T1;
 ## EC5 go_on: → on Level 1's card still goes on to Level 2, in play;
@@ -32,6 +32,16 @@ extends "res://tests/menu_test.gd"
 ## carries Rudy to Giant Wood's circle (NEAR_PORTAL_GW), resets the tick count,
 ## and Enter on Giant Wood's card goes on to the dunes. EC4, EC3, EC5 and
 ## EC6.1-EC6.4 are unchanged.
+## The Level 4 session (CHANGE-BRIEF.md Revision 11, R11.5) re-pinned EC4:
+## Level 4 now follows the dunes, so the dunes' card ends "Press Enter to go
+## on", and Enter there goes on to Level 4, arriving fresh. Before, it ended
+## "Press Enter to return to the title", and Enter gave the title over Level 1
+## with both static variables reset and New journey focused; that rule is now
+## checked on whichever level is last by the walk test's LW4 and LW5, and the
+## static variables after Title by TP6 (R11.5, "What this gives up"). Since
+## Enter no longer gives the title, a printed fixture after EC4 starts a fresh
+## Main on the title over Level 1, as a new start of the game would, for EC3,
+## EC5 and EC6.1-EC6.4, which are unchanged.
 
 const GO_ON_LINE := "Press Enter to go on" ## F, line 3
 const TO_TITLE_LINE := "Press Enter to return to the title" ## F, line 3 on the last level
@@ -153,7 +163,7 @@ func _ready() -> void:
 	await wait(2)
 	print("FIXTURE: Giant Wood's card reached from 300 px left of its circle; Enter on it went on to %s; tick count reset" % level_file())
 
-	# EC4: the dunes' card, the last level's.
+	# EC4: the dunes' card, a middle level's since Revision 11.
 	if not await to_circle(NEAR_PORTAL_DUNES, "the dunes"):
 		return
 	var td := ticks
@@ -168,13 +178,23 @@ func _ready() -> void:
 		abort("Enter on the dunes' card started no new Main")
 		return
 	await wait(2)
-	check("EC4", dunes_lines == ["Level complete", time_line(td, td / 60.0, true), TO_TITLE_LINE]
-			and level_file() == LEVEL_1 and Main.level_path == "" and not Main.title_shown and main.state == Main.State.TITLE
-			and hud().is_showing_title() and focus_text() == "New journey",
-			"the dunes' card says Press Enter to return to the title, and Enter there gives the title over Level 1 with New journey focused",
-			"%d ticks; card %s; then level %s (level_path \"%s\", title_shown %s), state %s, focus %s" % [td, str(dunes_lines),
-				level_file(), Main.level_path, Main.title_shown, state_name(), focus_text()],
-			"D4, M6, F5")
+	# Read Level 4's things only on Level 4, so a wrong level fails the check, named.
+	var fresh4 := level_4_fresh() if level_file() == LEVEL_4 else "not Level 4"
+	check("EC4", dunes_lines == ["Level complete", time_line(td, td / 60.0, true), GO_ON_LINE]
+			and level_file() == LEVEL_4 and Main.level_path == LEVEL_4 and Main.title_shown and main.state == Main.State.PLAYING
+			and not hud().is_showing_title() and rudy().hearts == 3 and rudy().gear == Rudy.Gear.NONE and fresh4 == LEVEL_4_FRESH,
+			"the dunes' card says Press Enter to go on, and Enter there goes on to Level 4, in play with no title, 3 hearts, no gear, everything fresh",
+			"%d ticks; card %s; then level %s (level_path \"%s\", title_shown %s), state %s, title %s, hearts %d, gear %s; %s" % [td,
+				str(dunes_lines), level_file(), Main.level_path, Main.title_shown, state_name(), hud().is_showing_title(),
+				rudy().hearts, Rudy.Gear.keys()[rudy().gear], fresh4],
+			"D4, M6; Revision 11: Level 4 follows the dunes")
+
+	# Fixture (Revision 11, R11.5): a new start of the game, on the title over
+	# Level 1, for EC3 and the checks after it.
+	await fresh_main(LEVEL_1, true)
+	await wait(2)
+	print("FIXTURE: a fresh Main on the title over Level 1 (Main.level_path \"%s\", title_shown %s), as a new start of the game, for EC3, EC5 and EC6" % [
+		Main.level_path, Main.title_shown])
 
 	# EC3: New journey, then a slower run of Level 1.
 	var main_id := main.get_instance_id()

@@ -1181,3 +1181,402 @@ Items 3, 4 and 5 were predicted "dropped" (section 5). A level merged by the sub
 2. The Level 4 session starts from that commit, in its own worktree. It reruns `HANDOFF.md`'s tests, probes with a stand-in `level_4` after `dunes`, and drafts its own revision before any edit, numbered with the next free number (11, if nothing comes between).
 3. When it is committed, the main session checks it on a clean copy, merges it on my word, and refreshes `CLAUDE.md` and `HANDOFF.md`.
 4. Then Level 5, from that merge, and then Level 6, the same way.
+
+---
+
+## Revision 11 — 2026-12-18, Level 4, The port and the crossing, before its session edits anything
+
+**Status: accepted on 2026-12-18.** I read the draft, with Claude's layout sketch (`logs/level4-plan/level_4_layout.png`, not committed), and accepted it as written, with Claude's recommendation for each of H1–H6 ("接受，开始做", "accept, start"), before the Level 4 session edited anything.
+
+**Why.** Level 4, id `level_4`, is the first of the levels Revision 10 opened (R10.1, L1). Its start rerun passed: every suite at the counts of `HANDOFF.md`'s final rerun after Level 3, the walk test 21 PASS twice (Level 1 734, Level 2 931, Giant Wood 926, the dunes 481), RF1–RF4 on my save (`99dac845…389402`). Before planning, the session ran every suite on a throwaway copy with a stand-in `level_4` after `dunes` (R11.1), as R10.6 says. It confirmed R10.3's prediction, with one correction. It also probed, outside the repository, an archer and its arrow, and a circle that stays dark until its archers fall, without a change to Main or `portal.gd`. This revision lists the level, every change outside the footprint and every re-pin before any edit. Where it and R5.4, R7.4 or R10.3 differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-18 in the Level 4 session, from:
+- the GDD (`../assignment-8/pitch/GDD.md`): the level tables at :162 and :194, Level 4 at :214-220, the goblin archer at :133, M-03 at :100, M-13 at :110, S-02 at :117, the look at :280, the contrast at :291, SFX-ARROW at :346, F-12 to F-14 at :387-389;
+- Revision 10 (L1, L2, R10.3) and the pitch ledger (section 5, items 3, 6 and 7);
+- this folder's code, and the probes in R11.1.
+
+Values marked *GDD* are the GDD's; every other value is *proposed*. Decisions H1–H6 (R11.2) are mine: for each I chose Claude's recommendation, the first of its options.
+
+### R11.1 The probes
+
+**The suites.**
+- **The copy:** this folder's `game/`, `scripts/` and `tools/`, copied to the session's scratchpad, outside the repository. `levels.gd` gained `{"id": "level_4", "path": "res://content/level_4/level_4.tscn"}` after `dunes`. The stand-in `content/level_4/level_4.tscn` has one flat ground from 0 to 6400, the sword at 2000, the waystone at 2300, its circle at 6000 and `Bounds/Right` at 6400. Under `Enemies` it has two things that are not scorpions: Level 1's goblin at (3000, 400) and Giant Wood's mushroom at (3600, 300), out of Rudy's way. Its route holds D. Everything ran under the copy's own scratch `HOME`, through the copy's own wrapper, never with the real-folder pair. The stand-in and its route are kept in `logs/level4-probe/stand-in-level/`, the logs in `logs/level4-probe/suites/`.
+- **What passed:** every suite but the five below, at its count, frame counts included. The audit's digest is unchanged (`3793a39b…`), and the scorpion cost is 0.0044 ms (at most 0.0047). The walk test gave `RESULT PASS: 26 checks, 0 failed, 4416 frames` twice, with the same `COUNTED:` lines: `level_1: 734`, `level_2: 931`, `giant_wood: 926`, `dunes: 481`, `level_4: 610`. LW4.dunes now reads the go-on line, LW5.dunes leads to `level_4`, and LW4/LW5.level_4 are the last level's.
+- **What failed:**
+
+  | Suite | Result | How |
+  |---|---|---|
+  | `test_levels_list` | 5 checks, 2 failed | LV1 (`[… "dunes", "level_4"]`) and LV4 (`dunes.tscn -> "res://content/level_4/level_4.tscn"`) |
+  | `test_menu_title` | 9 checks, 1 failed | TM7: with its fixture's "every level" (`level_1`, `level_2`, `giant_wood`, `dunes`), Continue ran `level_4`, the first level with no best time |
+  | `test_scorpion_r13_go_on` | 9 checks, 1 failed | R13.7: the dunes' card ends `Press Enter to go on` |
+  | `test_scorpion_r14_flow` | 6 checks, 2 failed | R14.4 (the same line) and R14.5 (Enter on the dunes' card ran `level_4`, in play). R14.6 passes |
+  | `test_menu_end_card` | 3 checks, 2 failed, then an abort | EC4 (the line, and Enter ran `level_4`), then `setup: New journey did not have the focus`. EC3, EC5 and EC6.1–EC6.4 did not run |
+
+- **No error line:** no `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource` in any of the 115 logs.
+- **Nothing passes that stops testing what it says.** Checked by reading: LV2 and LV3 name `level_1`, `dunes` and `level_9`; TM8 still runs Level 1; WR1's id not in the list is `level_9`; every row that leads from Level 1's, Level 2's or Giant Wood's card is unchanged.
+- **R10.3's prediction holds** (R13.7, EC4, R14.4, R14.5, TM7, LV1, LV4; LW4 and LW5 follow the list; the walk test has 26 checks). **One correction:** EC3, EC5 and EC6.1–EC6.4 follow EC4. They do not run, because EC3 expects the title that Enter on the dunes' card used to give.
+
+**An archer, its arrow and a locked circle.** A probe scene in the same copy, run through the real Main with Main, `portal.gd`, `goblin.gd` and `rudy.gd` unchanged (`logs/level4-probe/mechanics/`):
+- **P1, aimed at release.** An archer on a one-way yard at y 560 released an arrow from its bow (1570, 488) at Rudy's chest (1000, 776). The arrow passed through the yard's one-way shape and hit a Rudy standing still: hearts 3 → 2, one more `hurt` sound.
+- **P2, dodged.** Rudy running from the release tick on: the arrow missed and burst on the solid deck at (1131, 832); hearts stayed 3.
+- **P3, the locked circle.** A script that extends `Portal`, with a list of guard archers, ignored Rudy standing in it while an archer lived: Main stayed PLAYING. After the archer's defeat, Main went COMPLETE within 5 frames, through `reached` as for any circle. Main's cast to `Portal` (`main.gd:96`) accepts the subclass.
+- **P4, a step to a yard.** A jump from a step at y 700 landed on a one-way yard at y 560.
+- **How an arrow tells one-way from solid:** an arrow reads what it touches with `PhysicsDirectSpaceState2D.intersect_shape()`, then `shape_find_owner()` and `shape_owner_get_owner()` give the `CollisionShape2D`, whose `one_way_collision` says which it is. Checked on 4.7.2 in P1 and P2.
+
+**The layout, in grey boxes.** The layout in R11.2 was built as grey boxes from its numbers and tried with a route tuner (`logs/level4-plan/proto/`): wharf → crate → warehouse roof works, and so does wharf → roof straight up beside its wall; the two rope swings carry Rudy from deck A to the pirates' ship (from x 6120, a wait of 82 or 118 ticks crossed; 78 fell); ship 2's yards are reachable; archers C and E cover their decks. Ratlines 120 px wide were too narrow for a reliable landing, so they are 160 px in R11.2, and the crates two crates wide.
+
+### R11.2 Level 4 as it will be built
+
+**The GDD's beats** (`GDD.md:214-220`), and what is built:
+
+| # | GDD | Built |
+|---|---|---|
+| 1 | the docks: the first staff stand beside a sword stand (P1); archers on the roofs show what the staff is for | the wharf, crates and a warehouse; Archer A on the warehouse roof, reached by the crates; the level's one `SwordPickup` past it. No staff stand (L2) |
+| 2 | boarding the ship; waystone 1 | a gangplank to Rudy's ship; the level's one `Waystone` on its deck |
+| 3 | at sea: goblin pirates on the deck, archers on the yards; ropes and rigging lead up the masts; climbing is new here | pirate goblins on deck A; Archer B on yard A, reached by a ratline foothold (H2) |
+| 4 | across the boarding plank to the pirates' ship, and up its rigging; waystone 2 | two rope swings across open water to the pirates' ship (H5); a cargo stack, a ratline and two yards up its rigging, with Archers C, D and E. No waystone 2 |
+| 5 | the baker's boy, held captive in the pirates' crow's nest | dropped: no villagers (R10.1). The crow's nest is not built |
+| 6 | when the last archer on the pirates' ship falls, the teleport circle lights on its deck | the circle on deck B stays dark until Archers C, D and E have all fallen (H4) |
+
+**My decisions** (Claude's recommendation, which I chose, first in each row):
+
+| # | Question | Recommended, and chosen | Other ways, not chosen |
+|---|---|---|---|
+| H1 | **Archers without the staff or the block.** The GDD answers an archer with the staff bolt (M-06) and its arrow with the block (M-05); L2 builds neither | **Reach them by jumps and steps; jump or dodge their arrows; stomp or cut them.** Each archer stands on a perch (the warehouse roof, a yard, the cargo stack) that Rudy reaches by a jump from a crate, a ratline foothold or the deck. An arrow is **aimed once, at release**, at his chest, and flies **straight**: running on dodges it, and on his own level he jumps over it. The tell is the 0.6 s draw *GDD*. An archer is defeated by **one stomp or one cut** (*GDD* :133: stomp yes, sword 1). Arrows **cannot be cut**, as spores cannot | (b) arrows that fly at a fixed height, like spores: an archer above Rudy could then never hit him on the deck; (c) arrows that arc under gravity: harder to read and to test; (d) arrows that lead him (aim where he will be): a run could no longer dodge them |
+| H2 | **Climbing, replaced** (M-07; L2) | **Ratline footholds:** short one-way timbers, 140 px above the deck, 140 px below a yard, that Rudy jumps up through and lands on, as on Giant Wood's branch. The masts above the yards are scenery | (b) climbing ropes: a new Rudy state, which L2 rules out; (c) no rigging: the archers on the yards would be out of reach |
+| H3 | **The camera** (M-13 *GDD*: a vertical follow for the masts) | **Keep Main's camera,** fixed at y 540 (`main.tscn:29`). Every walk line in the level is between y 380 and 840, so all of it is on screen | (b) a vertical follow with a dead zone: an X item to Main, used by no other level yet, and every suite that runs Main would have to show it changes nothing there |
+| H4 | **The circle that lights when the last archer falls,** with Main taking one `Portal` (`main.gd:96`) | **A `GatedPortal` in Level 4's own folder,** extending `Portal`; `portal.gd` and Main do not change (R11.1, P3). Its guards are Archers C, D and E. While any lives it is dim, and a touch shows how many are left; when the last falls it lights. Main's reset after a fall brings the archers back, and the circle is dark again | (b) change Main, so that any level can hold its circle shut: an X item for one level; (c) a circle that is always lit, dropping beat 6 |
+| H5 | **The crossing,** the GDD's boarding plank | **Two rope swings** from a boom over open water: Giant Wood's `vine_plank.gd`, unchanged, in a Level 4 scene with rope art. The gap is Giant Wood's chasm, 900 px, with the same two pendulums, so its numbers are already measured (R9.1, R9.2) | (b) a still boarding plank: the GDD's, but one walk with nothing to judge; (c) a jump: the gap would have to be under 383 px, a full jump's span, which is hardly two ships |
+| H6 | **Which tests read the last level's card** | **The dunes' rows re-pin once, to the dunes as a middle level** (R13.7, R14.4, R14.5, EC4), and the last card's rule stays with LW4 and LW5, which follow the list. Level 5 then changes only LV1, LV4 and TM7's fixture. The rest of the "Enter on the last card gives the title" rule stays covered: LW5 on whichever level is last, and Main's static variables after Title by TP6 | (b) re-pin those rows to follow the chain to Level 4's card: each would need a fixture that defeats three archers first, and Level 5 would re-pin them all again |
+
+**Not built, and why:**
+- the staff stands, the staff bolt and P1's choice between sword and staff (L2, F-12); the block (L2); climbing (L2, F-13);
+- the baker's boy and the crow's nest (R10.1), and "up to 5 hearts on entry";
+- a second sword stand and a second waystone: Main takes one `SwordPickup` and one `Waystone` (`main.gd:95-97`);
+- the vertical camera (H3);
+- SFX-ARROW (D6: new sound only if time remains). Its visual twins are built: the draw pose and the arrow;
+- a health pack: the GDD gives Level 4 none (:214-220);
+- the GDD's 3 minutes, which is for the finished level. This one should take about 25 s at full speed; the route measures it.
+
+**The layout.** The walk line is y 840 except where a row says otherwise. A block's x is its left end. Every placement the tests use comes from this table; the route may move a jump, never a node, and a layout change needs a dated amendment.
+
+| Node | Where |
+|---|---|
+| `StartPoint` | (300, 840) |
+| `Ground/Wharf` | x 0 to 3100 |
+| `Enemies/PirateGoblinA` | x 700, patrol 300 |
+| `Ground/Crates` (two crates) | x 1100 to 1340, top y 720 |
+| `Ground/Warehouse` (solid) | x 1400 to 2000, roof y 560 |
+| `Enemies/ArcherA` | (1900, 560), on the roof, facing left at the start |
+| `SwordPickup` | x 2300 |
+| `Enemies/PirateGoblinB` | x 2550, patrol 300 |
+| `Ground/Gangplank` (solid, 24 px thick, water below) | x 3100 to 3400 |
+| `Ground/DeckA` (Rudy's ship) | x 3400 to 6200 |
+| `Waystone` | x 3700 |
+| `Ground/RatlineA` (one-way) | x 4420 to 4580, walk line y 700 |
+| `Ground/YardA` (one-way) | x 4620 to 4980, walk line y 560 |
+| `Enemies/ArcherB` | (4900, 560), facing left at the start |
+| `Enemies/PirateGoblinC` | x 5200, patrol 400 |
+| the gap, open water | x 6200 to 7100, no ground; a fall |
+| `Swings/RopeA` | pivot (6420, 560), ropes 260 px: at rest its top at (6420, 820); phase 0 |
+| `Swings/RopeB` | pivot (6880, 560): at rest its top at (6880, 820); phase 90 ticks |
+| `Ground/DeckB` (the pirates' ship) | x 7100 to 10000 |
+| `Ground/Cargo` (three crates) | x 7100 to 7460, top y 720 |
+| `Enemies/ArcherC` | (7400, 720), on the cargo, facing left |
+| `Ground/RatlineB` (one-way) | x 7880 to 8040, walk line y 700 |
+| `Ground/YardB1` (one-way) | x 8080 to 8440, walk line y 560 |
+| `Enemies/ArcherD` | (8380, 560), facing left |
+| `Ground/YardB2` (one-way) | x 8300 to 8660, walk line y 380 |
+| `Enemies/ArcherE` | (8600, 380), facing left |
+| `Enemies/PirateGoblinD` | x 8700, patrol 260 |
+| `Portal` (a `GatedPortal`) | x 9600; guards ArcherC, ArcherD, ArcherE |
+| `Bounds/Right` | x 10000 |
+| art only | masts at x 4800 and 8370; the boom over the gap at y 548 |
+
+Rope A and Rope B are Giant Wood's Plank A and Plank B moved 2700 px right, each 220 px from its edge of the gap. Every step up is at most 180 px (yard B1 to yard B2), against a 294 px jump *GDD*. The circle's left edge (9520) is more than 900 px from Archer E, so no archer wakes while Rudy stands on it.
+
+**The things:**
+
+| Thing | Rule |
+|---|---|
+| Archer (`archer.gd`) | Its script extends `Goblin`, which does not change, and replaces `_patrol()` (it never walks), `_show_frame()` and `reset()`. Its box is the goblin's, 40 × 118 px, so the goblin's own `_touch()` gives the stomp: landing on it from above defeats it with one `stomp` sound and bounces Rudy; any other touch is a hit. **One sword cut defeats it** (*GDD*), through Rudy's `_swing()`. States **IDLE**, **DRAWING**, **SHOOTING**; defeated is the goblin's `dead`. `state` is read-only (its setter pushes an error), with `ticks_in_state`. **Awake** while Rudy is within 900 px of it in x. In IDLE and DRAWING it turns to face him. When IDLE has lasted at least 72 ticks and he is in range: **DRAWING** for exactly 36 ticks (0.6 s *GDD*, its tell); then **SHOOTING** for 12 ticks, its arrow leaving on SHOOTING's first tick; then IDLE. So while he stays in range an arrow leaves every **120 ticks** (2 s *GDD*). Its squashed frame shows for the goblin's 0.4 s, then it is hidden. Main's `reset()` brings it back: alive, IDLE, facing left, its arrow gone |
+| Arrow (`arrow.gd`, one per archer, its child, drawn in world space) | On SHOOTING's first tick it appears at the bow, 30 px in front of the archer's centre and 72 px above its feet, **aimed at Rudy's chest (64 px above his feet) as he is on that tick**. It stays there that tick, then flies **9 px a tick** (540 px/s) along that line, turned to it, for at most **1080 px**, so one arrow at a time. Box **24 × 12 px**, turned with it. It **bursts**, hidden, on the first tick it touches: Rudy while he can be touched (then `take_hit()`: the sword first, then a heart, as a spore); a **solid** terrain body (the wharf, gangplank, decks, warehouse, crates, cargo); or at 1080 px. It **passes through one-way** shapes (ratlines, yards, rope planks), so an archer on a yard can shoot down past it. **It cannot be cut**: it is not a `Goblin`, so Rudy's swing ignores it. An arrow in the air when its archer is defeated flies on until the archer is hidden 0.4 s later, and is gone with it |
+| Gated circle (`gated_portal.gd`, `gated_portal.tscn`) | Its script extends `Portal`; `portal.gd` and `portal.tscn` do not change. The scene has Portal's children as `portal.tscn` has them (its art, its 160 × 60 shape), plus `LockHint` and `Ring`. `guards` lists Archers C, D and E. **`unlocked`** is read-only and derived on every tick: true exactly when every guard is `dead`. **While locked:** Rudy in it does nothing (no `reached`); its art is dimmed (`modulate` Color(0.45, 0.45, 0.5)); a new touch (he overlaps it now and did not on the tick before) shows `LockHint`, a `Label` in Revision 8's `FullHint` style, reading `3 archers left`, `2 archers left` or `1 archer left`, about 90 px above the circle, rising 24 px and fading, hidden exactly 60 ticks after it appeared. **When it unlocks:** its art at full brightness (`modulate` white) and a ring of light spreading once from it over 40 ticks (`Ring`, drawn by code). **Unlocked:** it emits `reached` once, on the first tick Rudy is in it, also if he was already standing in it when the last guard fell. Main's reset brings the guards back, so it is locked and dim again, and the hint forgets the last touch |
+| Pirate goblin (`pirate_goblin.gd`) | Level 1's goblin with its own frames: it extends `Goblin` and replaces only `_show_frame()`, as Level 2's grey goblin does. It patrols at 100 px/s; a stomp defeats it; any other touch is a hit; one cut defeats it |
+| Rope swing (`rope_swing.tscn`) | Giant Wood's `vine_plank.gd`, unchanged, under Level 4's rope art (`ENV-ROPE`, `ENV-ROPE-PLANK`): a 160 × 24 px one-way plank on 260 px ropes, swinging 25° with a 180-tick period *GDD* (R9.2). The engine carries Rudy on it (G3) |
+| Ground (`wood_ground.gd`) | Giant Wood's `@tool` ground, unchanged, with Level 4's textures: solid for the wharf, gangplank, decks, crates, warehouse and cargo; `one_way` for the ratlines and yards. The warehouse, crates, masts and boom have one sprite each |
+
+**Art** (`game/content/level_4/art/placeholders.json`, made by `tools/make_placeholders.py`, then drawn over by `tools/stand_ins/level_4.py` through `tools/draw_stand_ins.py`, Revision 7; each name is the real image's). The look follows the GDD: dusk at sea; wet timber, canvas sails, rope, dark water (:280); the sail and the dusk sky bright, the timber and the sea dark, and the sea always below the deck (:291).
+
+| Name | Kind, shape | Texture px | Density | Origin | Like (R5.1), or why not | Stand-in look (R7.3, decision 8) |
+|---|---|---|---|---|---|---|
+| `ENV-PORT-DUSK-SKY` | ENV, backdrop | 1920 × 1080 | 1 | 0, 0 | as `ENV-ASHEN-SKY`, a still layer | a warm dusk sky, pale gold low to dusky rose high; low sun near the horizon; far sails; dark sea below y 850, so the gap shows water; the band behind Rudy (y 600–840) calm; opaque |
+| `ENV-WHARF-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | as `ENV-ASH-GROUND-TILE` | weathered wet planks on dark piles, with water glints between them below; a straight top at row 194; seamless |
+| `ENV-DECK-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | the same | Rudy's ship: honey deck planks over a curved dark hull with a rail line; seamless |
+| `ENV-PIRATE-DECK-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | the same | the pirates' ship: tarred, darker planks and hull, a red stripe; seamless |
+| `ENV-SPAR-TILE` | ENV, tile | 448 × 64 | 2 | 0, 16 | a timber 24 px thick with 8 px above its walk line | a round spar with rope lashings every 112 px; the gangplank, ratlines and yards share it; seamless |
+| `ENV-WAREHOUSE` | ENV, rect | 1232 × 600 | 2 | 16, 32 | none like it: its box is 600 × 280, with 8 px of eaves either side and 16 px of roof above | a timber dock warehouse, a shingled flat roof, a loading door, a lantern |
+| `ENV-CRATE` | ENV, rect | 256 × 256 | 2 | 8, 8 | one crate, 120 × 120, drawn five times | a rope-bound wooden crate with a stencil mark |
+| `ENV-MAST-A`, `ENV-MAST-B` | ENV, rect | 400 × 1720 | 2 | 200, 1720 | none like it: a mast from the deck to the top of the view | a mast with a furled pale canvas sail (A, Rudy's ship) or a patched dark sail and a pennant (B, the pirates'). The yards are separate, so the mast shows none |
+| `ENV-ROPE` | ENV, rect | 32 × 544 | 2 | 16, 8 | as `ENV-VINE` | a tarred hemp rope |
+| `ENV-ROPE-PLANK` | ENV, rect | 384 × 96 | 2 | 192, 16 | as `ENV-VINE-PLANK` | a short board with rope knots at its ends |
+| `ENV-BOOM` | ENV, rect | 1800 × 64 | 2 | 0, 16 | a spar from 6200 to 7100 at y 548 | a long spar with two rope blocks where the ropes hang |
+| `ENEMY-ARCHER-IDLE`, `-DRAW`, `-SHOOT`, `-SQUASH` | ENEMY, capsule | 358 × 282 | 2 | 179, 269 | the goblin's canvas and origin | recoloured from Level 1's goblin frames (a dusky olive skin, a leather jerkin and hood), with a bow drawn in code: IDLE the bow held down; DRAW the bow bent with an arrow pulled back (the tell, by shape); SHOOT the string forward, the arrow gone; SQUASH flattened, the bow broken |
+| `ENEMY-GOBLIN-PIRATE-WALK-A`, `-WALK-B`, `-SQUASH` | ENEMY, capsule | 358 × 282 | 2 | 179, 269 | the goblin's frames, the same origin | recoloured from Level 1's goblin frames, with a red bandana and a striped shirt drawn in code; the same pose, canvas and anchor |
+| `PROP-ARROW` | PROP, rect | 112 × 32 | 2 | 56, 16 | a 56 px arrow around its 24 × 12 box | a dark shaft, an iron head, pale fletching |
+
+That is 20 rows. Mipmaps are on for every row but `ENV-PORT-DUSK-SKY` (R5.2). The waystone, the circle's art and the sword are Level 1's, and their art does not change.
+
+### R11.3 Changes outside a level session's footprint
+
+| # | What changes | Why |
+|---|---|---|
+| X7 | A new test, `game/tests/test_level_4.tscn` and `.gd` (R11.4) | The walk test shows only that the level can be crossed. R11.2's rules need checks of their own |
+| X8 | The re-pins in R11.5, in five test files, and three constants and one helper added to `game/tests/scorpion_rule_test.gd`: `LEVEL_4` (its scene path), `LEVEL_4_STARTS` (each archer's and pirate goblin's start), `LEVEL_4_FRESH` and `level_4_fresh()` | Appending Level 4 changes where the dunes' card and Continue lead |
+
+**Used, not changed:** Level 1's `goblin.gd` (the archer and the pirate goblin extend it), `portal.gd` (the gated circle extends it), `waystone.tscn` and the sword pickup; Giant Wood's `vine_plank.gd` and `wood_ground.gd`. No file of theirs changes.
+
+Nothing else outside the footprint changes: not `rudy.gd` or `rudy.tscn` (L2), Main, the HUD, the camera (H3), the goblin, the scorpion, the dunes, Level 2, Giant Wood, the save module, the walk test, `tools/make_placeholders.py`, `tools/draw_stand_ins.py`, `game/shaders/`, the wrapper or `teach/`.
+
+### R11.4 What the tests read, and `test_level_4`'s checks
+
+**Section 2's table gains a row:**
+
+| What | Tests read | Tests never |
+|---|---|---|
+| Level 4's things | an archer's or pirate goblin's `dead`, `facing`, `visible`, position, and its `Art` texture path; an archer's `state` and `ticks_in_state`; its `Arrow`'s `visible`, position and `rotation`; the gated circle's `unlocked`, its `Art`'s `modulate`, its `LockHint`'s `visible` and `text`, and its `Ring`'s `visible`; Rudy's hearts, gear, mode, position, `velocity` and `is_on_floor()`; `Main.state`; `Sfx` counts | call `_touch()`, `defeat()`, `reset()` or any handler; set a `state`; emit `reached`; read a member whose name starts with `_` |
+
+**`level_4_fresh()`**, Level 4 as it arrives: every archer alive, visible, IDLE, at its place in R11.2; every pirate goblin alive, visible, no more than 20 px right of its start; the circle not unlocked; nothing else under `Enemies`.
+
+**`test_level_4`** runs the real Main on Level 4 at 60 fps (it extends `scorpion_rule_test.gd`), drives Rudy only with key events carrying both codes, prints every placement of Rudy as a `FIXTURE:`, and runs in the scratch form inside the bracket. Expected values come from R11.2, never from the scripts' constants.
+
+| ID | Checks |
+|---|---|
+| AR1 | With Rudy more than 900 px from Archer B (at (3800, 840)), it stays IDLE and its arrow stays hidden for 300 ticks |
+| AR2 | Rudy at (2100, 840), below and right of Archer A: DRAWING lasts exactly 36 ticks, then SHOOTING, with the arrow shown on SHOOTING's first tick at (1930, 488), 30 px in front of the archer and 72 px above its feet; each DRAWING starts exactly 120 ticks after the one before, over three cycles. Rudy is safe there: each arrow bursts on the warehouse roof before its edge (AR5) |
+| AR3 | Aimed at release: Rudy at (4300, 840) when Archer B starts DRAWING, moved by a fixture to (4500, 840) on its 20th tick. The arrow's line from the bow passes within 1 px of (4500, 776); after its launch tick it moves exactly 9 px a tick; it passes through yard A (its line crosses y 560 at x 4778); on the tick it reaches him, hearts 3 → 2, one more `hurt` sound, and the arrow is hidden |
+| AR4 | Running dodges it: Rudy at (4300, 840), holding A from the release tick on. The arrow's line crosses yard A and ratline A (at x 4728 and 4450), and it passes both; hearts stay 3, no `hurt` sound, and the arrow is hidden at the deck's top (its last y at least 830) within 100 ticks of its launch (the line is about 780 px long, 87 ticks) |
+| AR5 | Arrows burst on solid timber: over three of Archer A's shots at Rudy at (2100, 840), each arrow's line meets the roof at about x 1972; no arrow's centre ever passes x 2000 or goes more than 12 px below the roof's top (y 560), and each is hidden within 1 tick of touching it |
+| AR6 | Arrows cannot be cut: Rudy with the sword, facing Archer B's arrow, swings so that the live hitbox overlaps it; the arrow still reaches him and takes the sword (gear NONE, hearts 3, one more `hurt` sound) |
+| AR7 | Rudy falling onto Archer B defeats it: `dead`, one more `stomp` sound, hearts 3, and he rises (`velocity.y` < 0) within 2 ticks |
+| AR8 | With the sword, one cut defeats Archer B; its texture is then `ENEMY-ARCHER-SQUASH` |
+| AR9 | Its tell: its `Art` texture is `ENEMY-ARCHER-IDLE` in IDLE, `-DRAW` on every tick of DRAWING and `-SHOOT` in SHOOTING, under `res://content/level_4/art/` |
+| AR10 | After a fall into the water between the ships, Archer B, defeated before it, is back: alive, visible, IDLE, at (4900, 560), its arrow hidden |
+| PG1 | A pirate goblin shows its own frames: `ENEMY-GOBLIN-PIRATE-WALK-A` or `-WALK-B` under `res://content/level_4/art/` while it walks, `-SQUASH` once defeated |
+| GC1 | Locked: Rudy placed on the circle with every archer alive; for 120 ticks Main stays PLAYING and `unlocked` is false; `LockHint` shows within 2 ticks reading `3 archers left` and is hidden exactly 60 ticks after it appeared; the circle's `Art` `modulate` is the dimmed colour |
+| GC2 | Archers C and D defeated through play from fixtures (a stomp or a cut each); Rudy placed on the circle: still locked, no COMPLETE, the hint reads `1 archer left`. Archer E defeated: `unlocked` within 1 tick, `Art` `modulate` white, `Ring` shown; Rudy placed on the circle: Main COMPLETE within 5 ticks |
+| GC3 | After GC2's unlocking, a fall into the water: Archers C, D and E are back, `unlocked` is false, the `Art` dim again; a touch shows `3 archers left` and Main stays PLAYING |
+
+That is 14 checks. **Mutations**, run by the session in a copy outside the repository, each of which must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| a1 | the draw lasts 24 ticks | AR2 |
+| a2 | an arrow every 90 ticks | AR2 |
+| a3 | the arrow aims at Rudy as he was when the draw began | AR3 |
+| a4 | arrows fly 12 px a tick | AR3 |
+| a5 | arrows burst on one-way shapes | AR3 |
+| a6 | arrows pass through solid terrain | AR5 |
+| a7 | a live swing within 80 px bursts an arrow | AR6 |
+| a8 | the archer cannot be stomped: every touch is a hit | AR7 |
+| a9 | the archer keeps the goblin's frames | AR9 |
+| a10 | `reset()` leaves a defeated archer dead | AR10 |
+| a11 | the circle completes while locked | GC1 |
+| a12 | the circle never unlocks | GC2 |
+| a13 | the circle unlocks when any one guard falls | GC2 |
+| a14 | no hint | GC1 |
+| a15 | the pirate goblin keeps the goblin's frames | PG1 |
+| a16 | the circle stays unlocked once unlocked | GC3 |
+| a17 | the archer is awake at any distance | AR1 |
+| a18 | the arrow turns toward Rudy on every tick | AR4 |
+
+### R11.5 The assertions that change
+
+Section 7's rule stands: none is deleted, and no expected value is weakened. Level 1's, Level 2's and Giant Wood's cards still lead where they did, so every row that reads them is unchanged.
+
+**Re-pinned** (the expected behaviour changes, because the dunes are no longer the last level):
+
+| Where | Now | After |
+|---|---|---|
+| LV1 (`test_levels_list.gd:25`) | the list is `level_1`, `level_2`, `giant_wood`, `dunes` | `level_1`, `level_2`, `giant_wood`, `dunes`, `level_4` |
+| LV4 (`:31-35`) | … after Giant Wood, the dunes; after the dunes, nothing | … after Giant Wood, the dunes; after the dunes, Level 4; after Level 4, nothing |
+| TM7 (`test_menu_title.gd:106`, `:109`, and `_continue_to` at `:130`) | with every level completed (fixture `level_1`, `level_2`, `giant_wood`, `dunes`), Continue runs the last level, the dunes, every scorpion BURIED | the fixture's "every level" gains `level_4`; Continue runs the last level, Level 4, and `level_4_fresh()` |
+| R13.7 (`test_scorpion_r13_go_on.gd:194-204`) | the dunes' card is `Level complete`, the time, `Press Enter to return to the title`; → and D do nothing there | the dunes' card is `Level complete`, the time, `Press Enter to go on`; → and D still do nothing there (`go_on` is Level 1's card's only) |
+| R14.4 (`test_scorpion_r14_flow.gd:95-96`) | the circle shows the end card with the last level's lines | with a middle level's lines: `Level complete`, `Time t s`, `Press Enter to go on` |
+| R14.5 (`:103-114`) | Enter on the dunes' card returns to the title over Level 1, New journey focused, Rudy WAITING | Enter on the dunes' card goes on to Level 4: a new Main, in play, no title, 3 hearts, no gear, at its start, and `level_4_fresh()` |
+| EC4 (`test_menu_end_card.gd:156-177`) | the dunes' card shows `Time · Best · New best` and `Press Enter to return to the title`; Enter gives the title over Level 1 (`level_path` "", `title_shown` false), New journey focused | the dunes' card shows `Time · Best · New best` and `Press Enter to go on`; Enter goes on to Level 4, in play, no title, 3 hearts, no gear, and `level_4_fresh()` |
+
+**Follows** (does not run only because EC4's Enter no longer gives the title; passes again, its expected value unchanged, once it starts from the title):
+
+| Where | Fails how | What changes |
+|---|---|---|
+| EC3, EC5 and EC6.1–EC6.4 (`test_menu_end_card.gd:179` on) | EC3 starts with New journey focused, and aborts on Level 4 | after EC4, a printed fixture starts a fresh Main on the title over Level 1 (`Main.level_path` "", `title_shown` false), as a new start of the game. The checks are unchanged |
+
+**What this gives up.** EC4 and R14.5 no longer read the last card's Enter, and EC4 no longer reads Main's static variables after it. That rule is still checked on whichever level is last by LW4 and LW5, and the static variables after Title by TP6 (F5). Each re-pinned file's header says what Revision 11 changed. `HANDOFF.md` gives each row's old and new wording.
+
+**Still passing, as the probe showed:** LW0–LW5, which follow the list (26 checks with five levels); R14.6, which starts on a fresh dunes; every other assertion in the five files; every other suite, at its count.
+
+### R11.6 How the session goes
+
+1. This revision is added to the brief, as accepted, with my choices for H1–H6.
+2. **Level 4:** the list entry; the manifest, the placeholders, one import, mipmaps, a second import; `tools/stand_ins/level_4.py`, the drawing, `--check level_4` (20 `stand-in`), one import, and a listing showing no `.import` file changed; the scenes and scripts; the route. **Gate:** every suite runs; exactly the rows of R11.5 fail or stop, each as R11.1 shows; the walk test passes 26 checks twice, with the same `COUNTED:` lines. Anything else stops the work until I decide. If the route cannot reach the circle with no death, the layout is amended in a dated note before any node moves.
+3. **A mock screen:** frames composed in Pillow at the scene's positions, kept under `logs/`, for me to look at before I play.
+4. `test_level_4` and its mutations a1–a18.
+5. The re-pin, exactly R11.5's rows, and the constants and helper of X8.
+6. The final rerun, as the start's, inside the bracket, with the walk test twice; then `HANDOFF.md`, with "How a level session uses the contract" carried forward, a prediction for Level 5, and a list of what the main session should fix in `CLAUDE.md`.
+
+Then I play the level, under `../play-home`. Commits are mine.
+
+---
+
+## Revision 12 — 2026-12-18, Level 4 after my first play: the sword at the start, and a second sword stand
+
+**Status: accepted on 2026-12-18.** I read the draft and accepted it as written ("接受", "accept"), before the Level 4 session changed anything for it. In the same message I reported the archers' arrows flying up into the sky; that is Revision 13's.
+
+**Why.** I played Level 4 under `../play-home` after the session's final rerun (Revision 11) and reported three things:
+1. the sword should be at the very start, so that Rudy has it from his first steps and can fight the pirate goblins with it ("最开头就是主角刚出生就能够获得武器，然后打哥布林");
+2. after some deaths he got up at the level's start, not at the waystone, which I took for a bug;
+3. the dunes standing alone as a level feel odd.
+
+This revision answers the first two for Level 4. The third concerns Level 3 and the dunes, outside a Level 4 session's footprint, and is left to a session and a revision of its own. Where this revision and R11.2 differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-18 in the Level 4 session, from my report, the GDD (`../assignment-8/pitch/GDD.md`: the level table at :194, M-08 at :105, M-10 at :107, M-11 at :108), `game/app/main.gd` (`_die()` and `_back_to_the_opening()`, :251-283), `game/content/sword_pickup/sword_pickup.gd`, and the two probes in R12.1. Every value is *proposed*.
+
+### R12.1 The probes
+
+Both ran in a copy of this folder's `game/` and `scripts/` in the session's scratchpad, outside the repository, under the copy's own `HOME`. The scripts, their logs and the copy's scene diff are in `logs/level4-plan/probe-r12/`.
+
+**Where Rudy gets up** (`probe_respawn.gd`, Level 4 as built). A fixture put Rudy on deck A at x 3500; D held to x 3929 lit the waystone (`checkpoint_name` "waystone"). Then three falls into the water between the ropes, from (6650, 700):
+
+| After | Hearts | Rudy's x | Checkpoint |
+|---|---|---|---|
+| fall 1 | 2 | 3820 | waystone |
+| fall 2 | 1 | 3820 | waystone |
+| fall 3, his last heart | 3 | 300 | start |
+
+So a fall that leaves him hearts puts him at the waystone's `SpawnPoint` (x 3820), and losing his last heart starts the level over from its opening, with full hearts and the waystone dark. That is GDD M-11, "When the last heart goes, by a hit or a fall, the level starts over from its opening, with full hearts … The waystones are dark again", built in Main for Level 1 and the same in every level (`main.gd:251-283`). A hit never moves him: only the last heart does. On Level 4, where arrows and pirates cost hearts by hits, that is how a player reaches the opening again. It is not a bug.
+
+**The sword at x 500 and a second stand** (`probe_stand.gd`, the same copy with `SwordPickup` moved to x 500 and a second instance of `sword_pickup.tscn`, `Enemies/SwordStand`, at x 3950):
+- Rudy at the start (300, 840) with no input for 30 frames: gear NONE, the pickup not taken. Holding D, he had the sword at x 454, about 20 frames later.
+- Past the stand with the sword: the stand is not taken and stays visible (the pickup gives nothing to a Rudy with gear).
+- After a fall: up at x 3820, gear NONE (M-08), the stand not taken. Holding D, he took the stand's sword at x 3909.
+- After a second fall: gear NONE, the stand back, not taken and visible. Main's reset brings it back, as it does every child of `Enemies`.
+- No `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource` in either log.
+
+### R12.2 My decisions
+
+| # | Question | Recommended | Other ways |
+|---|---|---|---|
+| K1 | **Where the sword is** | **`SwordPickup` at x 500**, 200 px right of the start and before pirate goblin A (x 700). Rudy sees it from where he appears and takes it in his first steps, about a third of a second at full speed. Every test that starts on Level 4 starts at x 300 and does not touch it | (b) at the `StartPoint` itself, so he has it on the level's first tick: every test that starts on Level 4 would then start with the sword, which changes what AR1–AR10, GC1–GC3 and every arrival check measure; (c) leave it at x 2300 |
+| K2 | **After a fall past the waystone,** he gets up without gear (M-08), and the sword is far behind him | **A second sword stand, `Enemies/SwordStand`, at x 3950**, 130 px right of the waystone's `SpawnPoint`: Level 1's `sword_pickup.tscn`, unchanged, instanced under `Enemies`, so Main's reset after a death brings it back (R12.1). The GDD gives Level 4 two sword stands (:194). Main does not change: it takes one *named* `SwordPickup` (`main.gd:97`), but a pickup under `Enemies` needs nothing from it, as Level 2's health pack shows. R11.2's "Not built: a second sword stand" is corrected | (b) no second stand: after any fall from deck A on, he goes on without the sword unless he walks back 3300 px; (c) the stand on the pirates' ship instead, where it would not help after a fall at the gap |
+| K3 | **Losing the last heart** | **No change.** M-11 is the GDD's rule, built for Level 1 and the same in every level. A hint that says why he is back at the start is not added either | (b) Main changed so that the last heart puts him at the lit waystone with full hearts: an X item to Main that changes every level, re-pins Level 1's start-over checks, and departs from M-11. If I want it, it is a revision of its own |
+
+### R12.3 What changes
+
+**R11.2's layout table:** the row `SwordPickup` becomes x 500, and a row is added after `Waystone`:
+
+| Node | Where |
+|---|---|
+| `SwordPickup` | x 500 |
+| `Enemies/SwordStand` (Level 1's `sword_pickup.tscn`) | x 3950 |
+
+R11.2's first beat now reads "the level's `SwordPickup` at the start, before pirate goblin A"; "Not built" keeps only the second waystone.
+
+**Files, all within Revision 11's footprint and X items:**
+- `game/content/level_4/level_4.tscn`: `SwordPickup`'s position; the new node `Enemies/SwordStand`.
+- `game/tests/level_routes/level_4.json`: its `about` text only ("take the sword at 500" in place of "take the sword at 2300"). Its keys and steps do not change: the route walks through x 500 and past the stand with the sword. Its `COUNTED:` line is expected to stay 1205; the gate measures it.
+- `game/tests/test_level_4.gd` (X7): `SWORD_X` becomes 500, from this table; two checks are added, so it has 16.
+- `game/tests/scorpion_rule_test.gd` (X8): `level_4_fresh()` also checks `SwordPickup` at (500, 840) and `Enemies/SwordStand` at (3950, 840), each not taken and visible, and counts 10 nodes under `Enemies` in place of 9. `LEVEL_4_FRESH`'s text says so. TM7, R14.5 and EC4 use it unchanged.
+
+**The new checks**, expected values from this revision:
+
+| ID | Checks |
+|---|---|
+| SW1 | Rudy at the start (300, 840) with no input for 30 ticks: gear NONE and `SwordPickup` not taken. Then D held: he has the sword before x 600, with one more `pickup` sound |
+| SW2 | After a fixture walks Rudy past the waystone, lighting it, a fall into the water: he gets up at x 3820 with gear NONE, the stand not taken and visible. D held: he takes the stand's sword before x 4050, with one more `pickup` sound. After a second fall the stand is back: not taken, visible, at (3950, 840) |
+
+**Mutations**, in a copy outside the repository, each of which must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| a19 | `SwordPickup` back at x 2300 | SW1 |
+| a20 | the stand a child of the level, not of `Enemies`, so Main never resets it | SW2 |
+
+a1–a18 are rerun too. AR4's run to the left from x 4300 now passes the stand and takes its sword; AR4 still catches a hit, because a hit that takes the sword plays the `hurt` sound (M-09; AR6 measures it), and AR4 asserts no `hurt` sound. a18, which makes the arrow follow him, must still fail AR4.
+
+**Nothing else changes:** not Main, `portal.gd`, `goblin.gd`, `sword_pickup.gd` or `.tscn`, `rudy.gd`, the walk test, the tools, the art or any other level. No other assertion is re-pinned.
+
+### R12.4 How the session goes
+
+1. This revision is added to the brief, as accepted.
+2. The scene and the route's text; one import; `git status` shows nothing new outside Revision 11's files.
+3. SW1 and SW2 in `test_level_4`, `level_4_fresh()`'s new lines, and mutations a1–a20.
+4. The final rerun, as Revision 11's, inside the real-folder bracket, with the walk test twice; `HANDOFF.md` updated.
+
+Then I play the level again, under `../play-home`. Commits are mine.
+
+---
+
+## Revision 13 — 2026-12-18, Level 4: where an archer may aim
+
+**Status: accepted on 2026-12-18.** I read the draft, with Claude's sketch (`logs/level4-plan/probe-r13/aim_limits.png`, not committed), and accepted it as written, with Claude's recommendation for each of N1–N3 ("接受，开始做", "accept, start"), before the Level 4 session changed anything for it.
+
+**Why.** When I accepted Revision 12, I also reported that the goblin archers shoot at any angle, straight up into the sky included, and that such an arrow flies on and never comes down, which breaks the look of physics ("现在的话都能往天上射，而且这个箭不会掉下来"). Arrows stay straight, with no gravity, as H1 chose; what I asked for is a reasonable range of angles. R11.2's archer aims at Rudy's chest wherever he is. Where this revision and R11.2 differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-18 in the Level 4 session, from my report, `game/content/level_4/archer.gd` and `arrow.gd`, R11.2's layout, and the prototype in R13.1. Every value is *proposed*.
+
+### R13.1 The prototype
+
+In a copy of this folder's `game/` and `scripts/` (with Revision 12 built) in the session's scratchpad, outside the repository, under the copy's own `HOME`. The diffs, the logs and a sketch (`aim_limits.png`) are in `logs/level4-plan/probe-r13/`.
+- **The archer as built shoots into the sky.** With Archer E stomped and Rudy standing on yard B2 at (8600, 380), up and right of Archer D, D drew and shot at him 52.8° above level, and the arrow hit him (hearts 3 → 2). That is what I saw in play.
+- **With the limits in R13.2**, the same Rudy never draws a shot from D in 300 ticks, and neither does a Rudy standing on the deck just past D's bow (88° below it). Placed on deck B at (9100, 840), 23° below, he draws one on the next tick. Moved up onto yard B2 during that draw, the arrow left the bow at exactly 15.000° above level, flew straight (at most 0.0001 px off its line) at 9 px a tick, and passed under his feet.
+- **Nothing else moved.** `test_level_4`, with the three checks of R13.3 added, gave 19 PASS. The walk test gave 26 PASS, with `level_4: 1205` ticks and 0 hits, as before. AR3's aimed shot still passes 0.000 px from where Rudy's chest was, because a shot inside the limits is computed exactly as before.
+- **Four mutations**, each caught (R13.3).
+
+### R13.2 The rule, and my decisions
+
+| # | Question | Recommended | Other ways |
+|---|---|---|---|
+| N1 | **The range of angles** | **From 15° above level to 75° below it**, measured at the bow, on the side the archer faces. It still faces Rudy in IDLE and DRAWING. 15° up lets an archer reach a Rudy a little higher than itself, as Archer C on the cargo covers yard B1 (about 13° up), and keeps every arrow on the screen: from the highest bow, Archer E's at y 308, an arrow rises at most 1080 × sin 15° ≈ 280 px within its range, so never above y 28. 75° down keeps it from shooting through the yard under its own feet | (b) 30° up: an archer under a yard can still hit Rudy on it (mutation a22: D hit him on yard B2 at 30°); (c) never up: Archer C could no longer reach yard B1, and an archer on a yard would only ever shoot down; (d) no lower limit |
+| N2 | **Rudy outside that range** | **No draw starts.** The archer stays IDLE, still turning to face him, and its IDLE count runs on; as soon as he is inside the range (and in reach, and IDLE has lasted at least 72 ticks), it draws. So getting above or right under an archer is safe from it, which rewards reaching it, as H1 means | (b) it draws anyway and shoots along the nearer edge: it keeps its 2 s rhythm, but shoots arrows that cannot hit, half of them toward the sky; (c) it holds its full draw until he is inside: a new state, and a tell with no end |
+| N3 | **Rudy leaves the range during a draw** | **The arrow leaves along the nearer edge** (15° up or 75° down), toward the side it faces. Every draw still ends in a shot, so the 0.6 s tell stays honest | (b) the draw is cancelled: a tell with no shot; (c) it aims at him anyway: the sky shot again |
+
+**In R11.2's archer row**, "When IDLE has lasted at least 72 ticks and he is in range: DRAWING" becomes "When IDLE has lasted at least 72 ticks, he is in range, and his chest is within its aim (N1): DRAWING". **In the arrow row**, "aimed at Rudy's chest (64 px above his feet) as he is on that tick" gains: "held within the archer's aim: if his chest is outside it on that tick, the arrow leaves along the nearer edge (N3)". The arrow is otherwise unchanged: straight, 9 px a tick, at most 1080 px, through one-way shapes, bursting on solid timber or on Rudy.
+
+"Within its aim": the line from the bow to his chest points ahead of the bow, on the side the archer faces, at most 15° above level and at most 75° below it. A chest level with the bow or behind it (on the archer's side of the bow) is outside.
+
+### R13.3 What changes
+
+**Files**, within Revision 11's footprint and X7:
+- `game/content/level_4/archer.gd`: the range (15° and 75°), the check before a draw, and the clamp at release. A shot inside the range is computed as before. Its header follows.
+- `game/tests/test_level_4.gd` (X7): three checks, so 19 in all; their expected values come from this revision and R11.2's layout.
+
+**The new checks**, each on a fresh Main on which Archer E has been stomped first (it stands on yard B2, where the fixtures put Rudy):
+
+| ID | Checks |
+|---|---|
+| AR13 | Rudy below the range: on deck B at (8420, 840), just right of Archer D's bow and 288 px under it (about 88° below level). For 300 ticks D stays IDLE, faces him (right), and its arrow stays hidden |
+| AR11 | Rudy above the range: on yard B2 at (8600, 380) (about 42° above D's bow's level). For 300 ticks D stays IDLE, faces him, and its arrow stays hidden. Then on deck B at (9100, 840) (about 23° below): D enters DRAWING within 1 tick |
+| AR12 | On D's draw's 12th tick, Rudy moved up onto yard B2 at (8600, 380): the arrow leaves from the bow (8410, 488) at 15° above level (within 0.1°), toward the right, and flies straight at 9 px a tick; it passes under him (hearts 3, no `hurt` sound) |
+
+**Mutations**, in a copy outside the repository, each of which must make a check fail (measured in R13.1):
+
+| # | Mutation | Fails |
+|---|---|---|
+| a21 | no range at all (R11.2's archer) | AR13, AR11, AR12 (the shot at 52.8° hit him) |
+| a22 | 30° up in place of 15° | AR12 (the arrow left at 30° and hit him on yard B2) |
+| a23 | it draws whatever the angle, and clamps at release | AR13, AR11, then the test stops: D was mid-cycle when it should have drawn |
+| a24 | no lower limit (90°) | AR13; AR11 and AR12 then fail too, because D was mid-cycle and Rudy had lost a heart |
+
+a1–a20 are rerun as well; AR1–AR10, PG1, SW1, SW2 and GC1–GC3 are expected to pass unchanged, as in R13.1.
+
+**Nothing else changes:** not the arrow's script, the route, the walk test, Main, `goblin.gd`, `rudy.gd`, the art, any other level or any other assertion. The draw pose, the arrow art and the timings (36, 12 and at least 72 ticks) are as before.
+
+### R13.4 How the session goes
+
+1. This revision is added to the brief, as accepted.
+2. The range in `archer.gd`; AR11–AR13 in `test_level_4`; one import.
+3. Mutations a1–a24 in copies outside the repository.
+4. The final rerun, covering Revisions 12 and 13, inside the real-folder bracket, with the walk test twice; `HANDOFF.md` updated.
+
+Then I play the level again, under `../play-home`. Commits are mine.

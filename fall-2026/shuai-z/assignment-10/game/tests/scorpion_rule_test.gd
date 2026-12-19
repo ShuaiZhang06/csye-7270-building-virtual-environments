@@ -40,6 +40,18 @@ const LEVEL_2_FRESH := "every grey goblin and beetle alive at its start, the hea
 ## Level 3's Giant Wood half (CHANGE-BRIEF.md Revision 9, R9.3 X6), from R9.2's layout.
 const GIANT_WOOD := "res://content/giant_wood/giant_wood.tscn"
 const NEAR_PORTAL_GW := Vector2(8400, 840) ## 300 px left of its teleport circle at x 8700, on flat sand
+## Level 4, The port and the crossing (CHANGE-BRIEF.md Revision 11, R11.3 X8), from R11.2's layout.
+const LEVEL_4 := "res://content/level_4/level_4.tscn"
+## Where level_4.tscn puts its archers (each rooted, at its feet) and its
+## pirate goblins (each walks right from its start, on a deck at y 840).
+const LEVEL_4_STARTS := {"PirateGoblinA": Vector2(700, 840), "PirateGoblinB": Vector2(2550, 840),
+		"PirateGoblinC": Vector2(5200, 840), "PirateGoblinD": Vector2(8700, 840),
+		"ArcherA": Vector2(1900, 560), "ArcherB": Vector2(4900, 560), "ArcherC": Vector2(7400, 720),
+		"ArcherD": Vector2(8380, 560), "ArcherE": Vector2(8600, 380)}
+## Where level_4.tscn puts its two swords (Revision 12, R12.3): the level's
+## SwordPickup, and a second stand under Enemies.
+const LEVEL_4_SWORDS := {"SwordPickup": Vector2(500, 840), "Enemies/SwordStand": Vector2(3950, 840)}
+const LEVEL_4_FRESH := "every archer alive and IDLE at its place, every pirate goblin alive at its start, both swords in place, the circle locked"
 
 # The rules' numbers, from CHANGE-BRIEF.md section 4.2. They are written here
 # and never read from scorpion.gd: a test that took its expected value from the
@@ -159,6 +171,46 @@ func level_2_fresh() -> String:
 	if enemies.get_child_count() != LEVEL_2_STARTS.size() + 1:
 		wrong.append("%d nodes under Enemies, expected %d" % [enemies.get_child_count(), LEVEL_2_STARTS.size() + 1])
 	return LEVEL_2_FRESH if wrong.is_empty() else "; ".join(wrong)
+
+
+## R11.4: Level 4 as it arrives. Every archer alive, visible, IDLE, at its place;
+## every pirate goblin alive and visible, no more than 20 px right of its start
+## (each walks right from it, and this is read within a few ticks of arrival);
+## both swords in place, not taken and visible (Revision 12); the circle not
+## unlocked; nothing else under Enemies but the sword stand. Returns
+## LEVEL_4_FRESH, or what is wrong.
+func level_4_fresh() -> String:
+	var wrong: PackedStringArray = []
+	var level := main.get_child(0)
+	var enemies := level.get_node("Enemies")
+	for n: String in LEVEL_4_STARTS:
+		var start: Vector2 = LEVEL_4_STARTS[n]
+		var e := enemies.get_node_or_null(n) as Goblin
+		if e == null:
+			wrong.append("%s missing" % n)
+			continue
+		var at := e.global_position
+		if n.begins_with("Archer"):
+			var a := e as Archer
+			if a == null or a.dead or not a.visible or a.state != Archer.State.IDLE or at.distance_to(start) > 0.01:
+				wrong.append("%s dead %s, visible %s, state %s, at %s" % [n, e.dead, e.visible,
+						Archer.State.keys()[a.state] if a else "not an Archer", at])
+		elif e.dead or not e.visible or at.x < start.x - 0.01 or at.x > start.x + 20.0 or not is_equal_approx(at.y, start.y):
+			wrong.append("%s dead %s, visible %s, at %s" % [n, e.dead, e.visible, at])
+	for path: String in LEVEL_4_SWORDS:
+		var sword := level.get_node_or_null(path) as SwordPickup
+		if sword == null:
+			wrong.append("%s missing" % path)
+		elif sword.taken or not sword.visible or sword.global_position.distance_to(LEVEL_4_SWORDS[path]) > 0.01:
+			wrong.append("%s taken %s, visible %s, at %s" % [path, sword.taken, sword.visible, sword.global_position])
+	var circle := level.get_node_or_null("Portal") as GatedPortal
+	if circle == null:
+		wrong.append("Portal is not a GatedPortal")
+	elif circle.unlocked:
+		wrong.append("the circle is unlocked")
+	if enemies.get_child_count() != LEVEL_4_STARTS.size() + 1: # and the sword stand
+		wrong.append("%d nodes under Enemies, expected %d" % [enemies.get_child_count(), LEVEL_4_STARTS.size() + 1])
+	return LEVEL_4_FRESH if wrong.is_empty() else "; ".join(wrong)
 
 
 func s_name(s: Scorpion) -> String:

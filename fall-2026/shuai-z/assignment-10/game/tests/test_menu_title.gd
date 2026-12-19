@@ -15,8 +15,9 @@ extends "res://tests/menu_test.gd"
 ## TM6 M3: Continue then runs Level 2, the first level with no best time, in
 ##     play with no title: 3 hearts, no gear, every enemy and the health pack
 ##     at its start (level_2_fresh());
-## TM7 M3: with every level completed (level_1, level_2, giant_wood, dunes),
-##     Continue runs the last level, the dunes, with four BURIED scorpions;
+## TM7 M3: with every level completed (level_1, level_2, giant_wood, dunes,
+##     level_4), Continue runs the last level, Level 4, every archer and pirate
+##     goblin at its start and the circle locked (level_4_fresh());
 ## TM8 M3: with only the dunes completed, Continue runs Level 1, in play;
 ## TM9 B: a save whose only level is not in the list hides Continue.
 ## The Level 2 session (CHANGE-BRIEF.md Revision 6, R6.5) re-pinned TM6, from
@@ -25,6 +26,10 @@ extends "res://tests/menu_test.gd"
 ## The Level 3 session (CHANGE-BRIEF.md Revision 9, R9.5) re-pinned TM7's
 ## fixture again: its "every level" now includes giant_wood, between level_2
 ## and dunes. TM7's expected value, the dunes, is unchanged.
+## The Level 4 session (CHANGE-BRIEF.md Revision 11, R11.5) re-pinned TM7: its
+## fixture's "every level" now includes level_4, after dunes, and Continue runs
+## the last level, which is now Level 4, arriving as level_4_fresh() checks.
+## Before, it ran the dunes with four BURIED scorpions.
 
 
 func _ready() -> void:
@@ -103,10 +108,10 @@ func _ready() -> void:
 	await _continue_to(LEVEL_2, "TM6", "Level 2, the first level with no best time")
 
 	# TM7: every level completed.
-	save_with("menu-title-all", ["level_1", "level_2", "giant_wood", "dunes"]) # Revision 9, R9.5
+	save_with("menu-title-all", ["level_1", "level_2", "giant_wood", "dunes", "level_4"]) # Revision 11, R11.5
 	await fresh_main(LEVEL_1, true)
 	await wait(2)
-	await _continue_to(DUNES, "TM7", "the last level, the dunes, since every level has a best time")
+	await _continue_to(LEVEL_4, "TM7", "the last level, Level 4, since every level has a best time")
 
 	# TM8: only the dunes completed.
 	save_with("menu-title-dunes", ["dunes"])
@@ -144,6 +149,8 @@ func _continue_to(expected_level: String, id: String, what: String) -> void:
 		fresh = scorpions_fresh() if level_file() == DUNES else "not the dunes"
 	elif expected_level == LEVEL_2:
 		fresh = level_2_fresh() if level_file() == LEVEL_2 else "not Level 2"
+	elif expected_level == LEVEL_4:
+		fresh = level_4_fresh() if level_file() == LEVEL_4 else "not Level 4"
 	var ok := level_file() == expected_level and main.state == Main.State.PLAYING and mode_name() == "PLAY"
 	ok = ok and not hud().is_showing_title() and Main.title_shown and rudy().hearts == 3 and rudy().gear == Rudy.Gear.NONE
 	ok = ok and Main.level_path == ("" if expected_level == LEVEL_1 else expected_level)
@@ -151,8 +158,10 @@ func _continue_to(expected_level: String, id: String, what: String) -> void:
 		ok = ok and fresh == "all four BURIED at their starts"
 	elif expected_level == LEVEL_2:
 		ok = ok and fresh == LEVEL_2_FRESH
+	elif expected_level == LEVEL_4:
+		ok = ok and fresh == LEVEL_4_FRESH
 	check(id, ok, "Continue runs %s, in play with no title: 3 hearts, no gear" % what,
 			"level %s (level_path \"%s\"), state %s, Rudy %s, title showing %s, hearts %d, gear %s; %s" % [
 				level_file(), Main.level_path, state_name(), mode_name(), hud().is_showing_title(), rudy().hearts,
 				Rudy.Gear.keys()[rudy().gear], fresh],
-			"M3; brief section 1: every scorpion BURIED at its start; Revision 6: Level 2 arrives fresh")
+			"M3; brief section 1: every scorpion BURIED at its start; Revisions 6 and 11: Level 2 and Level 4 arrive fresh")

@@ -14,6 +14,7 @@ const LIST := [
 	{"id": "level_2", "path": "res://content/level_2/level_2.tscn"}, ## Level 2, The Ashen Reach (brief Revision 6)
 	{"id": "giant_wood", "path": "res://content/giant_wood/giant_wood.tscn"}, ## Level 3's Giant Wood half (brief Revision 9)
 	{"id": "dunes", "path": "res://content/dunes/dunes.tscn"}, ## the desert stretch (Assignment 9)
+	{"id": "level_4", "path": "res://content/level_4/level_4.tscn"}, ## Level 4, The port and the crossing (brief Revision 11)
 ]
 const MAIN_OWN_LEVEL := "" ## Main.level_path when Main runs its own Level1
 

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/level_4/archer.gd" id="1_archer"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/ENEMY-ARCHER-IDLE.png" id="2_idle"]
+[ext_resource type="Material" path="res://systems/art/outline.tres" id="3_outline"]
+[ext_resource type="Script" path="res://content/level_4/arrow.gd" id="4_arrow"]
+[ext_resource type="Texture2D" path="res://content/level_4/art/PROP-ARROW.png" id="5_arrow_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(40, 118)
+
+[node name="Archer" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+script = ExtResource("1_archer")
+patrol_distance = 0.0
+speed = 0.0
+
+[node name="Art" type="Sprite2D" parent="."]
+material = ExtResource("3_outline")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_idle")
+centered = false
+offset = Vector2(-179, -269)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -59)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Arrow" type="Node2D" parent="."]
+top_level = true
+visible = false
+script = ExtResource("4_arrow")
+
+[node name="Art" type="Sprite2D" parent="Arrow"]
+material = ExtResource("3_outline")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_arrow_art")
+centered = false
+offset = Vector2(-56, -16)

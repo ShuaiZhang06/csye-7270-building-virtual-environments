@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/level_4/gated_portal.gd" id="1_gated"]
+[ext_resource type="Texture2D" path="res://content/level_1/art/ENV-PORTAL.png" id="2_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_circle"]
+size = Vector2(160, 60)
+
+[node name="Portal" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_gated")
+
+[node name="Art" type="Sprite2D" parent="."]
+modulate = Color(0.45, 0.45, 0.5, 1)
+position = Vector2(0, -6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_art")
+centered = false
+offset = Vector2(-312, -99)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_circle")
+
+[node name="Ring" type="Node2D" parent="."]
+visible = false
+
+[node name="LockHint" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_left = -160.0
+offset_top = -240.0
+offset_right = 160.0
+offset_bottom = -200.0
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.16078432, 0.05882353, 0.050980393, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 28
+text = "3 archers left"
+horizontal_alignment = 1
+vertical_alignment = 1
