@@ -1,10 +1,10 @@
 # HANDOFF — Rudy's shield block (brief Revision 15)
 
-Claude Code (Claude Opus 5.5) wrote this at the end of the shield session, on 2026-12-19. The session ran in the worktree `modest-ptolemy-6e4dbe`, on branch `claude/modest-ptolemy-6e4dbe`. On the author's word, that branch was fast-forwarded from `495c6916` to `c9dee6b3` (Level 3 as one level, merged) before anything was edited. Level 3 as one level's handoff is in git: `git show c9dee6b3:fall-2026/shuai-z/assignment-10/HANDOFF.md`. The sections a later level session needs are carried forward below, with what this session learned added: "How a level session uses the contract" and "For the sound work".
+Claude Code (Claude Opus 5.5) wrote this at the end of the shield session, on 2026-12-19. The session ran in the worktree `modest-ptolemy-6e4dbe`, on branch `claude/modest-ptolemy-6e4dbe`. On the author's word, that branch was fast-forwarded from `495c6916` to `c9dee6b3` (Level 3 as one level, merged) before anything was edited. Level 3 as one level's handoff is in git: `git show c9dee6b3:fall-2026/shuai-z/assignment-10/HANDOFF.md`. The sections a later level session needs are carried forward below, with what this session learned added: "How a level session uses the contract" and "For the sound work". After the merge, on 2026-12-19, Claude Code in the main session corrected "Committed and merged", added its check of `a7994213` on a clean copy, the main checkout's play command, and a note on the list for `CLAUDE.md`.
 
 **The task.** On 2026-12-18 the author asked for Rudy to have a shield that blocks ranged attacks, from Level 3 on ("给 Rudy 加一个盾牌格挡远程攻击，从第三关开始"). The Level 4 session started this one and asked it to probe, draft a dated revision of `CHANGE-BRIEF.md` that overrides Revision 10's L2 ("Rudy's new moves: None"), and edit nothing in the repository until the author accepted it. The author accepted Revision 15 on 2026-12-19, taking Claude's recommendation for each of B1–B9 ("接受，按照你说的建议做", "accept, do it as you recommended"). In the same message the author told Claude to move this worktree onto the right branch ("换到正确的 worktree 分支里").
 
-**Committed on the author's word** ("玩过了，可以提交", "played it, it can be committed"), on this branch, after the author's play. Nothing was merged, pushed or tagged. The only other git command that wrote anything was the author's fast-forward, `git merge --ff-only shuai-z/assignment-10`, run here because the author said to (R15.8, step 2).
+**Committed and merged.** The author committed this work on this branch as `a7994213` on 2026-12-19 ("玩过了，可以提交", "played it, it can be committed"), after playing it. The same day, on the author's word in the Level 4 session ("该合并的合并，该交接的交接", "merge what should be merged, hand over what should be handed over"), that session fast-forwarded `shuai-z/assignment-10` to it, after `c90413de` (Level 4) and `c9dee6b3` (Level 3 as one level). The main session then checked `a7994213` on a clean copy ("The main session's check", below). Nothing was pushed or tagged. (This paragraph said "Nothing was merged" until the main session corrected it after the merge.) The only other git command that wrote anything was the author's fast-forward, `git merge --ff-only shuai-z/assignment-10`, run here because the author said to (R15.8, step 2).
 
 **Where it stands:**
 - **The block is built** as R15.3 says: with the sword and shield, on the ground and in play, holding K or C raises the shield toward the way Rudy faces. He walks at half speed (280 px/s), cannot start a swing, and cannot raise it during one. A jump lowers it. It is a state inside PLAY, so `enum Mode`, `can_be_touched()` and everything that reads them are unchanged.
@@ -275,6 +275,12 @@ What to look at:
 - **A goblin's touch** still hits through the shield.
 - **The feel:** whether 280 px/s reads as half speed, and whether the frame reads as a block while walking (there is no stepping cycle, B7).
 
+**In the main checkout, after the merge** (added by the main session), the same command uses that checkout's own folder, which does not exist yet and so holds no save:
+```bash
+mkdir -p ../play-home
+HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/play-home godot --path game
+```
+
 ## How a level session uses the contract
 
 This is the earlier handoffs' section, still true, with what this session learned added. A level session adds only:
@@ -366,6 +372,35 @@ Not probed; its session's probe decides. With `level_5` appended after `level_4`
 - **Rudy can block from Level 5's first tick,** since he carries the sword in from the pickup. Level 5's shield guards are unchanged (R10.2). A shot Level 5 adds is blockable only if it calls `block_shot()` (above);
 - **unknown until probed:** whether Level 5 needs an X item for Main, as R10.3 warns (the avalanche's scrolling screen, a vertical follow on the slope).
 
+## The main session's check, 2026-12-19
+
+Claude Code wrote this section in the main session, after the author asked it to check the merged commit and draft the updates ("检查并起草", "check and draft"). The Level 4 session had merged it, and checked each of the three commits before its merge with its own rerun scripts (its hand-over note, and the untracked logs in its worktree). This is the main session's own check of the result. Its scripts and logs are outside the repository and are not committed.
+
+**Scope.** Every file the three commits change falls under the revision that names it:
+- `CHANGE-BRIEF.md` only gains Revisions 11–15 at its end; no earlier line changes;
+- `game/shaders/`, `teach/`, `scripts/`, the scorpion's files, `dunes.tscn`, Main, `hud.gd`, the save module, Level 1, Level 2, the goblin, both tools and the walk test are unchanged;
+- `rudy.gd`, `rudy_look.gd`, `rudy_animations.tres`, `project.godot`, `hud.tscn`, `spore.gd` and `arrow.gd` change only in `a7994213`, which changes exactly the 17 files of R15.4's X13–X19. In `rudy.gd` only two existing lines change, the walk speed and the swing's condition, and each reads as before while `_blocking` is false;
+- outside their own folders and tests, `c90413de` and `c9dee6b3` change only `levels.gd`.
+
+**A clean copy.** `git archive a7994213` of this folder was unpacked into a scratch folder, so no uncommitted file from any worktree could help it, and put in a throwaway git repository to show what an import adds:
+
+| Check | Result |
+|---|---|
+| Import of `game`, `teach/solution`, `teach/starter` | exit 0 each, no `ERROR`; `git status --short` shows nothing outside `logs/` and `../scratch-home/`, before and after every suite |
+| The walk test, twice under the copy's scratch `HOME` and once plain | `RESULT PASS: 21 checks, 0 failed, 4787 frames` each; `COUNTED:` 734, 931, 1329, 1205 each time |
+| `test_rudy_block`, scratch and plain | `RESULT PASS: 12 checks, 0 failed, 792 frames` each |
+| `test_giant_wood`, scratch and plain | `RESULT PASS: 22 checks, 0 failed, 3882 frames` each |
+| `test_level_4`, scratch and plain | `RESULT PASS: 21 checks, 0 failed, 3401 frames` each |
+| `test_level_2`, scratch and plain | `RESULT PASS: 17 checks, 0 failed, 1479 frames` each |
+| Every other suite in `CLAUDE.md`'s list, in the bracket | the counts of "Every test, with its result" above: clips 51, states 99, edges 108 and 66, pin 20, checks 141, input map 4, R13 9 PASS in 1150 frames, R14 6 in 842, the end card 9 in 1488; the audit's digest `3793a39b…` |
+| The teaching projects | solution 3 of 3 on each exercise; starter fails 2, 1 and 2, on assertions |
+| `make_placeholders.py --self-test`; `draw_stand_ins.py --self-test`; `draw_stand_ins.py --check` on `level_2`, `giant_wood` and `level_4`; `make_placeholders.py --check` on all three manifests | all exit 0; `counts: 11 stand-in`, `counts: 15 stand-in` and `counts: 20 stand-in` |
+| Forbidden lines | none. The `ERROR:` lines are only "resources still in use at exit" (54) and WR6's `level_9` line (2) |
+| Costs | scorpions 0.0049 ms (at most 0.0061) against 0.05; effect A +0.0071 ms, ranges apart; effect B +0.0011 ms, ranges overlap |
+| The author's real save | unchanged at both ends, `99dac845…389402` |
+
+**The merge** was the Level 4 session's, on the author's word, before this check. This check found nothing to undo.
+
 ## What the next run may rely on
 
 - **The block**, as "The block as built" says, with `is_blocking()` and `block_shot(travel)` as Rudy's public reads. `enum Mode`, `can_be_touched()` and `take_hit()` are unchanged.
@@ -375,7 +410,7 @@ Not probed; its session's probe decides. With `level_5` appended after `level_4`
 - **The input map**: twelve actions, `block` last, on K and C.
 - **Every documented test passes** in its bracket (the final rerun), and the author's real save was unchanged at both ends.
 
-**Stale in `CLAUDE.md`, for the main session to fix** (a level session does not edit it). Level 3 as one level's handoff (`git show c9dee6b3:fall-2026/shuai-z/assignment-10/HANDOFF.md`) lists what was already stale; this adds:
+**Stale in `CLAUDE.md`, for the main session to fix** (a level session does not edit it). The main session updated `CLAUDE.md` for this list, and for the two older lists it chains to, after its check (its history line says so). Level 3 as one level's handoff (`git show c9dee6b3:fall-2026/shuai-z/assignment-10/HANDOFF.md`) lists what was already stale; this adds:
 - **"Input map"** (`CLAUDE.md:63-69`): add `block` K/C; "pins all eleven" becomes twelve; "No action is added" becomes "One action is added, `block` (Revision 15)". The `project.godot` range becomes `:31-100`.
 - **Every `rudy.gd` line number in `CLAUDE.md` has moved,** because the header gained the Block paragraph. At `c9dee6b3` → now: `enum Mode` `:41` → `:50`; `var mode` `:83` → `:95`; `can_be_touched()` `:113` → `:126`; `heal()` `:133` → `:157`; `take_hit()` `:144` → `:168`; `bounce()` `:175` → `:200`; `play_clip()` `:109` → `:122` and `:252` → `:286`; `_swing()` `:258` → `:292`; `_pick_clip()` `:310` → `:344`. New: `is_blocking()` `:138`, `block_shot()` `:145`. "One authority"'s rows for facing, the flash and the hitbox cite lines that moved the same way; read them again.
 - **"Rudy's state machine"** (`:70`): the block, a state inside PLAY (`_blocking`, `is_blocking()`), and `_pick_clip()`'s `block`.
