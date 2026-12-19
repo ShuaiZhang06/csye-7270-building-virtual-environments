@@ -22,7 +22,11 @@ extends Node
 ## Animation.step on every clip: check 11, every clip's step one frame period
 ## (is_equal_approx(clip.step, 1.0 / fps), fps 60 or 8 per Revision 5's
 ## table), and check 12, rudy.tscn takes its library from the new path and no
-## file is left at the old one. Run from the assignment folder:
+## file is left at the old one.
+## Assignment 10's Revision 15 (2026-12-19) adds the block clip: CLIPS and
+## STEP_FPS gain its row (one key, cell 11, 1.0 s, LOOP_LINEAR, step 1/60), so
+## check 7 expects 14 clips and check 11 eleven one-key clips. No check's code
+## changed. Run from the assignment folder:
 ##   scripts/run-test.sh test_rudy_clips.tscn 60
 ##
 ## It loads rudy.tscn and reads the AnimationPlayer under Look. It is a scene
@@ -80,6 +84,7 @@ const CLIPS := {
 	&"sword_run": [0.25, Animation.LOOP_LINEAR, [[0.0, 12], [0.125, 13]]],
 	&"idle": [1.0, Animation.LOOP_LINEAR, [[0.0, 0]]],
 	&"sword_idle": [1.0, Animation.LOOP_LINEAR, [[0.0, 9]]],
+	&"block": [1.0, Animation.LOOP_LINEAR, [[0.0, 11]]], ## Revision 15: cell 11, CHAR-SWORD-BLOCK
 }
 
 ## Key times and lengths must match to within 1 microsecond (section 9, check 2).
@@ -89,12 +94,13 @@ const TIME_TOLERANCE := 0.000001
 
 ## Revision 5's Animation.step table: each clip's frame rate, so its step is
 ## one frame period, 1.0 / fps. The slash and the ten one-key clips at 60, the
-## physics tick; run and sword_run at 8, their cell rate.
+## physics tick; run and sword_run at 8, their cell rate. Revision 15 adds the
+## block, an eleventh one-key clip, at 60.
 const STEP_FPS := {
 	&"slash": 60,
 	&"celebrate": 60, &"respawn": 60, &"defeat": 60, &"hurt": 60,
 	&"rise": 60, &"sword_rise": 60, &"fall": 60, &"sword_fall": 60,
-	&"idle": 60, &"sword_idle": 60,
+	&"idle": 60, &"sword_idle": 60, &"block": 60,
 	&"run": 8, &"sword_run": 8,
 }
 
@@ -201,7 +207,7 @@ func _ready() -> void:
 			sprite.texture.resource_path.get_file() if sprite.texture else "no texture",
 			sprite.texture.get_width() if sprite.texture else 0, sprite.texture.get_height() if sprite.texture else 0,
 			sprite.offset, sprite.scale, sprite.centered, RudyLook.CELLS.size()])
-	_expect_clean("7 the library holds exactly section 3's 13 clips (slash the rig clip), and exactly the names _pick_clip() can return",
+	_expect_clean("7 the library holds exactly section 3's 13 clips and Revision 15's block, 14 (slash the rig clip), and exactly the names _pick_clip() can return",
 		_check_names(player, rudy_text), "%d clips; _pick_clip() returns %s" % [player.get_animation_list().size(),
 			", ".join(_selector_names(rudy_text).names)])
 	_expect_clean("8 the rig: Look/Sprite, SlashRig (hidden), AnimationPlayer; SlashRig/Lean at (0, 0) holds Grip (holding Blade), Body, Arc in that order; Grip at the grip point and Blade cancelling it",
@@ -222,7 +228,7 @@ func _ready() -> void:
 		scan_problems)
 	_expect_clean("10.9 the scan does not flag the Godot 4 names hframes =, vframes =, loop_mode =, sprite_frames =, speed_scale =",
 		_scan_text("sample", "hframes = 4\nvframes = 4\nloop_mode = 1\nsprite_frames = x\nspeed_scale = 1.0\n"))
-	_expect_clean("11 every clip's step is one frame period, is_equal_approx(clip.step, 1.0 / fps): 1/60 s for slash and the ten one-key clips, 1/8 s for run and sword_run (Revision 5)",
+	_expect_clean("11 every clip's step is one frame period, is_equal_approx(clip.step, 1.0 / fps): 1/60 s for slash and the eleven one-key clips, 1/8 s for run and sword_run (Revision 5; the block, Revision 15)",
 		_check_steps(player), _step_summary(player))
 	var scene_text := FileAccess.get_file_as_string(SCENE_PATH)
 	_expect_clean("12 the scene's player takes its library from %s, and no file is left at %s (Revision 5)" % [LIBRARY_PATH,

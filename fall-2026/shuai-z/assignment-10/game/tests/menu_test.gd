@@ -21,8 +21,9 @@ const PAUSE_MENU := "Hud/Paused/Lines/Menu"
 ## M1, M4: the buttons in order, as the brief names them (Quit: not on the Web).
 const TITLE_BUTTONS := ["New journey", "Continue", "Quit"]
 const PAUSE_BUTTONS := ["Resume", "Restart level", "Title", "Quit"]
-## Decision A: the title's controls line.
-const CONTROLS_LINE := "←/→ or A/D move · Space jump · J slash · Esc pause · ↑/↓ and Enter choose"
+## Decision A: the title's controls line. Re-pinned by Revision 15 (2026-12-19):
+## "K block" after "J slash", for the shield block.
+const CONTROLS_LINE := "←/→ or A/D move · Space jump · J slash · K block · Esc pause · ↑/↓ and Enter choose"
 
 
 # --- Reading ---

@@ -70,7 +70,7 @@ theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.16078432, 0.05882353, 0.050980393, 1)
 theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 28
-text = "←/→ or A/D move · Space jump · J slash · Esc pause · ↑/↓ and Enter choose"
+text = "←/→ or A/D move · Space jump · J slash · K block · Esc pause · ↑/↓ and Enter choose"
 horizontal_alignment = 1
 
 [node name="Menu" type="VBoxContainer" parent="Title"]

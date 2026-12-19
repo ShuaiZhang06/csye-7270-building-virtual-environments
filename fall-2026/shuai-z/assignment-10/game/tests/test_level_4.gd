@@ -1,6 +1,7 @@
 extends "res://tests/scorpion_rule_test.gd"
 ## Level 4's things (CHANGE-BRIEF.md Revision 11, R11.2 and R11.4; Revision 12,
-## R12.3; Revision 13, R13.3): the goblin archer, its aim and its arrow, the
+## R12.3; Revision 13, R13.3; Revision 15, AR14 and AR15, the shield against
+## an arrow): the goblin archer, its aim and its arrow, the
 ## pirate goblin, the gated teleport circle and the two swords, each in the real
 ## Level 4 run by the real Main.
 ##   HOME=../scratch-home ./scripts/run-test.sh test_level_4.tscn 60 300
@@ -51,6 +52,14 @@ extends "res://tests/scorpion_rule_test.gd"
 ##     bow and 288 px under it (about 88 degrees below level): for 300 ticks D
 ##     stays IDLE, faces him and its arrow stays hidden. (AR13, AR11 and AR12
 ##     run in that order on one fresh Main.)
+## AR14 The shield (Revision 15): Rudy with the sword at (4300, 840), facing
+##     Archer B, K held from before its arrow leaves: the shield is up on every
+##     tick; the arrow, coming down and to the left, is hidden within 60 px of
+##     his chest, and he keeps the sword, every heart and the shield, with no
+##     hurt sound.
+## AR15 The same with his back to it (A for one frame, then K held): the arrow
+##     reaches him and takes the sword (gear NONE, hearts 3, one more hurt
+##     sound): a shot from behind is not blocked.
 ## PG1 A pirate goblin shows its own frames: ENEMY-GOBLIN-PIRATE-WALK-A or
 ##     -WALK-B under res://content/level_4/art/ while it walks (both seen), and
 ##     -SQUASH once defeated.
@@ -429,6 +438,56 @@ func _ready() -> void:
 			"arrow hidden on frame %d after the press, sword lost on frame %d; gear %s, hearts %d, hurt sounds +%d" % [
 				gone_on, gear_lost_on, Rudy.Gear.keys()[rudy().gear], rudy().hearts, sfx(&"hurt") - hurt0],
 			"R11.2: it is not a Goblin, so the swing ignores it; the sword goes first (M-09)")
+
+	# --- AR14, AR15: the shield (Revision 15) ---
+	for behind in [false, true]:
+		await _fresh("Rudy at its start")
+		if aborted:
+			return
+		b = archer("ArcherB")
+		bar = arrow_of(b)
+		if not await _take_sword_facing_right():
+			return
+		if behind:
+			print("INPUT: A for one frame, so he faces left, away from Archer B")
+			await press_once(KEY_A)
+			await wait(10)
+		place(Vector2(4300, GROUND_Y), "on deck A, 600 px left of Archer B, facing %s, with the sword" % ("left" if behind else "right"))
+		await wait(1)
+		print("INPUT: K held from before the arrow leaves")
+		key(KEY_K, true)
+		await wait(1)
+		hurt0 = sfx(&"hurt")
+		if not await until(func() -> bool: return bar.visible, 200):
+			key(KEY_K, false)
+			abort("Archer B released no arrow within 200 frames")
+			return
+		var dir14 := Vector2.from_angle(bar.rotation)
+		var up_all := true
+		var hid := -1
+		for k14 in range(1, 150):
+			await wait(1)
+			if rudy().mode == Rudy.Mode.PLAY:
+				up_all = up_all and rudy().is_blocking()
+			if not bar.visible:
+				hid = k14
+				break
+		key(KEY_K, false)
+		var near_him := bar.global_position.distance_to(rudy().global_position + Vector2(0, -CHEST)) <= 60.0
+		if not behind:
+			check("AR14", up_all and hid > 0 and near_him and dir14.x < 0.0 and dir14.y > 0.0 and rudy().is_blocking()
+					and rudy().gear == Rudy.Gear.SWORD and rudy().hearts == 3 and sfx(&"hurt") == hurt0,
+					"blocking, facing Archer B: its arrow, coming down toward him, bursts at him, and he keeps the sword and every heart",
+					"arrow along (%.3f, %.3f); shield up throughout %s; hidden on tick %d after launch at (%.1f, %.1f), by him %s; still up %s, gear %s, hearts %d, hurt sounds +%d" % [
+						dir14.x, dir14.y, up_all, hid, bar.global_position.x, bar.global_position.y, near_him, rudy().is_blocking(),
+						Rudy.Gear.keys()[rudy().gear], rudy().hearts, sfx(&"hurt") - hurt0],
+					"Revision 15: block_shot() stops a shot that comes toward his front, from above too")
+		else:
+			check("AR15", up_all and hid > 0 and near_him and rudy().gear == Rudy.Gear.NONE and rudy().hearts == 3 and sfx(&"hurt") - hurt0 == 1,
+					"blocking with his back to Archer B: its arrow reaches him and takes the sword",
+					"arrow along (%.3f, %.3f); shield up until the hit %s; hidden on tick %d after launch, by him %s; gear %s, hearts %d, hurt sounds +%d" % [
+						dir14.x, dir14.y, up_all, hid, near_him, Rudy.Gear.keys()[rudy().gear], rudy().hearts, sfx(&"hurt") - hurt0],
+					"Revision 15: a shot from behind is not blocked (GDD M-05)")
 
 	# --- AR7: a stomp on Archer B ---
 	await _fresh("Rudy at its start")

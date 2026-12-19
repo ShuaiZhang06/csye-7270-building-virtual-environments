@@ -19,6 +19,15 @@ extends CharacterBody2D
 ## hitbox in front of him is live for part of the swing, and one cut defeats a
 ## goblin. No new swing starts until the last one ends.
 ##
+## Block (GDD M-05; CHANGE-BRIEF.md Revision 15): with the sword and shield, on
+## the ground and in play, holding block raises the shield toward the way he
+## faces (the block clip, CHAR-SWORD-BLOCK). He walks at half speed and cannot
+## start a swing, and a block cannot start during one. There is no block in the
+## air (GDD Q-07): a jump lowers it, and it rises again on the tick after he
+## lands if the key is still held. A shot (a spore, an arrow) asks block_shot()
+## before take_hit(): one that moves toward his front is stopped. A touch is
+## never blocked.
+##
 ## Damage (CHANGE-BRIEF.md): a hit knocks his gear away if he carries it, and
 ## otherwise costs one of his hearts. Either way it turns him toward the hit,
 ## knocks him back and makes him invulnerable for a moment, flashing; hits
@@ -68,6 +77,9 @@ const ENEMY_LAYER := 4 ## the Enemy physics layer, for the sword's hitbox
 @export var slash_live_to := 0.18 ## s into the swing when it goes dead again
 @export var slash_reach := 50.0 ## px from his centre to the centre of the hitbox, in front of him
 
+@export_group("Block")
+@export var block_speed_scale := 0.5 ## his run speed is scaled by this while he blocks (GDD M-05: half speed)
+
 @export_group("Damage")
 @export var max_hearts := 3
 @export var knockback := Vector2(350, 400) ## px/s: away from the hit, and up
@@ -92,6 +104,7 @@ var _bounce_pending := false
 var _was_falling := false
 var _falls_sideways := false ## whether he was moving sideways when this fall began
 var _slash_clock := -1.0 ## s into the current swing; below 0 when he is not swinging
+var _blocking := false ## the shield is up this tick
 var _slash_query := PhysicsShapeQueryParameters2D.new()
 
 @onready var _look: RudyLook = $Look
@@ -120,6 +133,17 @@ func is_invulnerable() -> bool:
 
 func is_slashing() -> bool:
 	return _slash_clock >= 0.0
+
+
+func is_blocking() -> bool:
+	return _blocking
+
+
+## A shot moving along `travel` has reached him (CHANGE-BRIEF.md Revision 15).
+## Returns true if his shield stops it: he is blocking and it moves toward his
+## front. It changes nothing; a shot it does not stop goes on to take_hit().
+func block_shot(travel: Vector2) -> bool:
+	return _blocking and travel.x * facing < 0.0
 
 
 ## The pickup gives him the sword and shield.
@@ -157,6 +181,7 @@ func take_hit(from: Vector2) -> bool:
 	facing = -int(away) # he turns toward the hit
 	_turn_time_left = 0.0
 	_slash_clock = -1.0
+	_blocking = false
 	_invulnerable_left = invulnerable_time
 	hit.emit()
 	if not lost_gear and hearts <= 0:
@@ -182,6 +207,7 @@ func bounce() -> void:
 func fall_out() -> bool:
 	mode = Mode.FALLEN
 	_slash_clock = -1.0
+	_blocking = false
 	hearts = maxi(hearts - 1, 0)
 	hearts_changed.emit(hearts)
 	return hearts == 0
@@ -196,6 +222,7 @@ func respawn_at(spot: Vector2, refill_hearts: bool) -> void:
 	facing = 1
 	gear = Gear.NONE
 	_slash_clock = -1.0
+	_blocking = false
 	_turn_time_left = 0.0
 	_bounce_pending = false
 	if refill_hearts:
@@ -209,6 +236,7 @@ func respawn_at(spot: Vector2, refill_hearts: bool) -> void:
 func celebrate() -> void:
 	mode = Mode.CELEBRATING
 	_slash_clock = -1.0
+	_blocking = false
 
 
 func _physics_process(delta: float) -> void:
@@ -225,9 +253,14 @@ func _physics_process(delta: float) -> void:
 	if dir == 0 or not is_on_floor():
 		_turn_time_left = 0.0
 	_turn_time_left = maxf(_turn_time_left - delta, 0.0)
+	# The shield is up while the key is held, with the sword, on the ground, and
+	# not during a swing.
+	_blocking = in_control and gear == Gear.SWORD and is_on_floor() and not is_slashing() \
+			and Input.is_action_pressed(&"block")
 	if not (mode == Mode.HURT and not is_on_floor()):
 		# A knockback carries him until he lands; otherwise run, or slow down.
-		var target_speed := 0.0 if _turn_time_left > 0.0 else dir * run_speed
+		var speed := run_speed * block_speed_scale if _blocking else run_speed
+		var target_speed := 0.0 if _turn_time_left > 0.0 else dir * speed
 		velocity.x = move_toward(velocity.x, target_speed, run_accel * delta)
 
 	if not is_on_floor():
@@ -236,8 +269,9 @@ func _physics_process(delta: float) -> void:
 		# A fresh press with ground underfoot: holding the key cannot jump again.
 		velocity.y = -jump_velocity
 		Sfx.play(&"jump")
+		_blocking = false # a jump lowers the shield
 	var new_swing := false
-	if in_control and gear == Gear.SWORD and not is_slashing() and Input.is_action_just_pressed(&"slash"):
+	if in_control and gear == Gear.SWORD and not is_slashing() and not _blocking and Input.is_action_just_pressed(&"slash"):
 		# A fresh press, and not while a swing is under way: one sound per swing.
 		_slash_clock = 0.0
 		new_swing = true
@@ -319,6 +353,8 @@ func _pick_clip() -> StringName:
 			return &"hurt"
 	if is_slashing():
 		return &"slash"
+	if is_blocking():
+		return &"block"
 	var sword := gear == Gear.SWORD
 	if not is_on_floor():
 		var falling := velocity.y >= 0.0

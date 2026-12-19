@@ -3,7 +3,8 @@ extends "res://tests/scorpion_rule_test.gd"
 ## mushroom and its spore, the swaying vine plank, the quicksand and the health
 ## pack on the canopy branch, each in the real Giant Wood run by the real Main.
 ## Since Revision 14, giant_wood.tscn is all of Level 3, Giant Wood to the
-## dunes, and DS1-DS3 check its desert half (R14.5).
+## dunes, and DS1-DS3 check its desert half (R14.5). Revision 15 adds MU11 and
+## MU12, the shield against a spore.
 ##   HOME=../scratch-home ./scripts/run-test.sh test_giant_wood.tscn 60
 ##
 ## MU1 With Rudy more than 900 px from Mushroom B, it stays IDLE and its spore
@@ -33,6 +34,13 @@ extends "res://tests/scorpion_rule_test.gd"
 ##     (read on every tick of MU2's watch).
 ## MU10 After a death (a fall into the chasm), Mushroom B, defeated before it,
 ##     is back: alive, visible, IDLE, at x 3100, its spore hidden.
+## MU11 The shield (Revision 15): Rudy with the sword, facing Mushroom B, 600 px
+##     left of it, K held from before its spore leaves: the shield is up on
+##     every tick; the spore is hidden on the tick it reaches him (MU3's tick),
+##     and he keeps the sword, every heart and the shield, with no hurt sound.
+## MU12 The same with his back to it (A for one frame, then K held): the spore
+##     reaches him on that tick and takes the sword (gear NONE, hearts 3, one
+##     more hurt sound): a shot from behind is not blocked.
 ## VP1 Plank A over 360 ticks: its position repeats every 180 ticks (within
 ##     0.01 px); its x stays within 3720 +/- 109.9 px and comes within 1 px of
 ##     both ends; its rotation is always 0.
@@ -361,6 +369,56 @@ func _ready() -> void:
 			"spore hidden on frame %d after the press, sword lost on frame %d; gear %s, hearts %d, hurt sounds +%d" % [
 				gone_on, gear_lost_on, Rudy.Gear.keys()[rudy().gear], rudy().hearts, sfx(&"hurt") - hurt0],
 			"R9.2: it is not a Goblin, so the swing ignores it; the sword goes first (M-09)")
+
+	# --- MU11, MU12: the shield (Revision 15) ---
+	for behind in [false, true]:
+		await _fresh("Rudy at its start")
+		if aborted:
+			return
+		b = mushroom("MushroomB")
+		bsp = spore_of(b)
+		place(Vector2(SWORD_X, GROUND_Y), "on the sword pickup")
+		if not await until(func() -> bool: return rudy().gear == Rudy.Gear.SWORD, 30):
+			abort("Rudy did not take the sword")
+			return
+		var turn_key := KEY_A if behind else KEY_D
+		print("INPUT: %s for one frame, so he faces %s" % ["A" if behind else "D", "left, away from Mushroom B" if behind else "right, toward Mushroom B"])
+		await press_once(turn_key)
+		await wait(10)
+		place(stand, "600 px left of Mushroom B, facing %s, with the sword" % ("left" if behind else "right"))
+		await wait(1)
+		print("INPUT: K held from before the spore leaves")
+		key(KEY_K, true)
+		await wait(1)
+		hurt0 = sfx(&"hurt")
+		if not await until(func() -> bool: return bsp.visible, 200):
+			key(KEY_K, false)
+			abort("Mushroom B sent no spore within 200 frames")
+			return
+		var up_all := true
+		var hid := -1
+		for k11 in range(1, 200):
+			await wait(1)
+			if rudy().mode == Rudy.Mode.PLAY:
+				up_all = up_all and rudy().is_blocking()
+			if not bsp.visible:
+				hid = k11
+				break
+		key(KEY_K, false)
+		var reach11 := int(floor((MUSHROOM_B_X - SPORE_AHEAD - SPORE_HALF - (stand.x + RUDY_HALF)) / SPORE_STEP)) + 1
+		if not behind:
+			check("MU11", up_all and hid == reach11 and rudy().is_blocking() and rudy().gear == Rudy.Gear.SWORD and rudy().hearts == 3
+					and sfx(&"hurt") == hurt0 and rudy().mode == Rudy.Mode.PLAY,
+					"blocking, facing Mushroom B: its spore bursts on the tick it reaches him, and he keeps the sword and every heart",
+					"shield up throughout %s; spore hidden on tick %d after launch (reaches him on tick %d); still up %s, gear %s, hearts %d, hurt sounds +%d, mode %s" % [
+						up_all, hid, reach11, rudy().is_blocking(), Rudy.Gear.keys()[rudy().gear], rudy().hearts, sfx(&"hurt") - hurt0, mode_name()],
+					"Revision 15: block_shot() stops a shot that comes toward his front; it bursts")
+		else:
+			check("MU12", up_all and hid == reach11 and rudy().gear == Rudy.Gear.NONE and rudy().hearts == 3 and sfx(&"hurt") - hurt0 == 1,
+					"blocking with his back to Mushroom B: its spore reaches him and takes the sword",
+					"shield up until the hit %s; spore hidden on tick %d after launch (reaches him on tick %d); gear %s, hearts %d, hurt sounds +%d" % [
+						up_all, hid, reach11, Rudy.Gear.keys()[rudy().gear], rudy().hearts, sfx(&"hurt") - hurt0],
+					"Revision 15: a shot from behind is not blocked (GDD M-05)")
 
 	# --- MU7, then VP1 and VP2: a stomp on Mushroom B, then the plank ---
 	await _fresh("Rudy at its start")

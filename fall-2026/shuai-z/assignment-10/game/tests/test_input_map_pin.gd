@@ -12,6 +12,10 @@ extends SceneTree
 ## arrow belong to move_right and go_on only. Step 1 pinned P2-P4 without the
 ## new actions; they failed in step 2b as planned and were re-pinned in step 3.
 ## Prints one PASS/FAIL line per check, then a RESULT line; quits 1 on a failure.
+##
+## Assignment 10, CHANGE-BRIEF.md Revision 15 (2026-12-19): P2 re-pinned for
+## the one action the shield block adds, block on K and C (ADDED). P1, P3 and
+## P4 are unchanged.
 
 const PINNED := {
 	"move_left": ["A", "Left"],
@@ -28,6 +32,7 @@ const PINNED := {
 const ADDED := {
 	"toggle_ai_debug": ["F3"],
 	"go_on": ["D", "Right"],
+	"block": ["K", "C"], ## Assignment 10, CHANGE-BRIEF.md Revision 15: the shield block (GDD M-05, :444)
 }
 
 var _failures := 0
@@ -73,10 +78,10 @@ func _init() -> void:
 		if keys != want:
 			added_wrong.append("%s has %s, pinned %s" % [action, keys, want])
 	_check("P2", extra.is_empty() and added_wrong.is_empty() and actions.size() == PINNED.size() + ADDED.size(),
-			"exactly the nine earlier actions and toggle_ai_debug and go_on exist, with their keys",
+			"exactly the nine earlier actions and toggle_ai_debug, go_on and block exist, with their keys",
 			"%d actions%s%s" % [actions.size(), "" if extra.is_empty() else ", not pinned: %s" % ", ".join(extra),
 				"" if added_wrong.is_empty() else "; " + "; ".join(added_wrong)],
-			"the brief adds exactly toggle_ai_debug on F3 and go_on on D and the right arrow (section 4.3)")
+			"Assignment 9's brief adds exactly toggle_ai_debug on F3 and go_on on D and the right arrow (section 4.3); Assignment 10's Revision 15 adds block on K and C")
 
 	# P3: F3 is free.
 	var on_f3 := _actions_with("F3", actions)

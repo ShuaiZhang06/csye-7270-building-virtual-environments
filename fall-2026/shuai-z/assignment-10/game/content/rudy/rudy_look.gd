@@ -10,7 +10,8 @@ extends Node2D
 ## outline (systems/art/outline.gdshader), and it draws with mipmaps so the
 ## hair's fine lines do not shimmer at half scale.
 ## The sword form's frames show the sword and shield he holds, so nothing is
-## drawn over them. CHAR-SWORD-BLOCK waits for blocking (build step 4).
+## drawn over them. CHAR-SWORD-BLOCK is the block's frame (CHANGE-BRIEF.md
+## Revision 15): the block clip shows its cell, 11.
 ##
 ## The Sprite draws the 16 frames from one sheet, sheet/rudy_sheet.png (4 x 4
 ## cells, in frames.json's order: CELLS). Its AnimationPlayer is the only

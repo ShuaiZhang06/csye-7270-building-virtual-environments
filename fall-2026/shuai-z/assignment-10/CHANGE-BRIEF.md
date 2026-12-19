@@ -1928,3 +1928,268 @@ It relabels Level 3. It does not make it one level, which is what I asked about.
    - a prediction for Level 5: LV1, LV4 and TM7 only, as Level 4's handoff predicts, with Level 3 now after Level 2.
 
 Then I play Level 3 under `../play-home`; that folder's old `giant_wood` best is stale (J2). Commits are mine. The shield session starts after this is merged.
+
+---
+
+## Revision 15 — 2026-12-19, Rudy's shield block, before anything is edited
+
+**Status: accepted on 2026-12-19.** I read the draft and accepted it as written, with Claude's recommendation for each of B1–B9 ("接受，按照你说的建议做", "accept, do it as you recommended"), before anything was edited for it. In the same message I told Claude to move the shield session's worktree onto the right branch (R15.8, step 2).
+
+**Why.** On 2026-12-18 I asked for Rudy to have a shield that blocks ranged attacks, starting from Level 3 ("给 Rudy 加一个盾牌格挡远程攻击，从第三关开始"). Two levels have ranged attacks today:
+- Giant Wood's mushrooms puff spores (`game/content/giant_wood/spore.gd`);
+- Level 4's archers shoot arrows (`game/content/level_4/arrow.gd`, aimed within 15° up to 75° down, Revision 13).
+
+Level 1's goblins and spikes, Level 2's grey goblins, beetles and crumbling ledges, and the desert half's scorpions are all touch or melee only.
+
+The GDD designs this move (`../assignment-8/pitch/GDD.md`):
+- **M-05, Block** (`:102`): hold to raise the shield toward the way he faces. It stops spores, arrows, amber bolts and Voss's beam, but not touching an enemy. He walks at half speed and cannot attack while blocking. A shot from behind is not blocked. Blocking in the air is open question Q-07 (`:479`).
+- **F-04, a must** (`:379`): "the shield block (M-05), with its state and edge tests".
+- **Where it is taught:** Level 3, "a mushroom ahead of Rudy, whose spores the shield blocks (blocking is new here)" (`:211`). In the game, Giant Wood's SwordPickup is at x 2300 and Mushroom B, the one ahead of him, at x 3100, so he has the shield when he meets it.
+- **The shield is part of Level 1's sword-and-shield pickup** (`:198`), and a hit knocks the gear off (M-09, `:106`).
+- **The frame exists:** `game/content/rudy/frames/CHAR-SWORD-BLOCK.png`, already cell 11 of Rudy's sheet (`rudy_look.gd:49`).
+- **The planned input action** is `block` (`:444`), on K or C (my pitch, `../assignment-8/pitch/PROJECT-BRIEF.md:128`). The planned state is BLOCKING (`:446`).
+- **Sound:** SFX-BLOCK is designed (`:343`). D6 allows no new sound unless a revision says so, and this one does not.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-18 in a session of its own (the shield session, worktree `modest-ptolemy-6e4dbe`), from:
+- my request, as quoted above;
+- the GDD lines above and my pitch's "Will exist" item 6 (`PROJECT-BRIEF.md:128`);
+- sections 0, 5 and 8, and Revisions 9, 10, 11, 13 and 14;
+- this folder's code at `c9dee6b3`, where Level 4 and Level 3 as one level are merged;
+- the probe in R15.1.
+
+Decisions B1–B9 (R15.2) are mine: for each I chose Claude's recommendation, the first of its options. Every other value is *proposed* unless marked *GDD*.
+
+### R15.0 What this revision overrides, said plainly
+
+These are X items (R15.4). Each one reverses something written earlier:
+
+| Earlier rule | Where | What this revision does |
+|---|---|---|
+| "Rudy's new moves: **None.** `rudy.gd`, `rudy.tscn` and Rudy's suites do not change." This was my own choice | Revision 10, decision L2 | **The block is added.** The staff bolt and climbing stay out, as L2 says. `rudy.tscn` still does not change; `rudy.gd` and the clip library do |
+| "What must not change: Rudy's script and states; … the effects, clips and animations" | Section 8, and R10.5 | `rudy.gd` gains the block, and `game/animations/rudy_animations.tres` gains one clip, `block`. Nothing else of Rudy's changes: not his moves, jump, swing, hit, flash or respawn, his collision shapes or layers, or any other clip |
+| "The input map does not change"; `test_input_map_pin` pins eleven actions | Section 8; `CLAUDE.md` ("Input map", "Out of scope") | One action is added, `block`, on K and C. Twelve actions |
+| Pitch ledger item 6, "Rudy's new moves", predicted **dropped** ("Rudy's state machine stays as Assignment 7 left it") | Section 5; R10.4 | Item 6 becomes **changed**: the shield block is built, with its state and edge tests; the staff bolt and climbing are not. It gets a `FRICTIONAL.md` entry |
+| Spores and arrows always hit a Rudy who can be touched | R9.2 (the spore row), R11.2 (the arrow row) | A spore or an arrow that reaches a blocking Rudy from the front bursts and does not hit him. `spore.gd` and `arrow.gd` change by one call each |
+| "Level 6. … His bolts and beam, which the GDD lets the block stop, are dodged" | R10.2, "What L2 means for each level" | No longer forced: Level 6's own revision may let the block stop them through the same call. Level 5's shield guards are unchanged (R10.2) |
+
+### R15.1 The probe
+
+On throwaway copies of this folder at `c9dee6b3` (`git archive`), in the session's scratchpad outside the repository, each under its own `../scratch-home`. Every suite was run in the "probe" form of the Level 3 session's `run_all.sh`: every suite under the scratch `HOME`, six at a time, with no real-folder pair and no plain runs. The candidate's diff, the summaries, the scripts and each mutation's outputs are in `logs/shield-probe/` (not committed).
+
+1. **The base copy, unchanged:** every suite gave `HANDOFF.md`'s counts. The walk test passed 21 checks twice, with `COUNTED` 734 / 931 / 1329 / 1205. `test_giant_wood` gave 20, `test_level_4` 19, clips 51, states 99, edges 108 and 66, pin 20, checks 141, and the audit `3793a39b…`. The starters failed 2, 1 and 2, as designed. No forbidden line appeared.
+2. **The candidate:** R15.3's block in `rudy.gd`, the `block` clip, the `block` action, the title's controls line, and the one call in `spore.gd` and `arrow.gd`. Every suite was rerun. **Exactly three suites failed, on exactly these checks:**
+   - `test_rudy_clips`: check 7 ("extra block"), check 11 ("block has no frame rate in Revision 5's step table"), and its control line, which fails whenever 7 or 11 does;
+   - `test_input_map_pin`: P2 ("12 actions, not pinned: block");
+   - `test_menu_title`: TM2 (the controls line).
+
+   Every other result was the same as the base's, line for line, apart from the cost scripts' timings, which vary from run to run (scorpions 0.0044 ms against 0.0043). That includes:
+   - **the pin**: 20 PASS and 953 ticks. I9's state order is unchanged, because its script never presses K or C;
+   - **the states and edges tests**: 99 PASS, and 108 / 66 PASS;
+   - **checks.gd**: 141 PASS. Its pose check leaves the block frame out (`checks.gd:885-891`), so it passes whether the block exists or not;
+   - **the walk test**: the same `COUNTED` lines on both runs, with 0 hits. No route presses K or C;
+   - **the levels' own checks**: every MU and AR check that assumes a shot hits still passes, because none of them holds K.
+3. **The new checks, prototyped** (R15.5):
+   - a new suite, `test_rudy_block`: 12 PASS in 792 frames, the same on three runs;
+   - MU11 and MU12 in `test_giant_wood`: 22 PASS, 3882 frames;
+   - AR14 and AR15 in `test_level_4`: 21 PASS, 3401 frames.
+4. **The re-pins, prototyped** (R15.6): P2, clips checks 7 and 11, and TM2 each pass after their re-pin. The clips test's NEGATIVE lines still fail as designed.
+5. **Mutations** m1–m19, each in its own copy (R15.7). Every one made at least one new check fail, and m0, the unchanged copy, passed everything.
+6. **The controls line still fits.** The default font at 28 px makes it 1112 px wide (1132 px with the outline), against 1920. Before, it was 992 px.
+
+7. **Everything together.** Every suite was run once more on the candidate with the new checks and the re-pins in place, `test_rudy_block` in the scratch form and plain. Every game test exited 0. Compared with the base copy, line by line, only these differ:
+   - `test_giant_wood`: 22 checks in 3882 frames, against 20 in 3430, scratch and plain;
+   - `test_level_4`: 21 checks in 3401 frames, against 19 in 3051, scratch and plain;
+   - `test_rudy_block`: 12 checks in 792 frames, scratch and plain (new);
+   - the cost scripts' timings: scorpions 0.0042 ms; effect A +0.0055 ms, and effect B not told apart from its control, as at other reruns.
+
+   The walk test's lines were the same on both runs and the same as the base's. The starters failed 2, 1 and 2, as designed, and no forbidden line appeared.
+
+### R15.2 The decisions
+
+| # | Question | Recommended, and chosen | Other ways, not chosen |
+|---|---|---|---|
+| B1 | **Does the block need the gear?** | **Yes: only with the sword and shield.** The GDD's pickup is sword *and* shield (`:198`), the frame is a sword-form frame, CHAR-SWORD-BLOCK, and a hit that knocks the gear off (M-09) takes the shield with it. In Level 3 he takes the sword at x 2300, before Mushroom B at 3100 | (b) always: there is no frame for a block without gear, and a new one would be new generated art |
+| B2 | **Where it works** | **Wherever he holds the gear.** In Levels 1 and 2 he can raise it, but nothing there shoots, so it first matters in Level 3, as I asked. One rule, nothing to tell Rudy about levels, and the title's controls line holds for every level | (b) only from Level 3 on: Main would have to tell Rudy, which means an X item for Main and a new flag on Rudy, and the controls line would be wrong on Levels 1 and 2 |
+| B3 | **A new Mode, or a state inside PLAY?** | **A state inside PLAY, like the slash.** Rudy keeps a private `_blocking`, set each tick, with a read-only `is_blocking()` beside `is_slashing()`. `enum Mode` does not change. Everything that reads `mode` or `can_be_touched()` sees PLAY while he blocks, so goblins, spikes, beetles, mushrooms, scorpions and Main treat him exactly as before (`main.gd:137`, `:244`, `:271`; `scorpion.gd:178`; `goblin.gd:101`). The clip table (`_pick_clip()`) gains `block`, the GDD's BLOCKING state, after `slash` | (b) `Mode.BLOCKING`, appended last (value 7) so the others keep their values: then `can_be_touched()` and "in control" must both include it, or a blocking Rudy could not be touched by goblins or scorpions and could not walk. Main's two `mode` writes and every test's `mode == PLAY` wait would then see a blocking Rudy as not in play |
+| B4 | **Its edges** (Q-07 included) | **On the ground only: Q-07 is answered "no".** The rule table in R15.3. In short: held, not pressed; half speed at the run's acceleration; a turn still turns him, and the shield with him; no swing while it is up, and when K and J are read on one tick, the shield wins; no block during a swing, so it rises on swing tick 18, the first tick a new swing could start (the pin's T5); a jump is allowed and lowers it, and it rises again on the tick after he lands if the key is still held. Climbing is not built, so Q-07's second half stays open | (b) blocking in the air too: a shot from behind or above would then meet a shield in a pose drawn for standing; (c) no jump while blocking: a heavier stance, but M-05 forbids only attacking; (d) the slash wins when K and J are read on one tick |
+| B5 | **How a spore or an arrow learns it was blocked** | **A new query on Rudy, `block_shot(travel: Vector2) -> bool`.** It returns true when he is blocking and the shot moves toward his front (`travel.x * facing < 0`). It changes nothing. A shot calls it before `take_hit()`, and calls `take_hit()` only if it returns false. `take_hit()` does not change, so a touch (goblins, spikes, beetles, mushrooms' bodies, scorpions) is never blocked, and hearts and gear keep their one writer | (b) `take_hit(from, travel)` with an optional second parameter: one entry point, but every caller would have to be read to know which ones are shots; (c) each shot reads `is_blocking()` and `facing` and decides for itself: the rule would be written twice, and again for Level 6 |
+| B6 | **What a blocked shot does** | **It bursts where it meets him, as on terrain, and nothing else happens:** no push-back (the GDD gives one only for Voss's beam, 200 px) and no sound (D6). The sign is the shot vanishing at his shield instead of the hurt flash. SFX-BLOCK waits for the sound work | (b) a small push-back, say 120 px/s for a few ticks: more feel, but it moves him, and every check after it would need a tolerance; (c) a sound now: a dated revision of D6 first |
+| B7 | **The clip** | **`block`: one key, cell 11 (CHAR-SWORD-BLOCK), 1.0 s, looping, step 1/60**, with the same two visibility keys as every state clip (Sprite shown, SlashRig hidden). Walking with the shield up shows the same frame: there is no stepping cycle, and drawing one would be new art | (b) no walking while blocking: M-05 says he walks at half speed |
+| B8 | **The input and the hint** | **`block` on K and C**, appended after `go_on` in `project.godot`, so no earlier line moves. K and C were free. The title's controls line gains "K block" after "J slash" and does not name C, as it does not name X | (b) another key: K and C are my pitch's keys (`PROJECT-BRIEF.md:128`) and sit beside J and X |
+| B9 | **Where the state and edge tests go** | **A new suite, `test_rudy_block`, for Rudy's own edges on Level 1, and two checks each in `test_giant_wood` and `test_level_4` for the shots.** The earlier Rudy suites keep their counts (clips 51, states 99, edges 108 / 66, pin 20, checks 141), which is how this revision shows nothing else of Rudy's changed, the worry behind L2 | (b) new scenarios in `test_rudy_states` (its transition table gains block's rows) and new edges in `test_rudy_edges`: one table, but both baseline counts change, and every change to those two files would have to be shown harmless |
+
+### R15.3 The block as it will be built (B1–B8)
+
+**In `rudy.gd`** (*proposed*; the citations are to `c9dee6b3`):
+- **A new export**, `block_speed_scale := 0.5`, under a new "Block" group. *GDD*: half speed.
+- **The shield is up** on a tick when all of these hold, decided before his speed is set:
+  - he is in PLAY (`in_control`, `:218`);
+  - he has the sword and shield (`gear == Gear.SWORD`);
+  - he is on the floor;
+  - no swing is under way;
+  - `block` is held (`Input.is_action_pressed`).
+- **While it is up:**
+  - his target speed is `run_speed × 0.5`, 280 px/s, reached and left at `run_accel`;
+  - a fresh press of slash starts no swing;
+  - his facing still follows a direction key, with the ground turn's hold (M-01).
+- **A jump** (a fresh press with ground underfoot, unchanged) lowers it on its takeoff tick.
+- **It is lowered** in `take_hit()`, `fall_out()`, `respawn_at()` and `celebrate()`, beside each one's `_slash_clock = -1.0`.
+- **`is_blocking() -> bool`** reads it. **`block_shot(travel) -> bool`** is B5's query.
+- **`_pick_clip()`** returns `&"block"` after `&"slash"`, before the sword form's other clips.
+
+**What this gives, tick by tick** (each row measured in the probe, and checked in R15.5):
+
+| Situation | Result |
+|---|---|
+| K or C held, standing, with the gear | up on the tick the key is read, down on the tick its release is read |
+| K held as he walks into the pickup | up on the tick the sword is his, then 280 px/s |
+| K held, no gear | never up; he runs at 560 px/s |
+| D held while up | 93.3, 186.7, then 280 px/s; K released, 560 three ticks later |
+| A tapped while up | turns at once, the shield with him, and does not step |
+| J while up | no swing, no slash sound |
+| K up and J down on one tick | the swing starts on that tick |
+| K and J down on one tick | up; no swing |
+| K held from swing tick 1 | slash pose on ticks 0–16, sword idle on 17, up on 18 |
+| Space while up | down on the takeoff tick (vy −1500, CHAR-SWORD-RISE), down in the air, up on the tick after landing |
+| K first held in the air | up on the tick after landing |
+| a goblin walks into him while up | hit as before: HURT, the gear flies off, hearts unchanged, one hurt sound |
+| K still held after that hit | never up again (no gear) |
+| a spore or an arrow from his front while up | it bursts on the tick it reaches him; gear, hearts and the shield are kept, with no hurt sound |
+| the same from behind | hit as before: the gear flies off, one hurt sound |
+
+**Not reached by a check, and why:**
+- walking off a ledge with the shield up: it drops on the first tick off the ground, by the same on-the-floor condition BL9 and BL10 check;
+- walking into the circle with the shield up: `celebrate()` lowers it, as it ends a swing.
+
+**Never at once:** blocking and invulnerability. A hit takes the gear, and a respawn starts without it, so whenever he is flashing he cannot block.
+
+**In the shots.** Inside the existing "Rudy who can be touched" branch (`spore.gd:86-88`, `arrow.gd:89-91`), each calls `rudy.block_shot(travel)` first: the spore with `Vector2(_direction, 0)`, the arrow with its unit `_direction`. If it returns false, the shot calls `take_hit()` as now. Either way it returns true, so it bursts. "From behind" is read from the shot's direction of travel, not from where it touches him: a spore flies level, and an arrow comes at most 75° down (Revision 13), so its x part is never zero. A shot that travelled straight down would never be blocked; none exists.
+
+**Elsewhere:**
+- **The clip:** B7's `block`, added to `rudy_animations.tres` and to its `_data`.
+- **The action:** `block`, with the physical keys K (75) and C (67), after `go_on` in `game/project.godot`.
+- **The controls line** (`game/ui/hud.tscn:73`): "←/→ or A/D move · Space jump · J slash · K block · Esc pause · ↑/↓ and Enter choose".
+- **Headers and comments:** `rudy.gd`'s header gains the block, `spore.gd`'s and `arrow.gd`'s headers say what a blocked shot does, and `rudy_look.gd:13`'s "CHAR-SWORD-BLOCK waits for blocking (build step 4)" says the block uses it. That last change is a comment only.
+
+### R15.4 Changes outside earlier freezes
+
+| # | What changes | Why |
+|---|---|---|
+| X13 | `game/content/rudy/rudy.gd`: R15.3's block, `is_blocking()` and `block_shot()`; and a comment in `rudy_look.gd` | Overrides L2 and section 8's freeze of Rudy's script and states |
+| X14 | `game/animations/rudy_animations.tres`: the `block` clip (B7) | Overrides section 8's freeze of the clips |
+| X15 | `game/project.godot`: the `block` action on K and C (B8) | Overrides section 8's frozen input map |
+| X16 | `game/ui/hud.tscn`: the controls line (B8) | The title's one-line hint names the move |
+| X17 | `game/content/giant_wood/spore.gd` and `game/content/level_4/arrow.gd`: the `block_shot()` call and their headers (B5) | Each is a level's file (Revisions 9 and 11). The shot is the only thing that knows its direction |
+| X18 | New: `game/tests/test_rudy_block.tscn` and `.gd`, BL1–BL12. In `test_giant_wood`, MU11 and MU12; in `test_level_4`, AR14 and AR15 (R15.5) | F-04's state and edge tests (B9) |
+| X19 | The re-pins of R15.6, in three test files: `test_input_map_pin.gd`, `test_rudy_clips.gd` and `menu_test.gd` | The new action, the new clip and the new hint |
+
+**Used, not changed:** `rudy.tscn` (its Sprite already slices the sheet's 16 cells, cell 11 included), the sheet and every frame, `mushroom.gd`, `archer.gd`, `goblin.gd`, Main, the HUD's script.
+
+**Nothing else changes:**
+- Main, the save module and its format, the level list;
+- every level scene and route, and the walk test;
+- the scorpion, `dunes.tscn`, and Assignment 9's rule tests;
+- the effects, `game/shaders/`, the wrapper and `teach/`;
+- every other assertion. `checks.gd`'s pose check still leaves the block frame out, and passes. Its comment "which waits for step 4" (`:885`) goes stale, and is left as it is, so that `checks.gd` does not change at all.
+
+### R15.5 What the tests read, and the new checks
+
+**What the new checks read.** They follow the rule tests' rules (`scorpion_rule_test.gd`): the real Main, key events carrying both codes, and a printed FIXTURE for every placement. They read Rudy's position, velocity, facing, mode, hearts, gear and pose, `is_on_floor()`, `is_slashing()` and `is_blocking()`, his AnimationPlayer's `current_animation`, the shots' visibility and position, and Sfx counts. They never set his state. Expected values come from this revision and the GDD, not from `rudy.gd`'s constants. Tick 0 is the tick that reads a key.
+
+**`test_rudy_block`**, on Level 1, in this order on one Main:
+
+| ID | Checks |
+|---|---|
+| BL1 | No gear, no block: K held 30 ticks standing, then with D for 40. Never blocking, never the block pose, and he runs at the full 560 px/s |
+| BL2 | K and D held into the pickup (a fixture at x 2400): the shield is up on the tick the sword is his, then 280 px/s |
+| BL3 | K: up (`is_blocking()`, pose CHAR-SWORD-BLOCK, clip `block`) on the tick it is read; up, still and in place for 30 ticks; down (CHAR-SWORD-IDLE) on the tick its release is read. C does the same |
+| BL4 | K, then D: vx 93.33, 186.67, then exactly 280 and staying there, the block pose on every tick. K released with D held: 560 three ticks later. K again: 280 three ticks later |
+| BL5 | One tick of A while up: facing −1, the shield up, no step in 10 ticks. A held: left at 280 px/s, up on every tick |
+| BL6 | J while up: no swing and no slash sound for 20 ticks. K's release and J read on one tick: a swing on that tick, slash +1 |
+| BL7 | K and J read on one tick from standing: up, no swing, no slash sound |
+| BL8 | J, then K held from swing tick 1: first up on swing tick 18 |
+| BL9 | Space while up: on the takeoff tick down, vy −1500, CHAR-SWORD-RISE; never up in the air; up on the tick after landing |
+| BL10 | K first held 5 ticks into a jump: never up in the air; up on the tick after landing (Q-07) |
+| BL11 | Up and facing goblin A (a fixture 20 px right of its turn at x 1900): its touch comes within 600 ticks and is not blocked: HURT, gear NONE, hearts 3, one more hurt sound |
+| BL12 | K still held through that hurt and 60 ticks after: never up again, and the plain pose CHAR-IDLE |
+
+**In `test_giant_wood`**, after MU6 (MU3's fixture: 600 px left of Mushroom B, with the sword):
+
+| ID | Checks |
+|---|---|
+| MU11 | Facing Mushroom B, K held from before its spore leaves: up on every tick; the spore hidden on MU3's tick, the one it reaches him (88 after launch); still up, gear SWORD, hearts 3, no hurt sound, mode PLAY |
+| MU12 | The same with his back to it (A for one frame first): the spore reaches him on that tick and takes the sword: gear NONE, hearts 3, one more hurt sound |
+
+**In `test_level_4`**, after AR6 (AR3's place, (4300, 840), with the sword):
+
+| ID | Checks |
+|---|---|
+| AR14 | Facing Archer B, K held from before its arrow leaves: up on every tick; the arrow, coming down and to the left (along (−0.893, 0.451) in the probe), hidden within 60 px of his chest; still up, gear SWORD, hearts 3, no hurt sound |
+| AR15 | The same with his back to it: the arrow reaches him and takes the sword: gear NONE, hearts 3, one more hurt sound |
+
+**Counts after the change:** `test_rudy_block` 12, `test_giant_wood` 22, `test_level_4` 21. Every other count stays as it is.
+
+`test_rudy_block` saves nothing: it never reaches a circle. It runs in the bracket under the scratch `HOME`, and once plain after the bracket, as `test_giant_wood` does.
+
+### R15.6 The assertions that change
+
+Each file's header will say what Revision 15 changed. None is deleted, and no expected value is weakened.
+
+| File | Row | Now | After |
+|---|---|---|---|
+| `test_input_map_pin.gd` | P2 | exactly the nine earlier actions plus `toggle_ai_debug` and `go_on`: eleven | the same plus `block` on K and C: twelve. P1, P3 and P4 are unchanged |
+| `test_rudy_clips.gd` | check 7 | exactly section 3's 13 clips, which are exactly the names `_pick_clip()` returns | 14 clips, the 13 and `block`, still exactly the names `_pick_clip()` returns. `CLIPS` gains `block`'s row, so checks 2–4 also check its length, loop mode, key and visibility keys |
+| `test_rudy_clips.gd` | check 11 | the slash and the ten one-key clips at a step of 1/60 s | the slash and the eleven one-key clips. `STEP_FPS` gains `block: 60` |
+| `menu_test.gd` (TM2 reads it) | `CONTROLS_LINE` | "… J slash · Esc pause …" | "… J slash · K block · Esc pause …" |
+
+The clips test's control line passes again once checks 7 and 11 do. Its NEGATIVE lines are unchanged, and each still fails as designed.
+
+**Unchanged, and why:**
+- the pin's I9 state order (`test_rudy_pin.gd:116-150`) and its POSE_STATES: the pin never presses K or C;
+- states 99 and edges 108 / 66: neither presses K or C;
+- `checks.gd`'s 141, as R15.4 says;
+- every MU and AR check that assumes a shot hits (MU3, MU6, AR3, AR6): none of them holds K;
+- every walk-test row and `COUNTED` line.
+
+### R15.7 Mutations
+
+Each mutation was made in its own copy outside the repository, and these five suites were run on it: `test_rudy_block`, `test_giant_wood`, `test_level_4`, `test_rudy_clips` and `test_input_map_pin`. m0 is the unchanged candidate: all five passed.
+
+| # | Mutation | Failed |
+|---|---|---|
+| m1 | the block needs no gear | BL1, BL2, BL12 |
+| m2 | full speed while blocking | BL2, BL4, BL5 |
+| m3 | it rises only on a fresh press, not while held | BL2–BL11, MU11, MU12, AR14, AR15 |
+| m4 | `block` on K only | BL3, P2 |
+| m5 | a swing can start while blocking | BL6, BL7 |
+| m6 | a block can start during a swing | BL8 |
+| m7 | a jump does not lower it on the takeoff tick | BL9 |
+| m8 | blocking in the air | BL9, BL10 |
+| m9 | a touch is blocked too (`take_hit()` ignored while blocking) | BL11 (no hurt in 600 ticks), MU12, AR15 |
+| m10 | no turn while blocking | BL5 |
+| m11 | `block_shot()` ignores facing | MU12, AR15 |
+| m12 | `block_shot()` never stops a shot | MU11, AR14 |
+| m13 | `block_shot()`'s facing reversed | MU11, MU12, AR14, AR15 |
+| m14 | the spore ignores `block_shot()` | MU11 |
+| m15 | the arrow ignores `block_shot()` | AR14 |
+| m16 | a blocked spore flies on instead of bursting | MU11 |
+| m17 | the clip shows cell 9, not 11 | BL3–BL7; clips check 4 and the control line |
+| m18 | `_pick_clip()` never returns `block` | BL3–BL7; clips check 7 and the control line |
+| m19 | a blocked arrow flies on instead of bursting | AR14 |
+
+Every new check fails under at least one mutation. BL12 fails only under m1, because only the gear keeps it from rising again.
+
+### R15.8 How the session goes
+
+1. **This revision is added to the brief, as accepted.**
+2. **The worktree is brought up to `c9dee6b3`.** The shield session's worktree branch, `claude/modest-ptolemy-6e4dbe`, was at `495c6916`. `CLAUDE.md` makes git read-only for agents, so I told Claude to do it ("换到正确的 worktree 分支里", "switch to the right worktree branch"), and it ran the one command `git merge --ff-only shuai-z/assignment-10` there, a fast-forward to `c9dee6b3`.
+3. **The start rerun:** every test `HANDOFF.md` lists, in its bracket and forms (`CLAUDE.md`, "Every run").
+4. **The build:** X13–X17, then one import.
+5. **The gate:** every suite in the bracket. Exactly R15.1's three suites should fail, on exactly those checks.
+6. **The re-pins** (X19), and the new checks (X18).
+7. **Mutations** m0–m19, in copies outside the repository.
+8. **The final rerun** inside the real-folder bracket, with the walk test twice, and `test_rudy_block` in the scratch form and plain. Then `HANDOFF.md`, with what `CLAUDE.md` should change, for the main session.
+
+Then I play under `../play-home`: Level 3 from the pickup at x 2300 to Mushroom B at 3100, and Level 4's archers. Commits are mine.
+
+**Where this sits among the sessions.** Revision 10's L1 runs the levels one at a time. This change comes after Level 3 as one level (`c9dee6b3`) and before Level 5, whose session has not started. Level 5's probe will then start from a Rudy who can block.

@@ -15,6 +15,9 @@ extends Node2D
 ##   branch, a plank, the quicksand), or at 900 px.
 ## - It cannot be cut (GDD): it is not a Goblin and is on no physics layer, so
 ##   Rudy's swing never finds it. A Rudy who cannot be touched lets it through.
+## - His shield stops it (CHANGE-BRIEF.md Revision 15; GDD M-05): on that tick
+##   it asks rudy.block_shot() with the way it flies first, and calls
+##   take_hit() only if the shield did not stop it. Either way it bursts.
 ## - A defeated mushroom's spore flies on while the mushroom's squashed frame
 ##   shows; it bursts when its mushroom is hidden. On 4.7.2 a top_level child
 ##   is hidden with its parent (the Level 3 session's probe), so a spore that
@@ -84,6 +87,8 @@ func _hit_something() -> bool:
 		if rudy == null:
 			return true # terrain
 		if rudy.can_be_touched():
-			rudy.take_hit(global_position)
+			# His shield stops a spore that comes toward his front (Revision 15).
+			if not rudy.block_shot(Vector2(_direction, 0)):
+				rudy.take_hit(global_position)
 			return true
 	return false
