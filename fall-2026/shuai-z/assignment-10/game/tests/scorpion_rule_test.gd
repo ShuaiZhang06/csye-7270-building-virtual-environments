@@ -73,6 +73,18 @@ const LEVEL_5_SWORDS := {"SwordPickup": Vector2(500, 560), "Enemies/SwordStand":
 const LEVEL_5_PACK := Vector2(9700, 380) ## its health pack, on the tower
 const LEVEL_5_FRONT := 60.0 ## R16.2: the snow wall's front while it waits
 const LEVEL_5_FRESH := "the snow wall waiting, hidden, at x 60, the pass whole, every goblin and guard alive at its start, every guard marching, both swords and the health pack in place"
+## Level 6, Ambervale, after (CHANGE-BRIEF.md Revision 19, R19.3 X30), from R19.2's layout.
+const LEVEL_6 := "res://content/level_6/level_6.tscn"
+const LEVEL_6_START := Vector2(300, 840) ## its StartPoint
+## Where level_6.tscn puts its shield guards; each walks right from its start,
+## on the walk line.
+const LEVEL_6_STARTS := {"GuardA": Vector2(1200, 840), "GuardB": Vector2(3300, 840), "GuardC": Vector2(4700, 840)}
+## Its two swords (R19.2, Y8 and Y9): the level's SwordPickup near the start,
+## and the arena stand under Enemies, inside the gate.
+const LEVEL_6_SWORDS := {"SwordPickup": Vector2(500, 840), "Enemies/ArenaStand": Vector2(5840, 840)}
+const LEVEL_6_PACK := Vector2(4020, 720) ## its health pack, on the mound
+const LEVEL_6_HOME := Vector2(6560, 320) ## R19.2: Voss's home, where he sleeps
+const LEVEL_6_FRESH := "Voss asleep at home, the arena whole and open, nothing amber shown, the circle hidden and locked, the bar hidden, every guard alive and marching at its start, both swords and the health pack in place"
 
 # The rules' numbers, from CHANGE-BRIEF.md section 4.2. They are written here
 # and never read from scorpion.gd: a test that took its expected value from the
@@ -295,6 +307,72 @@ func level_5_fresh() -> String:
 	if enemies.get_child_count() != 10:
 		wrong.append("%d nodes under Enemies, expected 10" % enemies.get_child_count())
 	return LEVEL_5_FRESH if wrong.is_empty() else "; ".join(wrong)
+
+
+## R19.4: Level 6 as it arrives. Voss asleep at home: HOVER, health 24, phase
+## 1, not awake, visible, not dead; no bolt, shard or beam shown; the spikes
+## down. The gate open and both outer floors whole (their shapes enabled, the
+## gate's disabled); the circle hidden and not unlocked; the bar hidden. Every
+## shield guard alive, visible, MARCHING, on its walk line, no more than 20 px
+## right of its start (each walks right from it, and this is read within a few
+## ticks of arrival); both swords and the health pack in place, not taken and
+## visible; nothing else under Enemies (6 nodes). Returns LEVEL_6_FRESH, or
+## what is wrong.
+func level_6_fresh() -> String:
+	var wrong: PackedStringArray = []
+	var level := main.get_child(0)
+	var enemies := level.get_node("Enemies")
+	var voss := enemies.get_node_or_null("Voss") as Voss
+	if voss == null:
+		wrong.append("Enemies/Voss missing")
+	else:
+		if voss.state != Voss.State.HOVER or voss.health != 24 or voss.phase != 1 or voss.awake or voss.dead \
+				or not voss.visible or voss.global_position.distance_to(LEVEL_6_HOME) > 0.01:
+			wrong.append("Voss %s, health %d, phase %d, awake %s, dead %s, visible %s, at %s" % [Voss.State.keys()[voss.state],
+					voss.health, voss.phase, voss.awake, voss.dead, voss.visible, voss.global_position])
+		for n in ["BoltA", "BoltB", "BoltC", "ShardA", "ShardB", "ShardC", "Beam"]:
+			if (voss.get_node(n) as Node2D).visible:
+				wrong.append("Voss's %s shown" % n)
+	var spikes := level.get_node_or_null("Hazards/Spikes") as CrystalSpikes
+	if spikes == null or spikes.state != CrystalSpikes.State.DOWN or spikes.height != 0.0:
+		wrong.append("the spikes %s" % ("missing" if spikes == null else "%s, height %.1f" % [CrystalSpikes.State.keys()[spikes.state], spikes.height]))
+	var gate := level.get_node_or_null("Ground/Gate") as ArenaGate
+	if gate == null or gate.closed or not (gate.get_node("Shape") as CollisionShape2D).disabled:
+		wrong.append("the gate %s" % ("missing" if gate == null else "closed %s" % gate.closed))
+	for n in ["FloorL", "FloorR"]:
+		var f := level.get_node_or_null("Ground/" + n) as ArenaFloor
+		if f == null or f.state != ArenaFloor.State.SOLID or (f.get_node("Shape") as CollisionShape2D).disabled:
+			wrong.append("%s %s" % [n, "missing" if f == null else ArenaFloor.State.keys()[f.state]])
+	var portal := level.get_node_or_null("Portal") as VossPortal
+	if portal == null or portal.visible or portal.unlocked:
+		wrong.append("the circle %s" % ("missing" if portal == null else "visible %s, unlocked %s" % [portal.visible, portal.unlocked]))
+	var bar := level.get_node_or_null("VossBar") as VossBar
+	if bar == null or bar.visible:
+		wrong.append("the bar %s" % ("missing" if bar == null else "visible"))
+	for n: String in LEVEL_6_STARTS:
+		var start: Vector2 = LEVEL_6_STARTS[n]
+		var g := enemies.get_node_or_null(n) as ShieldGuard
+		if g == null:
+			wrong.append("%s missing" % n)
+			continue
+		var at := g.global_position
+		if g.dead or not g.visible or g.state != ShieldGuard.State.MARCHING or at.x < start.x - 0.01 or at.x > start.x + 20.0 \
+				or not is_equal_approx(at.y, start.y):
+			wrong.append("%s dead %s, visible %s, %s, at %s" % [n, g.dead, g.visible, ShieldGuard.State.keys()[g.state], at])
+	for path: String in LEVEL_6_SWORDS:
+		var sword := level.get_node_or_null(path) as SwordPickup
+		if sword == null:
+			wrong.append("%s missing" % path)
+		elif sword.taken or not sword.visible or sword.global_position.distance_to(LEVEL_6_SWORDS[path]) > 0.01:
+			wrong.append("%s taken %s, visible %s, at %s" % [path, sword.taken, sword.visible, sword.global_position])
+	var pack := enemies.get_node_or_null("HealthPack") as HealthPack
+	if pack == null:
+		wrong.append("HealthPack missing")
+	elif pack.taken or not pack.visible or pack.global_position.distance_to(LEVEL_6_PACK) > 0.01:
+		wrong.append("HealthPack taken %s, visible %s, at %s" % [pack.taken, pack.visible, pack.global_position])
+	if enemies.get_child_count() != 6:
+		wrong.append("%d nodes under Enemies, expected 6" % enemies.get_child_count())
+	return LEVEL_6_FRESH if wrong.is_empty() else "; ".join(wrong)
 
 
 func s_name(s: Scorpion) -> String:

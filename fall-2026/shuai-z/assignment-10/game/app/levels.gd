@@ -18,6 +18,7 @@ const LIST := [
 	## of Assignment 9's rule tests, which load it by path.
 	{"id": "level_4", "path": "res://content/level_4/level_4.tscn"}, ## Level 4, The port and the crossing (brief Revision 11)
 	{"id": "level_5", "path": "res://content/level_5/level_5.tscn"}, ## Level 5, The border mountains (brief Revision 16)
+	{"id": "level_6", "path": "res://content/level_6/level_6.tscn"}, ## Level 6, Ambervale, after (brief Revision 19)
 ]
 const MAIN_OWN_LEVEL := "" ## Main.level_path when Main runs its own Level1
 

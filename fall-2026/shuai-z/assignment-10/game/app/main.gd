@@ -27,6 +27,11 @@ extends Node2D
 ##   level, in play (Assignment 9, R13).
 ## The camera follows Rudy sideways only, so the ground stays at the same height
 ## on screen and a fall drops him out of the frame. It shakes briefly on a hit.
+## A level may hold an arena (Assignment 10, CHANGE-BRIEF.md Revision 19, X28):
+## a Marker2D at Bounds/ArenaLeft. While Rudy is at or right of it, the view's
+## left edge is held there, eased in, so an arena as wide as the screen stays
+## wholly on it; elsewhere, and on every level without the marker, the camera
+## is as before.
 ##
 ## In play, Esc pauses everything but the music, which drops 12 dB and keeps
 ## its place, and shows "Paused"; Esc again resumes. Only in play: not on the
@@ -87,6 +92,7 @@ var _shake_left := 0.0
 var _play_ticks := 0 ## S10: physics ticks in play on this level; private, no test reads it
 var _save_line := "" ## S7: the end card's line, after the save on the circle
 var _card_lines := PackedStringArray() ## M6: the card's time line and Enter line
+var _arena_left: Node2D ## X28: the level's Bounds/ArenaLeft, or null when it has none
 
 @onready var _level: Node2D = _take_level()
 @onready var _rudy: Rudy = $Rudy
@@ -119,6 +125,7 @@ func _ready() -> void:
 	# The right-hand bound marks the end of the level.
 	var right_bound: Node2D = _level.get_node("Bounds/Right")
 	_camera.limit_right = roundi(right_bound.global_position.x)
+	_arena_left = _level.get_node_or_null("Bounds/ArenaLeft")
 	_snap_camera()
 	_waystone.activated.connect(_on_waystone_activated)
 	_portal.reached.connect(_on_portal_reached)
@@ -168,6 +175,7 @@ func _physics_process(_delta: float) -> void:
 	if state == State.PLAYING or state == State.DYING:
 		_play_ticks += 1
 	_camera.position.x = _rudy.global_position.x
+	_hold_camera()
 	if state == State.PLAYING and _rudy.global_position.y > KILL_Y:
 		_die(&"fall")
 
@@ -381,7 +389,20 @@ func _restart() -> void:
 
 func _snap_camera() -> void:
 	_camera.position.x = _rudy.global_position.x
+	_hold_camera()
 	_camera.reset_smoothing()
+
+
+## X28: while Rudy is at or right of the level's Bounds/ArenaLeft, the view's
+## left edge is held there, and the camera eases into it (limit_smoothed);
+## otherwise the left limit is 0, as Main's scene sets it. Without the marker
+## it changes nothing.
+func _hold_camera() -> void:
+	if _arena_left == null:
+		return
+	var inside := _rudy.global_position.x >= _arena_left.global_position.x
+	_camera.limit_left = roundi(_arena_left.global_position.x) if inside else 0
+	_camera.limit_smoothed = inside
 
 
 func _show_status() -> void:

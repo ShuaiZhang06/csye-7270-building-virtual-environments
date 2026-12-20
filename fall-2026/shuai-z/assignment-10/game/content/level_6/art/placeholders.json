@@ -1,0 +1,22 @@
+{"format": "walker-rudy.placeholders", "version": 1, "level": "level_6",
+ "assets": [
+  {"name": "ENV-AMBERVALE-SKY", "kind": "ENV", "game_size": [1920, 1080], "density": 1, "origin": [0, 0], "shape": "backdrop"},
+  {"name": "ENV-EARTH-GROUND-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-CRATER-GROUND-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-DIG-LEDGE", "kind": "ENV", "game_size": [192, 64], "density": 2, "origin": [0, 16], "shape": "rect"},
+  {"name": "ENV-DIG-LEDGE-CRACKED", "kind": "ENV", "game_size": [192, 64], "density": 2, "origin": [0, 16], "shape": "rect"},
+  {"name": "ENV-ARENA-PLATFORM", "kind": "ENV", "game_size": [272, 64], "density": 2, "origin": [32, 16], "shape": "rect"},
+  {"name": "ENV-CRYSTAL-GATE", "kind": "ENV", "game_size": [96, 860], "density": 2, "origin": [96, 1680], "shape": "rect"},
+  {"name": "ENV-CRYSTAL-SPIKES", "kind": "ENV", "game_size": [640, 120], "density": 2, "origin": [0, 224], "shape": "rect"},
+  {"name": "ENEMY-VOSS-HOVER", "kind": "ENEMY", "game_size": [160, 220], "density": 2, "origin": [160, 424], "shape": "capsule"},
+  {"name": "ENEMY-VOSS-CAST", "kind": "ENEMY", "game_size": [160, 220], "density": 2, "origin": [160, 424], "shape": "capsule"},
+  {"name": "ENEMY-VOSS-LAND", "kind": "ENEMY", "game_size": [160, 220], "density": 2, "origin": [160, 424], "shape": "capsule"},
+  {"name": "ENEMY-VOSS-HURT", "kind": "ENEMY", "game_size": [160, 220], "density": 2, "origin": [160, 424], "shape": "capsule"},
+  {"name": "ENEMY-VOSS-DEFEAT", "kind": "ENEMY", "game_size": [160, 220], "density": 2, "origin": [160, 424], "shape": "capsule"},
+  {"name": "PROP-AMBER-BOLT", "kind": "PROP", "game_size": [32, 32], "density": 2, "origin": [32, 32], "shape": "ellipse"},
+  {"name": "PROP-AMBER-SHARD", "kind": "PROP", "game_size": [48, 88], "density": 2, "origin": [48, 88], "shape": "rect"},
+  {"name": "PROP-AMBER-BEAM", "kind": "PROP", "game_size": [216, 44], "density": 2, "origin": [216, 44], "shape": "rect"},
+  {"name": "PROP-VOSS-WARD", "kind": "PROP", "game_size": [160, 220], "density": 2, "origin": [160, 424], "shape": "ellipse"},
+  {"name": "ENV-DIGGERS", "kind": "ENV", "game_size": [480, 150], "density": 2, "origin": [480, 296], "shape": "rect"},
+  {"name": "ENV-AMBER-HEART", "kind": "ENV", "game_size": [240, 180], "density": 2, "origin": [240, 356], "shape": "rect"}
+ ]}

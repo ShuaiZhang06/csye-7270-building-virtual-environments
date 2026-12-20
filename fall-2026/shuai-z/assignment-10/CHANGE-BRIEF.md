@@ -2782,3 +2782,355 @@ So the natural move, a running jump from the ratline toward D, becomes a stomp. 
 4. The final rerun inside the real-folder bracket, with the walk test twice, and `test_level_4` and `test_level_5` both in the scratch form and plain. Then `HANDOFF.md`.
 
 Then I play Level 4 again, under `../play-home`. Commits are mine.
+
+---
+
+## Revision 19 — 2026-12-19, Level 6, Ambervale, after, before its session edits anything
+
+**Status: accepted on 2026-12-19.** I read the draft, with Claude's layout sketch (`logs/level6-plan/level_6_layout.png`, not committed), and accepted it as written, with Claude's recommendation for each of Y1–Y10 ("接受，开始做", "accept, start"), before the Level 6 session edited anything.
+
+**Why.** Level 6, id `level_6`, is the last of the levels Revision 10 opened (R10.1, L1). It starts after Level 5 was merged (`ec81f74f`) and `CLAUDE.md` and `HANDOFF.md` were brought up to it (`e9a55cad`). Its start rerun passed: every suite at the counts of `HANDOFF.md`'s final rerun, inside the real-folder bracket. The walk test gave 26 PASS twice, with COUNTED 734, 931, 1329, 1206 and 1214 (6147 frames). RF1–RF4 passed on my save (`99dac845…389402`).
+
+Before planning, the session ran every suite on a throwaway copy with a stand-in `level_6` after `level_5` (R19.1), as `HANDOFF.md`'s "Level 6, predicted" says. It confirmed that prediction, with no correction. It then built the whole level as a grey box in a second copy, with Voss, his attacks, the arena and one change to Main's camera (X28), and had a bot beat him by input through the real walk test, with no hit.
+
+This revision lists the level, every change outside the footprint and every re-pin before any edit. Where it differs from R5.4, R7.4, R10.2 or R10.3, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-19 in the Level 6 session, from:
+- the GDD (`../assignment-8/pitch/GDD.md`):
+  - the level tables at :164 and :196, Level 6 at :226, and its story at :239 and :243;
+  - the boss: S-05 at :120 and :137, the phases at :143-147, and the boss row at :135;
+  - P2 at :49, M-05 at :102, M-08 at :105, M-09 at :106, M-10 at :107, M-11 at :108, M-13 at :110, S-03 at :118;
+  - S-06 at :121 and :149;
+  - the look at :282 and the contrast at :293;
+  - SFX-VOSS-CHARGE, -SHARD, -BEAM and -LAND at :354, and F-16 at :391;
+- Revision 10 (L1, L2, and R10.2's paragraph on Level 6), Revision 12 (the sword at the start) and Revision 15 (the block);
+- this folder's code at `e9a55cad`;
+- the probes in R19.1.
+
+Values marked *GDD* are the GDD's; every other value is *proposed*. Decisions Y1–Y10 (R19.2) are mine: for each I chose Claude's recommendation, the first of its options.
+
+### R19.1 The probes
+
+**The suites (copy A).**
+- **The copy:** this folder at `e9a55cad`, made with `git archive`, in the session's scratchpad, outside the repository.
+  - `levels.gd` gained `{"id": "level_6", "path": "res://content/level_6/level_6.tscn"}` after `level_5`.
+  - The stand-in `content/level_6/level_6.tscn` is Level 5's probe stand-in: one flat ground from 0 to 6400, the sword at 2000, the waystone at 2300, the circle at 6000 and `Bounds/Right` at 6400.
+  - Under `Enemies` it has two things that are not scorpions, Level 1's goblin at (3000, 400) and Level 5's shield guard at (3600, 400), both out of Rudy's way.
+  - Its route holds D.
+  - Everything ran under the copy's own scratch `HOME`, through the copy's own wrapper, never with the real-folder pair.
+- **What passed:** every suite but the two below, at its count, frame counts included.
+  - The audit's digest is unchanged (`3793a39b…`).
+  - The walk test gave `RESULT PASS: 31 checks, 0 failed, 6902 frames` twice, with the same `COUNTED:` lines: `level_1: 734`, `level_2: 931`, `giant_wood: 1329`, `level_4: 1206`, `level_5: 1214`, `level_6: 610`.
+  - LW4.level_5 now reads the go-on line, and LW5.level_5 leads to `level_6`. LW4 and LW5 for `level_6` read the last level's card and give the title.
+- **What failed:**
+
+  | Suite | Result | How |
+  |---|---|---|
+  | `test_levels_list` | 5 checks, 2 failed | LV1 (`[… "level_5", "level_6"]`) and LV4 (`level_5.tscn -> "res://content/level_6/level_6.tscn"`) |
+  | `test_menu_title` | 9 checks, 1 failed | TM7: with its fixture's "every level", Continue ran `level_6`, the first level with no best time; its arrival check said "not Level 5" |
+
+- **No error line and no abort.** There is no `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource` line, and no `setup:` line, in any log. The `ERROR:` lines are of the same kinds as the start rerun's: "resources still in use at exit", and WR6's `level_9` line.
+- **Nothing passes that stops testing what it says.** Checked by reading and by search: no other test reads Level 5's card or claims Level 5 is last. `test_level_5` never presses Enter on Level 5's card; R13.7, EC4, R14.4 and R14.5 read cards that do not change (H6).
+- **`HANDOFF.md`'s prediction holds, with no correction:** LV1, LV4 and TM7 are re-pinned (TM7's fixture gains `level_6`, its arrival check moves to Level 6's, through a Level 6 branch in `_continue_to()`), LW4 and LW5 follow the list, and the walk test has 31 checks.
+- **Time:** the walk test's 6902 frames took 2.1 s of wall clock, so its 300 s timeout is far off.
+
+**The level as a grey box (copies B and C).** Every node of R19.2's layout was built from its numbers, with Voss, his four attacks, the gate, the floors, the arena stand, the circle and X28's camera lock. Main was changed only by X28; `rudy.gd`, `goblin.gd`, the shield guard, the pickups and the walk test were unchanged.
+
+| # | What | Measured |
+|---|---|---|
+| B1 | **X28 changes nothing elsewhere** (copy B) | Every suite ran as in copy A: exactly LV1, LV4 and TM7 failed, and every other suite kept its count, frame counts included. The audit's digest was unchanged and the scorpion cost was 0.0039 ms (at most 0.0044). The walk test gave 31 PASS twice with the same `COUNTED:` lines, Levels 1–5 unchanged |
+| B2 | **The camera lock** (copy C) | As Rudy crossed x 5600, the view's left edge eased from 4536 to 5600 in 40–50 ticks, then held at exactly 5600.0–7520.0, the arena, for the whole fight |
+| B3 | **One cut per landing** (copy B) | A bot beat Voss by input with no hit. The approach took 603 ticks and the fight 7509 (about 125 s): phase 1 to about tick 2900, phase 2 to about 6300, phase 3 to 7509. Through the real walk test: LW2.level_6 COMPLETE, 0 hits, `COUNTED: level_6: 8118`, 31 PASS, 14409 frames |
+| B4 | **Every cut while he kneels** (copy C, Y2) | The same bot, swinging whenever it could while he knelt, beat him with no hit, in four landings (one in phase 1, two in phase 2, one in phase 3); the fight took 2917 ticks (about 49 s). Through the real walk test: LW2.level_6 COMPLETE on step 138 of 141, 0 hits, `COUNTED: level_6: 3526`, 31 PASS, 9817 frames |
+
+**What the grey box changed before the layout was fixed.**
+- **The beam** was first a bar 240 × 28 px at 24 px a tick, and the bot, jumping when it saw the bar coming, was hit by it. With the bar at 200 px and 18 px a tick, a jump started when the bar is 100–200 px away cleared every beam.
+- **The bolts.** A bot that stepped to a spot "beside" a bolt crossed its path and was hit. The route moves only to spots on the same side of every bolt for the bolts' whole flight.
+- **The dig.** A jump from the west ground fell short of the second ledge; the route walks onto the first ledge and jumps from x 2330–2392, before it falls (60 ticks after the touch).
+
+**Facts checked on 4.7.2.**
+- **The Goblin API Voss relies on exists:** `dead`, `facing`, `defeat(cause)`, `reset()`, `_patrol(delta)` (called every tick while not dead), `_touch(rudy, delta)` (called for each contact), `_show_frame()`, `_art`, `_box` and `_start_x` (`game/content/goblin/goblin.gd`). `_find_rudy()` is not the goblin's: it is the shield guard's (`shield_guard.gd`), so Voss defines his own.
+- **Rudy's reads:** `is_slashing()` (`rudy.gd:134`), `is_blocking()` (`:138`), `block_shot(travel)` (`:145`), `take_hit(from)` (`:168`) and `can_be_touched()` (`:126`). His `_swing()` calls `defeat(&"slash")` on every `Goblin` in its live box on every live tick, so "one swing counts once" is Voss's own job (Y2).
+- **`block_shot()` faces sideways only:** it is true when the shot's `travel.x` is against his facing. A shard falls straight down, so it could never be blocked even if it asked. Shards and spikes do not ask (Y3).
+- **`Camera2D.limit_smoothed`:** with position smoothing on, the camera eases into a new limit instead of jumping (B2).
+- **`GatedPortal`** has `guards`, a read-only `unlocked`, and `_show_lock(open)` and `_start_hint()`, which a subclass can replace (`gated_portal.gd:36`, `:39`, `:121`, `:125`).
+- **Not probed:** a subclass of Level 2's `CrumblingLedge` that swaps its art (Y8). Its art is a constant set in `_enter()` (`crumbling_ledge.gd:23-24`, `:91`, `:95`); the subclass replaces `_enter()`, calls the parent's, then sets its own texture. DL1 checks it.
+
+### R19.2 Level 6 as it will be built
+
+**The GDD's beats** (`GDD.md:226`, `:137`, `:143-147`), and what is built:
+
+| # | GDD | Built |
+|---|---|---|
+| 1 | the approach, about 40 s: shield guards, crumbling ground at the edges of the dig, a health pack | three shield guards (Level 5's scene), two crumbling ledges over the dig, the health pack on a mound; about 10 s (Y8) |
+| 2 | the waystone at the arena's entrance, with a sword stand and a staff stand | the level's one `Waystone` inside the arena's gate, and an arena stand beside it that fills again (Y9). No staff stand (L2) |
+| 3 | the arena, one screen wide, the crater in the middle and two floating stone platforms | the arena, x 5600–7520, exactly the screen's 1920 px, held on screen by X28 (Y1); the crater, two one-way platforms, and a crystal gate that closes behind Rudy |
+| 4 | phase 1: amber volleys, a landing for 2 s after every third | as the GDD (Y3) |
+| 5 | phase 2: shard rain and spike lines, a landing for 1.5 s after every fourth attack | as the GDD (Y3) |
+| 6 | phase 3: the outer floor crumbles; a beam at head height, then a landing for 1.5 s | as the GDD, without the beam's push-back (Y3, Y4) |
+| 7 | as Voss falls, the crystal sinks and the diggers are freed; the credits, then the title | the circle appears where he fell; the end card; Enter returns to the title (Y6) |
+
+**My decisions** (Claude's recommendation, which I chose, first in each row):
+
+| # | Question | Recommended, and chosen | Other ways, not chosen |
+|---|---|---|---|
+| Y1 | **The camera.** The GDD's arena is one screen wide (:137). Main's camera follows Rudy sideways, centred on him (M-13), so in a 1920 px arena the half away from him is off screen. With Rudy on the left floor at x 5920 the view is 4960–6880, and Voss's right side point (7120) is off it: his glow, the tell P2 asks for, would be unseen | **X28: Main's camera holds the arena.** A level may hold one `Marker2D`, `Bounds/ArenaLeft`. While Rudy's x is at least its x, Main's camera's `limit_left` is its x, eased in through `limit_smoothed`, so the view settles on x 5600–7520 and stays there; otherwise `limit_left` is 0, as now. On every level without the marker, nothing changes (B1). Main keeps its own camera, shake and end zoom | (b) a camera of the level's own, made current in the arena: two cameras, Main's shake on a hit and its end zoom lost there, and `_snap_camera()` after a respawn would move the wrong one;<br>(c) keep Main's camera as it is: half the arena off screen, against P2;<br>(d) an arena narrower than the screen: about 960 px, too small for two platforms, a side point each side and the shard spread |
+| Y2 | **Voss under the sword.** 24 health, 2 a cut *GDD*, so 12 cuts; no stomp *GDD* (:135) | **Every swing while he kneels counts, once.** In LAND each new swing whose live box overlaps him takes 2; a swing counts on its first overlapping tick and never again (Voss waits until Rudy's `is_slashing()` is false). His health stops at a threshold: at 16 and at 8 he staggers (HURT, 30 ticks), cuts then do nothing, and the next phase begins. So each phase is 4 cuts, in as few landings as the player can manage: one landing a phase is enough if he is beside Voss as he kneels, and the bot needed four landings in all (B4: 49 s).<br>A cut at any other time does nothing but flash his amber ward for 18 ticks, so the player sees why.<br>His touch is a hit, except while he kneels, staggers or falls; then it is nothing (no stomp, no hit) | (b) one cut a landing: 12 landings, about 125 s of fight (B3), and every landing is mostly waiting;<br>(c) two cuts a landing: 6 landings, a cap the player cannot see |
+| Y3 | **The attacks and their tells** (P2: "the ground glows before Voss's shards land") | **As the GDD, each with a glow first:**<br>• volley: he glows 36 ticks (0.6 s *GDD*), then a fan of three bolts aimed at Rudy;<br>• shards: three spots glow on the ground 48 ticks (0.8 s *GDD*), then shards fall on them;<br>• spikes: the crater's floor glows 48 ticks, then a line of spikes rises out of it;<br>• beam: a thin line shows at Rudy's head height for 36 ticks, then the bar sweeps across.<br>**Bolts and the beam ask `block_shot()` first** (*GDD*: blockable), as spores and arrows do. **Shards and spikes never ask** (*GDD*: not blockable) | (b) the beam not blockable, so that dropping its push-back (Y4) cannot make the block too safe;<br>(c) shorter tells in phase 3, to make it harder: no GDD value |
+| Y4 | **The beam's push-back.** The GDD's block pushes Rudy back 200 px (M-05, :147), toward the edge. Only `rudy.gd` moves Rudy | **Dropped.** A blocked beam bursts at the shield, as a blocked arrow does (Revision 15, B6). The danger left is jumping it in time, or holding the shield while it passes | (b) an X item to `rudy.gd`: a public push that Rudy applies himself, so his movement keeps one writer. It changes how he moves, after Revision 15, and every Rudy suite would have to show it changes nothing else |
+| Y5 | **Voss's health on screen** | **A bar inside the level** (`VossBar`, a `CanvasLayer` in `level_6.tscn`, like Level 4's goal line): "Aldric Voss" over 12 pips, one per cut, with a gap after the 4th and the 8th (16 and 8). Top centre, clear of the hearts (top left). Hidden while he sleeps, shown from his wake, hidden when he is dead. It reads Voss and writes only its own nodes. The HUD does not change, so the controls guide the main session adds later meets no other edit there | (b) the HUD shows it: an X item to `hud.gd`/`hud.tscn`, which the main session will change next for the controls guide;<br>(c) none: the player cannot tell how near a phase's end he is |
+| Y6 | **The ending.** The circle, and the credits (S-06) | **The circle appears when he is dead.** `Portal` is a `VossPortal`: Level 4's `GatedPortal` with Voss as its one guard, hidden while locked and with no hint, so it shows only when he has fallen, at (6560, 960) where he knelt, with Level 4's ring of light. Then the end card; Enter returns to the title, as on the last level's card already (D4).<br>**The credits are dropped,** and so is the story's ending (the crystal sinking, the freed diggers, the sowing) | (b) the credits: an X item to Main and the HUD, a screen after Level 6's card;<br>(c) the circle always there, dim and locked, as Level 4's: it stands where he kneels, so a player reaching it to cut him meets a "locked" circle every landing |
+| Y7 | **After a fall or a death** | **As the GDD:**<br>• **a fall with hearts left, after the waystone is lit** (M-10 *GDD*: "in Voss's arena a fall puts him back on the arena floor and the fight carries on"): Rudy is back at the waystone's `SpawnPoint` (5840), inside the gate. Voss keeps his health and phase; his shots in the air burst; he flies to a side point and starts his phase's list again after 60 ticks. The crumbled floors stay crumbled, and the gate stays shut;<br>• **the last heart** (M-11 *GDD*): Main starts the level over from its opening, the waystone dark, and Main's reset brings Voss back whole: 24 health, phase 1, asleep at home, the gate open, the floors mended. The guards, the pack and the stand come back too.<br>Main's `reset()` of `Enemies` does both: Voss's `reset()` reads whether he is awake and whether the waystone is lit | (b) a fall puts him back at his phase's start (24, 16 or 8): kinder, against M-10's "carries on";<br>(c) every fall restarts the fight: against M-10 |
+| Y8 | **The approach, and the sword** | **About 10 s, the GDD's things in it:** three shield guards (Level 5's scene, unchanged), the dig's two crumbling ledges (a Level 6 subclass of Level 2's ledge, with earth art, its rule unchanged), the health pack (Level 2's) on a mound. The diggers are art behind the crater.<br>**The sword at x 500**, the level's `SwordPickup`, as Levels 4 and 5 have it (Revision 12, at my request): he takes it in his first steps and can cut a guard from behind | (b) the GDD exactly: no sword until the arena stand, so the guards are only jumped or stomped;<br>(c) a 40 s approach: more guards and ledges, a longer walk back after every last heart (the GDD: "the approach is short so a retry is quick") |
+| Y9 | **The sword in the fight.** A hit knocks the sword away (M-09), and without it Rudy cannot hurt Voss. The GDD's stand stays empty until a respawn (M-08) | **The arena stand fills again 180 ticks (3 s) after it is taken** (`Enemies/ArenaStand`, Level 1's pickup, extended). A Rudy who loses the sword goes back to the gate for it. Any other stand keeps M-08 | (b) M-08 as written: a Rudy who loses the sword must fall into a pit on purpose to get it back;<br>(c) two plain stands, one each side: two swords, then none |
+| Y10 | **The walk test** (LW2: COMPLETE by input, no death, only the existing keys and conditions) | **The approach by x conditions, the fight by ticks.** The fight's steps were recorded from the bot (B4) as `{"keys", "until": {"ticks": N}}`, after "x at least 5900 and on the floor". The game is deterministic at a fixed tick, so the steps replay tick for tick (B4 replayed in the real walk test twice). The bot stays under `logs/`, not committed, as Level 5's did. Level 6 adds about 3500 frames, about 1 s. If Voss's timings change, the bot is run again and the route replaced | (b) a fight route of conditions: the walker has no condition on Voss (R5.3), so it cannot wait for "he has landed"; a new condition is a revision of the shared walker;<br>(c) the route skips the fight: LW2 cannot reach COMPLETE |
+
+**Not built, and why:**
+- the staff stand and the staff (L2), the beam's push-back (Y4), and the credits and the story's ending (Y6);
+- "up to 7 hearts" (R10.1), and the playtest question Q-01, which hangs on it;
+- SFX-VOSS-CHARGE, -SHARD, -BEAM and -LAND (D6: no new sound). Their visual twins are built: "his glow, the glowing ground, the beam, the dust" (*GDD* :354);
+- Voss's signals `phase_changed` and `defeated` (GDD architecture table): nothing listens for them; the bar and the circle read his fields;
+- the GDD's 3 minutes, which is for the finished level. This one takes about 60 s at full speed: 3526 ticks on the grey box.
+
+**The layout.** A block's x is its left end, and y is its walk line. Every placement the tests use comes from this table. The route may move a jump, never a node; a layout change needs a dated amendment.
+
+| Node | Where |
+|---|---|
+| `StartPoint` | (300, 840) |
+| `SwordPickup` | (500, 840) (Y8) |
+| `Ground/West` | x 0 to 2200, walk line 840 |
+| `Enemies/GuardA` | (1200, 840), beat 300 |
+| `Hazards/DigLedgeA`, `DigLedgeB` | x 2200 and 2588, walk line 840; no ground under 2200–2780, the dig |
+| `Ground/Middle` | x 2780 to 5920 |
+| `Enemies/GuardB` | (3300, 840), beat 300 |
+| `Ground/Mound` | x 3900 to 4140, top 720 |
+| `Enemies/HealthPack` | (4020, 720), on the mound |
+| `Enemies/GuardC` | (4700, 840), beat 300 |
+| `Ground/Gate` (the crystal gate) | x 5600, 48 px wide, y 0 to 840; open until Voss wakes |
+| `Waystone` | x 5720; its `SpawnPoint` is at 5840 |
+| `Enemies/ArenaStand` | (5840, 840) (Y9) |
+| `Ground/FloorL` | x 5920 to 6240, walk line 840; crumbles in phase 3 |
+| `Ground/Crater` | x 6240 to 6880, walk line 960 |
+| `Hazards/Spikes` | the crater's floor, x 6240 to 6880 |
+| `Ground/PlatformA`, `PlatformB` (one-way) | x 6120 to 6360 and 6760 to 7000, walk line 700 |
+| `Ground/FloorR` | x 6880 to 7520, walk line 840; crumbles in phase 3 |
+| `Enemies/Voss` | home (6560, 320); side points (6000, 320) and (7120, 320); kneels at (6560, 960); wakes when Rudy's x reaches 5920 |
+| `Portal` (a `VossPortal`) | (6560, 960); its guard is Voss |
+| `Bounds/Right` | x 7520 |
+| `Bounds/ArenaLeft` (X28) | x 5600 |
+| `VossBar` | a `CanvasLayer`, top centre (Y5) |
+| art only | the diggers and the Amber Heart behind the crater |
+
+Notes on the layout:
+- The arena, x 5600–7520, is 1920 px, the view's width, so X28 holds all of it on screen.
+- The camera stays at y 540 (`main.tscn:29`): the view is y 0–1080. The crater's floor at 960 and Voss's home at 320 (his top at 140) are on it.
+- Every step up is at most 260 px (the crater's floor to a platform), against a 294 px jump (M-02 *GDD*). From the entrance ledge (x 5920 at most) to PlatformA is 200 px across and 140 up, so a Rudy who gets up at the waystone in phase 3, with FloorL gone, can still reach the fight.
+- The circle and Voss's kneeling place are the same: the circle shows only when he is gone.
+- `Enemies` holds 6 nodes.
+- The sketch is `logs/level6-plan/level_6_layout.png`, not committed.
+
+**The things:**
+
+| Thing | Rule |
+|---|---|
+| Voss (`voss.gd`, `voss.tscn`) | Its script extends `Goblin`, which does not change. It replaces `_patrol()`, `_touch()`, `defeat()`, `reset()` and `_show_frame()`. An `Area2D` on the goblin's layer and mask; box **72 × 180 px**, his feet at the node's origin; under `Enemies`.<br>• **Read-only** (setters push an error): `state`, `health`, `phase` and `awake`; with `ticks_in_state`, `move` (the attack he is on), `spots` (the shards' x) and `beam_y`.<br>• **States** *GDD*: HOVER, TELEGRAPH, VOLLEY, SHARDS, SPIKES, BEAM, LAND, HURT, DEFEATED; defeated at the end is the goblin's `dead`.<br>• **Asleep:** at home, HOVER, health 24, phase 1, not awake. His touch and a cut do nothing. On the first tick Rudy's x is 5920 or more he is **awake**, and the gate closes.<br>• **A cycle:** he flies at 12 px a tick to the side point farther from Rudy (7120 if Rudy is left of x 6560, else 6000), rests 24 ticks (60 after a fall that carries on), then runs his phase's list, and after its LAND starts a new cycle:<br>  – phase 1: VOLLEY, VOLLEY, VOLLEY, LAND *GDD*;<br>  – phase 2: SHARDS, VOLLEY, SPIKES, VOLLEY, LAND *GDD* ("after every fourth attack");<br>  – phase 3: BEAM, LAND *GDD*.<br>• **Each attack** is TELEGRAPH (his glow, the `CAST` frame), then its own state, then HOVER where he is, so that one attack's tell starts **150 ticks** (2.5 s *GDD*) after the last one's; the beam's slot ends when the bar has crossed.<br>• **LAND:** he flies to (6560, 960) and kneels: 120 ticks in phase 1 (2 s *GDD*), 90 in phases 2 and 3 (1.5 s *GDD*). Then, unless a cut ended the phase, a new cycle.<br>• **A cut** (Rudy's swing calls `defeat(&"slash")`): in LAND, the first overlapping tick of each swing takes **2** (*GDD*), and nothing more of that swing counts. At 16 or 8 he is **HURT** for 30 ticks, the `HURT` frame, and no cut counts; then phase 2, or phase 3 and both outer floors crumble, and a new cycle. At 0 he is **DEFEATED**: everything amber in the air bursts; 90 ticks later he is `dead` and hidden.<br>• Awake, and not in LAND, HURT or DEFEATED, a cut is refused: his `Ward` flashes for 18 ticks.<br>• **His touch** is `take_hit()` while awake and not in LAND, HURT or DEFEATED; otherwise nothing. Landing on him is never a stomp (*GDD*).<br>• **`reset()`:** everything amber bursts, the spikes sink, the ward hides. If he is awake and the waystone is lit (Y7), he keeps his health and phase, is put at home and starts a new cycle with a 60-tick rest; if he was dead or DEFEATED, he stays dead and hidden. Otherwise: health 24, phase 1, asleep at home, the gate open, both floors mended |
+| Amber bolt (`amber_bolt.gd`, three per Voss, his `top_level` children) | On VOLLEY's first tick each leaves his hand, **110 px above his feet**: one aimed at Rudy's chest (64 px above his feet) as he is on that tick, the others **14°** either side. Each flies straight, **8 px a tick** (480 px/s), for at most 2400 px. Box 24 × 24. It passes through one-way shapes and bursts on solid terrain, the closed gate, or Rudy: **`block_shot()` first**, then `take_hit()`. Not a `Goblin`, so a swing never cuts one |
+| Amber shard (`amber_shard.gd`, three per Voss) | On the tell's first tick the spots are fixed at Rudy's x and 220 px either side, each kept 40 px inside the arena, and each glows on the ground. On SHARDS's first tick each falls from y −40 at **32 px a tick**, box 36 × 72, through one-way shapes; it bursts on solid ground or on Rudy, `take_hit()` only, **never blocked** |
+| Crystal spikes (`crystal_spikes.gd`) | The crater's floor, x 6240–6880. On the tell's first tick it glows; on SPIKES's first tick a line of spikes rises over 8 ticks to **110 px**, holds 40, and sinks over 12. While they are up, a Rudy inside them is hit, `take_hit()` only, **never blocked**. SPIKES lasts 72 ticks |
+| Amber beam (`amber_beam.gd`) | On the tell's first tick its height is fixed at **Rudy's feet − 100 px**, his head (*GDD*), and a thin line shows across the arena there; Voss glides down at 16 px a tick until his feet are 90 px below it. On BEAM's first tick a bar **200 × 28 px** leaves him toward the arena's far side and sweeps at **18 px a tick**; it passes through terrain and bursts on Rudy: **`block_shot()` first**, then `take_hit()`. No push-back (Y4). BEAM ends when the bar leaves the arena |
+| Crystal gate (`arena_gate.gd`) | A `StaticBody2D`, 48 × 840 px at x 5600. Open (no collision, hidden) until Voss wakes; closed (solid, shown) after. Only Voss calls `close()` and `open()` |
+| Outer floors (`arena_floor.gd`) | `StaticBody2D`s. `crumble()`: they shake for 36 ticks (0.6 s), then lose their collision and their art drops away; a Rudy on one falls into the pit below, Main's own fall. `mend()` makes them whole. Only Voss calls them |
+| Arena stand (`arena_stand.gd`) | Extends Level 1's `SwordPickup`, which does not change. When taken, it is back 180 ticks later, and gives the sword then to a Rudy without gear who stands in it. `reset()` as the pickup's (Y9) |
+| The circle (`voss_portal.gd`) | Extends Level 4's `GatedPortal`, which does not change: its guard is Voss; `_show_lock()` also hides it while locked, and `_start_hint()` does nothing. When Voss is `dead` it shows, its ring spreads once, and Rudy in it ends the level |
+| The bar (`voss_bar.gd`, `VossBar`) | A `CanvasLayer` outside `Enemies`. `Name` ("Aldric Voss", a `Label`) and 12 pips; lit pips = health ÷ 2. Visible exactly while Voss is awake and not `dead`. It reads Voss's `awake`, `health` and `dead`, and writes only its own nodes |
+| Dig ledges (`dig_ledge.gd`) | Extend Level 2's `CrumblingLedge`, which does not change; only their art differs. SOLID, TOUCHED, CRACKED 36 ticks after the touch, FALLEN 24 after that, SOLID 180 after the fall. Under `Hazards` |
+| Shield guards | Level 5's `shield_guard.tscn`, unchanged |
+| Health pack | Level 2's `health_pack.tscn`, unchanged, under `Enemies` |
+| Ground | Giant Wood's `wood_ground.gd`, unchanged, with Level 6's tiles; the platforms one-way |
+| Sky | `Sky`, a `CanvasLayer` at −1, with `ENV-AMBERVALE-SKY` |
+
+**Art** (`game/content/level_6/art/placeholders.json`, made by `tools/make_placeholders.py`, then drawn over by `tools/stand_ins/level_6.py` through `tools/draw_stand_ins.py`, Revision 7; each name is the real image's). The look follows the GDD: "overcast, lit from below by the crater's amber glow; bare earth, stubble, amber crystal; grief, then hope" (:282). Rudy's outline reads 6.80 against the sky and 6.84 against amber, and earth is the weak colour (3.09), so earth stays the ground under his feet (:293).
+
+| Name | Kind, shape | Texture px | Density | Origin | Like (R5.1), or why not | Stand-in look |
+|---|---|---|---|---|---|---|
+| `ENV-AMBERVALE-SKY` | ENV, backdrop | 1920 × 1080 | 1 | 0, 0 | as `ENV-PASS-SKY` | low grey overcast; an empty scarred plain with field lines and a few stumps where the village stood; a warm amber glow low on the horizon; the band behind Rudy (y 380–840) calm; opaque |
+| `ENV-EARTH-GROUND-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | as `ENV-SNOW-GROUND-TILE` | bare brown earth with wheat stubble and furrows, a straight top at row 194, darker below; seamless |
+| `ENV-CRATER-GROUND-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | the same | dark scorched rock with amber crystal veins glowing faintly; seamless. Also the outer floors' art |
+| `ENV-DIG-LEDGE`, `ENV-DIG-LEDGE-CRACKED` | ENV, rect | 384 × 128 | 2 | 0, 16 | as `ENV-CRUMBLE-LEDGE` | a lip of dug earth with roots and a plank edge; the cracked one split, with clods falling |
+| `ENV-ARENA-PLATFORM` | ENV, rect | 544 × 128 | 2 | 32, 16 | as `ENV-CANOPY-BRANCH`: its box is 240 × 32, with 16 px either end | a floating slab of stone bound with amber crystal, crumbs below |
+| `ENV-CRYSTAL-GATE` | ENV, rect | 192 × 1720 | 2 | 96, 1680 | none like it: a wall 48 px wide and 840 tall, with 24 px either side | a column of jagged amber crystal |
+| `ENV-CRYSTAL-SPIKES` | ENV, rect | 1280 × 240 | 2 | 0, 224 | none like it: the crater's 640 px line, 110 px tall | a row of sharp amber crystals. The glow before they rise is drawn in code |
+| `ENEMY-VOSS-HOVER`, `-CAST`, `-LAND`, `-HURT`, `-DEFEAT` | ENEMY, capsule | 320 × 440 | 2 | 160, 424 | none like it: his box is 72 × 180, twice the goblin's height | a tall, gaunt archmage in dark robes embroidered with amber, floating (GDD :252). CAST: his hands and robe glowing bright (the tell is brightness, :295). LAND: kneeling, one hand on the ground. HURT: thrown back, amber cracking off him. DEFEAT: slumped, the glow gone |
+| `PROP-AMBER-BOLT` | PROP, ellipse | 64 × 64 | 2 | 32, 32 | a 32 px orb around its 24 px box | a bright amber orb with a short trail |
+| `PROP-AMBER-SHARD` | PROP, rect | 96 × 176 | 2 | 48, 88 | around its 36 × 72 box | a falling amber crystal shard, point down |
+| `PROP-AMBER-BEAM` | PROP, rect | 432 × 88 | 2 | 216, 44 | around its 200 × 28 bar | a hot amber bar with a white core |
+| `PROP-VOSS-WARD` | PROP, ellipse | 320 × 440 | 2 | 160, 424 | his canvas | a translucent amber shell over his outline |
+| `ENV-DIGGERS` | ENV, rect | 960 × 300 | 2 | 480, 300 | art only, 480 × 150 px | small silhouetted villagers with picks and baskets at the crater's back |
+| `ENV-AMBER-HEART` | ENV, rect | 480 × 360 | 2 | 240, 360 | art only, 240 × 180 px | the glowing crystal breaking through the crater's floor, behind where Voss kneels |
+
+That is 18 rows. Mipmaps are on for every row but the sky (R5.2). The waystone, the circle's art, the swords, the shield guards and the health pack keep their own art.
+
+### R19.3 Changes outside a level session's footprint
+
+| # | What changes | Why |
+|---|---|---|
+| X28 | `game/app/main.gd`: one variable, `_arena_left`, read in `_ready()` from the level's `Bounds/ArenaLeft` (null if it has none); one function, `_hold_camera()`, called after the camera follows Rudy in `_physics_process()` and in `_snap_camera()` before `reset_smoothing()`. With the marker, and Rudy's x at least its x, it sets `limit_left` to the marker's x with `limit_smoothed` on; otherwise `limit_left` 0 and `limit_smoothed` off. Without the marker it returns at once | Y1. Main is outside every level's footprint. B1 shows every other suite unchanged |
+| X29 | A new test, `game/tests/test_level_6.tscn` and `.gd` (R19.4) | The walk test shows only that the level can be crossed. R19.2's rules need checks of their own |
+| X30 | The re-pins in R19.5, in `test_levels_list.gd` and `test_menu_title.gd` (TM7, and a Level 6 branch in its `_continue_to()`).<br>Also, added to `game/tests/scorpion_rule_test.gd`:<br>• `LEVEL_6`, its scene path;<br>• `LEVEL_6_START`, (300, 840);<br>• `LEVEL_6_STARTS`, each guard's start and Voss's home;<br>• `LEVEL_6_SWORDS` and `LEVEL_6_PACK`;<br>• `LEVEL_6_FRESH` and `level_6_fresh()` | Appending Level 6 changes where Level 5's card and Continue lead |
+
+**Used, not changed:**
+- Level 1's `goblin.gd` (Voss extends it), `waystone.tscn` and `sword_pickup.gd`/`.tscn` (the arena stand extends the script);
+- Level 2's `crumbling_ledge.gd`/`.tscn` (the dig ledge extends them) and `health_pack.tscn`;
+- Giant Wood's `wood_ground.gd`;
+- Level 4's `gated_portal.gd`/`.tscn` (the circle extends them);
+- Level 5's `shield_guard.tscn`.
+
+No file of theirs changes.
+
+Nothing else outside the footprint changes:
+- not `rudy.gd` or `rudy.tscn` (Y4), the HUD (Y5), or Main beyond X28;
+- not the goblin, the scorpion, the dunes, or Levels 1–5;
+- not the save module, the walk test, `tools/make_placeholders.py`, `tools/draw_stand_ins.py`, `game/shaders/`, the wrapper or `teach/`.
+
+### R19.4 What the tests read, and `test_level_6`'s checks
+
+**Section 2's table gains a row:**
+
+| What | Tests read | Tests never |
+|---|---|---|
+| Level 6's things | **Voss:** his `state`, `ticks_in_state`, `health`, `phase`, `awake`, `move`, `spots`, `beam_y`, `dead`, `visible`, position and `Art` texture path; his `Ward`'s `visible`; each bolt's, shard's and the beam's `visible`, position and `direction`<br>**the arena:** the gate's and each floor's collision shape `disabled`; the spikes' state and height; the circle's `visible` and `unlocked`; the bar's `visible` and its lit pips<br>**the approach:** a guard's `dead`, `state` and position; a dig ledge's `state`, `ticks_in_state` and `Art` texture path; the swords' and the pack's `taken` and `visible`<br>**Rudy:** his hearts, gear, mode, position, `velocity` and `is_on_floor()`<br>**the game:** `Main.state`, `Main.checkpoint_name`, `Sfx` counts, and the viewport's `Camera2D` (`get_screen_center_position()`) | call `_touch()`, `defeat()`, `reset()`, `crumble()`, `mend()`, `close()`, `open()`, `glow()`, `rise()`, `launch()` or any handler; set a `state`; read a member whose name starts with `_` |
+
+**`level_6_fresh()`** checks Level 6 as it arrives:
+- Voss asleep at home, HOVER, health 24, phase 1, visible; no bolt, shard or beam shown; the spikes down;
+- the gate open, both outer floors whole; the circle hidden and locked; the bar hidden;
+- every guard alive, visible, MARCHING, on its walk line, no more than 20 px right of its start;
+- both swords and the health pack in place and not taken;
+- nothing else under `Enemies` (6 nodes).
+
+**`test_level_6`** runs the real Main on Level 6 at 60 fps (it extends `scorpion_rule_test.gd`), drives Rudy only with key events carrying both codes, prints every placement of Rudy as a `FIXTURE:`, and runs in the scratch form inside the bracket. Expected values come from R19.2, never from the scripts' constants. Health is lowered only by real swings; hits that a check does not measure are printed, not asserted.
+
+| ID | Checks |
+|---|---|
+| VS1 | Asleep. With Rudy at the start for 300 ticks, and then placed at (5850, 840), past the gate, for 120 more: Voss HOVER at home, not awake, health 24; the gate open; the bar hidden; no bolt shown |
+| VS2 | The wake. From (5850, 840) Rudy walks right: Voss is awake within 1 tick of his x reaching 5920; the gate is closed; the bar shows 12 lit pips; Voss flies toward (7120, 320) at 12 px a tick |
+| VS3 | Phase 1's rhythm, from the wake: each TELEGRAPH lasts exactly 36 ticks, with the `CAST` frame on every tick; each VOLLEY starts exactly 150 ticks after the last; after the third he is LAND at (6560, 960) for exactly 120 ticks; then HOVER |
+| VS4 | A volley. On VOLLEY's first tick three bolts show at his position + (0, −110). The middle one points at Rudy's position − (0, 64) on that tick, within 0.5°, and the others 14° either side; each moves exactly 8 px a tick. Rudy, without gear and standing still, is hit by the middle one: hearts 3 → 2, one more `hurt` sound, the bolt hidden |
+| VS5 | Blocked. Rudy with the sword, on the floor, holding K toward Voss: the bolt that reaches him bursts; hearts 3, gear SWORD, no `hurt` sound |
+| VS6 | The cut. While he descends to kneel (HOVER), a swing that overlaps him is refused: health 24, `Ward` shown for exactly 18 ticks. In LAND, one swing takes exactly 2, though its live box overlaps him for several ticks; the next swing 2 more |
+| VS7 | His touch. Rudy placed overlapping Voss while he hovers is hit (hearts or gear lost, one more `hurt` sound). Rudy falling onto him while he kneels: no `stomp` sound, no hit, health unchanged |
+| VS8 | The first threshold. The swing that brings him to 16 makes him HURT for exactly 30 ticks; a swing during it leaves 16; then phase 2, and his next TELEGRAPH is for SHARDS |
+| VS9 | Shards. On SHARDS's tell the three spots are at Rudy's x and 220 px either side, glowing for exactly 48 ticks before the drop. A Rudy on the middle spot holding K is hit (gear lost); a Rudy 80 px off every spot is not |
+| VS10 | Spikes. The crater glows for exactly 48 ticks, then the spikes rise. A Rudy in the crater holding K is hit; a Rudy on PlatformA is not |
+| VS11 | Phase 2's rhythm: SHARDS, VOLLEY, SPIKES, VOLLEY, each tell 150 ticks after the last; then LAND for exactly 90 ticks |
+| VS12 | The second threshold and the floor. The swing that brings him to 8 makes him HURT for 30 ticks; then phase 3, his next TELEGRAPH is for BEAM, and both outer floors shake for 36 ticks and lose their collision: a Rudy placed on FloorR falls. The crater and the platforms still hold him |
+| VS13 | The beam. On its tell's first tick `beam_y` is Rudy's feet − 100. The bar moves 18 px a tick. A Rudy standing still is hit. A Rudy who jumps when the bar is 150 px from him is not. A Rudy blocking toward it: it bursts, hearts and gear unchanged, and his x moves no more than his own walking |
+| VS14 | The end. The swing that brings him to 0 makes him DEFEATED; every bolt, shard and the beam is hidden; exactly 90 ticks later he is `dead` and hidden, and on that tick the circle shows and the bar hides. Rudy walking into the circle: COMPLETE |
+| VS15 | A fall carries on. In phase 3, with the waystone lit, Rudy walks off the crater's edge into the right pit: hearts down by 1; he gets up at (5840, 840); Voss's health and phase are unchanged, he is awake, nothing amber is shown, and he starts a new cycle; both floors are still crumbled and the gate closed |
+| VS16 | The last heart starts over. Then Rudy falls until his last heart goes: he is back at (300, 840), the waystone dark, and `level_6_fresh()` holds |
+| AS1 | The arena stand. Rudy takes it; it is back exactly 180 ticks later; a Rudy without gear standing in it then has the sword. Passed with the sword, it stays |
+| BB1 | The bar. While he is awake and alive, its lit pips equal his health ÷ 2 on every tick, through a phase of cuts |
+| DL1 | A dig ledge: Rudy placed on DigLedgeA, TOUCHED, CRACKED 36 ticks later and FALLEN 24 after that; its `Art` texture is `ENV-DIG-LEDGE`, then `-CRACKED`, under `res://content/level_6/art/` |
+| LP1 | The health pack on the mound: at 2 hearts, touching it gives one back and it is taken. After a death it is back at (4020, 720), not taken and visible |
+| CM1 | The camera (X28). Rudy placed at (5000, 840) walks right: below x 5600 the view's centre follows him; within 60 ticks of his x reaching 5600 the view's left edge (centre − 960) is 5600 ± 0.5, and it stays so for 600 ticks while he moves about the arena (hits there are printed, not asserted) |
+| CM2 | Back at the opening. After VS16's start over, on the first tick he is back at (300, 840), the view's left edge is 0 |
+
+That is 22 checks.
+
+**Mutations**, run by the session in a copy outside the repository. Each must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| y1 | he wakes at once, with no wake line | VS1 |
+| y2 | the gate never closes | VS2 |
+| y3 | the volley's glow lasts 24 ticks | VS3 |
+| y4 | he kneels 90 ticks in phase 1 | VS3 |
+| y5 | the bolts are aimed at Rudy's feet | VS4 |
+| y6 | the bolts never ask `block_shot()` | VS5 |
+| y7 | every live tick of a swing counts | VS6 |
+| y8 | a cut counts outside LAND | VS6 |
+| y9 | his touch is harmless while he hovers | VS7 |
+| y10 | landing on him while he kneels hurts him (the goblin's `_touch()`) | VS7 |
+| y11 | no stagger: the phase changes at once | VS8 |
+| y12 | cuts count while he staggers | VS8 |
+| y13 | the shard spots are fixed, not around Rudy | VS9 |
+| y14 | the spikes ask `block_shot()` | VS10 |
+| y15 | phase 2 kneels after three attacks | VS11 |
+| y16 | the outer floors never crumble | VS12 |
+| y17 | the beam at Rudy's feet | VS13 |
+| y18 | the beam never asks `block_shot()` | VS13 |
+| y19 | the circle shows from the start | VS14 (and `level_6_fresh()`) |
+| y20 | `reset()` always restarts the fight | VS15 |
+| y21 | `reset()` always carries on | VS16 |
+| y22 | the arena stand never fills again | AS1 |
+| y23 | one pip per 4 health | BB1 |
+| y24 | the dig ledge keeps Level 2's art | DL1 |
+| y25 | the pack sits outside `Enemies` | LP1 |
+| y26 | X28 reverted in a copy of `main.gd` | CM1 |
+
+### R19.5 The assertions that change
+
+Section 7's rule stands: none is deleted, and no expected value is weakened. Level 1's to Level 4's cards still lead where they did, so every row that reads them is unchanged.
+
+**Re-pinned** (the expected behaviour changes, because Level 5 is no longer the last level):
+
+| Where | Now | After |
+|---|---|---|
+| LV1 (`test_levels_list.gd:35`) | the list is `level_1`, `level_2`, `giant_wood`, `level_4`, `level_5` | the same, then `level_6` |
+| LV4 (`:44`) | after `""` and Level 1, Level 2; after Level 2, Giant Wood; after Giant Wood, Level 4; after Level 4, Level 5; after Level 5, nothing; after `dunes.tscn`, nothing | the same, except that after Level 5 comes Level 6, and after Level 6, nothing |
+| TM7 (`test_menu_title.gd:123`, `:126`, and `_continue_to()` at `:147`) | with every level completed (fixture `level_1`, `level_2`, `giant_wood`, `dunes`, `level_4`, `level_5`), Continue runs the last level, Level 5, at `LEVEL_5_START`, and `level_5_fresh()` | the fixture gains `level_6`. Continue runs the last level, Level 6, at `LEVEL_6_START`, and `level_6_fresh()` |
+
+**Follows:** none; the probe found none.
+
+**Still passing, as the probe showed:**
+- LW0–LW5, which follow the list: 31 checks with six levels;
+- R13.7, EC4, R14.4 and R14.5;
+- every other assertion in the two files;
+- every other suite, at its count, with X28 in place (B1).
+
+Each re-pinned file's header says what Revision 19 changed. `HANDOFF.md` gives each row's old and new wording.
+
+### R19.6 How the session goes
+
+1. This revision is added to the brief, as accepted, with my choices for Y1–Y10.
+2. **X28 first, alone:** the change to `main.gd`; one import. **Gate:** every suite runs at the start rerun's counts, the walk test 26 checks twice with the same `COUNTED:` lines. Nothing else may change.
+3. **Level 6:**
+   - the list entry;
+   - the manifest, the placeholders, one import, mipmaps, and a second import;
+   - `tools/stand_ins/level_6.py`, the drawing, `--check level_6` (18 `stand-in`), one import, and `git diff` showing that no `.import` file or uid changed;
+   - the scenes and scripts, from the grey box's;
+   - the route, from the bot's, made again on the built level.
+
+   **Gate:** every suite runs. Exactly R19.5's rows fail, each as R19.1 shows. The walk test passes 31 checks twice, with the same `COUNTED:` lines. Anything else stops the work until I decide. If the route cannot reach the circle with no death, the layout is amended in a dated note before any node moves.
+4. **Mock frames:** composed in Pillow from the stand-ins at the real camera positions, kept under `logs/`, for me to look at before I play. They show the start with the sword, the dig, a guard, the mound with the pack, the arena asleep, phase 1's volley with Voss glowing, phase 2's shard spots and spikes, phase 3 with the floors gone and the beam's line, and the circle after his fall.
+5. `test_level_6` and its mutations y1–y26.
+6. The re-pin: exactly R19.5's rows, and X30's constants and helper.
+7. The final rerun, as the start's, inside the bracket, with the walk test twice and `test_level_6` in the scratch form and plain. Then `HANDOFF.md`, with:
+   - "How a level session uses the contract", carried forward;
+   - what this session learned;
+   - what a later level would need, now that the list's six levels are built;
+   - a list of what the main session should fix in `CLAUDE.md`, including X28's new lines in `main.gd`.
+
+Then I play the level, under `../play-home`. Commits are mine.
+
+---
+
+## Revision 20 — 2026-12-19, CM1's tolerance, after `test_level_6` was first run
+
+**Status: accepted on 2026-12-19.** Claude put the measurement to me with three ways to go, and I chose "60 帧内，放宽到 ±2 px" ("within 60 ticks, widened to ±2 px"), before `test_level_6`'s CM1 was changed.
+
+**Why.** R19.4's CM1 says: "within 60 ticks of his x reaching 5600 the view's left edge (centre − 960) is 5600 ± 0.5, and it stays so for 600 ticks". The first runs of `test_level_6` measured X28's camera as built:
+- he reaches x 5600 with the view's left edge at 4535.4;
+- the camera eases into its new limit (`limit_smoothed`, at Main's position smoothing speed of 6), so the edge closes on 5600 by a tenth of the gap each tick: 5598.10 at tick 60, within 0.5 px of 5600 from tick 73;
+- from then on it holds, 0 of 600 frames off.
+
+R19.1's grey box (B2) had read "eased from 4536 to 5600 in 40–50 ticks". That reading was rough, and Claude took its figure of 60 ticks from it. No change to the game would reach ± 0.5 px by tick 60 short of easing faster, which would change X28 and how the camera feels.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-19 in the Level 6 session, from the measurement above. The choice is mine. The other two ways were: allow 90 ticks at ± 0.5 px (Claude's recommendation), or ease the camera faster in X28.
+
+### R20.1 CM1, replacing R19.4's row
+
+| ID | Checks |
+|---|---|
+| CM1 | The camera (X28). Rudy placed at (5000, 840) walks right: below x 5600 the view's centre follows him; within 60 ticks of his x reaching 5600 the view's left edge (centre − 960) is 5600 ± 2, and it stays so for 600 ticks while he moves about the arena (hits there are printed, not asserted) |
+
+Nothing else changes. The margin is small: the edge is 1.9 px off 5600 at tick 60. Mutation y26 (X28 reverted) must still fail CM1.

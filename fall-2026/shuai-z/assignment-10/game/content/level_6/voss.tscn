@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/level_6/voss.gd" id="1_voss"]
+[ext_resource type="Script" path="res://content/level_6/amber_bolt.gd" id="2_bolt"]
+[ext_resource type="Script" path="res://content/level_6/amber_shard.gd" id="3_shard"]
+[ext_resource type="Script" path="res://content/level_6/amber_beam.gd" id="4_beam"]
+[ext_resource type="Texture2D" path="res://content/level_6/art/ENEMY-VOSS-HOVER.png" id="5_hover"]
+[ext_resource type="Texture2D" path="res://content/level_6/art/PROP-VOSS-WARD.png" id="6_ward"]
+[ext_resource type="Texture2D" path="res://content/level_6/art/PROP-AMBER-BOLT.png" id="7_bolt"]
+[ext_resource type="Texture2D" path="res://content/level_6/art/PROP-AMBER-SHARD.png" id="8_shard"]
+[ext_resource type="Texture2D" path="res://content/level_6/art/PROP-AMBER-BEAM.png" id="9_beam"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(72, 180)
+
+[node name="Voss" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+script = ExtResource("1_voss")
+
+[node name="Art" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_hover")
+centered = false
+offset = Vector2(-160, -424)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -90)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Ward" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_ward")
+centered = false
+offset = Vector2(-160, -424)
+
+[node name="BoltA" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("2_bolt")
+
+[node name="Art" type="Sprite2D" parent="BoltA"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_bolt")
+centered = false
+offset = Vector2(-32, -32)
+
+[node name="BoltB" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("2_bolt")
+
+[node name="Art" type="Sprite2D" parent="BoltB"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_bolt")
+centered = false
+offset = Vector2(-32, -32)
+
+[node name="BoltC" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("2_bolt")
+
+[node name="Art" type="Sprite2D" parent="BoltC"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_bolt")
+centered = false
+offset = Vector2(-32, -32)
+
+[node name="ShardA" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("3_shard")
+
+[node name="Art" type="Sprite2D" parent="ShardA"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_shard")
+centered = false
+offset = Vector2(-48, -88)
+
+[node name="ShardB" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("3_shard")
+
+[node name="Art" type="Sprite2D" parent="ShardB"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_shard")
+centered = false
+offset = Vector2(-48, -88)
+
+[node name="ShardC" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("3_shard")
+
+[node name="Art" type="Sprite2D" parent="ShardC"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_shard")
+centered = false
+offset = Vector2(-48, -88)
+
+[node name="Beam" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("4_beam")
+
+[node name="Art" type="Sprite2D" parent="Beam"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_beam")
+centered = false
+offset = Vector2(-216, -44)
