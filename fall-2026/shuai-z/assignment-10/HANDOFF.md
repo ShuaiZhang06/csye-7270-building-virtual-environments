@@ -1,12 +1,12 @@
 # HANDOFF — Level 6, Ambervale, after (brief Revisions 19 and 20)
 
-Claude Code (Claude Opus 5.5) wrote this at the end of the Level 6 session, on 2026-12-19. The session ran in the worktree `level-6-98476b`, on branch `claude/level-6-98476b`, from `e9a55cad` (`CLAUDE.md` and `HANDOFF.md` after Level 5's merge). Level 5's handoff, which this one replaces, is in git: `git show e9a55cad:fall-2026/shuai-z/assignment-10/HANDOFF.md`. Below, the sections a later session needs are carried forward with what this session learned added: "How a level session uses the contract", "For the sound work" and "What is unverified".
+Claude Code (Claude Opus 5.5) wrote this at the end of the Level 6 session, on 2026-12-19. The session ran in the worktree `level-6-98476b`, on branch `claude/level-6-98476b`, from `e9a55cad` (`CLAUDE.md` and `HANDOFF.md` after Level 5's merge). Level 5's handoff, which this one replaces, is in git: `git show e9a55cad:fall-2026/shuai-z/assignment-10/HANDOFF.md`. Below, the sections a later session needs are carried forward with what this session learned added: "How a level session uses the contract", "For the sound work" and "What is unverified". After the merge, on 2026-12-20, Claude Code in the main session corrected "Committed and merged", added its check of `3b95fb82` on a clean copy, and noted on the list for `CLAUDE.md` that it was done.
 
 **The task.** Revision 10 opened Levels 4–6 one at a time (L1). Level 5 is merged, so the main session started this one for Level 6, id `level_6`, the last level. As every level session does, it reran the handoff's tests, probed on throwaway copies, and drafted a dated revision before editing anything. The author accepted Revision 19 on 2026-12-19 as drafted, with Claude's recommendation for each of Y1–Y10 ("接受，开始做", "accept, start").
 
 **Revision 20.** CM1, the camera check, was first written as "within 60 ticks the view's left edge is 5600 ± 0.5". On the built level it took 73 ticks. Claude had guessed 60 from a probe's rough "40–50". Claude asked how to fix it. Its recommendation was 90 ticks at ± 0.5. The author chose "60 帧内，放宽到 ±2 px" ("within 60 ticks, widened to ± 2 px"). Revision 20 records that choice, and the test follows it.
 
-**Committed on the author's word.** After playing Level 6, the author said "提交" ("commit") on 2026-12-20. This work, this file included, was then committed on this branch as one commit. Before that word, the session ran no git command that writes. Nothing is merged, pushed or tagged: the main session checks the commit on a clean copy, and merges it only on the author's word.
+**Committed and merged.** After playing Level 6, the author said "提交" ("commit") on 2026-12-20. This work, this file included, was then committed on this branch as `3b95fb82`. Before that word, the session ran no git command that writes. The main session then checked `3b95fb82` on a clean copy ("The main session's check", below), and on the author's word ("合并", "merge") fast-forwarded `shuai-z/assignment-10` from `e9a55cad` to it. Nothing was pushed or tagged. (This paragraph said "Nothing is merged, pushed or tagged" until the main session corrected it after the merge.)
 
 **Where it stands:**
 - **Level 6 is built** as R19.2 says. Its pieces:
@@ -355,7 +355,7 @@ What to look at:
 - **The end:** he falls, and the circle appears where he knelt. Walking into it ends the level; Enter on its card returns to the title.
 - **The stand-ins at game scale,** above all Voss's frames, the glows and the beam, and the bar's place under the HUD.
 
-**In the main checkout, after a merge,** the same command uses that checkout's own folder, as `CLAUDE.md` gives it:
+**In the main checkout, after a merge,** the same command uses that checkout's own folder, as `CLAUDE.md` gives it. On 2026-12-20, after the merge, that folder did not exist yet, so it holds no save:
 ```bash
 mkdir -p ../play-home
 HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/play-home godot --path game
@@ -490,6 +490,34 @@ All six levels in the GDD are built. The list is `level_1`, `level_2`, `giant_wo
 - **the credits** (S-06), if they come back: Main's and the HUD's, an X item. Today Enter on the last card returns to the title (D4);
 - **the controls guide** the main session adds next (`hud.gd`). The bar is in `level_6.tscn`, not the HUD, so the two do not touch.
 
+## The main session's check, 2026-12-20
+
+Claude Code wrote this section in the main session, after the author asked it to look at this session's hand-over ("第6关做完了，你看一下共享笔记", "Level 6 is done, look at the shared notes"). The check came before the merge, and the merge waited for the author's word. Its scripts and logs are outside the repository and are not committed. The mutations y1–y28 are this session's (`logs/` in its worktree); the main session did not rerun them.
+
+**Scope.** Every file `3b95fb82` changes falls under the revision that names it:
+- `CHANGE-BRIEF.md` only gains Revisions 19 and 20 at its end; no earlier line changes;
+- `game/shaders/`, `teach/`, `scripts/`, Rudy's files, `game/animations/`, `game/ui/`, the save module, the scorpion's files, `dunes.tscn`, `project.godot`, `export_presets.cfg`, both tools, the walk test, and every earlier level's files are unchanged;
+- `game/app/main.gd` changes by X28 alone, 21 added lines and none removed: a header comment, the variable `_arena_left`, read in `_ready()` with `get_node_or_null()`, and `_hold_camera()`, called after the camera follows Rudy and in `_snap_camera()`. It returns at once when the level has no `Bounds/ArenaLeft`, and only `level_6.tscn` has one;
+- outside Level 6's footprint, the other changes are X29 (`test_level_6`) and X30: LV1, LV4, TM7 with a Level 6 branch in `_continue_to()`, and 78 added lines in `scorpion_rule_test.gd`, none removed;
+- no check is removed from any test, and no expected value is weakened. `test_level_6` reads state and positions, never sets a `state`, calls no handler and reads no member whose name starts with `_`.
+
+**A clean copy.** `git archive 3b95fb82` of this folder was unpacked into a scratch folder, so no uncommitted file from any worktree could help it, and put in a throwaway git repository to show what an import adds:
+
+| Check | Result |
+|---|---|
+| Import of `game`, `teach/solution`, `teach/starter` | exit 0 each, no `ERROR`; `git status --short` shows nothing outside `logs/` and `../scratch-home/`, before and after every suite |
+| The walk test, twice under the copy's scratch `HOME` and once plain | `RESULT PASS: 31 checks, 0 failed, 9802 frames` each; `COUNTED:` 734, 931, 1329, 1206, 1214, 3511 each time |
+| `test_level_6`, scratch and plain | `RESULT PASS: 22 checks, 0 failed, 8029 frames` each |
+| `test_level_2`, `test_giant_wood`, `test_level_4`, `test_level_5`, `test_rudy_block`, scratch and plain | 17 PASS in 1479 frames, 22 in 3882, 25 in 4532, 18 in 4226, 12 in 792, each |
+| Every other suite in `CLAUDE.md`'s list, in the bracket | the counts of "Every test, with its result" above: clips 51, states 99, edges 108 and 66, pin 20, checks 141, input map 4, R13 9 PASS in 1150 frames, R14 6 in 842, the end card 9 in 1488, the title 9 in 123; the audit's digest `3793a39b…` |
+| The teaching projects | solution 3 of 3 on each exercise; starter fails 2, 1 and 2, on assertions |
+| `make_placeholders.py --self-test`; `draw_stand_ins.py --self-test`; `draw_stand_ins.py --check` on `level_2`, `giant_wood`, `level_4`, `level_5` and `level_6`; `make_placeholders.py --check` on all five manifests | all exit 0; `counts: 11`, `15`, `20`, `16` and `19 stand-in` |
+| Forbidden lines | none. The `ERROR:` lines are only "resources still in use at exit" (55) and WR6's `level_9` line (2) |
+| Costs | scorpions 0.0045 ms (at most 0.0048) against 0.05; effect A +0.0061 ms, ranges apart; effect B +0.0019 ms against the running baseline, ranges overlap. Neither script loads Level 5 or Level 6 |
+| The author's real save | unchanged at both ends, `99dac845…389402` |
+
+**The merge** came after this check, on the author's word, as a fast-forward. An import in the main checkout afterwards exited 0 with no `ERROR` and added no file.
+
 ## What the next run may rely on
 
 - **Level 6,** as "Level 6 as built" says, last in the list. `Voss`, `AmberBolt`, `AmberShard`, `AmberBeam`, `CrystalSpikes`, `ArenaGate`, `ArenaFloor`, `ArenaStand`, `VossPortal`, `VossBar` and `DigLedge` are its classes. Voss's `state`, `health`, `phase` and `awake`, and the bar's `lit_pips`, are read-only to everything else.
@@ -499,7 +527,7 @@ All six levels in the GDD are built. The list is `level_1`, `level_2`, `giant_wo
 - **The walk test:** 31 PASS, with Level 1 734, Level 2 931, Giant Wood 1329, Level 4 1206, Level 5 1214 and Level 6 3511 on both runs.
 - **Every documented test passes** in its bracket (the final rerun), and the author's real save was unchanged at both ends.
 
-**Stale in `CLAUDE.md`, for the main session to fix** (a level session does not edit it):
+**Stale in `CLAUDE.md`, for the main session to fix** (a level session does not edit it). The main session updated `CLAUDE.md` for this list after its check and the merge (its history line says so):
 - **"Every run":** "its lists of what Levels 2–5 and Revisions 14 and 15 learned" gains Level 6.
 - **The level list,** wherever it is named: six ids, ending `level_5`, `level_6`.
 - **"Level 5, The border mountains":** "It is the last level in the list … its own card returns to the title" is no longer true. Its card now leads to Level 6, and Continue reaches Level 5 only when it is the first level with no best time.
