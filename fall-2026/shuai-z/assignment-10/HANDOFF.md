@@ -19,7 +19,41 @@ Claude Code (Claude Opus 5.5) wrote this at the end of Run 8, on 2026-12-20, in 
 
 Run 8's plan session ran the start rerun, confirmed the probe, and proposed the plan. The author approved it on 2026-12-20: "批准，开放编辑" ("approved, open editing"). In the same approval they accepted the one place the plan differs from R22.6's list: HP4's heal baseline (below).
 
-**Not committed.** This run used no git command that writes. Nothing is committed, pushed or tagged.
+**Committed, not pushed.** This run used no git command that writes. After the main session's gate (below), and after the author listened to the sound in play, it was committed in the main session as `5da58145` (19 files), on the author's word on 2026-12-20: "试玩过了，声音没有问题，可以提交" ("I played it, the sound is fine, it can be committed"). The commit holds Q6's files too: `design/generation-prompts.md`, `generated/raw/SFX-HEAL-01.wav` to `-04.wav` and the generation log. Nothing is pushed or tagged.
+
+## The main session's gate, 2026-12-20
+
+Claude Code checked this run in the main session before the commit, as the assignment's gate says.
+
+**The session.** Run 8's implementation (resumed session `7c4fd20c-fe5f-4020-9979-a272d85dd124`) ended in 135 turns, with no permission denial. Its diff touched exactly the plan's files: six changed (`.gitignore`, `HANDOFF.md`, `sfx.gd`, `health_pack.gd`, `checks.gd`, `test_level_2.gd`) and three new (`SFX-HEAL.wav`, its `.import`, `tools/prepare_sfx.py`). `design/` and `generated/` were byte for byte as before it. `SFX-HEAL.wav`'s SHA-256 is `d21cef4b7e8d394c803138d06eecef6a924b525157d81f27713734b7c78e7006`, as R22.1 says; the tool is the probe copy's, line for line; the `.import` file's parameters are SFX-PICKUP's. HP4's four baseline lines are the ones the author approved.
+
+**The rerun.** The three projects imported with no `ERROR:` line, and `git status` then showed only the run's files. Every suite ran inside the real-folder bracket, at its count:
+- `checks.tscn` 141 PASS, with "Sfx.play starts each of the seven sounds";
+- `test_level_2` 17 PASS (1479 frames), under the scratch `HOME` and plain;
+- `test_giant_wood` 22, `test_level_4` 25, `test_level_5` 18, `test_level_6` 22 (8029 frames), `test_rudy_block` 12 and `test_pause_controls` 5, each in both forms;
+- the menus, the save tests and R1–R15 at their counts (R13 9 checks, 1150 frames); clips 51, states 99, edges 108 and 66, pin 20, the tint 15 at 30, 60 and 144 fps;
+- the walk test 31 PASS three times, with `COUNTED:` 734, 931, 1329, 1206, 1214 and 3511 every time;
+- the audit's digest `3793a39b…`; the scorpion cost 0.0043 ms (at most 0.0049);
+- the teaching projects: the solution 3 of 3 on each exercise, the starter failing on assertions, 2, 1 and 2;
+- both tools' self-tests, the five `draw_stand_ins.py --check` and `make_placeholders.py --check` runs, and `python3 -I tools/prepare_sfx.py --check`: `check: PASS`;
+- `test_save_guard` 4 and `test_no_progress_anywhere` 2, last, under the scratch `HOME`.
+
+The author's save was `99dac845…389402` at both ends, and the real folder was otherwise unchanged. The only `ERROR:` lines were "N resources still in use at exit" and WR6's `level_9`. The effects cost in this rerun: A +0.0053 ms (ranges apart), B +0.0014 ms against the running control and +0.0004 ms against `game_off` (both overlapping: not told apart). Neither script loads the pack.
+
+**The mutations** q0–q5, in copies outside the repository, each running `checks.tscn`, `test_level_2.tscn` and `prepare_sfx.py --check`:
+
+| # | Mutation | What failed |
+|---|---|---|
+| q0 | none | nothing: 141, 17, `check: PASS` |
+| q1 | the pack plays `pickup` again | HP2 (`heal sounds +0, pickup sounds +1`), and also `checks`' "every sound … has a file, and every file is played somewhere" (`never played: [&"heal"]`), which the prediction below did not name |
+| q2 | the pack also plays `heal` at full hearts | HP1 and HP4 (`heal sounds +1`) |
+| q3 | the pack plays both sounds when it heals | HP2 (`heal sounds +1, pickup sounds +1`) |
+| q4 | `heal` taken out of `STREAMS` and `TRIM` | both `checks` rows (`6 sounds; wrong: `; `no file: [&"heal"]`); `test_level_2` passed, as predicted |
+| q5 | `SFX-HEAL.wav` given SFX-PICKUP's bytes | only `prepare_sfx.py --check`: `DIFFERS …`, `check: FAIL (1)`, exit 1 |
+
+Every mutation failed where the prediction said, and q1 in one more place.
+
+**The author's listen.** Before the commit, the author played under `../play-home` (the terminal shows the launch at 01:31 on 2026-12-20) and found the sound fine. Which levels, and whether the 3-heart touch was tried, were not recorded.
 
 ## The probe and the start rerun, before the plan
 
@@ -251,7 +285,7 @@ As measured, in this run's final rerun:
 
 ## Mutations q1–q5: predicted, for the author's gate
 
-These are the author's, run at their gate in a copy outside the repository. This run did not run them. The predictions use the numbers above.
+These are the predictions this run wrote before the gate. The main session ran them at its gate; the results are in "The main session's gate" above.
 
 | # | Mutation | Fails | On |
 |---|---|---|---|
@@ -272,7 +306,7 @@ These are the author's, run at their gate in a copy outside the repository. This
   - The health pack plays `heal` exactly once, on the tick it heals, and nothing at full hearts. This holds in Levels 2, 3, 5 and 6.
   - The sword pickups still play `pickup` (Q4).
 - **The game file is reproducible.**
-  - `python3 -I tools/prepare_sfx.py --check` rebuilds it from `generated/raw/SFX-HEAL-03.wav` and must say `check: PASS`, with SHA-256 `d21cef4b…727e8d394c803138d06eecef6a924b525157d81f27713734b7c78e7006`.
+  - `python3 -I tools/prepare_sfx.py --check` rebuilds it from `generated/raw/SFX-HEAL-03.wav` and must say `check: PASS`, with SHA-256 `d21cef4b7e8d394c803138d06eecef6a924b525157d81f27713734b7c78e7006`.
   - The same bytes are promised only with the same numpy (2.1.3 in R22.1).
   - The check needs the take, which is committed once Q6's files are.
 - **`checks.gd` pins the table.** Its seven-sounds check and "every sound … has a file" check pin the table against the scripts. A new sound needs a dated revision and a re-pin of the count.
@@ -281,6 +315,8 @@ These are the author's, run at their gate in a copy outside the repository. This
 - **Everything the previous handoffs list** under "What the next run may rely on" still holds (`git show 62ac8878:…/HANDOFF.md`, and Level 6's in `95315833`).
 
 ## Stale in `CLAUDE.md`, for the main session to fix
+
+The main session applied this list to `CLAUDE.md` after the commit, on 2026-12-20.
 
 - **The history paragraph:** a line for Run 8 (Revision 22; the heal sound; the tool; the two re-pins).
 - **"Project context":**
@@ -440,8 +476,8 @@ All six levels in the GDD are built. The list is `level_1`, `level_2`, `giant_wo
 **Done in Run 8:** SFX-HEAL, the one new sound the author decided to make (2026-12-20).
 - **The source:** take 3 of four, from ElevenLabs, made from the prompt's main line (`design/generation-prompts.md`; `generated/logs/2026-12-20-elevenlabs-SFX-HEAL.md`, whose line 9 answers R22.5).
 - **The game file:** `game/systems/audio/sfx/SFX-HEAL.wav`, made by `tools/prepare_sfx.py`. It is 820 ms, mono, peak −1 dBFS, loudest 100 ms −13.9 dBFS RMS. Assignment 2's six measure −9.7 to −14.0 the same way, and SFX-PICKUP −12.6.
-- **Wiring:** the health pack plays it; its trim is 0.0 dB until the author listens. Changing `heal`'s trim alone, by ear, needs no new revision (Q2); record it in the next handoff.
-- **To commit with this run** (Q6): `design/generation-prompts.md`, `generated/raw/SFX-HEAL-01.wav` to `-04.wav`, and the log.
+- **Wiring:** the health pack plays it, at trim 0.0 dB. The author listened in play on 2026-12-20 and found it fine, so the trim stays. Changing `heal`'s trim alone, by ear, needs no new revision (Q2); record it in the next handoff.
+- **Committed with this run** (Q6), in `5da58145`: `design/generation-prompts.md`, `generated/raw/SFX-HEAL-01.wav` to `-04.wav`, and the log.
 
 **Not made, by the author's decision of 2026-12-20.** Each would need a dated revision first.
 - **Level 6:** SFX-VOSS-CHARGE, SFX-VOSS-SHARD, SFX-VOSS-BEAM and SFX-VOSS-LAND. Their visual twins are built, and a refused cut (the ward) has no sound either. `test_level_6` counts only `hurt` and `stomp` sounds.
@@ -455,14 +491,9 @@ The pause line names M and N as "music on/off" and "sound effects on/off"; a sou
 
 ## What is unverified
 
-- **How the heal sound reads in play:**
-  - whether it is heard as drinking;
-  - whether its level sits well beside the music and Assignment 2's six sounds, at trim 0.0 dB;
-  - whether 820 ms feels long on a pickup that vanishes at once.
-
-  A headless run's audio driver never mixes, so the tests check only which file plays, on which bus, and how many times. Only the author's ear can judge it: under `../play-home`, Level 2's pack at 2 hearts, then at 3 hearts, where nothing should play.
+- **How the heal sound reads in play.** The author listened under `../play-home` on 2026-12-20, at trim 0.0 dB, and found no problem. Which levels, and whether the 3-heart touch (where nothing should play) was tried, were not recorded. That one listen is all that judges whether it is heard as drinking, how its level sits beside the music and Assignment 2's six, and whether 820 ms feels long. A headless run's audio driver never mixes, so the tests check only which file plays, on which bus, and how many times.
 - **Whether a browser plays it before a key press.** It cannot be checked without the Web templates (D2, F10). In practice the pack is always reached after key presses, so the browser rule matters less here than for the title music.
-- **Mutations q1–q5** were not run by this run. Their predictions are above, for the author's gate.
+- **Mutations q1–q5** were run at the main session's gate, not by this run; each failed where predicted (above).
 - **The same bytes on another machine** are promised only with the same numpy (and Python's `wave` module). The tool prints the SHA-256 so a difference shows at once.
 - **Why the uid matched the probe copy's** (above) is not known.
 - **From Run 7:**
