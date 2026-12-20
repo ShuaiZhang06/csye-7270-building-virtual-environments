@@ -3228,3 +3228,109 @@ Section 2's row "The menus" gains: `Hud/Paused/Controls`'s class, `text`, `is_vi
 2. **Run 7**, the controls line, as every run: its plan prompt; a read-only plan session that first runs every suite on a copy with the Label added and reports any count that changes; my approval; the run, resumed; my gate (one import, every suite inside the real-folder bracket, `test_pause_controls` plain and scratch, mutations k1–k6 in a copy); a commit on my word. If the probe finds an assertion that changes, or a need to change `hud.gd`, the run stops until I decide.
 3. I pause the game in play and look at the line: both rows readable, nothing overlapping.
 4. `CLAUDE.md` and `HANDOFF.md` are brought up to it.
+
+---
+
+## Revision 22 — 2026-12-20, the heal sound, before Run 8
+
+**Status: accepted on 2026-12-20.** I read the draft and accepted it as written ("接受并提交", "accept and commit"), before Run 8's prompt was written. R22.5 is still open.
+
+**Why.** On 2026-12-20 I decided that only one new sound is made, for drinking the health pack, and none of the others ("能不能只简化为就是只做一个喝血瓶时的音效，其他都不做了", "can it be simplified to just one sound, for drinking the health pack, and none of the others"). Claude wrote the prompt (`design/generation-prompts.md`). I generated four takes in ElevenLabs and chose the third: "我觉得它的声音就是喝血瓶的声音最清脆，最有辨识度，很明显" ("I think it is the crispest drinking-a-potion sound, the most recognisable, very clear"). The takes, their measurements and my choice are in `generated/logs/2026-12-20-elevenlabs-SFX-HEAL.md`. A new sound changes the game and two tests, so this revision comes first (`CLAUDE.md`, "Out of scope").
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-20 in the main session, from:
+- my decision and my choice of take;
+- Assignment 2's method for its six sounds (`../assignment-2/design/tools/prepare_sfx.py`);
+- `game/systems/audio/sfx.gd`, `game/content/level_2/health_pack.gd`, `game/content/sword_pickup/sword_pickup.gd`, and the tests that read sounds;
+- the measurements and the probe in R22.1.
+
+The decision to make the sound, and the take, are mine. The cut, the wiring and the re-pins are *proposed*.
+
+### R22.1 Facts checked before this revision
+
+**The take**, `generated/raw/SFX-HEAL-03.wav`: 48 kHz, 16-bit stereo, 1.000 s, its two channels almost the same (correlation 0.998); its peak is −7.2 dBFS at 97 ms. From a 10 ms loudness envelope, measured by Claude:
+- before 60 ms it is more than 30 dB under its loudest 10 ms, and the sound rises from 70 ms to its peak at 90–100 ms;
+- its body ends by about 240 ms; a soft tail follows, 31–52 dB under its loudest 10 ms, to about 680 ms;
+- from 680 ms it stays about 40 dB or more under its loudest 10 ms, and from 870 ms more than 60 dB under it.
+
+**A game file made from it** in a copy outside the repository, by Assignment 2's method (Q1): cut 60–880 ms, a 5 ms fade in and a 200 ms fade out, mixed to mono, its peak normalized to −1 dBFS, 16-bit WAV at 48 kHz. It is 820 ms long, 78,764 bytes, SHA-256 `d21cef4b7e8d394c803138d06eecef6a924b525157d81f27713734b7c78e7006` (Python 3 with numpy 2.1.3). Its loudest 100 ms is −13.9 dBFS RMS; the six game files from Assignment 2, measured the same way, are from −9.7 (SFX-HURT) to −14.0 (SFX-JUMP), with SFX-PICKUP at −12.6. So the comment on `TRIM` in `sfx.gd`, "their loudest 100 ms are within 4.3 dB of each other", stays true with seven.
+
+**Where the sound would go:**
+- `game/content/level_2/health_pack.gd:71` plays `pickup` on the tick the pack heals, right after `heal()` returns true. At full hearts it plays nothing (Revision 8). The pack is in Levels 2, 3, 5 and 6 (`level_2.tscn`, `giant_wood.tscn`, `level_5.tscn`, `level_6.tscn`), one scene for all four.
+- `game/content/sword_pickup/sword_pickup.gd:50` plays `pickup` when Rudy takes a sword. It does not change.
+- `game/systems/audio/sfx.gd` holds one table of streams and one of trims, keyed by id. Its `_ready()` makes one player per id, so a new id needs only a line in each table.
+
+**What reads sounds:**
+- `checks.gd:1194-1202` plays every id in `Sfx.STREAMS`, checks that each plays `SFX-<ID>.wav` on the SFX bus, and that there are exactly six; `:1203-1207` check that every id the game's scripts play has a file and every file is played somewhere.
+- `test_level_2.gd` counts `pickup` at the pack: HP1 (`:270`), HP2 (`:285`) and HP4, through `_pack_kept()` (`:387-388`). HP3, HP5, HP6, `test_giant_wood`'s GP1, `test_level_5`'s FP1 and `test_level_6`'s LP1 count no sound.
+- `game/tests/capture.gd`, the film tool, reads every id in `Sfx.counts` generically; it asserts nothing.
+
+**The probe.** In a copy of `62ac8878` outside the repository (`git archive`), with the game file above, `heal` added to both tables in `sfx.gd`, and the pack playing `heal` in place of `pickup`. Every suite ran under the copy's own scratch `HOME`, never with the real-folder pair:
+- **What failed:** `checks.tscn`, 140 PASS and 1 FAIL: "Sfx.play starts each of the six sounds from its own file, on the SFX bus" (seven ids now). Its next check, "every sound the game's scripts play has a file, and every file is played somewhere", passed. `test_level_2`, 16 PASS and 1 FAIL: HP2, "pickup sounds +0".
+- **What passed but stops testing what it says:** HP1 and HP4. Each still checks that no `pickup` plays at full hearts, while the pack's sound is now `heal`, so a pack that played `heal` at full hearts would pass them.
+- **Everything else** kept its count, frame counts included: the walk test 31 PASS with `COUNTED:` 734, 931, 1329, 1206, 1214 and 3511; `test_giant_wood` 22, `test_level_4` 25, `test_level_5` 18, `test_level_6` 22 (8029 frames), `test_pause_controls` 5, `test_rudy_block` 12; R1–R15; the save and menu tests; the audit's digest `3793a39b…`; the scorpions 0.0045 ms each; the teaching projects as before. No `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource`; the only `ERROR:` lines are "N resources still in use at exit" and WR6's `level_9`.
+
+**The first import.** The first import of the copy, with the new WAV but no `.import` file for it yet, printed `SCRIPT ERROR: Parse Error: Preload file "res://systems/audio/sfx/SFX-HEAL.wav" has no resource loaders`, and Sfx failed to load as an autoload: `sfx.gd` was compiled before the WAV was imported. A second import was clean, and so was the first import of a copy that already held the `.import` file, as a clone of the committed files will. So the run makes and imports the WAV before it wires it in (R22.6).
+
+**The import settings** Godot gave the new WAV are the same as `SFX-PICKUP.wav.import`'s, line for line below the uid and paths (`compress/mode=2`, no trim, no normalize, no loop).
+
+**Git.** The course repository's root `.gitignore` ignores `*.wav`. This folder's `.gitignore` lets `game/systems/audio/sfx/*.wav` through, so the game file is committed; the takes under `generated/raw/` are ignored until a rule lets them through (Q6).
+
+### R22.2 Decisions (*proposed*)
+
+| # | Decision |
+|---|---|
+| Q1 | **The game file** is `game/systems/audio/sfx/SFX-HEAL.wav`, made from take 3 by a new tool, `tools/prepare_sfx.py`, outside `game/`, so it never ships. It is Assignment 2's method with one row: cut 60–880 ms, fade in 5 ms and out 200 ms, mono, peak −1 dBFS, 16-bit WAV at 48 kHz. The take has no XMP chunk, so none is copied. The tool refuses to write one of Assignment 2's six files. `python3 -I tools/prepare_sfx.py --check` rebuilds the file in memory and compares it with the game file byte for byte, exiting 1 if it differs. The expected SHA-256 is R22.1's |
+| Q2 | **Its id is `heal`**, one line in `Sfx.STREAMS` and one in `Sfx.TRIM`, after `pickup`. Its trim is 0.0 dB, as all six are, until I listen; a change to `heal`'s trim alone, by my ear, needs no new revision and is recorded in `HANDOFF.md` |
+| Q3 | **The health pack plays `heal`** in place of `pickup`, once, on the tick it heals, exactly where it plays `pickup` today. At full hearts it still plays nothing (Revision 8). This covers its four levels at once, since they share the scene |
+| Q4 | **The sword keeps `pickup`.** Nothing else plays `heal` |
+| Q5 | **Comments follow:** `sfx.gd`'s "Each of the six sounds" and `checks.gd:38`'s "each of the six sounds" name seven, the six of Assignment 2 and the heal of this revision; `health_pack.gd:7`'s "pickup sound" names the heal sound |
+| Q6 | **The prompt, the takes and the log are committed:** `design/generation-prompts.md`, `generated/raw/SFX-HEAL-01.wav` to `-04.wav` (four takes, 192,078 bytes each) and `generated/logs/2026-12-20-elevenlabs-SFX-HEAL.md`, as Assignment 2 committed its takes and logs. This folder's `.gitignore` gains `!generated/raw/*.wav`, with a comment, and its comment "The game's six sound effects" names seven |
+
+**Other ways, not chosen:** playing both `pickup` and `heal` at the pack, which would layer two sounds on one event; a trim other than 0.0 dB before I have listened; a louder take: after the same normalizing, take 2 would be about 5.8 dB louder than take 3 in its loudest 100 ms (−8.0 dBFS, louder than all six), and I did not choose it.
+
+### R22.3 What the tests read
+
+Nothing new. Section 2 already lets tests read `Sfx` counts; the re-pinned checks read `heal`'s count beside `pickup`'s. The tool's `--check` reads the take and the game file.
+
+### R22.4 The assertions that change
+
+Section 7's rule stands: none is deleted, and no expected value is weakened.
+
+**Re-pinned** (the expected behaviour changes, because the pack now plays `heal` and there are seven sounds):
+
+| Where | Now | After |
+|---|---|---|
+| `checks.gd:1201-1202` | "Sfx.play starts each of the six sounds from its own file, on the SFX bus", with `Sfx.STREAMS.size() == 6` | "… each of the seven sounds …", with `Sfx.STREAMS.size() == 7`. The rest of the check, each id playing `SFX-<ID>.wav` on the SFX bus, is unchanged |
+| HP2 (`test_level_2.gd:285`) | at 2 hearts, the touch heals, the pack is taken and hidden, and one more `pickup` sound | the same, with one more `heal` sound and no more `pickup` sounds |
+
+**Passes, but stops testing what it says** (as WR1 did in Revision 6): HP1 (`:270`) and HP4 (through `_pack_kept()`, `:387-388`) check that no `pickup` plays at full hearts. Each also checks that no `heal` plays, so a pack that played its sound at full hearts would fail them. Their other expected values do not change.
+
+**Still passing, as the probe showed:** `checks.gd:1206-1207`, "every sound the game's scripts play has a file, and every file is played somewhere", since the pack plays `heal`; HP3, HP5, HP6; GP1, FP1, LP1; every other suite, at its count.
+
+Each re-pinned file's header says what Revision 22 changed. `HANDOFF.md` gives each row's old and new wording.
+
+**Mutations**, run at my gate in a copy outside the repository, each of which must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| q1 | the pack plays `pickup` again | HP2 |
+| q2 | the pack also plays `heal` on a touch at full hearts | HP1, HP4 |
+| q3 | the pack plays both `heal` and `pickup` when it heals | HP2 |
+| q4 | `heal` removed from `Sfx.STREAMS` and `TRIM`, the pack still playing it | `checks.gd`'s seven sounds, and its "every sound … has a file" |
+| q5 | `SFX-HEAL.wav` replaced by `SFX-PICKUP.wav`'s bytes | `tools/prepare_sfx.py --check`. No Godot test reads a sound's bytes: `checks.gd` checks the file's name |
+
+**What the tests cannot show.** How the sound reads in play: whether it is heard as drinking, whether its level sits well beside the music and the other six, and whether 820 ms feels long. Only my ear can judge it. Whether the Web build plays it before a key press is unverified without templates (D2, F10).
+
+### R22.5 Unconfirmed
+
+Which of the prompt file's two SFX-HEAL lines I used, the main one or the fallback without the glug, is not recorded yet; the log says so, and I confirm it before the commit.
+
+### R22.6 What changes, and how it goes
+
+**Changes:** `tools/prepare_sfx.py` (new); `game/systems/audio/sfx/SFX-HEAL.wav` and its `.import` (new); `game/systems/audio/sfx.gd` (two table lines and its comment); `game/content/level_2/health_pack.gd` (one line and its comment); `game/tests/checks.gd` (the re-pinned check and its comment); `game/tests/test_level_2.gd` (HP1, HP2, `_pack_kept()` and its header); this folder's `.gitignore` (Q6); and, committed with them, Q6's files. Nothing else: not Rudy, Main, the HUD, the sword, the music, Assignment 2's six files, the input map, the export preset, `game/shaders/`, the wrapper or `teach/`. This adds the tool and the sound to section 8's list of what may be added; `sfx.gd` and `health_pack.gd` change by this revision.
+
+1. I accept this revision, and it is committed.
+2. **Run 8**, the heal sound, as every run: its plan prompt; a read-only plan session; my approval; the run, resumed. Inside the run: first the tool and the game file, then one import, so that the WAV has its `.import` before any script names it (R22.1); then the wiring and a second import; then the re-pins; then the final rerun inside the real-folder bracket.
+3. **My gate:** one import, every suite inside the bracket, `tools/prepare_sfx.py --check`, mutations q1–q5 in a copy; a commit on my word, with Q6's files.
+4. I listen in play under `../play-home`: Level 2's pack at 2 hearts, and at 3 hearts, where nothing should play.
+5. `CLAUDE.md` and `HANDOFF.md` are brought up to it.
