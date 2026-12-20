@@ -3134,3 +3134,97 @@ R19.1's grey box (B2) had read "eased from 4536 to 5600 in 40–50 ticks". That 
 | CM1 | The camera (X28). Rudy placed at (5000, 840) walks right: below x 5600 the view's centre follows him; within 60 ticks of his x reaching 5600 the view's left edge (centre − 960) is 5600 ± 2, and it stays so for 600 ticks while he moves about the arena (hits there are printed, not asserted) |
 
 Nothing else changes. The margin is small: the edge is 1.9 px off 5600 at tick 60. Mutation y26 (X28 reverted) must still fail CM1.
+
+---
+
+## Revision 21 — 2026-12-20, the controls line on the pause screen, before Run 7
+
+**Status: accepted on 2026-12-20.** I read the draft and accepted it as written, with its two rows at 28 px ("接受并提交", "accept and commit"), before Run 7's prompt was written.
+
+**Why.** On 2026-12-19 I asked for a controls guide once all six levels were built: shown when the game starts, and viewable while paused, with what each key does ("在游戏最开始加一个就是操作指南……然后同时暂停的时候也可以查看，就是每个键的功能"). The six levels are merged (`3b95fb82`, refreshed in `95315833`). On 2026-12-20 I narrowed it: on the pause screen, one line of text like the one at the start of the game, nothing more complex, naming every key the game uses, the debug and mute keys included ("暂停的时候，那个操作说明也就是一排说明文字就行了，就跟游戏开头那个说明文字一样……调试键，包括静音键……所有的键……由一排说明文字显示出来"). The HUD changes only after a dated revision (`CLAUDE.md`, "Out of scope"), so this revision comes first.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-20 in the main session, from my two requests, `game/ui/hud.tscn`, `game/ui/hud.gd`, the input map (`game/project.godot:32-101`), `game/app/system_keys.gd`, `game/app/vsync_debug.gd`, the tests that read the pause screen, and the measurement in R21.1. The request is mine. The wording, the placement and the checks are *proposed*.
+
+### R21.1 Facts checked before this revision
+
+**Every key the game reads**, as of `95315833`:
+
+| Keys | Does | Read at |
+|---|---|---|
+| ← or A, → or D (`move_left`, `move_right`) | move | `rudy.gd:332` |
+| Space, W or ↑ (`jump`) | jump | `rudy.gd:268` |
+| J or X (`slash`) | swing the sword, once it is taken | `rudy.gd:274` |
+| K or C, held (`block`) | the shield block, with the sword (Revision 15) | `rudy.gd:259` |
+| Esc (`pause`) | pause and resume | `system_keys.gd:19` |
+| M (`mute_music`), N (`mute_sfx`) | mute or unmute the Music and SFX buses; they work while paused | `system_keys.gd:21`, `:23` |
+| F1 (`toggle_debug`) | the debug line at the top of the screen | `hud.gd:233` |
+| F3 (`toggle_ai_debug`) | the scorpions' debug view, where there are scorpions | `scorpion_debug.gd:35` |
+| F9 (read in code, no action) | vsync off and on, printed to the Output panel; works while paused | `vsync_debug.gd:15` |
+| ↑, ↓, Enter or Space (Godot's `ui_*`) | move the menus' focus and press a button | Godot (brief M2) |
+| Enter (`restart`), D or → (`go_on`) | on an end card: go on (D and → on Level 1's card only) | `main.gd:188`, `:194` |
+
+**Widths.** The game sets no theme or font, so its Labels draw with Godot's fallback font. Measured on 4.7.2 with `ThemeDB.fallback_font`, in a throwaway project outside the repository:
+
+| Text, at 28 px (the title line's size) | Width |
+|---|---|
+| the title's controls line as it is | 1112 px |
+| every key in one row | 2201 px: wider than the 1920 px view |
+| the same row at 24 px | 1887 px: 33 px to spare, less the outline |
+| R21.2's first row | 1404 px |
+| R21.2's second row | 1292 px |
+
+A line is 39 px high at 28 px.
+
+**The pause screen.** `Hud/Paused` (process mode always) holds `Dim` and `Lines`, a VBoxContainer centred on the view's middle, 520 px high (y 280–800), with `Title` ("Paused"), `Hint` ("Press Esc to resume") and `Menu` (four buttons). The F1 debug line is at the top (y 16–96). Nothing is drawn below y 800 while paused.
+
+**What reads it.** `test_menu_pause.gd` (TP1–TP7) reads the pause menu's buttons, the focus and process modes, never a Label of the pause screen. `checks.gd:1262` and `invulnerable_tint_checks.gd:393` read only `hud.is_showing_paused()`. TM2 pins the title's line through `menu_test.gd`'s `CONTROLS_LINE`. So a new Label under `Hud/Paused` should change no assertion; Run 7's probe checks it before any edit (R21.5).
+
+### R21.2 Decisions (*proposed*)
+
+| # | Decision |
+|---|---|
+| K1 | **The guide at the start is the title's controls line, unchanged:** "←/→ or A/D move · Space jump · J slash · K block · Esc pause · ↑/↓ and Enter choose" (Revision 2, decision A; K since Revision 15). It is on the first screen of every launch. TM2 still pins it |
+| K2 | **The pause screen gains one `Label`, `Hud/Paused/Controls`**, a child of `Paused` beside `Lines`, not inside it: it shows exactly while the pause screen shows, and the menu does not move. It is anchored to the bottom of the view, full width, centred, from y 930 to y 1030 (anchors top and bottom 1.0, offsets −150 and −50, `horizontal_alignment` and `vertical_alignment` centred). Its style is the title line's: 28 px, cream `Color(1, 0.96, 0.86)`, outline `Color(0.16, 0.06, 0.05)` of size 10 |
+| K3 | **Its text is two rows in that one Label**, joined by one line break, because every key in one row at the title line's size is wider than the screen (R21.1). Row 1, the play keys, with every second key: `←/→ or A/D move · Space, W or ↑ jump · J or X slash · hold K or C block · Esc pause · ↑/↓ and Enter choose`. Row 2, the sound and debug keys: `M music on/off · N sound effects on/off · F1 debug line · F3 scorpion debug view · F9 vsync on/off` |
+| K4 | **The end card's keys are not on it.** The card says its own key ("Press Enter to go on"), and Enter, D and → are on the line already |
+| K5 | **It takes no focus.** A Label's `focus_mode` is none, so Resume keeps the focus (M4). It is a `Label`, never `draw_string` (M7). No change to `hud.gd` is expected: `show_paused()` shows `Paused`, and the Label with it |
+
+**Other ways, not chosen:** one row at 24 px, which fits with 33 px to spare but is smaller than the title line; the new rows inside `Lines`, above the buttons as on the title, which moves the pause menu down about 80 px; the second row on the title too, which re-pins TM2 and was not asked for.
+
+### R21.3 What the tests read
+
+Section 2's row "The menus" gains: `Hud/Paused/Controls`'s class, `text`, `is_visible_in_tree()`, `focus_mode`, its global rect and its theme values (`get_theme_font()`, `get_theme_font_size()`, `get_theme_constant("outline_size")`), `Hud/Paused/Lines/Menu`'s global rect, and the input map's key events (`InputMap.action_get_events()`). Tests still never press a button in code or call a handler.
+
+### R21.4 The new test, `test_pause_controls`
+
+`game/tests/test_pause_controls.tscn` and `.gd`, extending `menu_test.gd`. It runs the real Main at 60 fps, drives it only with key events carrying both codes (Revision 3), reaches no circle and so saves nothing, and runs plain and under the scratch `HOME`, inside the bracket. Expected values come from this revision, never from `hud.tscn`.
+
+| ID | Checks |
+|---|---|
+| PC1 | On the title, and in play before Esc: `Hud/Paused/Controls` exists, is a `Label`, and is not visible in the tree |
+| PC2 | Esc in play: the tree is paused, the Label is visible in the tree, its text is exactly K3's two rows, its `focus_mode` is none, and the focus owner is Resume |
+| PC3 | It fits: each row, measured with the Label's own font, size and outline, is at most 1840 px wide (the 1920 px view less 40 px each side); the Label's rect lies inside the view; it does not overlap `Paused/Lines/Menu`'s rect |
+| PC4 | Every key bound to the input map's twelve actions, and F9, is named on the line, through a table of names in the test from R21.1 (A, D, W, J, X, K, C, M, N, F1, F3, F9, Esc, Space, Enter, keypad Enter as "Enter", ←, →, ↑). A key bound later and not added to the line fails it |
+| PC5 | Esc again: the tree is not paused, and the Label is hidden |
+
+**Mutations**, run at my gate in a copy outside the repository, each of which must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| k1 | the Label is a child of `Hud`, not of `Paused` | PC1 |
+| k2 | row 2 without "F3 scorpion debug view" | PC2, PC4 |
+| k3 | the font size 40 | PC3 |
+| k4 | the Label centred on the view, over the menu | PC3 |
+| k5 | Z added to `jump` in the copy's `project.godot` | PC4 |
+| k6 | `show_paused()` gives the Label the focus (`focus_mode` all, `grab_focus()`) | PC2 |
+
+**What the test cannot show.** Whether the two rows read well over the dimmed game, at the 1280 × 720 window, is mine to judge in play: a headless run draws nothing. Whether a browser takes F1, F3 or F9 before the game sees them cannot be checked without templates (D2, F10).
+
+### R21.5 What changes, and how it goes
+
+**Changes:** one node in `game/ui/hud.tscn`, and the new test's two files. Nothing else: not `hud.gd`, Main, the input map, the title line, `menu_test.gd` or any earlier test. This adds the new test to section 8's list of what may be added; `hud.tscn` was already in it. Every suite keeps its count, `test_menu_pause` at 7 and `test_menu_title` at 9.
+
+1. I accept this revision, and it is committed.
+2. **Run 7**, the controls line, as every run: its plan prompt; a read-only plan session that first runs every suite on a copy with the Label added and reports any count that changes; my approval; the run, resumed; my gate (one import, every suite inside the real-folder bracket, `test_pause_controls` plain and scratch, mutations k1–k6 in a copy); a commit on my word. If the probe finds an assertion that changes, or a need to change `hud.gd`, the run stops until I decide.
+3. I pause the game in play and look at the line: both rows readable, nothing overlapping.
+4. `CLAUDE.md` and `HANDOFF.md` are brought up to it.
