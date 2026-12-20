@@ -2193,3 +2193,592 @@ Every new check fails under at least one mutation. BL12 fails only under m1, bec
 Then I play under `../play-home`: Level 3 from the pickup at x 2300 to Mushroom B at 3100, and Level 4's archers. Commits are mine.
 
 **Where this sits among the sessions.** Revision 10's L1 runs the levels one at a time. This change comes after Level 3 as one level (`c9dee6b3`) and before Level 5, whose session has not started. Level 5's probe will then start from a Rudy who can block.
+
+---
+
+## Revision 16 — 2026-12-19, Level 5, The border mountains, before its session edits anything
+
+**Status: accepted on 2026-12-19.** I read the draft, with Claude's layout sketch (`logs/level5-plan/level_5_layout.png`, not committed), and accepted it as written, with Claude's recommendation for each of K1–K6 ("接受，开始做", "accept, start"), before the Level 5 session edited anything.
+
+**Why.** Level 5, id `level_5`, is the second of the levels Revision 10 opened (R10.1, L1). It starts after Level 4, Level 3 as one level and the shield block were merged (`a7994213`), and after `CLAUDE.md` and `HANDOFF.md` were brought up to them (`9461db11`). Its start rerun passed: every suite at the counts of `HANDOFF.md`'s final rerun, inside the real-folder bracket. The walk test gave 21 PASS twice, with COUNTED 734, 931, 1329 and 1205. RF1–RF4 passed on my save (`99dac845…389402`).
+
+Before planning, the session ran every suite on a throwaway copy with a stand-in `level_5` after `level_4` (R16.1), as `HANDOFF.md`'s "Level 5, predicted" says. It confirmed that prediction, with one correction. It also probed, outside the repository, a snow wall and a shield guard, with no change to Main, the camera or `rudy.gd`. Then it walked a grey box of the layout below with the real walk test.
+
+This revision lists the level, every change outside the footprint and every re-pin before any edit. Where it differs from R5.4, R7.4, R10.2 or R10.3, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-19 in the Level 5 session, from:
+- the GDD (`../assignment-8/pitch/GDD.md`):
+  - the level tables at :163 and :195, and Level 5 at :222-224;
+  - the enemies at :125 and :134;
+  - M-03 at :100, M-05 at :102, M-08 at :105, M-10 at :107, M-11 at :108 and M-13 at :110;
+  - the look at :281 and the contrast at :292;
+  - SFX-AVALANCHE and SFX-CLANK at :351-352, and F-15 at :390;
+- Revision 10 (L1, L2, and R10.2's paragraph on Level 5), Revision 12 (the sword at the start) and Revision 15 (the block);
+- this folder's code at `9461db11`;
+- the probes in R16.1.
+
+Values marked *GDD* are the GDD's; every other value is *proposed*. Decisions K1–K6 (R16.2) are mine: for each I chose Claude's recommendation, the first of its options.
+
+### R16.1 The probes
+
+**The suites.**
+- **The copy:** this folder at `9461db11`, made with `git archive`, in the session's scratchpad, outside the repository.
+  - `levels.gd` gained `{"id": "level_5", "path": "res://content/level_5/level_5.tscn"}` after `level_4`.
+  - The stand-in `content/level_5/level_5.tscn` is Level 4's probe stand-in, renamed: one flat ground from 0 to 6400, the sword at 2000, the waystone at 2300, the circle at 6000 and `Bounds/Right` at 6400.
+  - Under `Enemies` it has two things that are not scorpions, Level 1's goblin at (3000, 400) and Giant Wood's mushroom at (3600, 300), both out of Rudy's way.
+  - Its route holds D.
+  - Everything ran under the copy's own scratch `HOME`, through the copy's own wrapper, never with the real-folder pair (`logs/level5-probe/`).
+- **What passed:** every suite but the two below, at its count, frame counts included.
+  - The audit's digest is unchanged (`3793a39b…`).
+  - The walk test gave `RESULT PASS: 26 checks, 0 failed, 5542 frames` twice, with the same `COUNTED:` lines: `level_1: 734`, `level_2: 931`, `giant_wood: 1329`, `level_4: 1205`, `level_5: 610`.
+  - LW4.level_4 now reads the go-on line, and LW5.level_4 leads to `level_5`. LW4 and LW5 for `level_5` read the last level's card.
+- **What failed:**
+
+  | Suite | Result | How |
+  |---|---|---|
+  | `test_levels_list` | 5 checks, 2 failed | LV1 (`[… "level_4", "level_5"]`) and LV4 (`level_4.tscn -> "res://content/level_5/level_5.tscn"`) |
+  | `test_menu_title` | 9 checks, 1 failed | TM7: with its fixture's "every level", Continue ran `level_5`, the first level with no best time; its arrival check said "not Level 4" |
+
+- **No error line and no abort.** There is no `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource` line, and no `setup:` line, in any log. The `ERROR:` lines are of the same kinds as the start rerun's: "resources still in use at exit", and WR6's `level_9` line.
+- **Nothing passes that stops testing what it says.** Checked by reading:
+  - R13.7 and EC4 read Level 3's card, which leads to Level 4, a middle level, as before;
+  - R14.4 and R14.5 read the stage, a scene outside the list, which ends as the last level does whatever the list holds;
+  - `test_level_4` never presses Enter on Level 4's card;
+  - every row that reads Level 1's or Level 2's card is unchanged.
+- **`HANDOFF.md`'s prediction holds:** LV1, LV4 and TM7 are re-pinned, LW4 and LW5 follow the list, and the walk test has 26 checks.
+- **One correction.** The prediction said "Rudy can block from Level 5's first tick, since he carries the sword in from the pickup." That is wrong.
+  - A copy of the walk test printed Rudy's gear at every circle and on every arrival. He reaches every circle with the sword, and arrives at every level, Level 5 included, with gear NONE, 3 hearts and in play. Every level starts without gear (M-08 *GDD*): a fresh scene and `respawn_at()` both give NONE.
+  - So he can block only after a pickup, and K4 puts the first one at x 500.
+
+**The snow wall and the guard.** Two passes of a probe scene in a second copy (`logs/level5-probe/mechanics/`), run through the real Main. Main, the camera, `goblin.gd` and `rudy.gd` are unchanged there.
+
+| # | What | Measured |
+|---|---|---|
+| A1 | The wall before the trigger | WAITING and hidden for 120 ticks with Rudy at the start |
+| A2 | The trigger, and the wall standing | RUNNING on the tick after Rudy crossed x 900. With him standing still, the front moved 8.0 px on every tick |
+| A3 | The lead | With Rudy running at 560 px/s, the front stayed 840 px behind him, within 11.3 px |
+| A4 | Caught | On the tick the front passed his x, he left the floor, since the ground under him was gone. He was FALLEN 24 ticks later: hearts 3 → 2, one more `hurt` sound, then back at the start. The wall was WAITING, hidden, at its start, and the ground was mended: placed where it had been cut, he stood on it |
+| A5 | A gap at full speed | A 300 px gap jumped at full speed did not slow him. The wall stopped at its end, SPENT |
+| G1 | The turn | Rudy jumped over a guard. It was TURNING on the tick after his x crossed its x, stood still (its x unchanged), and faced him exactly 48 ticks later |
+| G2 | A cut from its front | Refused on all 9 live ticks of the swing; the `Clank` showed for 17 ticks; Rudy kept the sword and 3 hearts. Then it walked into him, and its touch knocked the sword off (hearts 3) |
+| G3 | A cut from behind | Rudy ran up behind a guard marching away and cut it: defeated. It never turned, because he never passed it |
+| G4 | Over it and back, by input | Rudy jumped over it from 140, 180 and 220 px, turned in the air and cut on landing: defeated 36, 32 and 28 ticks after he passed it, each before its 48th tick |
+| G5 | A stomp on the helmet | Defeated, one more `stomp` sound, hearts 3 |
+
+**Two rules changed between the passes.**
+- **The guard's trigger.** The first guard turned whenever Rudy was behind it within 600 px, and kept walking while it turned. It walked away from a Rudy 550 px behind it, out of range, and never turned. The second pass used the GDD's words instead: it turns "after he passes it". It also stands still while turning.
+- **The wall's lead.** The first wall moved only at 8 px a tick. A runner left it 680 px behind at first and 1160 px behind 7 s later, off screen, so it stopped pressing him. The second pass added the 840 px lead (K1).
+
+**The layout, in grey boxes.** R16.2's layout was built from its numbers in the copy, with those scripts and every node of R16.2. The real walk test then gave `RESULT PASS: 26 checks`, with `COUNTED: level_5: 1214`, 0 hits and no death.
+- The route has 16 jumps; a bot found them by jumping at fixed terrain x and when an enemy was within 190 px ahead.
+- The wall stayed 849 px behind him for the whole chase.
+- With the sword at x 500 and a stand at 6650 (K4), the route was the same, tick for tick.
+- At first GuardD and GuardE stood 200 px apart: landing past D put Rudy beside E, and he was hit. They were moved apart before the layout below was fixed.
+
+### R16.2 Level 5 as it will be built
+
+**The GDD's beats** (`GDD.md:222-224`), and what is built:
+
+| # | GDD | Built |
+|---|---|---|
+| 1 | the avalanche chase: the screen scrolls on its own at 480 px/s, a little slower than Rudy's 560 px/s, so a stop or a mistake lets the avalanche catch up | a snow wall that follows him at 480 px/s and is never more than 840 px behind him (K1) |
+| 2 | gaps, rocks and fallen logs; goblins to stomp without losing speed | the pass in three terraces, two gaps, two rocks and a log, and Goblins A and B (Level 1's goblin) |
+| 3 | the road splits: on the slower, harder high road the blacksmith waits on a ledge | not built (K6) |
+| 4 | the chase ends at the foot of the pass; waystone 1 | the wall stops at x 6000, and the level's one `Waystone` stands at 6300 |
+| 5 | the fortress: a sword stand and a staff stand at the wall | a sword stand at the outer wall, `Enemies/SwordStand`, and the level's `SwordPickup` at the top of the pass (K4). No staff stand (L2) |
+| 6 | shield guards on the walls and in the courtyards | Guards A–E, two on the walls and three in the courtyards (K2) |
+| 7 | a health pack on a tower | Level 2's health pack, on the tower |
+| 8 | waystone 2 | not built (K4) |
+| 9 | the teleport circle at the far gate | the circle at x 11300, under the far gate's arch |
+
+**My decisions** (Claude's recommendation, which I chose, first in each row):
+
+| # | Question | Recommended, and chosen | Other ways, not chosen |
+|---|---|---|---|
+| K1 | **The avalanche without a scrolling screen.** Main's camera follows Rudy sideways only (M-13); the GDD's chase scrolls the screen on its own | **A snow wall inside the level,** under `Enemies`, so Main's reset brings it back:<br>• WAITING until Rudy first crosses x 900 from its left;<br>• then RUNNING: each tick its front moves on 8 px (480 px/s *GDD*), and is never more than 840 px behind him, so it stays on screen as the GDD's moving edge would (A3);<br>• where the front has passed, the pass's ground is gone, so a Rudy it reaches falls below Main's kill line. That is Main's own fall, one heart with or without gear, back at the start: the GDD counts being caught as a fall (M-10 *GDD*);<br>• SPENT at x 6000, the foot of the pass.<br>Nothing in Main or the camera changes | (b) Main's camera scrolls by itself at 480 px/s through the pass, with Rudy held inside the screen: an X item to Main and its camera for one level, and every suite that runs Main would have to show it changes nothing elsewhere;<br>(c) the wall at 480 px/s with no lead: a runner leaves it off screen within seconds, and the chase stops pressing (R16.1);<br>(d) the wall's touch is a hit (`take_hit()`): with gear it would cost only the sword, while the GDD makes it a fall |
+| K2 | **The shield guard** | **Level 1's goblin with a front** (`shield_guard.gd` extends `Goblin`):<br>• it marches its beat at 80 px/s, slower than a goblin, and turns at each end at once, as a goblin does;<br>• on the tick Rudy's x crosses from its front to its back ("after he passes it", *GDD*), it is TURNING: it stands still for 48 ticks (0.8 s *GDD*), then faces him wherever he is and marches on;<br>• a cut while he is on its front side is refused: sparks on the shield (`Clank`) for 18 ticks, no sound, and he keeps his sword;<br>• a cut from its back defeats it (1 cut *GDD*);<br>• a stomp on the helmet defeats it, through the goblin's own `_touch()` and its 40 × 118 box;<br>• any other touch is a hit.<br>Probe G4 shows the GDD's answer works by input: over it, turn, cut, in 28–36 ticks | (b) it turns whenever Rudy is behind it within some range: a guard marching away could never be caught from behind, and in the probe it walked out of range and never turned (R16.1);<br>(c) a taller guard, with its own `_touch()`: jumping over it gets harder, and the goblin's tested stomp is no longer reused |
+| K3 | **The camera** (M-13 *GDD*: a vertical follow on the mountain slope) | **Keep Main's camera,** fixed at y 540, as H3 did for Level 4. Every walk line is between y 380 and 840. The pass comes down in three terraces, at 560, 700 and 840, not a slope | (b) a vertical follow with a dead zone: an X item to Main, for one level |
+| K4 | **Two halves: waystones and swords.** Main takes one `Waystone` and one `SwordPickup` (`main.gd:95-97`) | **One waystone, two swords.**<br>• The waystone stands at the foot of the pass (the GDD's waystone 1, x 6300). A death in the fortress then gets him up past the chase.<br>• The level's `SwordPickup` is at the top of the pass, x 500, as Revision 12 put Level 4's at its start. So he has a sword from his first steps, the goblins of the chase can be cut or stomped, and he can block.<br>• A second stand, `Enemies/SwordStand` (Level 1's `sword_pickup.tscn`), is at the outer wall, x 6650, the GDD's stand at the wall. A Rudy who loses the sword in the chase, or gets up at the waystone without gear, takes it before the guards.<br>• Waystone 2 and the staff stand are not built | (b) the stand at the wall only, as the GDD has it: the chase is run without gear, stomping only, and the block is first possible at the wall;<br>(c) a second waystone in the fortress: an X item to Main |
+| K5 | **The block in Level 5.** Nothing in the GDD's Level 5 shoots, and a guard's touch is never blocked (Revision 15) | **Add nothing for it.** He can hold the shield up anywhere after x 500; it stops nothing here, as the GDD has it | (b) one of Level 4's archers (`archer.tscn`, used, not changed) on the tower beside the health pack, so the block has a use in the fortress. The GDD puts no archer in Level 5 |
+| K6 | **The high road and the blacksmith** | **Not built.** The blacksmith is dropped with the other villagers (R10.1), and he was the high road's reward. A side path in a chase that will not wait would need a reward of its own | (b) a short high road over the second gap, holding the health pack, as Giant Wood's canopy holds its pack; the tower then holds nothing |
+
+**Not built, and why:**
+- the high road and the blacksmith (K6), and "up to 6 hearts" (R10.1);
+- the staff stand and the staff (L2), waystone 2 (K4), and the scrolling screen and vertical follow (K1, K3);
+- SFX-AVALANCHE and SFX-CLANK (D6: no new sound). Their visual twins are built, "the snow wall at the screen's edge" and "sparks on the shield" (*GDD* :351-352);
+- the story: Garran at the front gate, and the line about the villagers sent home to dig;
+- the GDD's 3–4 minutes, which is for the finished level. This one takes about 20 s at full speed: 1214 ticks on the grey box.
+
+**The layout.** A block's x is its left end, and y is its walk line. Every placement the tests use comes from this table. The route may move a jump, never a node; a layout change needs a dated amendment.
+
+| Node | Where |
+|---|---|
+| `StartPoint` | (300, 560), the top of the pass |
+| `SwordPickup` | (500, 560) |
+| `Ground/Pass/Summit` | x 0 to 1800, walk line 560 |
+| `Ground/Pass/RockA` | x 1300 to 1420, top 470 |
+| `Enemies/Avalanche` | the trigger at x 900; the front starts at x 60; the lead is 840 px; the end is x 6000 |
+| the first gap | x 1800 to 2050, no ground; a fall |
+| `Ground/Pass/Slope1` | x 2050 to 3600, walk line 700 |
+| `Enemies/GoblinA` | (2600, 700), patrol 300 |
+| `Ground/Pass/LogA` | x 3150 to 3350, top 640 |
+| the second gap | x 3600 to 3900 |
+| `Ground/Pass/Slope2` | x 3900 to 6000, walk line 840 |
+| `Enemies/GoblinB` | (4500, 840), patrol 300 |
+| `Ground/Pass/RockB` | x 5200 to 5320, top 750 |
+| `Ground/Foot` (the fortress from here) | x 6000 to 7000, walk line 840 |
+| `Waystone` | x 6300; its `SpawnPoint` is at 6420 |
+| `Enemies/SwordStand` | (6650, 840) |
+| `Ground/OuterStep` | x 6820 to 7000, top 700 |
+| `Ground/OuterWall` | x 7000 to 7500, top 560 |
+| `Enemies/GuardA` | (7060, 560), beat 340 |
+| `Ground/Courtyard1` | x 7500 to 8800, walk line 840 |
+| `Enemies/GuardB` | (7700, 840), beat 800 |
+| `Ground/InnerStep` | x 8800 to 8980, top 700 |
+| `Ground/InnerWall` | x 8980 to 9600, top 560 |
+| `Enemies/GuardC` | (9020, 560), beat 480 |
+| `Ground/Tower` | x 9600 to 9800, top 380 |
+| `Enemies/HealthPack` | (9700, 380), on the tower |
+| `Ground/Courtyard2` | x 9800 to 11600, walk line 840 |
+| `Enemies/GuardD` | (10000, 840), beat 400 |
+| `Enemies/GuardE` | (10800, 840), beat 300 |
+| `Portal` | x 11300 |
+| `Bounds/Right` | x 11600 |
+| art only | banners and torches on the walls and the tower; the far gate's arch behind the circle |
+
+Notes on the layout:
+- Every step up is at most 280 px, against a 294 px jump (M-02 *GDD*); the outer wall is reached straight from the foot.
+- Each beat keeps its guard's 40 px box on its own wall or courtyard.
+- The wall's front starts at x 60, so it shows at the screen's left edge on the tick Rudy crosses x 900. `limit_left` is 0, so the view is x 0–1920 there.
+- `Enemies` holds 10 nodes.
+- The sketch is `logs/level5-plan/level_5_layout.png`, not committed.
+
+**The things:**
+
+| Thing | Rule |
+|---|---|
+| Snow wall (`avalanche.gd`, `avalanche.tscn`) | A `Node2D` under `Enemies`. States **WAITING**, **RUNNING**, **SPENT**; `state` is read-only (its setter pushes an error), with `ticks_in_state` and `front`.<br>• **WAITING**, hidden, its front at x 60. It starts **RUNNING**, shown, on the first tick after Rudy's x goes from below 900 to 900 or more.<br>• **RUNNING:** on every tick its front becomes the larger of (front + 8) and (Rudy's x − 840), at most 6000, and every block under `Ground/Pass` is cut to it.<br>• **SPENT** when the front reaches 6000. It stays there, and so does the cut.<br>• Its art (`ENV-AVALANCHE`) is drawn over Rudy (`z_index` 1), so a Rudy it reaches vanishes into it as he falls.<br>• `reset()`: WAITING, hidden, front at x 60, every block of the pass mended. Main calls it after every death, after Rudy is back on his feet, so a Rudy who gets up at the waystone never crosses x 900 again unless he walks back up the pass.<br>• Pause stops it, as it stops everything in the tree. It changes nothing of Rudy's: he falls because the ground is gone, and Main's kill line does the rest |
+| Ground of the pass (`pass_ground.gd`) | Giant Wood's `WoodGround`, extended, not changed: the same tile drawing and box, plus `cut`, read-only, the px from its left end that the snow has taken.<br>• `cut_to(x)` cuts it back to world x (never less than it was), and its box then covers only what is left; once all of it is taken, its box is off.<br>• `mend()` makes it whole.<br>• Only the snow wall calls them. Its art is not cut; the snow covers it.<br>• The rocks and the log are blocks of the pass too, each with one sprite, so a Rudy standing on one is still caught |
+| Shield guard (`shield_guard.gd`, `shield_guard.tscn`) | Its script extends `Goblin`, which does not change. It replaces `_patrol()`, `defeat()`, `_show_frame()` and `reset()`. Its box is the goblin's, 40 × 118 px.<br>• States **MARCHING** and **TURNING**; defeated is the goblin's `dead`. `state` is read-only (its setter pushes an error), with `ticks_in_state`.<br>• **MARCHING:** 80 px/s along its beat, from its start to start + `patrol_distance`, turning at each end at once.<br>• **TURNING** begins on the tick after Rudy's x crosses its x from the side it faces to the side behind it. It stands still. On its 48th tick it faces the side Rudy is on, and is MARCHING again.<br>• **A cut:** Rudy's swing calls `defeat(&"slash")`. While he is on the side it faces, or level with it, the cut is refused: the `Clank` sprite shows on its shield for 18 ticks, and nothing else happens. From behind, it is defeated.<br>• **A stomp** on its top, the helmet, defeats it with one `stomp` sound, as the goblin. Any other touch is a hit, front or back.<br>• Its squashed frame shows for the goblin's 0.4 s, then it is hidden.<br>• `reset()`: alive, at its start, MARCHING, facing right, the `Clank` hidden |
+| Goblin | Level 1's `goblin.tscn`, unchanged, on the pass |
+| Swords | the level's `SwordPickup`, and `Enemies/SwordStand`, a second instance of Level 1's `sword_pickup.tscn`, which Main's reset brings back as Level 4's stand |
+| Health pack | Level 2's `health_pack.tscn`, unchanged, under `Enemies`, with Revisions 6 and 8's rules |
+| Ground of the fortress | Giant Wood's `wood_ground.gd`, unchanged, with Level 5's textures: the foot and the courtyards with the flagstone tile, the steps, walls and tower with the wall tile |
+| Skies | `Sky` is a `CanvasLayer` at −1 with the pass's sky, and over it the fortress's sky under Giant Wood's `backdrop_fade.gd`, unchanged. Its window, camera x 5800 to 6400, falls at the foot of the pass |
+
+**Art** (`game/content/level_5/art/placeholders.json`, made by `tools/make_placeholders.py`, then drawn over by `tools/stand_ins/level_5.py` through `tools/draw_stand_ins.py`, Revision 7; each name is the real image's). The look follows the GDD: "a cold, clear morning on the snowy pass, then the torch-lit stone of the border fortress, under Voss's amber banners" (:222, :281). Rudy's outline reads 12.14 against snow and 6.27 against blue shadow, and rock is the weak colour (2.74), so rock stays in the distant peaks and the wall footings (:292).
+
+| Name | Kind, shape | Texture px | Density | Origin | Like (R5.1), or why not | Stand-in look (R7.3, decision 8) |
+|---|---|---|---|---|---|---|
+| `ENV-PASS-SKY` | ENV, backdrop | 1920 × 1080 | 1 | 0, 0 | as `ENV-ASHEN-SKY`, a still layer | a pale clear morning sky; snowy peaks with blue shadows, granite only on the far peaks; the band behind Rudy (y 380–840) pale snow and sky; opaque |
+| `ENV-FORTRESS-SKY` | ENV, backdrop | 1920 × 1080 | 1 | 0, 0 | the same; it fades in over the pass's sky | the same morning over far grey battlements and towers, small amber banners and torch glow; the band behind Rudy pale; opaque |
+| `ENV-SNOW-GROUND-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | as `ENV-FOREST-GROUND-TILE` | a snow crust with blue shadows and a straight top at row 194, packed snow, granite only far down; seamless |
+| `ENV-FORTRESS-GROUND-TILE` | ENV, tile | 448 × 676 | 2 | 0, 194 | the same | flagstones dusted with snow over the courtyard's footing; seamless |
+| `ENV-WALL-TILE` | ENV, tile | 448 × 1600 | 2 | 0, 48 | none like it: a wall, step or tower is drawn from 24 px above its top to below the view (800 px) | dressed grey stone in courses with a snow cap and a flat top; darker footings low down; seamless |
+| `ENV-SNOW-ROCK` | ENV, rect | 272 × 260 | 2 | 16, 32 | none like it: its box is 120 × 90, with 8 px either side and 16 px of snow above | a granite boulder under a cap of snow |
+| `ENV-SNOW-LOG` | ENV, rect | 432 × 180 | 2 | 16, 32 | none like it: its box is 200 × 60 | a fallen pine trunk with snow along its top and a cut end |
+| `ENV-AVALANCHE` | ENV, rect | 1920 × 1080 | 1 | 1840, 0 | none like it: it fills the view's height at game scale, as a backdrop does; the front is at the origin, with 80 px of spray ahead of it | a towering churning wall of snow, white with blue shadows, lumps and spray at its front, greyer inside |
+| `ENEMY-GUARD-WALK-A`, `-WALK-B`, `-TURN`, `-SQUASH` | ENEMY, capsule | 358 × 282 | 2 | 179, 269 | the goblin's canvas and origin; its box is the goblin's | recoloured from Level 1's goblin frames (a steel-grey skin), with a round iron helmet, an amber tabard and a tall kite shield on its front drawn in code. The shield marks the front by shape, not only by colour. WALK-B swaps the legs. TURN shows it looking back over its shoulder with the shield swinging round (the tell). SQUASH shows it flattened, the helmet dented and the shield down |
+| `PROP-CLANK` | PROP, ellipse | 96 × 96 | 2 | 48, 48 | a 48 px burst | a star of white-gold sparks |
+| `ENV-BANNER` | ENV, rect | 160 × 400 | 2 | 80, 0 | an 80 × 200 px banner hung from its top | Voss's amber banner with a dark sigil, on a short pole |
+| `ENV-TORCH` | ENV, rect | 64 × 200 | 2 | 32, 192 | a 32 × 96 px wall torch | an iron bracket and a flame |
+| `ENV-FAR-GATE` | ENV, rect | 800 × 1056 | 2 | 400, 1040 | an arch 400 × 520 px around the circle | a stone arch with an open portcullis, snow at its foot |
+
+That is 16 rows. Mipmaps are on for every row but the two skies (R5.2). The waystone, the circle, the swords, the goblin and the health pack keep their own art.
+
+### R16.3 Changes outside a level session's footprint
+
+| # | What changes | Why |
+|---|---|---|
+| X20 | A new test, `game/tests/test_level_5.tscn` and `.gd` (R16.4) | The walk test shows only that the level can be crossed. R16.2's rules need checks of their own |
+| X21 | The re-pins in R16.5, in `test_levels_list.gd` and `test_menu_title.gd` (TM7, and a Level 5 branch in its `_continue_to()`).<br>Also, added to `game/tests/scorpion_rule_test.gd`:<br>• `LEVEL_5`, its scene path;<br>• `LEVEL_5_START`, (300, 560);<br>• `LEVEL_5_STARTS`, each goblin's and guard's start;<br>• `LEVEL_5_SWORDS`;<br>• `LEVEL_5_FRESH` and `level_5_fresh()` | Appending Level 5 changes where Level 4's card and Continue lead |
+
+**Used, not changed:**
+- Level 1's `goblin.gd` and `goblin.tscn` (the guard extends the script), `waystone.tscn`, `portal.tscn` and `sword_pickup.tscn`;
+- Level 2's `health_pack.tscn`;
+- Giant Wood's `wood_ground.gd` (`pass_ground.gd` extends it) and `backdrop_fade.gd`.
+
+No file of theirs changes.
+
+Nothing else outside the footprint changes:
+- not `rudy.gd` or `rudy.tscn`, Main, the HUD or the camera (K1, K3);
+- not the goblin, the scorpion, the dunes, or Levels 1–4;
+- not the save module, the walk test, `tools/make_placeholders.py`, `tools/draw_stand_ins.py`, `game/shaders/`, the wrapper or `teach/`.
+
+### R16.4 What the tests read, and `test_level_5`'s checks
+
+**Section 2's table gains a row:**
+
+| What | Tests read | Tests never |
+|---|---|---|
+| Level 5's things | **the snow wall:** its `state`, `ticks_in_state`, `front` and `visible`; a pass block's `cut`<br>**a goblin or guard:** its `dead`, `facing`, `visible`, position and `Art` texture path; a guard's `state` and `ticks_in_state`, and its `Clank`'s `visible`<br>**the pickups:** a sword's `taken` and `visible`; the health pack's `taken` and `visible`<br>**Rudy:** his hearts, gear, mode, position, `velocity` and `is_on_floor()`<br>**the game:** `Main.state`, `Main.checkpoint_name` and `Sfx` counts | call `_touch()`, `defeat()`, `reset()`, `cut_to()`, `mend()` or any handler; set a `state`; read a member whose name starts with `_` |
+
+**`level_5_fresh()`** checks Level 5 as it arrives:
+- the wall is WAITING and hidden, its front at x 60, and every block of the pass has `cut` 0;
+- every goblin and guard is alive, visible, on its walk line, and no more than 20 px right of its start in R16.2; every guard is MARCHING;
+- both swords and the health pack are in place and not taken;
+- nothing else is under `Enemies` (10 nodes).
+
+**`test_level_5`** runs the real Main on Level 5 at 60 fps (it extends `scorpion_rule_test.gd`), drives Rudy only with key events carrying both codes, prints every placement of Rudy as a `FIXTURE:`, and runs in the scratch form inside the bracket. Expected values come from R16.2, never from the scripts' constants.
+
+| ID | Checks |
+|---|---|
+| AV1 | With Rudy at the start and no input for 300 ticks, the wall stays WAITING and hidden, its front at x 60 |
+| AV2 | Rudy holds D from the start. The wall is RUNNING and shown within 1 tick of his x reaching 900. While he runs at full speed (560 px/s), its front stays 840 px behind him, within 12 px |
+| AV3 | Standing still after the trigger, the front moves exactly 8 px on every tick (480 px/s *GDD*), over 30 ticks |
+| AV4 | Caught. Rudy has taken the sword at x 500 and stops past the trigger:<br>• within 1 tick of the front passing his x, he is off the floor, and he is FALLEN within 40 ticks;<br>• hearts 3 → 2 (a fall, not a hit that takes the sword: M-10 *GDD*), and one more `hurt` sound;<br>• he gets up at the start, (300, 560), without gear, in play;<br>• the wall is WAITING, hidden, its front at x 60 |
+| AV5 | The pass is mended: after AV4, every block of the pass has `cut` 0, and Rudy placed over the summit at x 1000, which the snow had taken, lands on it at y 560 |
+| AV6 | Spent: with the wall running, Rudy is placed at (6400, 840). The front reaches x 6000 and stops: SPENT, front 6000 for 120 more ticks. Hearts stay 3 |
+| AV7 | After the waystone. Rudy walks over the waystone (checkpoint "waystone"), then walks left past x 6000, where the spent snow has taken the ground. He falls: hearts 3 → 2, and he gets up at the waystone's `SpawnPoint`, x 6420. The wall is WAITING and stays WAITING for 300 ticks while he walks the fortress |
+| SH1 | GuardB, with Rudy at the start, moves exactly 4/3 px a tick (80 px/s) from x 7700, turns at 8500, and never leaves 7700–8500 over 900 ticks |
+| SH2 | The turn. Rudy, without gear, stands in front of GuardB as it marches toward him, and jumps over it by input:<br>• it is TURNING on the tick after his x crosses its x;<br>• its x does not change over the next 48 ticks;<br>• on the 48th tick it faces him, MARCHING, and then moves toward him;<br>• hearts stay 3 |
+| SH3 | A cut from its front is refused. Rudy with the sword, facing GuardB as it marches at him, swings when it is 75 px away:<br>• it stays alive;<br>• `Clank` shows within 3 ticks and is hidden exactly 18 ticks after it appeared;<br>• he keeps the sword, hearts 3, and no `stomp` sound plays |
+| SH4 | Its shield does not stop its touch: after SH3 it walks into him, and the sword is knocked off (gear NONE), hearts 3, one more `hurt` sound (M-09 *GDD*) |
+| SH5 | A cut from behind defeats it: Rudy with the sword runs up behind GuardB as it marches away and cuts it. It is `dead`, and it was never TURNING (he never passed it); its texture is then `ENEMY-GUARD-SQUASH` |
+| SH6 | Over it and back, by input: Rudy with the sword jumps over GuardB, turns in the air and cuts on landing. It is `dead` while still TURNING, before its 48th tick |
+| SH7 | A stomp on the helmet: Rudy falling onto GuardB defeats it, one more `stomp` sound, hearts 3, and he rises (`velocity.y` < 0) within 2 ticks |
+| SH8 | Its frames: `ENEMY-GUARD-WALK-A` and `-WALK-B` while it marches (both seen), `-TURN` on every tick of TURNING, and `-SQUASH` once defeated, under `res://content/level_5/art/` |
+| SH9 | After a death (AV7's fall), GuardA and GuardB, defeated before it, are back: alive, visible, MARCHING, at their starts, facing right, the `Clank` hidden |
+| FP1 | The health pack on the tower: at 2 hearts, touching it gives one back and it is taken. After a death it is back at (9700, 380), not taken and visible |
+
+That is 17 checks.
+
+**Mutations**, run by the session in a copy outside the repository. Each must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| v1 | the front moves 10 px a tick | AV3 |
+| v2 | no lead: 8 px a tick only | AV2 |
+| v3 | a lead of 960 px | AV2 |
+| v4 | the wall starts at once, with no trigger | AV1 |
+| v5 | the pass is never cut, so the wall never catches him | AV4 |
+| v6 | being caught is a hit (`take_hit()`), not a fall | AV4 |
+| v7 | `reset()` leaves the wall where it was | AV4 |
+| v8 | `reset()` does not mend the pass | AV5 |
+| v9 | the wall never stops | AV6 |
+| v10 | the guard keeps walking while TURNING | SH2 |
+| v11 | the turn takes 30 ticks | SH2 |
+| v12 | the guard turns whenever Rudy is behind it, with no crossing | SH5 |
+| v13 | a cut from the front defeats it | SH3 |
+| v14 | a cut from behind is refused too | SH5, SH6 |
+| v15 | no `Clank` | SH3 |
+| v16 | every touch is a hit, with no stomp | SH7 |
+| v17 | the guard shows the goblin's frames, with no TURN frame | SH8 |
+| v18 | `reset()` leaves a defeated guard dead | SH9 |
+| v19 | the guard marches at 100 px/s | SH1 |
+| v20 | the pack sits outside `Enemies` | FP1 |
+
+### R16.5 The assertions that change
+
+Section 7's rule stands: none is deleted, and no expected value is weakened. Level 1's, Level 2's and Level 3's cards still lead where they did, so every row that reads them is unchanged.
+
+**Re-pinned** (the expected behaviour changes, because Level 4 is no longer the last level):
+
+| Where | Now | After |
+|---|---|---|
+| LV1 (`test_levels_list.gd:31`) | the list is `level_1`, `level_2`, `giant_wood`, `level_4` | `level_1`, `level_2`, `giant_wood`, `level_4`, `level_5` |
+| LV4 (`:40-44`) | after `""` and Level 1, Level 2; after Level 2, Giant Wood; after Giant Wood, Level 4; after Level 4, nothing; after `dunes.tscn`, nothing | the same, except that after Level 4 comes Level 5, and after Level 5, nothing |
+| TM7 (`test_menu_title.gd:117`, `:120`, and `_continue_to()` at `:141`) | with every level completed (fixture `level_1`, `level_2`, `giant_wood`, `dunes`, `level_4`), Continue runs the last level, Level 4, and `level_4_fresh()` | the fixture gains `level_5`. Continue runs the last level, Level 5, at `LEVEL_5_START`, and `level_5_fresh()` |
+
+**Follows:** none; the probe found none.
+
+**Still passing, as the probe showed:**
+- LW0–LW5, which follow the list: 26 checks with five levels;
+- R13.7, EC4, R14.4 and R14.5;
+- every other assertion in the two files;
+- every other suite, at its count.
+
+Each re-pinned file's header says what Revision 16 changed. `HANDOFF.md` gives each row's old and new wording.
+
+### R16.6 How the session goes
+
+1. This revision is added to the brief, as accepted, with my choices for K1–K6.
+2. **Level 5:**
+   - the list entry;
+   - the manifest, the placeholders, one import, mipmaps, and a second import;
+   - `tools/stand_ins/level_5.py`, the drawing, `--check level_5` (16 `stand-in`), one import, and a listing showing that no `.import` file changed;
+   - the scenes and scripts;
+   - the route, from the grey box's.
+
+   **Gate:** every suite runs. Exactly R16.5's rows fail, each as R16.1 shows. The walk test passes 26 checks twice, with the same `COUNTED:` lines. Anything else stops the work until I decide. If the route cannot reach the circle with no death, the layout is amended in a dated note before any node moves.
+3. **Mock frames:** composed in Pillow from the stand-ins at the real camera positions, kept under `logs/`, for me to look at before I play. They show the top of the pass with the wall at the screen's edge, a gap, the foot with the waystone and the stand, the outer wall with GuardA, the tower, and the far gate.
+4. `test_level_5` and its mutations v1–v20.
+5. The re-pin: exactly R16.5's rows, and X21's constants and helper.
+6. The final rerun, as the start's, inside the bracket, with the walk test twice and `test_level_5` in the scratch form and plain. Then `HANDOFF.md`, with:
+   - "How a level session uses the contract", carried forward;
+   - what this session learned;
+   - a prediction for Level 6;
+   - a list of what the main session should fix in `CLAUDE.md`.
+
+Then I play the level, under `../play-home`. Commits are mine.
+
+---
+
+## Revision 17 — 2026-12-19, after my first play of Level 5: Level 4 says its goal, and the snow wall settles
+
+**Status: accepted on 2026-12-19.** I read the draft, with Claude's mock frames (`logs/level5-revision17/l5_settle_contact.jpg` and `l4_contact.jpg`, not committed), and accepted it as written, with Claude's recommendation for each of U1–U3 ("接受，开始做", "accept, start"), before the Level 5 session edited anything for it.
+
+**Why.** I played Levels 1–5 under `../play-home` on 2026-12-19, after the Level 5 session's final rerun (Revision 16). I asked for two changes:
+- **Level 4.** "如果说要打败那3个弓箭手才会通过第4关的话，那我觉得在第4关，开头还要加一些提示不然玩家要一直走到最后才知道" ("if the three archers must be defeated to pass Level 4, there should be a hint at its start; otherwise a player learns it only at the end"). Today the goal shows only when Rudy touches the dark circle at x 9600, as `LockHint` ("3 archers left").
+- **Level 5.** At the end of the chase, at the fortress, the snow wall should "原地抖2下，然后就没了" ("shake twice where it is, then be gone"). I left the way it goes to Claude: "不一定按照我说的……你想一种比较好看的一种让雪消失的方法" ("not necessarily as I said; think of a good-looking way for the snow to disappear"). Today it stops at x 6000 and stays there, SPENT, and so does the cut under it (R16.2).
+
+Where this revision and Revision 11 or Revision 16 differ, this revision holds.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-19 in the Level 5 session, from my words above, two prototypes in a copy outside the repository (R17.1), and mock frames. Every value below is *proposed*. Decisions U1–U3 (R17.2) are mine: for each I chose Claude's recommendation, the first of its options.
+
+### R17.1 The prototypes
+
+Both ran in a copy of this worktree's `game/` and `scripts/` in the session's scratchpad, through the real Main at 60 fps, under the copy's own scratch `HOME`. Nothing in the repository changed.
+
+**The settle.** `avalanche.gd` with a fourth state, SETTLING, as R17.3 has it. With the wall running, Rudy was placed at (6400, 840):
+- the front reached x 6000 55 frames later, and the wall was SETTLING on that tick;
+- `Art`'s x swung to 18 px and back twice in the first 12 ticks, then to 10 px and back twice in the next 12, and was 0 on tick 24;
+- its alpha fell from tick 25 and was 0 on tick 72;
+- on tick 96 it was SPENT and hidden, and every block of the pass had `cut` 0;
+- Rudy, placed at (6100, 840), walked left to x 5591 on the floor at y 840 on every tick. Hearts stayed 3.
+
+Claude tried two other ways first, and the mock frames showed their faults:
+- the wall sliding down into the ground: the art fills the view's height, so its straight top edge showed as it slid;
+- the wall squashed toward the ground: its round lumps became flat ovals.
+
+The third, kept here, fades the wall where it is, under a cloud of powder.
+
+**The goal line.** An `Objective` layer in a copy of `level_4.tscn`, as R17.3 has it:
+- the start line was visible on Level 4's first frame, with its text, and hidden 268 frames later. That is the prototype's count; the build counts it exactly;
+- after Rudy was placed on the pirates' ship, the line read `3 archers left on this ship`.
+
+In the game's own font, Open Sans SemiBold at size 36, the start line is 1118 px wide and the boarding line 438 px. So the strip is 1320 px wide.
+
+**Mock frames**, composed in Pillow from the levels' art at the real camera positions (`logs/level5-revision17/`, not committed; `mock_r17.py` makes them):
+- `l5_settle_contact.jpg`: the settle at ticks 0, 3, 9, 15, 36, 50, 66 and 96, with Rudy at the waystone looking back;
+- `l4_contact.jpg`: Level 4's first frame with the start line, and the boarding line as Rudy lands on the cargo beside Archer C.
+
+The powder's puffs come from Python's RNG there, not Godot's. Their pattern differs from the game's; their sizes, speeds and fades are the same.
+
+### R17.2 Decisions
+
+| # | Question | Recommended, and chosen | Other ways, not chosen |
+|---|---|---|---|
+| U1 | **How the snow wall ends** | **Two shudders in place, then it fades out under a cloud of powder.** It shudders twice, 18 px and then 10 px, over 0.4 s. Then, over 0.8 s, it fades where it stands while soft puffs of powder bloom across its face and drift forward and up. The last puff is gone 1.6 s after it stopped. It never moves down or changes shape | (b) the two shudders, then a plain fade: my words exactly, with no powder;<br>(c) the shudders, then it sinks into the ground: tried in R17.1, and its straight top edge shows;<br>(d) the shudders, then it bursts at once into powder, the wall hidden on the spot: abrupt |
+| U2 | **The pass once the wall is gone** | **Mended: the ground is whole and solid again.** The pass's art was never cut (R16.2), so once the wall is gone it looks whole, and it must then be whole | (b) the cut stays: the pass would look whole and be a pit, a trap a player cannot see;<br>(c) the cut stays and new art shows it, such as a drift or a broken path: a new stand-in row, and walking back up the pass is closed for good |
+| U3 | **How Level 4 says its goal** | **A line at the top of the screen, twice:**<br>• when the level starts, for 4 s: `Defeat the 3 archers on the pirate ship to light the teleport circle`;<br>• again as Rudy boards the pirates' ship, with the count: `3 archers left on this ship`.<br>It is a layer in Level 4's own scene, so the HUD and Main do not change | (b) the start line only: easy to miss while watching Rudy, and the player cannot tell which archers are the three;<br>(c) a sign board in the world near the start: a new stand-in row for Level 4, and a player can run past it;<br>(d) a counter on the HUD for the whole level: an X item to the HUD, shared by every level |
+
+### R17.3 The rules
+
+**Snow wall** (`avalanche.gd`, `avalanche.tscn`). This replaces R16.2's "SPENT … It stays there, and so does the cut". The rest of its rule is unchanged.
+- States **WAITING**, **RUNNING**, **SETTLING**, **SPENT**. `state` is still read-only, with `ticks_in_state` and `front`.
+- **RUNNING → SETTLING** on the tick the front reaches x 6000. The front stays at 6000 from then on.
+- **SETTLING**, with *t* its `ticks_in_state`, counted from 1:
+  - *t* 1–24, two shudders. `Art`'s x is 18 · sin(2π *t* / 12) px while *t* ≤ 12, then 10 · sin(2π *t* / 12) px. It is 0 on *t* 12 and *t* 24, and never more than 18 px either way. `Art`'s y and scale do not change.
+  - *t* 25–72, the fade. `Art`'s alpha is 1 − (*t* − 24) / 48, so it is 0 on *t* 72.
+  - The powder. `Powder`, a child `Node2D` drawn over Rudy (`z_index` 1), draws 120 soft puffs:
+    - each is born between *t* 20 and *t* 56, at a spot across the wall's face: −1760 to +60 px from the front, y 40 to 1060;
+    - it drifts 0.6–3.0 px a tick forward and 0.2–1.4 px a tick up;
+    - its radius starts at 50–100 px and grows to 1.9 times that;
+    - it fades out over its life of 34–40 ticks, so every puff is gone by *t* 96;
+    - the draws come from a `RandomNumberGenerator` seeded with 6000, so every settle is the same;
+    - the puff is a radial white-to-clear `GradientTexture2D` made in code, so there is no new art row.
+  - The cut stays while it settles. A Rudy who walks left past x 6000 then still falls, as before.
+- **SPENT** on *t* 96: hidden, and every block of the pass mended (`cut` 0). It stays SPENT and hidden, and never starts again until Main's reset.
+- **`reset()`** also puts `Art`'s x back to 0 and its alpha back to 1, and drops the powder.
+- It still changes nothing of Rudy's. No sound (D6).
+
+**The goal line** (Level 4: `objective_banner.gd`, and a node `Objective` in `level_4.tscn`).
+- **The nodes.** `Objective` is a `CanvasLayer` in Level 4's scene, outside `Enemies`. It holds:
+  - `Band`, a strip of `Color(0.08, 0.05, 0.05, 0.55)`, 1320 × 80 px, at the top centre (x 300–1620, y 128–208), below the hearts;
+  - `Band/Text`, a `Label` in the HUD's colours and outline (Revision 8's `FullHint`), size 36, centred in the strip.
+- **The start line.** `Defeat the 3 archers on the pirate ship to light the teleport circle`, shown from the level's first physics tick:
+  - fully shown for 240 ticks (4 s);
+  - then it fades over 30 ticks;
+  - it is hidden exactly 270 ticks after it appeared.
+- **The boarding line.** On the tick Rudy's x goes from below 7100 to 7100 or more, which is the pirates' ship, while any of the circle's guards lives:
+  - it reads `3 archers left on this ship`, `2 archers left on this ship` or `1 archer left on this ship`, counted from the circle's `guards` and their `dead`;
+  - it is shown for 180 ticks, then fades over 30, and is hidden exactly 210 ticks after it appeared;
+  - it replaces a line still showing.
+- **What stops or resets it.**
+  - It counts physics ticks, so the pause stops it.
+  - It is not under `Enemies`, so a death neither shows the start line again nor hides a line that is showing.
+  - Restart level and Continue load the level afresh, so the start line shows again.
+- **What it touches.** It reads only Rudy's position and the guards' `dead`, and changes nothing. No sound, no art row.
+
+### R17.4 Changes outside a level session's footprint
+
+| # | What changes | Why |
+|---|---|---|
+| X22 | Level 4's scene, `game/content/level_4/level_4.tscn`: one `ext_resource` and the nodes `Objective`, `Band` and `Text`. A new script, `game/content/level_4/objective_banner.gd`, with its `.uid` | U3. Nothing else of Level 4 changes: not `gated_portal.gd`, the archers, the arrows, its art, its stand-ins or its route |
+| X23 | `game/tests/test_level_4.gd` gains OB1–OB3 (R17.5), so 21 checks become 24 | The goal line's rules need checks of their own |
+
+Inside Level 5's own footprint: `avalanche.gd`, `avalanche.tscn` (the node `Powder`) and `test_level_5.gd`.
+
+Nothing else changes: not Main, the HUD, `rudy.gd`, `gated_portal.gd`, the walk test, the shared tools, `game/shaders/` or `teach/`.
+
+### R17.5 The tests
+
+**Section 2's rows gain:**
+- for Level 5's wall, `Art`'s `position` and `modulate.a`;
+- for Level 4, the `Objective/Band` node's `visible` and `modulate.a`, and its `Text`'s `text`.
+
+Tests never read the powder: whether it looks good is judged in play.
+
+**`test_level_5`**, 17 → 18 checks:
+
+| ID | Now | After |
+|---|---|---|
+| AV6 (re-pinned) | the front reaches x 6000 and stops, SPENT, front 6000 for 120 more ticks; hearts 3 | the front reaches x 6000 and stops: SETTLING on that tick.<br>• Over *t* 1–24, `Art`'s x leaves 0, is never more than 18 px either way, and is 0 on *t* 24; its alpha stays 1.<br>• Its alpha then falls on every tick of *t* 25–72, and is 0 on *t* 72.<br>• The wall is hidden and SPENT exactly 96 ticks after SETTLING began, then stays SPENT and hidden, front 6000, for 120 more ticks.<br>• Hearts stay 3 |
+| AV7 (re-pinned) | after the waystone, Rudy walks left past x 6000, where the spent snow took the ground, and falls; one heart, up at x 6420; the wall waits for 300 ticks | after the waystone, Rudy walks left past x 6000 onto the settled pass and is on the floor at y 840 on every tick down to x 5600. Then a fixture places him over the second gap, at (3750, 600). He falls: hearts 3 → 2, up at x 6420. The wall is WAITING, and stays WAITING for 300 ticks while he walks the fortress |
+| AV8 (new) | — | the cut while it settles: Slope2's `cut` is 2100 on every SETTLING tick, and every block's `cut` is 0 on the tick the wall is hidden |
+
+SH9 still reads the guards after AV7's death, now the fall into the second gap.
+
+**`test_level_4`**, 21 → 24 checks:
+
+| ID | Checks |
+|---|---|
+| OB1 | On Level 4's arrival, `Band` is visible on the first frame, and `Text` reads the start line. Its alpha is 1 through tick 240, falls after, and it is hidden exactly 270 ticks after it appeared |
+| OB2 | Rudy placed on the pirates' ship (a fixture from deck A) with all three guards alive: within 2 ticks the line reads `3 archers left on this ship`; it is hidden exactly 210 ticks after it appeared |
+| OB3 | With Archer C defeated by a stomp (a fixture), a new boarding reads `2 archers left on this ship`. With Archers C, D and E all defeated, a boarding shows nothing for 60 ticks |
+
+**Mutations**, in a copy outside the repository. Each must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| v21 | no shudder | AV6 |
+| v22 | shudders of 30 px | AV6 |
+| v23 | hidden at once when the front reaches 6000 | AV6 |
+| v24 | never hidden | AV6 |
+| v25 | the pass is not mended when it is hidden | AV7, AV8 |
+| v26 | the pass is mended when it starts to settle | AV8 |
+| o1 | the start line never shows | OB1 |
+| o2 | the start line never hides | OB1 |
+| o3 | the boarding line restarts on every tick past x 7100 | OB2 |
+| o4 | the count is always 3 | OB3 |
+| o5 | the boarding line shows with every guard dead | OB3 |
+
+**The assertions that change:** AV6 and AV7, both Revision 16's and not yet committed. Each is re-pinned to this revision's rule; none is deleted, and no expected value is weakened. No other assertion changes.
+
+**Still passing, predicted:**
+- the walk test, 26 checks twice, with the same `COUNTED:` lines (Level 4 1205, Level 5 1214). The goal line moves nothing, and the settle happens behind Rudy;
+- `level_4_fresh()` and `level_5_fresh()`, whose `Enemies` counts do not change;
+- every other suite, at its count.
+
+### R17.6 How it goes
+
+1. This revision is added to the brief, as accepted, with my choices for U1–U3.
+2. The settle in `avalanche.gd` and `avalanche.tscn`; the goal line in Level 4. One import, then `git status` shows only the files R17.4 names.
+   **Gate:** every suite runs. Only AV6 and AV7 fail, and each fails on its old wording: AV6 sees SETTLING where it expected SPENT, and AV7's walk left does not fall. The walk test passes 26 checks twice, with the same `COUNTED:` lines. Anything else stops the work until I decide.
+3. The new mock frames, made from the built values.
+4. The tests: AV6 and AV7 re-pinned, AV8, OB1–OB3; then mutations v21–v26 and o1–o5.
+5. The final rerun inside the real-folder bracket, with the walk test twice, and `test_level_4` and `test_level_5` both in the scratch form and plain. Then `HANDOFF.md`, and the list "Stale in `CLAUDE.md`" gains `test_level_4`'s count.
+
+Then I play Levels 4 and 5 again, under `../play-home`. Commits are mine.
+
+---
+
+## Revision 18 — 2026-12-19, after my second play of Level 4: Archer D out from under yard B2
+
+**Status: accepted on 2026-12-19.** I read the draft, with Claude's mock frame (`logs/level4-r18/d_compare.jpg`, not committed), and accepted it as written, with Claude's recommendation for V1 and V2 ("接受，开始做", "accept, start"), before the Level 5 session edited anything for it.
+
+**Why.** After Revision 17, I played Level 4 under `../play-home` and found its last two archers hard. In my words: "其中有一个哥布林的位置是只能用剑来杀的，就不能踩死，因为上面那个哥布林它踩的那个木板挡住了，我如果按跳的话会直接跳到上层" ("one of them can only be killed with the sword, never stomped: the plank the goblin above stands on is in the way, and pressing jump takes me straight up to the upper level"). I asked for the upper level to be moved, so that a Rudy without the sword can still stomp that archer. The archer is Archer D, and the plank is yard B2. The GDD gives the goblin archer "stomp yes" (`../assignment-8/pitch/GDD.md:133`), and R11.2's H1 says an archer is defeated "by one stomp or one cut". Archer D's place breaks that rule.
+
+**Who wrote what.** Claude Code (Claude Opus 5.5) drafted this revision on 2026-12-19 in the Level 5 session. It drew on my report, R11.2, Revision 13 and the probes in R18.1. Decisions V1 and V2 (R18.2) are mine: for each I chose Claude's recommendation, the first of its options.
+
+### R18.1 The probes
+
+All of them ran on copies outside the repository, each under its own scratch `HOME`. The scripts, logs and frames are in `logs/level4-r18/`.
+
+**Why D cannot be stomped.**
+- Archer D stands at (8380, 560) on yard B1 (x 8080–8440, walk line 560). Its box is x 8360–8400, with its top at y 442.
+- Yard B2 (x 8300–8660, walk line 380, one-way) is 62 px above D's head.
+- Rudy's jump is always the full 294 px (`rudy.gd:70`); releasing the key early does not shorten it. From yard B1 his feet rise to y 266, through yard B2. Any fall over D therefore meets yard B2 first, and he lands on it.
+
+**Stomps by input** (`probe_d_stomp.gd`). Each trial starts a fresh Level 4 with Rudy, without the sword, standing on ratline B (x 7890–8040) or on yard B1 (from x 8090 to 60 px left of D). D and jump are pressed on the same frame, D is released after 0–32 ticks in steps of 4, and the outcome within 90 ticks is recorded:
+
+| Layout | Stomps from ratline B | Stomps from yard B1 |
+|---|---|---|
+| Now: D at x 8380 | 0 of 99 (lands on yard B1: 64) | 0 of 144 (lands on yard B2: 95) |
+| (a) D at x 8200 | 25 of 99 | 7 of 36 |
+| (a') D at x 8180 | 24 of 99 | 6 of 30 |
+| (b) yard B2 moved 160 px right, to x 8460–8820 | 0 of 99 | 31 of 144 |
+
+**The same input in both layouts** (`probe_path.gd`). Rudy is on ratline B at x 7965; D and jump are pressed together, and D is released after 24 ticks.
+- Now, he lands on yard B1 at x 8198, beside D, with hearts 3.
+- With D at x 8200, he comes down on D's head on tick 30 and stomps it, with hearts 3.
+
+So the natural move, a running jump from the ratline toward D, becomes a stomp. The mock frames `d_now.jpg`, `d_moved.jpg` and `d_compare.jpg` draw his real path over Level 4's stand-ins.
+
+**Archer E** (8600, 380) can already be stomped: nothing is above it. From yard B2, 31 of 144 jumps stomp it (`probe_e_stomp_dA8200.log`, with D at 8200).
+
+**The suites with D at x 8200,** before any test or route changes. Five suites were run on the copy:
+- `test_level_4` stops after 19 checks with 4 failures. AR13, AR11 and AR12 fail, because their fixtures sit at the old offsets from D. Then `_defeat_c_and_d()` stops the run, "one cut did not defeat Archer D": it places Rudy 70 px left of the old D, which is now behind him.
+- `test_menu_end_card`: EC4 fails, because `level_4_fresh()` expects D at its old start.
+- The walk test: LW2.level_4 fails, because the route no longer defeats D, so the circle stays shut. LW3–LW5 for Level 4 follow. Then LW3.level_5 failed on a fresh Main (below).
+- `test_menu_title` and `test_scorpion_r14_flow` pass.
+
+**A flaw found on the way: LW3 compares floats exactly.**
+- LW3 checks `best == t / 60.0`, where `best` is the saved time as read back from the JSON file.
+- The save writes full precision (`progress.gd:219`). But Godot 4.7.2's JSON parser reads back a slightly different number for some values: for t from 300 to 3000, 168 of 2701 tick counts (6 %), 1211 among them (`jsonprobe/probe.gd`).
+- That is why LW3.level_5 failed at 1211 ticks. It passes at 1214, and Level 4's 1205 passes too, by luck.
+- A retuned Level 4 route has a new tick count, so LW3.level_4 could fail for this alone. In play it changes nothing a player sees: the card shows two decimals.
+
+### R18.2 Decisions
+
+| # | Question | Recommended, and chosen | Other ways, not chosen |
+|---|---|---|---|
+| V1 | **How Archer D is made stompable** | **Archer D moves 180 px left, from x 8380 to x 8200.** It stays on yard B1, 100 px from its left end and 80 px left of yard B2's left end, so nothing is above it. Nothing else moves: the yards, mast B, the art and the other archers stay. A running jump from ratline B comes down on its head (R18.1) | (b) move yard B2 160 px right (x 8460–8820) and leave D. Revision 13's aim fixtures would not move, but yard B2 would no longer cross mast B (x 8270–8470 at game scale) and would hang beside it. Only a hop from yard B1 stomps D, never the run from the ratline;<br>(c) leave it: Archer D stays sword-only, which my report rules out |
+| V2 | **LW3's float comparison** | **Fix it in this revision:** LW3 compares with `is_equal_approx(best, t / 60.0)`. At 20 s that allows about 0.0002 s, while one tick is 0.0167 s, so it still tells every tick count apart. One line in the shared walk test | (b) leave LW3 as it is. If the retuned route's count falls in the 6 %, move a jump in the route until it does not. That hides the flaw, and it would trip again on Level 6 or on any route change |
+
+### R18.3 The change
+
+- **`level_4.tscn`:** `Enemies/ArcherD`'s position becomes (8200, 560). R11.2's row `Enemies/ArcherD | (8380, 560), facing left` becomes `(8200, 560), facing left`.
+- **What follows from the move,** by R11.2's and Revision 13's own rules, which do not change:
+  - D's bow, facing right, is at (8230, 488);
+  - it wakes while Rudy is within x 7300–9100;
+  - the circle's left edge, x 9520, is 1320 px away, so D never wakes while Rudy stands on the circle.
+- **Unchanged:** the rest of Level 4, its art and stand-ins, the goal line (Revision 17), and every other level.
+
+### R18.4 Changes outside a level session's footprint
+
+| # | What changes | Why |
+|---|---|---|
+| X24 | `game/content/level_4/level_4.tscn`: ArcherD's position, one line | V1 |
+| X25 | The tests that read D's place (R18.5): `LEVEL_4_STARTS["ArcherD"]` in `scorpion_rule_test.gd`, and in `test_level_4.gd` the fixtures that follow D, plus a new check, AR16. `test_level_4` goes from 24 checks to 25 | The fixtures follow the node, and my request needs a check of its own |
+| X26 | `game/tests/level_routes/level_4.json`: the steps from ratline B to yard B2, retuned. R11.2 lets the route move a jump, never a node. The walk test's `COUNTED: level_4` changes from 1205 | The route cut D where it used to stand |
+| X27 (V2) | `game/tests/test_level_walk.gd`: LW3's `best == t / 60.0` becomes `is_equal_approx(best, t / 60.0)`, with its header saying why | R18.1's flaw. The walk test is shared (R5.3), so it changes only by this dated revision |
+
+### R18.5 The tests
+
+**Fixtures that follow D.** The expected values do not change: IDLE, DRAWING within 1 tick, the launch at the bow, 15°, hearts 3.
+
+| Constant (`test_level_4.gd`) | Now | After | Why |
+|---|---|---|---|
+| `ARCHER_D` | (8380, 560) | (8200, 560) | the node |
+| `BOW_D_RIGHT` | (8410, 488) | (8230, 488) | 30 px in front of D, 72 px above its feet (R11.2) |
+| `ABOVE_D` | (8600, 380), about 42° above the bow's level | (8420, 380), about 42° above | on yard B2, at the same offset from the bow |
+| `BELOW_D` | (8420, 840), about 88° below | (8240, 840), about 88° below | on deck B, at the same offset |
+| `IN_AIM_D` | (9100, 840), about 23° below | (8580, 840), about 40° below | At the same offset it would be (8920, 840), inside PirateGoblinD's patrol (x 8700–8960), and (9100, 840) would be exactly 900 px from D, at the edge of its range. 40° is inside the aim (15° above to 75° below), and x 8580 is clear of the goblin |
+
+`LEVEL_4_STARTS["ArcherD"]` in `scorpion_rule_test.gd` becomes (8200, 560); `level_4_fresh()` reads it, and so EC4 does. The wording of AR11, AR12 and AR13 follows: their positions, and "about 40 degrees below" for IN_AIM_D. `_defeat_c_and_d()` keeps placing Rudy 70 px left of `ARCHER_D`, now x 8130 on yard B1.
+
+**AR16 (new):** Archer D can be stomped by input.
+- On a fresh Main, Rudy without the sword stands on ratline B at x 7965 (a fixture).
+- D and jump are pressed on one frame, and D is released after 24 ticks.
+- Within 40 ticks Archer D is dead, with one more `stomp` sound, hearts 3 and gear NONE.
+
+**Mutations,** in a copy outside the repository. Each must make its check fail:
+
+| # | Mutation | Fails |
+|---|---|---|
+| d1 | Archer D back at x 8380 | AR16 (and AR11–AR13, whose fixtures then sit at other angles) |
+| d2 | yard B2 widened left to x 8100, over D again | AR16 |
+| w1 (V2) | Main saves one tick more than it played (`Progress.record(id, _play_ticks + 1)` in a copy of `main.gd`) | LW3, for every level: the tolerance still tells one tick apart |
+
+**Still passing, predicted:** every other suite at its count; `test_level_5` 18; the walk test 26 checks twice, with `COUNTED` unchanged for Levels 1, 2, 3 and 5 and the same new value for Level 4 in both runs; `test_menu_end_card` 9, with EC4 passing again once `LEVEL_4_STARTS` is re-pinned.
+
+### R18.6 How it goes
+
+1. This revision is added to the brief, as accepted, with my choices for V1 and V2.
+2. ArcherD is moved and the route retuned; then one import. **Gate:** every suite runs. Exactly these fail, as R18.1 showed: AR13, AR11 and AR12, then `_defeat_c_and_d()`'s abort in `test_level_4`; and EC4 in `test_menu_end_card`. The walk test passes 26 checks twice, with the same `COUNTED:` lines. Anything else stops the work until I decide.
+3. The re-pins and AR16 (X25), and LW3 (X27); then mutations d1, d2 and w1.
+4. The final rerun inside the real-folder bracket, with the walk test twice, and `test_level_4` and `test_level_5` both in the scratch form and plain. Then `HANDOFF.md`.
+
+Then I play Level 4 again, under `../play-home`. Commits are mine.

@@ -50,14 +50,29 @@ const LEVEL_3_SCORPIONS := {"ScorpionA": 8960.0, "ScorpionB": 10560.0, "Scorpion
 const LEVEL_4 := "res://content/level_4/level_4.tscn"
 ## Where level_4.tscn puts its archers (each rooted, at its feet) and its
 ## pirate goblins (each walks right from its start, on a deck at y 840).
+## Archer D is at x 8200 since Revision 18 (R18.3, X25), out from under yard B2.
 const LEVEL_4_STARTS := {"PirateGoblinA": Vector2(700, 840), "PirateGoblinB": Vector2(2550, 840),
 		"PirateGoblinC": Vector2(5200, 840), "PirateGoblinD": Vector2(8700, 840),
 		"ArcherA": Vector2(1900, 560), "ArcherB": Vector2(4900, 560), "ArcherC": Vector2(7400, 720),
-		"ArcherD": Vector2(8380, 560), "ArcherE": Vector2(8600, 380)}
+		"ArcherD": Vector2(8200, 560), "ArcherE": Vector2(8600, 380)}
 ## Where level_4.tscn puts its two swords (Revision 12, R12.3): the level's
 ## SwordPickup, and a second stand under Enemies.
 const LEVEL_4_SWORDS := {"SwordPickup": Vector2(500, 840), "Enemies/SwordStand": Vector2(3950, 840)}
 const LEVEL_4_FRESH := "every archer alive and IDLE at its place, every pirate goblin alive at its start, both swords in place, the circle locked"
+## Level 5, The border mountains (CHANGE-BRIEF.md Revision 16, R16.3 X21), from R16.2's layout.
+const LEVEL_5 := "res://content/level_5/level_5.tscn"
+const LEVEL_5_START := Vector2(300, 560) ## its StartPoint, the top of the pass
+## Where level_5.tscn puts its goblins and shield guards; each walks right from
+## its start, on its walk line.
+const LEVEL_5_STARTS := {"GoblinA": Vector2(2600, 700), "GoblinB": Vector2(4500, 840),
+		"GuardA": Vector2(7060, 560), "GuardB": Vector2(7700, 840), "GuardC": Vector2(9020, 560),
+		"GuardD": Vector2(10000, 840), "GuardE": Vector2(10800, 840)}
+## Its two swords (R16.2, K4): the level's SwordPickup at the top of the pass,
+## and a second stand under Enemies at the outer wall.
+const LEVEL_5_SWORDS := {"SwordPickup": Vector2(500, 560), "Enemies/SwordStand": Vector2(6650, 840)}
+const LEVEL_5_PACK := Vector2(9700, 380) ## its health pack, on the tower
+const LEVEL_5_FRONT := 60.0 ## R16.2: the snow wall's front while it waits
+const LEVEL_5_FRESH := "the snow wall waiting, hidden, at x 60, the pass whole, every goblin and guard alive at its start, every guard marching, both swords and the health pack in place"
 
 # The rules' numbers, from CHANGE-BRIEF.md section 4.2. They are written here
 # and never read from scorpion.gd: a test that took its expected value from the
@@ -228,6 +243,58 @@ func level_4_fresh() -> String:
 	if enemies.get_child_count() != LEVEL_4_STARTS.size() + 1: # and the sword stand
 		wrong.append("%d nodes under Enemies, expected %d" % [enemies.get_child_count(), LEVEL_4_STARTS.size() + 1])
 	return LEVEL_4_FRESH if wrong.is_empty() else "; ".join(wrong)
+
+
+## R16.4: Level 5 as it arrives. The snow wall WAITING and hidden, its front at
+## x 60, and every block of the pass with cut 0; every goblin and guard alive,
+## visible, on its walk line, no more than 20 px right of its start (each walks
+## right from it, and this is read within a few ticks of arrival); every guard
+## MARCHING; both swords and the health pack in place, not taken and visible;
+## nothing else under Enemies (10 nodes). Returns LEVEL_5_FRESH, or what is
+## wrong.
+func level_5_fresh() -> String:
+	var wrong: PackedStringArray = []
+	var level := main.get_child(0)
+	var enemies := level.get_node("Enemies")
+	var wall := enemies.get_node_or_null("Avalanche") as Avalanche
+	if wall == null:
+		wrong.append("Enemies/Avalanche missing")
+	elif wall.state != Avalanche.State.WAITING or wall.visible or not is_equal_approx(wall.front, LEVEL_5_FRONT):
+		wrong.append("the snow wall %s, visible %s, front %.1f" % [Avalanche.State.keys()[wall.state], wall.visible, wall.front])
+	var blocks := level.get_node("Ground/Pass").get_children()
+	if blocks.size() != 6:
+		wrong.append("%d blocks under Ground/Pass, expected 6" % blocks.size())
+	for block in blocks:
+		var g := block as PassGround
+		if g == null or g.cut != 0.0:
+			wrong.append("%s cut %s" % [block.name, g.cut if g else "not a PassGround"])
+	for n: String in LEVEL_5_STARTS:
+		var start: Vector2 = LEVEL_5_STARTS[n]
+		var e := enemies.get_node_or_null(n) as Goblin
+		if e == null:
+			wrong.append("%s missing" % n)
+			continue
+		var at := e.global_position
+		if e.dead or not e.visible or at.x < start.x - 0.01 or at.x > start.x + 20.0 or not is_equal_approx(at.y, start.y):
+			wrong.append("%s dead %s, visible %s, at %s" % [n, e.dead, e.visible, at])
+		if n.begins_with("Guard"):
+			var g := e as ShieldGuard
+			if g == null or g.state != ShieldGuard.State.MARCHING:
+				wrong.append("%s %s" % [n, ShieldGuard.State.keys()[g.state] if g else "is not a ShieldGuard"])
+	for path: String in LEVEL_5_SWORDS:
+		var sword := level.get_node_or_null(path) as SwordPickup
+		if sword == null:
+			wrong.append("%s missing" % path)
+		elif sword.taken or not sword.visible or sword.global_position.distance_to(LEVEL_5_SWORDS[path]) > 0.01:
+			wrong.append("%s taken %s, visible %s, at %s" % [path, sword.taken, sword.visible, sword.global_position])
+	var pack := enemies.get_node_or_null("HealthPack") as HealthPack
+	if pack == null:
+		wrong.append("HealthPack missing")
+	elif pack.taken or not pack.visible or pack.global_position.distance_to(LEVEL_5_PACK) > 0.01:
+		wrong.append("HealthPack taken %s, visible %s, at %s" % [pack.taken, pack.visible, pack.global_position])
+	if enemies.get_child_count() != 10:
+		wrong.append("%d nodes under Enemies, expected 10" % enemies.get_child_count())
+	return LEVEL_5_FRESH if wrong.is_empty() else "; ".join(wrong)
 
 
 func s_name(s: Scorpion) -> String:

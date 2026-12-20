@@ -1,0 +1,19 @@
+{"format": "walker-rudy.placeholders", "version": 1, "level": "level_5",
+ "assets": [
+  {"name": "ENV-PASS-SKY", "kind": "ENV", "game_size": [1920, 1080], "density": 1, "origin": [0, 0], "shape": "backdrop"},
+  {"name": "ENV-FORTRESS-SKY", "kind": "ENV", "game_size": [1920, 1080], "density": 1, "origin": [0, 0], "shape": "backdrop"},
+  {"name": "ENV-SNOW-GROUND-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-FORTRESS-GROUND-TILE", "kind": "ENV", "game_size": [224, 338], "density": 2, "origin": [0, 194], "shape": "tile"},
+  {"name": "ENV-WALL-TILE", "kind": "ENV", "game_size": [224, 800], "density": 2, "origin": [0, 48], "shape": "tile"},
+  {"name": "ENV-SNOW-ROCK", "kind": "ENV", "game_size": [136, 130], "density": 2, "origin": [16, 32], "shape": "rect"},
+  {"name": "ENV-SNOW-LOG", "kind": "ENV", "game_size": [216, 90], "density": 2, "origin": [16, 32], "shape": "rect"},
+  {"name": "ENV-AVALANCHE", "kind": "ENV", "game_size": [1920, 1080], "density": 1, "origin": [1840, 0], "shape": "rect"},
+  {"name": "ENEMY-GUARD-WALK-A", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-GUARD-WALK-B", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-GUARD-TURN", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "ENEMY-GUARD-SQUASH", "kind": "ENEMY", "game_size": [179, 141], "density": 2, "origin": [179, 269], "shape": "capsule"},
+  {"name": "PROP-CLANK", "kind": "PROP", "game_size": [48, 48], "density": 2, "origin": [48, 48], "shape": "ellipse"},
+  {"name": "ENV-BANNER", "kind": "ENV", "game_size": [80, 200], "density": 2, "origin": [80, 0], "shape": "rect"},
+  {"name": "ENV-TORCH", "kind": "ENV", "game_size": [32, 100], "density": 2, "origin": [32, 192], "shape": "rect"},
+  {"name": "ENV-FAR-GATE", "kind": "ENV", "game_size": [400, 528], "density": 2, "origin": [400, 1040], "shape": "rect"}
+ ]}

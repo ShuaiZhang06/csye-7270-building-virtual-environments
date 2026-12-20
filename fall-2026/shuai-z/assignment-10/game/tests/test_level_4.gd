@@ -1,7 +1,8 @@
 extends "res://tests/scorpion_rule_test.gd"
 ## Level 4's things (CHANGE-BRIEF.md Revision 11, R11.2 and R11.4; Revision 12,
 ## R12.3; Revision 13, R13.3; Revision 15, AR14 and AR15, the shield against
-## an arrow): the goblin archer, its aim and its arrow, the
+## an arrow; Revision 17, OB1-OB3, the goal line; Revision 18, Archer D's new
+## place and AR16): the goblin archer, its aim and its arrow, the
 ## pirate goblin, the gated teleport circle and the two swords, each in the real
 ## Level 4 run by the real Main.
 ##   HOME=../scratch-home ./scripts/run-test.sh test_level_4.tscn 60 300
@@ -39,19 +40,23 @@ extends "res://tests/scorpion_rule_test.gd"
 ## AR10 After a fall into the water between the ships, Archer B, defeated
 ##     before it, is back: alive, visible, IDLE, at (4900, 560), its arrow
 ##     hidden.
-## AR11 Rudy above its aim (Revision 13): with Archer E stomped first, Rudy on
-##     yard B2 at (8600, 380), about 42 degrees above Archer D's bow's level:
+## AR11 Rudy above its aim (Revision 13): with Archers C and E stomped first, Rudy on
+##     yard B2 at (8420, 380), about 42 degrees above Archer D's bow's level:
 ##     for 300 ticks D stays IDLE, faces him and its arrow stays hidden. Then on
-##     deck B at (9100, 840), about 23 degrees below: D enters DRAWING within 1
+##     deck B at (8580, 840), about 40 degrees below: D enters DRAWING within 1
 ##     tick.
-## AR12 On D's draw's 12th tick, Rudy moved up onto yard B2 at (8600, 380): the
-##     arrow leaves from the bow (8410, 488) at 15 degrees above level (within
+## AR12 On D's draw's 12th tick, Rudy moved up onto yard B2 at (8420, 380): the
+##     arrow leaves from the bow (8230, 488) at 15 degrees above level (within
 ##     0.1 degree), toward the right, and flies straight at 9 px a tick; it
 ##     passes under him (hearts 3, no hurt sound).
-## AR13 Rudy below its aim: on deck B at (8420, 840), just right of Archer D's
+## AR13 Rudy below its aim: on deck B at (8240, 840), just right of Archer D's
 ##     bow and 288 px under it (about 88 degrees below level): for 300 ticks D
 ##     stays IDLE, faces him and its arrow stays hidden. (AR13, AR11 and AR12
-##     run in that order on one fresh Main.)
+##     run in that order on one fresh Main.) Archer D stands at x 8200 since
+##     Revision 18, and these fixtures moved with it, at the same offsets from
+##     its bow but IN_AIM_D (R18.5). BELOW_D is then within 900 px of Archer
+##     C, which would wake and shoot, so C is stomped first too; Rudy then
+##     waits on deck A, out of D's range, until D is IDLE with its arrow gone.
 ## AR14 The shield (Revision 15): Rudy with the sword at (4300, 840), facing
 ##     Archer B, K held from before its arrow leaves: the shield is up on every
 ##     tick; the arrow, coming down and to the left, is hidden within 60 px of
@@ -60,6 +65,11 @@ extends "res://tests/scorpion_rule_test.gd"
 ## AR15 The same with his back to it (A for one frame, then K held): the arrow
 ##     reaches him and takes the sword (gear NONE, hearts 3, one more hurt
 ##     sound): a shot from behind is not blocked.
+## AR16 Archer D can be stomped (Revision 18): on a fresh Main, Rudy without
+##     the sword on ratline B at (7965, 700); D and Space pressed on one frame,
+##     Space released 3 frames later and D 24 frames after the press, then no
+##     key. Within 40 ticks of the press Archer D is dead, and on that tick
+##     there is one more stomp sound, hearts 3 and gear NONE.
 ## PG1 A pirate goblin shows its own frames: ENEMY-GOBLIN-PIRATE-WALK-A or
 ##     -WALK-B under res://content/level_4/art/ while it walks (both seen), and
 ##     -SQUASH once defeated.
@@ -86,22 +96,39 @@ extends "res://tests/scorpion_rule_test.gd"
 ## GC3 After GC2's unlocking, a fall into the water: Archers C, D and E are
 ##     back, unlocked is false, the Art dim again; a touch shows "3 archers
 ##     left" and Main stays PLAYING.
+## OB1 The goal line (Revision 17, R17.3): on a fresh Main, timed in physics
+##     ticks from Main's ready, the strip shows from Level 4's first tick
+##     reading "Defeat the 3 archers on the pirate ship to light the teleport
+##     circle"; its alpha is 1 through tick 240, falls on every tick after, and
+##     it is hidden exactly 270 ticks after it appeared.
+## OB2 Boarding: Rudy placed on deck A, then on deck B right of the cargo,
+##     every guard alive: within 2 ticks the line reads "3 archers left on this
+##     ship", and it is hidden exactly 210 ticks after it appeared.
+## OB3 The count: with Archer C defeated (a stomp), a new boarding reads "2
+##     archers left on this ship". On a fresh Main with Archers C, D and E
+##     defeated, once the line has hidden, a boarding shows nothing for 60
+##     ticks.
 ##
 ## Rules it keeps (R11.4): it drives Rudy only with key events carrying both
 ## codes (the base's key()), and every placement of Rudy is a printed FIXTURE.
 ## It reads an archer's or pirate goblin's dead, facing, visible, position and
 ## Art texture path; an archer's state and ticks_in_state; its Arrow's visible,
 ## position and rotation; the gated circle's unlocked, its Art's modulate, its
-## LockHint's visible and text and its Ring's visible; Rudy's hearts, gear,
+## LockHint's visible and text and its Ring's visible; the goal line's
+## Objective/Band visible and modulate.a and its Text's text (Revision 17);
+## Engine.get_physics_frames(), to time the line from Main's ready; Rudy's
+## hearts, gear,
 ## mode, position, velocity and is_on_floor(); Main's state; Sfx counts. It
 ## never calls _touch(), defeat(), reset() or any handler, never sets a state,
 ## never emits reached, and never reads a member whose name starts with _.
 ## Every frame of this test is one physics tick (--fixed-fps 60), and it reads
 ## once a frame, always at the same point, so the gaps it measures between two
 ## changes are exact. Each part that needs fresh things starts a fresh Main,
-## printed as a FIXTURE. Expected values come from Revisions 11, 12 and 13,
-## never from the scripts' constants.
-## Written by Claude Code (Claude Opus 5.5) in the Level 4 session, 2026-12-18.
+## printed as a FIXTURE. Expected values come from Revisions 11, 12, 13, 17 and
+## 18, never from the scripts' constants.
+## Written by Claude Code (Claude Opus 5.5) in the Level 4 session, 2026-12-18;
+## OB1-OB3 added in the Level 5 session, 2026-12-19 (Revision 17, X23); there
+## too, Archer D's fixtures moved and AR16 added (Revision 18, X25).
 
 const ART := "res://content/level_4/art/" ## R11.2, Art
 const TEX_IDLE := "ENEMY-ARCHER-IDLE.png"
@@ -113,7 +140,7 @@ const PIRATE_SQUASH := "ENEMY-GOBLIN-PIRATE-SQUASH.png"
 const ARCHER_A := Vector2(1900, 560) ## R11.2
 const ARCHER_B := Vector2(4900, 560) ## R11.2
 const ARCHER_C := Vector2(7400, 720) ## R11.2: on the cargo
-const ARCHER_D := Vector2(8380, 560) ## R11.2: on yard B1, under yard B2
+const ARCHER_D := Vector2(8200, 560) ## R18.3: on yard B1, out from under yard B2 (R11.2 had x 8380)
 const ARCHER_E := Vector2(8600, 380) ## R11.2: on yard B2
 const WAKE := 900.0 ## R11.2: awake while Rudy is within this in x
 const DRAW_TICKS := 36 ## R11.2: 0.6 s
@@ -134,14 +161,17 @@ const STAND := Vector2(3950, 840) ## R12.3: Enemies/SwordStand
 const SPAWN_X := 3820.0 ## R12.1: the waystone's SpawnPoint, where he gets up after a fall
 const SW2_BEFORE_X := 4050.0 ## R12.3: SW2, he has the stand's sword before this x
 const AIM_UP := 15.0 ## R13: degrees above level, at most
-const BOW_D_RIGHT := Vector2(8410, 488) ## R11.2: Archer D's bow when it faces right
-const ABOVE_D := Vector2(8600, 380) ## R13: on yard B2 where Archer E stood, about 42 degrees above Archer D's bow's level
-const BELOW_D := Vector2(8420, 840) ## R13: on deck B just right of Archer D's bow, about 88 degrees below its level
-const IN_AIM_D := Vector2(9100, 840) ## R13: on deck B, about 23 degrees below Archer D's bow's level
+const BOW_D_RIGHT := Vector2(8230, 488) ## R11.2, R18.5: Archer D's bow when it faces right
+const ABOVE_D := Vector2(8420, 380) ## R13, R18.5: on yard B2, about 42 degrees above Archer D's bow's level
+const BELOW_D := Vector2(8240, 840) ## R13, R18.5: on deck B just right of Archer D's bow, about 88 degrees below its level
+const IN_AIM_D := Vector2(8580, 840) ## R18.5: on deck B, about 40 degrees below Archer D's bow's level, clear of pirate goblin D (8700-8960)
+const RATLINE_B_SPOT := Vector2(7965, 698) ## R11.2: on ratline B (x 7880 to 8040, walk line 700), 2 px above it; R18.5, AR16
 const WATER_FALL := Vector2(6650, 600) ## R11.2: over the gap (6200-7100), clear of both ropes' sweeps (6310-6530, 6770-6990)
 const CIRCLE := Vector2(9600, 840) ## R11.2: Portal, a GatedPortal
 const DIM := Color(0.45, 0.45, 0.5) ## R11.2: the circle's art while locked
 const HINT_TICKS := 60 ## R11.2: LockHint is hidden 60 ticks after it appeared
+const START_LINE := "Defeat the 3 archers on the pirate ship to light the teleport circle" ## R17.3
+const BOARD_AT := Vector2(7600, 840) ## R11.2: on deck B, right of the cargo (7100-7460); a boarding (R17.3)
 const EPS := 0.01 ## px
 
 
@@ -565,6 +595,16 @@ func _ready() -> void:
 		return
 	var d := archer("ArcherD")
 	var dar := arrow_of(d)
+	# Revision 18: BELOW_D is now within 900 px of Archer C, which would wake
+	# and shoot at him there, so C is stomped first. Archer D may draw at him
+	# by C, so he then stands on deck A, out of D's range, until D is IDLE
+	# with its arrow gone.
+	if not await _stomp(archer("ArcherC"), "Archer C"):
+		return
+	place(Vector2(6100, GROUND_Y), "on deck A, out of Archer D's range, while it settles")
+	if not await until(func() -> bool: return d.state == Archer.State.IDLE and not dar.visible, 200):
+		abort("Archer D did not settle in IDLE with its arrow gone")
+		return
 	if not await _stomp(archer("ArcherE"), "Archer E"):
 		return
 	await wait(30) # E's squashed frame for 0.4 s, then hidden, its arrow with it
@@ -585,12 +625,12 @@ func _ready() -> void:
 			"Rudy below the aim: Archer D, awake and facing him, never draws",
 			"300 frames with Rudy at %s: states %s, arrow shown %s, faced him throughout %s" % [BELOW_D, below.states, below.shown, below.faced],
 			"R13: it aims at most 75 degrees below level")
-	place(ABOVE_D, "on yard B2 where Archer E stood, 42 degrees above Archer D's bow's level, with no input")
+	place(ABOVE_D, "on yard B2, 42 degrees above Archer D's bow's level, with no input")
 	if not await _landed():
 		abort("Rudy did not land on yard B2")
 		return
 	var above: Dictionary = await watch.call(300)
-	place(IN_AIM_D, "on deck B, 23 degrees below Archer D's bow's level, with no input")
+	place(IN_AIM_D, "on deck B, 40 degrees below Archer D's bow's level, with no input")
 	var drew_on := -1
 	for i in 10:
 		await wait(1)
@@ -633,6 +673,42 @@ func _ready() -> void:
 			"launched at %s, %.3f degrees from level; off its line at most %.4f px; 9 px a tick %s; Rudy at %s, hearts %d, hurt sounds +%d" % [
 				launch12, rad_to_deg(rot12), off_line, steps_ok, rudy().global_position, rudy().hearts, sfx(&"hurt") - hurt12],
 			"R13: at release it aims at his chest, held inside its aim")
+
+	# --- AR16: Archer D stomped by input (Revision 18) ---
+	await _fresh("Rudy without the sword")
+	if aborted:
+		return
+	var d16 := archer("ArcherD")
+	place(RATLINE_B_SPOT, "on ratline B, without the sword, with no input")
+	if not await _landed():
+		abort("Rudy did not land on ratline B")
+		return
+	var stomp16 := sfx(&"stomp")
+	var from16 := rudy().global_position
+	print("INPUT: D and SPACE pressed together; SPACE released after 3 frames, D after 24; then no key")
+	key(KEY_D, true)
+	key(KEY_SPACE, true)
+	var dead16 := -1
+	var at16 := {}
+	for i in range(1, 41):
+		await wait(1)
+		if i == 3:
+			key(KEY_SPACE, false)
+		if i == 24:
+			key(KEY_D, false)
+		if d16.dead:
+			dead16 = i
+			at16 = {"stomps": sfx(&"stomp") - stomp16, "hearts": rudy().hearts, "gear": rudy().gear,
+					"at": rudy().global_position}
+			break
+	key(KEY_SPACE, false)
+	key(KEY_D, false)
+	check("AR16", dead16 > 0 and at16["stomps"] == 1 and at16["hearts"] == 3 and at16["gear"] == Rudy.Gear.NONE,
+			"Archer D can be stomped: a running jump from ratline B, without the sword, comes down on it",
+			"from %s: Archer D dead on frame %d after the press%s" % [from16, dead16,
+				"" if dead16 < 0 else "; then stomp sounds +%d, hearts %d, gear %s, Rudy at %s" % [
+					at16["stomps"], at16["hearts"], Rudy.Gear.keys()[at16["gear"]], at16["at"]]],
+			"R18.2 V1, H1: an archer is defeated by one stomp or one cut, and nothing is above Archer D now")
 
 	# --- GC1: the circle, locked ---
 	await _fresh("Rudy at its start")
@@ -750,6 +826,84 @@ func _ready() -> void:
 			"with two guards down the circle says 1 archer left and stays shut; the last one down lights it, and then it ends the level",
 			"%s; on a fresh Main with all three down: unlocked %s, COMPLETE on frame %d after the placement" % [part1_note, c.unlocked, complete_on],
 			"R11.2: unlocked exactly when every guard is dead; reached on the first tick Rudy is in it")
+
+	# --- OB1: the start line, timed from the new Main's ready ---
+	if main != null and is_instance_valid(main):
+		main.queue_free()
+		await wait(1)
+	Main.level_path = LEVEL_4
+	Main.title_shown = true
+	main = (load(MAIN_SCENE) as PackedScene).instantiate()
+	var born := {"frame": -1}
+	main.ready.connect(func() -> void: born["frame"] = Engine.get_physics_frames())
+	get_tree().root.add_child.call_deferred(main)
+	print("FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path %s); the goal line's age is counted in physics ticks from Main's ready" % Main.level_path)
+	await get_tree().process_frame
+	get_tree().current_scene = main
+	var band := banner()
+	var first_age := -1
+	var first_text := ""
+	var full_notes: PackedStringArray = []
+	var fade_notes: PackedStringArray = []
+	var hidden_age := -1
+	var prev_alpha := 1.0
+	for i in 320:
+		var age := Engine.get_physics_frames() - int(born["frame"])
+		if band.visible:
+			if first_age < 0:
+				first_age = age
+				first_text = banner_text()
+			if age <= 240 and not is_equal_approx(band.modulate.a, 1.0):
+				full_notes.append("age %d: alpha %.3f" % [age, band.modulate.a])
+			if age > 240 and not band.modulate.a < prev_alpha:
+				fade_notes.append("age %d: alpha %.3f did not fall from %.3f" % [age, band.modulate.a, prev_alpha])
+			prev_alpha = band.modulate.a
+		elif first_age >= 0 and hidden_age < 0:
+			hidden_age = age
+		await wait(1)
+	check("OB1", born["frame"] >= 0 and first_age >= 0 and first_age <= 1 and first_text == START_LINE
+			and full_notes.is_empty() and fade_notes.is_empty() and hidden_age == 270,
+			"Level 4 says its goal from its first tick: fully shown through tick 240, fading after, hidden exactly 270 ticks after it appeared",
+			"first seen at age %d reading \"%s\"; %s; %s; hidden at age %d" % [first_age, first_text,
+				"alpha 1 through 240" if full_notes.is_empty() else "; ".join(full_notes.slice(0, 4)),
+				"alpha falling after 240" if fade_notes.is_empty() else "; ".join(fade_notes.slice(0, 4)), hidden_age],
+			"R17.3: START_TICKS 240 then a 30-tick fade, from the level's first physics tick")
+
+	# --- OB2: boarding the pirates' ship with every guard alive ---
+	var b2 := await _board("every guard alive")
+	check("OB2", b2["on"] >= 0 and b2["on"] <= 2 and b2["text"] == "3 archers left on this ship" and b2["hidden"] == 210,
+			"boarding the pirates' ship with every guard alive: \"3 archers left on this ship\" within 2 ticks, hidden exactly 210 ticks after it appeared",
+			"shown on frame %d after the placement, reading \"%s\"; hidden %d frames after it appeared" % [b2["on"], b2["text"], b2["hidden"]],
+			"R17.3: on the tick his x goes from below 7100 to 7100 or more; BOARD_TICKS 180 then a 30-tick fade")
+
+	# --- OB3: the count, then every guard down ---
+	var c3 := archer("ArcherC")
+	if not await _stomp(c3, "Archer C"):
+		return
+	var b3 := await _board("Archer C defeated")
+	var part1_ok: bool = b3["on"] >= 0 and b3["on"] <= 2 and b3["text"] == "2 archers left on this ship"
+	await _fresh("Rudy at its start, for OB3 with every guard down")
+	if aborted:
+		return
+	if not await _defeat_c_and_d():
+		return
+	if not await _stomp(archer("ArcherE"), "Archer E"):
+		return
+	band = banner()
+	if not await until(func() -> bool: return not band.visible, 300):
+		abort("the goal line did not hide before OB3's last boarding (text \"%s\")" % banner_text())
+		return
+	place(Vector2(6100, GROUND_Y), "on deck A, every guard defeated")
+	await wait(3)
+	place(BOARD_AT, "on deck B, right of the cargo, every guard defeated")
+	var shown_after := false
+	for i in 60:
+		await wait(1)
+		shown_after = shown_after or band.visible
+	check("OB3", part1_ok and not shown_after,
+			"the count: with Archer C down a boarding reads \"2 archers left on this ship\"; with all three down a boarding shows nothing for 60 ticks",
+			"with C down: shown on frame %d, \"%s\"; with all three down: shown in 60 frames %s" % [b3["on"], b3["text"], shown_after],
+			"R17.3: counted from the circle's guards; only while any of them lives")
 	finish()
 
 
@@ -766,7 +920,7 @@ func _take_sword_facing_right() -> bool:
 
 
 ## Archer C by a stomp (no other archer is awake there), then Archer D by a cut
-## from yard B1, since yard B2 lies over it.
+## from yard B1, 70 px left of it. (AR16 checks that D can be stomped.)
 func _defeat_c_and_d() -> bool:
 	if not await _stomp(archer("ArcherC"), "Archer C"):
 		return false
@@ -828,6 +982,38 @@ func _fall_once() -> bool:
 ## How far an arrow's 24 x 12 box, turned by `rot`, reaches below its centre.
 func _lowest(rot: float) -> float:
 	return ARROW_HALF.x * absf(sin(rot)) + ARROW_HALF.y * absf(cos(rot))
+
+
+## A fixture on deck A, then one onto deck B right of the cargo: a boarding.
+## Returns the frame after the second placement on which the goal line showed
+## (-1 if it did not within 260), its text then, and how many frames after it
+## appeared it was hidden (-1 if not within those 260).
+func _board(why: String) -> Dictionary:
+	var band := banner()
+	var out := {"on": -1, "text": "", "hidden": -1}
+	if band.visible:
+		print("NOTE: the goal line was already showing before this boarding (\"%s\")" % banner_text())
+	place(Vector2(6100, GROUND_Y), "on deck A, %s" % why)
+	await wait(3)
+	place(BOARD_AT, "on deck B, right of the cargo, %s" % why)
+	for i in range(1, 261):
+		await wait(1)
+		if out["on"] < 0 and band.visible:
+			out["on"] = i
+			out["text"] = banner_text()
+		elif out["on"] >= 0 and not band.visible:
+			out["hidden"] = i - int(out["on"])
+			break
+	return out
+
+
+## The goal line's strip and its text (Revision 17).
+func banner() -> Control:
+	return main.get_child(0).get_node("Objective/Band") as Control
+
+
+func banner_text() -> String:
+	return (banner().get_node("Text") as Label).text
 
 
 func archer(node_name: String) -> Archer:

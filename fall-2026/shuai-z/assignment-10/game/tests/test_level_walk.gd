@@ -16,7 +16,12 @@ extends "res://tests/menu_test.gd"
 ##     play) to the teleport circle (Main COMPLETE) with no death, within the
 ##     route's max_ticks. Hits are printed (HITS:), never asserted;
 ## LW3.<id> the saved best_seconds equals this test's own ticks / 60, and the
-##     card's time line is "Time X s · Best X s · New best" (Revision 2, F);
+##     card's time line is "Time X s · Best X s · New best" (Revision 2, F).
+##     The two times are compared with is_equal_approx (Revision 18, X27):
+##     Godot 4.7.2's JSON parser reads some saved values back a little off
+##     (168 of the tick counts from 300 to 3000, 1211 among them). At 20 s it
+##     allows about 0.0002 s, while one tick is 0.0167 s, so it still tells
+##     every tick count apart;
 ## LW4.<id> the card's lines are exactly "Level complete", that time line, and
 ##     "Press Enter to go on", or on the last id "Press Enter to return to the
 ##     title" (F);
@@ -44,6 +49,8 @@ extends "res://tests/menu_test.gd"
 ## and mode, Sfx counts, enemies' positions (and a scorpion's state, printed on
 ## a failure). It never calls a handler and never reads a member whose name
 ## starts with "_". Expected values come from the brief and the level list.
+## LW3's comparison was changed by Claude Code (Claude Opus 5.5) in the Level 5
+## session, 2026-12-19 (CHANGE-BRIEF.md Revision 18, X27).
 
 const ROUTES_DIR := "res://tests/level_routes/"
 const ROUTE_KEYS := ["about", "level", "max_ticks", "steps"]
@@ -163,7 +170,7 @@ func _ready() -> void:
 		var best: Variant = file_best(save_path, id)
 		print("COUNTED: %s: %d ticks in play" % [id, t])
 		print("EARLY: %s: %d of them before this Main was current_scene" % [id, _early_of.get(main.get_instance_id(), 0)])
-		check("LW3.%s" % id, best == t / 60.0 and lines.size() > 1 and lines[1] == expected_time,
+		check("LW3.%s" % id, best is float and is_equal_approx(best, t / 60.0) and lines.size() > 1 and lines[1] == expected_time,
 				"%s: the saved best equals this test's ticks / 60, and the card's time line is Time X s · Best X s · New best" % id,
 				"%d ticks; file best %s, ticks / 60 = %s; time line %s, expected %s" % [t, str(best), str(t / 60.0),
 					str(lines[1]) if lines.size() > 1 else "(none)", expected_time],

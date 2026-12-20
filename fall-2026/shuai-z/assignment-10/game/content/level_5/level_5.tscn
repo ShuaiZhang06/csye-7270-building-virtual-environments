@@ -1,0 +1,316 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://content/level_5/pass_ground.gd" id="1_pass"]
+[ext_resource type="Script" path="res://content/giant_wood/wood_ground.gd" id="2_ground"]
+[ext_resource type="PackedScene" path="res://content/level_5/avalanche.tscn" id="3_aval"]
+[ext_resource type="PackedScene" path="res://content/level_5/shield_guard.tscn" id="4_guard"]
+[ext_resource type="PackedScene" path="res://content/goblin/goblin.tscn" id="5_goblin"]
+[ext_resource type="PackedScene" path="res://content/level_1/waystone.tscn" id="6_waystone"]
+[ext_resource type="PackedScene" path="res://content/level_1/portal.tscn" id="7_portal"]
+[ext_resource type="PackedScene" path="res://content/sword_pickup/sword_pickup.tscn" id="8_pickup"]
+[ext_resource type="PackedScene" path="res://content/level_2/health_pack.tscn" id="9_pack"]
+[ext_resource type="Script" path="res://content/giant_wood/backdrop_fade.gd" id="10_fade"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-PASS-SKY.png" id="11_pass_sky"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-FORTRESS-SKY.png" id="12_fort_sky"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-SNOW-GROUND-TILE.png" id="13_snow"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-FORTRESS-GROUND-TILE.png" id="14_flag"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-WALL-TILE.png" id="15_wall"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-SNOW-ROCK.png" id="16_rock"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-SNOW-LOG.png" id="17_log"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-BANNER.png" id="18_banner"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-TORCH.png" id="19_torch"]
+[ext_resource type="Texture2D" path="res://content/level_5/art/ENV-FAR-GATE.png" id="20_gate"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[node name="Level5" type="Node2D"]
+texture_filter = 4
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Backdrop" type="Sprite2D" parent="Sky"]
+texture = ExtResource("11_pass_sky")
+centered = false
+
+[node name="FortressBackdrop" type="Sprite2D" parent="Sky"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("12_fort_sky")
+centered = false
+script = ExtResource("10_fade")
+
+[node name="PitShade" type="ColorRect" parent="."]
+offset_top = 800.0
+offset_right = 6000.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.667, 0.737, 0.871, 1)
+
+[node name="GapShade1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(1800, 600, 2050, 600, 2050, 1080, 1800, 1080)
+vertex_colors = PackedColorArray(0.8, 0.86, 0.95, 0, 0.8, 0.86, 0.95, 0, 0.3, 0.36, 0.52, 1, 0.3, 0.36, 0.52, 1)
+
+[node name="GapShade2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(3600, 700, 3900, 700, 3900, 1080, 3600, 1080)
+vertex_colors = PackedColorArray(0.8, 0.86, 0.95, 0, 0.8, 0.86, 0.95, 0, 0.3, 0.36, 0.52, 1, 0.3, 0.36, 0.52, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Pass" type="Node2D" parent="Ground"]
+
+[node name="Summit" type="StaticBody2D" parent="Ground/Pass"]
+position = Vector2(0, 560)
+script = ExtResource("1_pass")
+tile = ExtResource("13_snow")
+size = Vector2(1800, 520)
+
+[node name="RockA" type="StaticBody2D" parent="Ground/Pass"]
+position = Vector2(1300, 470)
+script = ExtResource("1_pass")
+size = Vector2(120, 90)
+
+[node name="Art" type="Sprite2D" parent="Ground/Pass/RockA"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_rock")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Slope1" type="StaticBody2D" parent="Ground/Pass"]
+position = Vector2(2050, 700)
+script = ExtResource("1_pass")
+tile = ExtResource("13_snow")
+size = Vector2(1550, 380)
+
+[node name="LogA" type="StaticBody2D" parent="Ground/Pass"]
+position = Vector2(3150, 640)
+script = ExtResource("1_pass")
+size = Vector2(200, 60)
+
+[node name="Art" type="Sprite2D" parent="Ground/Pass/LogA"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_log")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Slope2" type="StaticBody2D" parent="Ground/Pass"]
+position = Vector2(3900, 840)
+script = ExtResource("1_pass")
+tile = ExtResource("13_snow")
+size = Vector2(2100, 240)
+
+[node name="RockB" type="StaticBody2D" parent="Ground/Pass"]
+position = Vector2(5200, 750)
+script = ExtResource("1_pass")
+size = Vector2(120, 90)
+
+[node name="Art" type="Sprite2D" parent="Ground/Pass/RockB"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_rock")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Foot" type="StaticBody2D" parent="Ground"]
+position = Vector2(6000, 840)
+script = ExtResource("2_ground")
+tile = ExtResource("14_flag")
+size = Vector2(1000, 240)
+
+[node name="OuterStep" type="StaticBody2D" parent="Ground"]
+position = Vector2(6820, 700)
+script = ExtResource("2_ground")
+tile = ExtResource("15_wall")
+art_top = -24.0
+size = Vector2(180, 380)
+
+[node name="OuterWall" type="StaticBody2D" parent="Ground"]
+position = Vector2(7000, 560)
+script = ExtResource("2_ground")
+tile = ExtResource("15_wall")
+art_top = -24.0
+size = Vector2(500, 520)
+
+[node name="Courtyard1" type="StaticBody2D" parent="Ground"]
+position = Vector2(7500, 840)
+script = ExtResource("2_ground")
+tile = ExtResource("14_flag")
+size = Vector2(1300, 240)
+
+[node name="InnerStep" type="StaticBody2D" parent="Ground"]
+position = Vector2(8800, 700)
+script = ExtResource("2_ground")
+tile = ExtResource("15_wall")
+art_top = -24.0
+size = Vector2(180, 380)
+
+[node name="InnerWall" type="StaticBody2D" parent="Ground"]
+position = Vector2(8980, 560)
+script = ExtResource("2_ground")
+tile = ExtResource("15_wall")
+art_top = -24.0
+size = Vector2(620, 520)
+
+[node name="Tower" type="StaticBody2D" parent="Ground"]
+position = Vector2(9600, 380)
+script = ExtResource("2_ground")
+tile = ExtResource("15_wall")
+art_top = -24.0
+size = Vector2(200, 700)
+
+[node name="Courtyard2" type="StaticBody2D" parent="Ground"]
+position = Vector2(9800, 840)
+script = ExtResource("2_ground")
+tile = ExtResource("14_flag")
+size = Vector2(1800, 240)
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="Banner1" type="Sprite2D" parent="Decor"]
+position = Vector2(7150, 590)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_banner")
+centered = false
+offset = Vector2(-80, 0)
+
+[node name="Banner2" type="Sprite2D" parent="Decor"]
+position = Vector2(7350, 590)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_banner")
+centered = false
+offset = Vector2(-80, 0)
+
+[node name="Banner3" type="Sprite2D" parent="Decor"]
+position = Vector2(9130, 590)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_banner")
+centered = false
+offset = Vector2(-80, 0)
+
+[node name="Banner4" type="Sprite2D" parent="Decor"]
+position = Vector2(9450, 590)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_banner")
+centered = false
+offset = Vector2(-80, 0)
+
+[node name="Banner5" type="Sprite2D" parent="Decor"]
+position = Vector2(9700, 410)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_banner")
+centered = false
+offset = Vector2(-80, 0)
+
+[node name="Torch1" type="Sprite2D" parent="Decor"]
+position = Vector2(7040, 780)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_torch")
+centered = false
+offset = Vector2(-32, -192)
+
+[node name="Torch2" type="Sprite2D" parent="Decor"]
+position = Vector2(7460, 780)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_torch")
+centered = false
+offset = Vector2(-32, -192)
+
+[node name="Torch3" type="Sprite2D" parent="Decor"]
+position = Vector2(9020, 780)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_torch")
+centered = false
+offset = Vector2(-32, -192)
+
+[node name="Torch4" type="Sprite2D" parent="Decor"]
+position = Vector2(9560, 780)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_torch")
+centered = false
+offset = Vector2(-32, -192)
+
+[node name="Torch5" type="Sprite2D" parent="Decor"]
+position = Vector2(11060, 800)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_torch")
+centered = false
+offset = Vector2(-32, -192)
+
+[node name="Torch6" type="Sprite2D" parent="Decor"]
+position = Vector2(11540, 800)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_torch")
+centered = false
+offset = Vector2(-32, -192)
+
+[node name="FarGate" type="Sprite2D" parent="Decor"]
+position = Vector2(11300, 840)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_gate")
+centered = false
+offset = Vector2(-400, -1040)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Avalanche" parent="Enemies" instance=ExtResource("3_aval")]
+start_front = 60.0
+trigger_x = 900.0
+end_x = 6000.0
+pass_ground = NodePath("../../Ground/Pass")
+
+[node name="GoblinA" parent="Enemies" instance=ExtResource("5_goblin")]
+position = Vector2(2600, 700)
+patrol_distance = 300.0
+
+[node name="GoblinB" parent="Enemies" instance=ExtResource("5_goblin")]
+position = Vector2(4500, 840)
+patrol_distance = 300.0
+
+[node name="GuardA" parent="Enemies" instance=ExtResource("4_guard")]
+position = Vector2(7060, 560)
+patrol_distance = 340.0
+
+[node name="GuardB" parent="Enemies" instance=ExtResource("4_guard")]
+position = Vector2(7700, 840)
+patrol_distance = 800.0
+
+[node name="GuardC" parent="Enemies" instance=ExtResource("4_guard")]
+position = Vector2(9020, 560)
+patrol_distance = 480.0
+
+[node name="GuardD" parent="Enemies" instance=ExtResource("4_guard")]
+position = Vector2(10000, 840)
+patrol_distance = 400.0
+
+[node name="GuardE" parent="Enemies" instance=ExtResource("4_guard")]
+position = Vector2(10800, 840)
+patrol_distance = 300.0
+
+[node name="SwordStand" parent="Enemies" instance=ExtResource("8_pickup")]
+position = Vector2(6650, 840)
+
+[node name="HealthPack" parent="Enemies" instance=ExtResource("9_pack")]
+position = Vector2(9700, 380)
+
+[node name="SwordPickup" parent="." instance=ExtResource("8_pickup")]
+position = Vector2(500, 560)
+
+[node name="Waystone" parent="." instance=ExtResource("6_waystone")]
+position = Vector2(6300, 840)
+
+[node name="Portal" parent="." instance=ExtResource("7_portal")]
+position = Vector2(11300, 840)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(11600, 0)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="StartPoint" type="Marker2D" parent="."]
+position = Vector2(300, 560)

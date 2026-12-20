@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" path="res://content/level_4/art/ENV-MAST-A.png" id="15_mast_a"]
 [ext_resource type="Texture2D" path="res://content/level_4/art/ENV-MAST-B.png" id="16_mast_b"]
 [ext_resource type="Texture2D" path="res://content/level_4/art/ENV-BOOM.png" id="17_boom"]
+[ext_resource type="Script" path="res://content/level_4/objective_banner.gd" id="18_objective"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
 normal = Vector2(1, 0)
@@ -213,7 +214,7 @@ position = Vector2(4900, 560)
 position = Vector2(7400, 720)
 
 [node name="ArcherD" parent="Enemies" instance=ExtResource("5_archer")]
-position = Vector2(8380, 560)
+position = Vector2(8200, 560)
 
 [node name="ArcherE" parent="Enemies" instance=ExtResource("5_archer")]
 position = Vector2(8600, 380)
@@ -246,3 +247,31 @@ shape = SubResource("WorldBoundaryShape2D_right")
 
 [node name="StartPoint" type="Marker2D" parent="."]
 position = Vector2(300, 840)
+
+[node name="Objective" type="CanvasLayer" parent="."]
+script = ExtResource("18_objective")
+portal = NodePath("../Portal")
+board_x = 7100.0
+
+[node name="Band" type="ColorRect" parent="Objective"]
+visible = false
+offset_left = 300.0
+offset_top = 128.0
+offset_right = 1620.0
+offset_bottom = 208.0
+mouse_filter = 2
+color = Color(0.08, 0.05, 0.05, 0.55)
+
+[node name="Text" type="Label" parent="Objective/Band"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.16078432, 0.05882353, 0.050980393, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 36
+text = "Defeat the 3 archers on the pirate ship to light the teleport circle"
+horizontal_alignment = 1
+vertical_alignment = 1
