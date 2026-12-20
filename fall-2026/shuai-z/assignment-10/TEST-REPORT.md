@@ -113,7 +113,7 @@ Whether (b) is fair was left to me (GDD Q-10). I judged it in play: [below](#hum
 
 ## HUMAN CHECK: play against it
 
-Played on 2026-12-20, in Level 3's desert half, with F3's debug view on (the yellow 250 px wake circle, the blue 450 px lose circle, the territory). Recorded in `logs/human-check-final/README.md` (not committed). My words, then Claude's translation:
+Played on 2026-12-20, in Level 3's desert half, with F3's debug view on (the yellow 250 px wake circle, the blue 450 px lose circle, the territory). Recorded in `evidence/human-checks/final/README.md`. My words, then Claude's translation:
 
 > 和蝎子打的时候，我已经在黄圈和蓝圈里面跑来跑去，超出蓝圈，它就过了一段时间，这个蝎子就缩回地下了。在黄圈外蓝圈里的话，这个蝎子就不会缩到地下去的，判定是合理的，然后整个过程也没有什么 bug。
 
@@ -156,12 +156,12 @@ The assignment's list for a character is "stand at the edge of its sight, hide b
 My save, SHA-256 `99dac8451bc736a55e8b20406f55f4ef12eb9dc6f1d3dbbaf36f2bb7db389402`, was the same before and after every bracket from Run 4 on, and in the rehearsal.
 
 **HUMAN CHECK: quit, relaunch, confirm.** Done twice:
-- **After Run 3b** (2026-12-14), with the real `HOME`: I played, quit and launched again. "我试玩过了，也检查了一下，没有发现什么问题，可以继续。" ("I played it and checked it, found no problems, go on.") The save was written at 23:42:42, between my two launches at 23:41:17 and 23:43:14 (`logs/human-check-run3/README.md`, not committed).
+- **After Run 3b** (2026-12-14), with the real `HOME`: I played, quit and launched again. "我试玩过了，也检查了一下，没有发现什么问题，可以继续。" ("I played it and checked it, found no problems, go on.") The save was written at 23:42:42, between my two launches at 23:41:17 and 23:43:14 (`evidence/human-checks/run3b/README.md`).
 - **The full session** (2026-12-20), under a fresh `HOME`, `../play-home-final`: two launches, at 01:53:13 and 01:54:45. "然后重启，然后重开本关，回到 title 也都用过了，没有问题。然后最佳时间显示也都是正常的。" ("Relaunching, Restart level and going back to the title I also used, with no problem. The best times showed correctly throughout.") The play save holds all six levels.
 
 ## The whole game
 
-**HUMAN CHECK, 2026-12-20.** One full session from launch to the end of Level 6, keyboard only, under `../play-home-final` (`logs/human-check-final/README.md`). My words, then Claude's translation; two words came out wrong in my speech-to-text, and the translation says which it reads:
+**HUMAN CHECK, 2026-12-20.** One full session from launch to the end of Level 6, keyboard only, under `../play-home-final` (`evidence/human-checks/final/README.md`). My words, then Claude's translation; two words came out wrong in my speech-to-text, and the translation says which it reads:
 
 > 然后我把整个游戏从启动到通关完整的玩了一遍。每一关都没有什么明显的 bug。每一层、每一关都看到了美术效果，然后音效包括背景音乐都是正常的，描边、受激闪烁都是有的，粒子效果也是有的，动画是流畅的。……贺小平的声音也是对的。然后失败后恢复，包括调光芯和整关重来，我也都试过了，都是没问题的。
 

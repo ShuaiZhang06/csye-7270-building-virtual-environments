@@ -1,0 +1,12 @@
+{
+	"version": 1,
+	"format": "walker-rudy.progress",
+	"levels": {
+		"level_1": {
+			"best_seconds": 13.7
+		},
+		"dunes": {
+			"best_seconds": 24.533333333333335
+		}
+	}
+}

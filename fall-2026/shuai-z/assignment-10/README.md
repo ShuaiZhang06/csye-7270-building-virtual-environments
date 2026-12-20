@@ -250,6 +250,7 @@ From `../assignment-2/SOURCES.md` and [SOURCES.md](SOURCES.md):
 | `sessions/` | every agent run's prompt, approval and answer |
 | `figures/` | the GDD's figures |
 | `evidence/clean-clone-aedfd87d/` | the clean-clone rehearsal's logs, pack listing and export output, as TEST-REPORT cites them |
+| `evidence/human-checks/` | the records of my human checks (the full session, the scorpion, quit and relaunch), as TEST-REPORT cites them |
 | `design/`, `generated/` | SFX-HEAL's prompt, takes and generation log |
 
 ## Known limitations

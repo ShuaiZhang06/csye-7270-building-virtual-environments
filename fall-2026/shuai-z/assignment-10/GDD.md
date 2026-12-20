@@ -156,7 +156,7 @@ Feelings cannot be checked by a headless test. Every goal is **human decision pe
 | round trip across two processes | tested (`test_save_round_trip_write`, `_read`) |
 | missing, corrupt, newer-version and unwritable files | tested (`test_save_read` 20, `test_save_newer` 3, `test_save_write` 6, `test_save_unwritable` 3, `test_save_game_unwritable` 2) |
 | the real save folder untouched by tests, on macOS | tested (RF1–RF4, GD1–GD4, NP1–NP2, `test_user_dir_probe`) |
-| quit, relaunch, confirm | implemented; checked by me after Run 3b (`logs/human-check-run3/`, not committed) |
+| quit, relaunch, confirm | implemented; checked by me after Run 3b (`evidence/human-checks/run3b/`) |
 
 **S-09, the audit.** `game/tests/audit_scorpion_after_hit.tscn` (Run 1, `19eab4c1`) measured what Assignment 9's rules never specified: what happens after a scorpion's hit. On the dunes' stage, a Rudy who does not move is hit every 72 ticks until he is down. From starts 10–50 px from the gap, scorpion D's first hit knocks him into it, and from 60–110 px its second: a hit and a fall. From 120–240 px back, the starts it tried, he never fell. It asserts nothing. **I judged it fair, and it does not change** (Q-10, 2026-12-20: "我觉得公平，就不用改了", "I think it is fair, so it does not need changing").
 
