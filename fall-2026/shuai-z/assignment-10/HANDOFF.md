@@ -4,7 +4,7 @@ Claude Code (Claude Opus 5.5) wrote this at the end of Run 7, on 2026-12-20, in 
 
 **The task.** On 2026-12-19 the author asked for a controls guide, shown at the start and viewable while paused. On 2026-12-20 they narrowed it: the guide at the start is the title's controls line as it is (K1), and the pause screen gets one line of text like it, naming every key, M, N, F1, F3 and F9 included. Revision 21 records this (K1–K5, PC1–PC5, mutations k1–k6). Run 7's plan session probed first, proposed the plan, and the author approved it on 2026-12-20: "批准，开放编辑" ("approved, open editing").
 
-**Nothing is committed.** This run used no git command that writes. Commits are the author's.
+**Committed, not pushed.** This run used no git command that writes. After the main session's gate (below), the author said "提交" ("commit"), and the main session committed this run as `149ebc55` (9 files). Nothing is pushed or tagged.
 
 ## The probe, before the plan
 
@@ -132,6 +132,29 @@ After the edits: one import, `godot --headless --path game --import`, exit 0, no
 - **`ERROR: Progress.record: level_9 is not in the level list`**, once, in `test_save_write`: WR6 checks it on purpose.
 - No other `ERROR:` line. The import had none.
 
+## The main session's gate, 2026-12-20
+
+Claude Code, in the main session, gated this run before the commit. Its script and summary are in that session's scratchpad (`gate_run7.sh`, `gate_run7_summary.txt`; `mutate_run7.py`, `mutate_run7_summary.txt`), not committed.
+
+- **Imports.** `game`, `teach/solution` and `teach/starter`: each exit 0, no `ERROR` line. `git status --short` then showed only this run's files and the untracked `design/`, `logs/` and `../scratch-home/`.
+- **Every suite**, inside the real-folder bracket under the scratch `HOME`, as this handoff's final rerun lists, and `test_pause_controls` also plain: every count as in "Every test, with its result". The audit's digest `3793a39b…`; the scorpions 0.0044 ms each (at most 0.0046); Assignment 6's effects A +0.0050 ms and B +0.0017 ms; the walk test 31 PASS three times, `COUNTED:` 734, 931, 1329, 1206, 1214 and 3511 each time; the teaching projects as before (the solution 3/3 each, the starter failing 2, 1 and 2 on assertions).
+- **Lines.** No `SCRIPT ERROR`, `SHADER ERROR`, `Failed loading resource` or `couldn't resolve track`. The only `ERROR:` lines are "N resources still in use at exit" and WR6's `level_9`, as before.
+- **The real save:** 168 bytes, `99dac845…389402`, at both ends.
+- **Mutations k0–k6**, each on a copy outside the repository, each running `test_pause_controls` only:
+
+  | # | Mutation | Result |
+  |---|---|---|
+  | k0 | none | 5 PASS |
+  | k1 | the Label under `Hud`, not `Paused` | 5 FAIL: no node at `Hud/Paused/Controls`; PC4 lists all 21 keys missing |
+  | k2 | the F3 phrase removed | PC2 and PC4 fail: `MISSING: toggle_ai_debug F3` |
+  | k3 | font size 40 | PC3 fails: rows 2015 and 1857 px against 1840 |
+  | k4 | the Label centred over the menu | PC3 fails: the Label at y 490–590 overlaps the menu at 494–786 |
+  | k5 | Z added to `jump` | PC4 fails: `UNNAMED: jump Z (90)` |
+  | k6 | `show_paused` gives the Label focus | PC2 fails: `focus_mode` 2, the focus on `Controls`, not Resume |
+
+  Each failed exactly where Revision 21 predicted.
+- **The author's look.** On 2026-12-20 the author paused the game under `../play-home` (Godot 4.7.2, Compatibility, Apple M3, the 1280 × 720 window) and found no problem: "看过了，没问题" ("looked at it, no problem").
+
 ## What the next run may rely on
 
 - **The pause screen's controls line,** `Hud/Paused/Controls`, a `Label` with K3's two rows, shown exactly while `Paused` is (K2), taking no focus (K5). The title's controls line (K1) is unchanged; TM2 still pins it.
@@ -141,6 +164,8 @@ After the edits: one import, `godot --headless --path game --import`, exit 0, no
 - Everything Level 6's handoff lists under "What the next run may rely on" still holds (`git show 95315833:…/HANDOFF.md`).
 
 ## Stale in `CLAUDE.md`, for the main session to fix
+
+The main session applied this list on 2026-12-20 (`CLAUDE.md`'s history paragraph for Run 7).
 
 - **The history paragraph:** a line for Run 7 (Revision 21; the controls line on the pause screen; the new test).
 - **"Every run":** unchanged, but "its lists of what Levels 2–6 … learned" now live in this file's carried-forward section.
@@ -167,7 +192,7 @@ Anything else needs a dated revision of the brief first, as Revisions 6, 7, 9, 1
    - write `tools/stand_ins/<id>.py`, with one `draw_<name>` function per manifest row, each looking like the GDD and the level's image prompts. Import the shared helpers with `from draw_stand_ins import …`;
    - run `python3 tools/draw_stand_ins.py <id>`, then `--check <id>`, which must say `stand-in` for every row;
    - import once, and check that no `.import` file changed. For files git does not track yet, compare SHA-256 listings before and after;
-   - compose mock frames at the scene's positions, at the real camera positions, for the author to look at before playing (Level 6's `logs/level6-build/mock/mock_frames.py` in `level-6-98476b`; Level 5's `logs/level5-build/mock/mock.py` in `level-5-05cecb`; both untracked).
+   - compose mock frames at the scene's positions, at the real camera positions, for the author to look at before playing (Level 6's `logs/level6-build/mock/mock_frames.py` in `level-6-98476b`; Level 5's `logs/level5-build/mock/mock.py` in `level-5-05cecb`; both untracked. Both worktrees were removed on 2026-12-20, on the author's word, without keeping their logs, so these files are gone).
 3. **The scene,** with the six nodes LW1 needs: `StartPoint`, `Bounds/Right`, `Enemies`, `Waystone`, `Portal` and `SwordPickup`. Every child of `Enemies` needs `reset()`. A level may also hold `Bounds/ArenaLeft` (X28): past its x, Main's camera holds `limit_left` there.
 4. **The route.** Tune it from the `STEP` lines until it reaches the circle with no death. A fight that cannot be scripted by x conditions can be recorded from a bot as `{"until": {"ticks": N}}` steps (Y10).
 5. **Every suite in the bracket,** with the walk test twice.
@@ -261,7 +286,7 @@ Level 5's handoff gives each in full (`git show e9a55cad:fall-2026/shuai-z/assig
 - **An `and` chain with a short-circuited `await` can skip a whole phase.** Do the awaited work first, then check.
 - **`:=` cannot infer a type from an `and` chain of Variant values;** write `var ok: bool = …`.
 - **Order the parts of a long test so that each mutation fails its own check.**
-- **A fight can be routed by ticks** (Y10). The bot is `logs/level6-build/bot/probe_l6_bot.gd` in `level-6-98476b`, not committed.
+- **A fight can be routed by ticks** (Y10). The bot was `logs/level6-build/bot/probe_l6_bot.gd` in `level-6-98476b`, not committed, and is gone with that worktree (removed on 2026-12-20).
 
 **What Run 7 learned:**
 - **A probe copy proves a scene change inert before any edit.** With the Label alone in a copy, every suite kept its count, so the gate after the change could blame only the new test for any difference.
@@ -281,10 +306,12 @@ All six levels in the GDD are built. The list is `level_1`, `level_2`, `giant_wo
 
 ## For the sound work
 
+- **The author's decision (2026-12-20):** only one new sound is made, SFX-HEAL, for the health pack. The author generated four takes in ElevenLabs from Claude's prompt and chose take 3 (`design/generation-prompts.md`, `generated/raw/`, `generated/logs/2026-12-20-elevenlabs-SFX-HEAL.md`, untracked until Revision 22 commits them). It is wired in only after a dated revision, Revision 22. Every other sound below is not made.
+
 - **Designed for Level 6 and not built:** SFX-VOSS-CHARGE, SFX-VOSS-SHARD, SFX-VOSS-BEAM and SFX-VOSS-LAND (D6: no new sound). Their visual twins are built. A refused cut (the ward) has no sound either. `test_level_6` counts only `hurt` and `stomp` sounds.
 - **Designed for Level 5 and not built:** the avalanche's rumble, and a shield clank for a refused cut.
 - **A block sound,** SFX-BLOCK (`../assignment-8/pitch/GDD.md:343`), designed and not built (B6, D6). The place for it is the shot's branch where `block_shot()` returned true, in `spore.gd`, `arrow.gd`, `amber_bolt.gd` and `amber_beam.gd`. That needs a dated revision first.
-- **A heal sound** (from Level 2). `health_pack.gd` plays `pickup` today. A heal sound re-pins HP1, HP2, HP4 and HP5, which count `pickup` sounds. GP1, FP1 and LP1 do not count sounds.
+- **A heal sound** (from Level 2). `health_pack.gd` plays `pickup` today. Read again on 2026-12-20 by the main session: HP1, HP2 and HP4 count `pickup` sounds at the pack (HP4 through `_pack_kept()`); HP5 and HP6 count none, and nor do GP1, FP1 and LP1. Revision 22's probe settles which of them fail and are re-pinned.
 - **Designed for Level 2 and not built:** SFX-BEETLE and SFX-CRUMBLE (R6.2).
 - **Designed for Level 3 and not built:** SFX-SPORE (`GDD.md:345`) and SFX-SAND (R9.2). DS3 counts `pickup` sounds at the second stand.
 - **Designed for Level 4 and not built:** SFX-ARROW (`GDD.md:346`).
@@ -292,8 +319,8 @@ All six levels in the GDD are built. The list is `level_1`, `level_2`, `giant_wo
 
 ## What is unverified
 
-- **How the two rows read on the dimmed game,** at the 1280 × 720 window (the 1920 × 1080 view scaled by about 0.67, so 28 px text draws at about 19 px), over each level's colours, and whether they sit well under the pause menu. A headless run draws nothing; only the author's play can judge it. Pause any level in play and look.
+- **Checked by the author in play, 2026-12-20:** how the two rows read on the dimmed game, under `../play-home`; no problem found. Which levels were paused was not recorded. What follows is the question as this run left it: how the two rows read on the dimmed game, at the 1280 × 720 window (the 1920 × 1080 view scaled by about 0.67, so 28 px text draws at about 19 px), over each level's colours, and whether they sit well under the pause menu. A headless run draws nothing; only the author's play can judge it. Pause any level in play and look.
 - **Whether a browser takes F1, F3 or F9 before the game sees them** (F1 is help in some browsers, F3 find). It cannot be checked without the Web templates (D2, F10). Quit, also named nowhere on the line, is hidden on the Web as before.
 - **The mouse filter** of the new Label is Godot 4's Label default (ignore), inferred, not measured; it cannot block the pause buttons in a keyboard-only game, but a mouse click on the bottom band was not tried.
-- **Mutations k1–k6** are the author's, at their gate; this run did not run them. Their predicted failures are in the table above.
+- **Mutations k1–k6** were not run by this run. The main session ran them at its gate, and each failed as predicted (above).
 - **Level 6 in play,** CM1's margin (1.9 px against 2), the route that replays only at a fixed tick, paths not reached by a check, the cost scripts not loading Levels 5 and 6, and the same bytes on another machine: as Level 6's handoff says (`git show 95315833:…/HANDOFF.md`, "What is unverified"). Run 7 changed none of them.
