@@ -1,0 +1,14 @@
+Pillow 10.4.0, FreeType 2.13.2, zlib 1.3.1 (Python's runtime zlib 1.2.13)
+manifest game/content/level_2/art/placeholders.json (level level_2): 11 assets
+name                         kind   shape         texture  d  status          sha256
+ENV-ASHEN-SKY                ENV    backdrop  1920 x 1080  1  replaced        71e9b26acec3ecbda1777ec9dccdc0ce9c8eed3a0af4f6c7bb0c67ab762e2570
+ENV-ASH-GROUND-TILE          ENV    tile        448 x 676  2  replaced        aacfa1143cd5f60819eb6a8255f0676d0ebffec8c98d13964bc684152de0fe2d
+ENV-CRUMBLE-LEDGE            ENV    rect        384 x 128  2  replaced        7d5a1711d4a1e10d81b39a8ed6cc2a5d437dc7c218e172213c3319c8ff9caaac
+ENV-CRUMBLE-LEDGE-CRACKED    ENV    rect        384 x 128  2  replaced        0e813ea904c8d67cab119ea25daf4b518d0632e3df42126dd89902e5556ecec7
+ENEMY-GOBLIN-GREY-WALK-A     ENEMY  capsule     358 x 282  2  replaced        3d58601ac84cb40fc91280eedf18c1bcf0f809a9777718f5c0ab02d64565b439
+ENEMY-GOBLIN-GREY-WALK-B     ENEMY  capsule     358 x 282  2  replaced        fe80841236bff415d60b455d85d6d6b8be640fc143c57971fc7c1918c564868c
+ENEMY-GOBLIN-GREY-SQUASH     ENEMY  capsule     358 x 282  2  replaced        d0da3e64db024a880f65500190ed86f2b197a15a42769f0ba3938d04755fa395
+ENEMY-BEETLE-WALK-A          ENEMY  ellipse     256 x 160  2  replaced        f31acf23f7391c170e5c22e1065cf0ad605630d228143f0da12478f40a9d6e76
+ENEMY-BEETLE-WALK-B          ENEMY  ellipse     256 x 160  2  replaced        bbb7b8012816b1dd5bbfa7cddb1679195435eac2f71e5db9249a149cc8bccd27
+ENEMY-BEETLE-DEFEAT          ENEMY  ellipse     256 x 160  2  replaced        411276bc41d5a75273167f096577ae8db7b102764bb228ea74254959a5da64c3
+PROP-HEALTH-PACK             PROP   capsule     184 x 186  2  replaced        fb13091de8052474bce6902fb7a833aa6b62a4b016deb816a9e938e34344b539

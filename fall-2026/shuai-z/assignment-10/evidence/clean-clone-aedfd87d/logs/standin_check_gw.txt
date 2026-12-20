@@ -1,0 +1,19 @@
+Pillow 10.4.0, FreeType 2.13.2, zlib 1.3.1 (Python's runtime zlib 1.2.13)
+level giant_wood: 15 rows in /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/assignment-10/game/content/giant_wood/art
+name                             texture  status          sha256
+ENV-GIANT-WOOD-SKY           1920 x 1080  stand-in        0430f9e202e4ba43041d8960343fd3c09da909257f6f2e841a4d21cf6dfd67b0
+ENV-FOREST-GROUND-TILE         448 x 676  stand-in        8a91bbd1b502483834e7b74a8729649af9f452884740d5916f586b9ec11a91c3
+ENV-SAND-GROUND-TILE           448 x 676  stand-in        0d9dd09954d34e1bcd002645bd44ef19d597d1df105155ae2e49317dae2107f4
+ENV-QUICKSAND-TILE             448 x 512  stand-in        5e1495cc27ab87f6923beef1c12f69513fbdc7daa7a1225d83cd0258f0b55ab5
+ENV-FALLEN-LOG                 512 x 400  stand-in        d3d09bfa27c2de375013848d497165133a852a56637bc8b39dbbe32b37749680
+ENV-CANOPY-BRANCH             1024 x 128  stand-in        4ebe9d056e9a30e63814a5290930d32bed1f227e18ef0a96d671d04c612b0845
+ENV-VINE-PLANK                  384 x 96  stand-in        3b7c9d58247b73aa46f9ef3383a381857ac3d1d7a1f5640dd2a405d3513e85d0
+ENV-VINE                        32 x 544  stand-in        6b3d73e1acf4222684f3ca520933d258b5b9a053f6522b10eeb19c2b32eaf061
+ENEMY-MUSHROOM-IDLE            300 x 300  stand-in        35706e73b9b590e098f5d71731135d19b380b3273e743b0ccaaceddd6da0c9eb
+ENEMY-MUSHROOM-SWELL           300 x 300  stand-in        80594ba95091a9a69e7242f5f06b16e1da9aee2e763fc847d1369f10a37b6569
+ENEMY-MUSHROOM-PUFF            300 x 300  stand-in        22609b0459ad2800432f9e1a0d188f670aac26ac27e20a5c1076b1c1892f7c33
+ENEMY-MUSHROOM-SQUASH          300 x 300  stand-in        6257069eb8605e7020f402a25e3991a79e33fef33f3659ad866b68c063990170
+PROP-SPORE                       80 x 80  stand-in        8bd1241ced161bdf950d895a123a18b76290c5ff8e5319eae1fac91100f1a14e
+ENV-DUNES-SKY                1920 x 1080  stand-in        07a358da21537449677c32471e241e48761ce85b5d67a3eb92b8434f017cec38
+ENV-OASIS                      800 x 560  stand-in        1ecba8c4ccc0c0c0e7c9fb738ca0ff9484dc72443640b7334311e28e3003b03e
+counts: 15 stand-in

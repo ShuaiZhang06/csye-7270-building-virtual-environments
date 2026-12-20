@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-best, emptied (make: error 0); HOME is /Users/eric
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-best/progress.json; Progress.load_progress() -> MISSING
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+COUNTED: Level 1, run 1: 57 ticks; file: {\n\t\"version\": 1,\n\t\"format\": \"walker-rudy.progress\",\n\t\"levels\": {\n\t\t\"level_1\": {\n\t\t\t\"best_seconds\": 0.95\n\t\t}\n\t}\n}
+PASS  SG1 a first completion of Level 1 writes its best as exactly the ticks the test counted / 60, with no save line on the card  (57 ticks; file best 0.95, ticks / 60 = 0.95; card ["Level complete", "Time 0.95 s · Best 0.95 s · New best", "Press Enter to go on"])
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+COUNTED: Level 1, run 2: 117 ticks
+PASS  SG2 a slower completion writes nothing  (117 ticks > 57; sha256 d6dfaf231e7fc297f99aa3c59c634d6dbaaa51f2c8b7ece6465a643810b26431 -> d6dfaf231e7fc297f99aa3c59c634d6dbaaa51f2c8b7ece6465a643810b26431)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+COUNTED: Level 1, run 3: 28 ticks; file: {\n\t\"version\": 1,\n\t\"format\": \"walker-rudy.progress\",\n\t\"levels\": {\n\t\t\"level_1\": {\n\t\t\t\"best_seconds\": 0.4666666666666667\n\t\t}\n\t}\n}
+PASS  SG3 a faster completion replaces the best with exactly its ticks / 60  (28 ticks < 57; file best 0.46666666666667, ticks / 60 = 0.46666666666667)
+FIXTURE: Rudy placed at (12160.0, 840.0), 300 px left of Level 3's teleport circle
+COUNTED: Level 3: 37 ticks; file: {\n\t\"version\": 1,\n\t\"format\": \"walker-rudy.progress\",\n\t\"levels\": {\n\t\t\"level_1\": {\n\t\t\t\"best_seconds\": 0.4666666666666667\n\t\t},\n\t\t\"giant_wood\": {\n\t\t\t\"best_seconds\": 0.6166666666666667\n\t\t}\n\t}\n}
+PASS  SG4 completing Level 3 writes its own best under "giant_wood", and Level 1's stays  (37 ticks; giant_wood 0.61666666666667, ticks / 60 = 0.61666666666667; level_1 0.46666666666667)
+RESULT PASS: 4 checks, 0 failed, 386 frames
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,164 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read, emptied (make: error 0); HOME is /Users/eric
+FIXTURE: no file at /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json
+PASS  RD1 a missing file is empty progress: no warning, nothing written  (loaded MISSING, warning "", files in folder [])
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 25 bytes, sha256 ba5e997a82cd3921ec95159c084f94c5815d4dd1f9b80db26eb0a8e28b8eaba6: {\"version\": 1, \"format\": 
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (not JSON: Expected value, got 'EOF' at line 0); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:153)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.1 not JSON is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 6 bytes, sha256 3a316d6d3226f84c1e46e4447fa8d5fd800bff4a1bc6498152523cd4a602b69b: [1, 2]
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (not a JSON object); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:156)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.2 not an object is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 82 bytes, sha256 a1f74c6fafb9fd409cfb9b86834ccb887bb193925650da012d6a37631dece755: {\"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (no version); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:159)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.3 version missing is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 64 bytes, sha256 6445c0939f0edad971268137173625d3386565e0b974a067c58fd4dea87da253: {\"version\": 1.5, \"format\": \"walker-rudy.progress\", \"levels\": {}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (version is not a whole number of at least 1); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:162)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.4 version 1.5 is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 64 bytes, sha256 b3b041c223a97f2d3922eeee38bc405c7ebbddd7e427dcdf970a8f239e6f159f: {\"version\": \"1\", \"format\": \"walker-rudy.progress\", \"levels\": {}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (version is not a whole number of at least 1); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:162)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.5 version "1" is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 62 bytes, sha256 ef57f91df045ba390717992d0e7b5ed4fd051551515e255ba3eea95ebfb6d1f1: {\"version\": 0, \"format\": \"walker-rudy.progress\", \"levels\": {}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (version is not a whole number of at least 1); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:162)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.6 version 0 is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 65 bytes, sha256 6c907990f2ebabdcfd929aca49c09219fce8060629fabc168849324ba8a2b5e3: {\"version\": true, \"format\": \"walker-rudy.progress\", \"levels\": {}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (version is not a whole number of at least 1); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:162)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.7 version true is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 92 bytes, sha256 3625114850b6fd172e2e80d11bec0c1729c2618ff88d9edcfa679c690e5d5165: {\"version\": 1, \"format\": \"walker-rudy.save\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (format is not walker-rudy.progress); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:171)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.8 wrong format is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 62 bytes, sha256 327293cf06e5d91179517d214113ba24b5582e4d896c64d2402d4bca74e15478: {\"version\": 1, \"levels\": {\"level_1\": {\"best_seconds\": 12.65}}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (format is not walker-rudy.progress); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:171)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.9 format missing is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 48 bytes, sha256 bab0ae78190c2c9f04eef9c791d3a4b2513439cfa99fcd2d3ed387d476fa44a3: {\"version\": 1, \"format\": \"walker-rudy.progress\"}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (levels is not an object); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:173)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.10 levels missing is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 71 bytes, sha256 a80abb6280c022174c4ac06051aca102f4ffac4a1171a12724d59fe207d5a2a3: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": [\"level_1\"]}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (levels is not an object); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:173)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.11 levels not an object is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 78 bytes, sha256 3d0d1d68c33148ad8b2c1af85788807b0c2c0c8ad0d9bd81ec565c3447ba8180: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": 12.65}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (the entry for level_1 is not valid); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:180)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.12 entry not an object is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 75 bytes, sha256 98b5ffcda2e18700492caf5d3dd009a41c9b388609e9a74af74bd46e87048034: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {}}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (the entry for level_1 is not valid); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:180)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.13 best_seconds missing is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 92 bytes, sha256 9604f2ade7c355acd79e451d4b5e6772b276256f9a9fb3389c24e2e0ad2cc822: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 0}}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (the entry for level_1 is not valid); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:180)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.14 best_seconds 0 is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 93 bytes, sha256 819067dfa974a17dcceb1daa787a070572a3b237be5c673eed2fb2f4e489c14f: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": -3}}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (the entry for level_1 is not valid); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:180)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.15 best_seconds -3 is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 98 bytes, sha256 596328ef4bee9fb7ffe8c5d22bf07196bf60f65ac52ab0d1c6a59cefae469554: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": \"12.65\"}}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (the entry for level_1 is not valid); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:180)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.16 best_seconds "12.65" is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 96 bytes, sha256 266c0971c5f111959e318d4ebf1be72cc4ed320f8ccdcee695425d1f77cf5418: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 1e999}}}
+WARNING: Exponent too high
+     at: built_in_strtod (core/string/ustring.cpp:2553)
+     GDScript backtrace (most recent call first):
+         [0] load_progress (res://systems/save/progress.gd:152)
+         [1] _ready (res://tests/test_save_read.gd:49)
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (the entry for level_1 is not valid); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:180)
+         [2] _ready (res://tests/test_save_read.gd:49)
+PASS  RD2.17 best_seconds 1e999 is corrupt: S5's line, empty progress, the file untouched  (loaded CORRUPT, warning "Saved progress could not be read. It will be replaced when you next finish a level.", level_1 completed false, sha256 same true, tmp false)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 127 bytes, sha256 b7a1fb0fe81fce4a70e795505a55c02f4366e69fa0b2f57fc136f43740135e40: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}, \"dunes\": {\"best_seconds\": -1}}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (the entry for dunes is not valid); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:180)
+         [2] _ready (res://tests/test_save_read.gd:57)
+PASS  RD3 F3: valid but for its last level entry, the file leaves progress empty; level_1 is not applied  (loaded CORRUPT, level_1 completed false, best -1.0)
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 96 bytes, sha256 1e4f4bdedeea9f3912b3b804dcea2385dc1d02e8a22851904957f7ad58886684: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}}}
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json, 127 bytes, sha256 b7a1fb0fe81fce4a70e795505a55c02f4366e69fa0b2f57fc136f43740135e40: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}, \"dunes\": {\"best_seconds\": -1}}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/read/progress.json could not be read (the entry for dunes is not valid); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:180)
+         [2] _ready (res://tests/test_save_read.gd:67)
+PASS  RD4 S4: after a good load (level_1 12.65), loading a bad file changes nothing in memory  (first LOADED best 12.65; then CORRUPT, best 12.65, dunes completed false)
+RESULT PASS: 20 checks, 0 failed

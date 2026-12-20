@@ -1,0 +1,76 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: no save path set; Progress.saving_enabled() false
+FIXTURE: Main on Level 1, in play (title_shown true)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+COUNTED: 27 ticks in play
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card, emptied (make: error 0); HOME is /Users/eric
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card/progress.json; Progress.load_progress() -> MISSING
+FIXTURE: Main on Level 1, in play (title_shown true)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+COUNTED: 28 ticks in play
+PASS  EC2 a first completion of Level 1 shows Level complete, its time and best with New best, and Press Enter to go on  (28 ticks; card ["Level complete", "Time 0.47 s · Best 0.47 s · New best", "Press Enter to go on"]; file best 0.46666666666667)
+INPUT: Enter on (none)
+PASS  EC1 Enter on Level 1's card goes on to Level 2, in play: no title, 3 hearts, no gear, every enemy and the health pack at its start  (level res://content/level_2/level_2.tscn, state PLAYING, Rudy PLAY, title false, hearts 3, gear NONE; every grey goblin and beetle alive at its start, the health pack in place)
+FIXTURE: Rudy placed at (8700.0, 840.0), 300 px left of Level 2's teleport circle
+INPUT: Enter on (none)
+FIXTURE: Level 2's card reached from 300 px left of its circle; Enter on it went on to res://content/giant_wood/giant_wood.tscn; tick count reset
+FIXTURE: Rudy placed at (12160.0, 840.0), 300 px left of Level 3's teleport circle
+INPUT: Enter on (none)
+PASS  EC4 Level 3's card says Press Enter to go on, and Enter there goes on to Level 4, in play with no title, 3 hearts, no gear, everything fresh  (31 ticks; card ["Level complete", "Time 0.52 s · Best 0.52 s · New best", "Press Enter to go on"]; then level res://content/level_4/level_4.tscn (level_path "res://content/level_4/level_4.tscn", title_shown true), state PLAYING, title false, hearts 3, gear NONE; every archer alive and IDLE at its place, every pirate goblin alive at its start, both swords in place, the circle locked)
+FIXTURE: a fresh Main on the title over Level 1 (Main.level_path "", title_shown false), as a new start of the game, for EC3, EC5 and EC6
+INPUT: Enter on New journey
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+PASS  EC3 a slower second run of Level 1 shows its time and the first best, with no New best; the file keeps the first best  (113 ticks after 28; card ["Level complete", "Time 1.88 s · Best 0.47 s", "Press Enter to go on"]; file best 0.46666666666667)
+INPUT: → on Level 1's card
+PASS  EC5 → (go_on) on Level 1's card still goes on to Level 2, in play  (level res://content/level_2/level_2.tscn, state PLAYING, title false, hearts 3)
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-newer, emptied (make: error 0); HOME is /Users/eric
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-newer/progress.json, 125 bytes, sha256 3bd12c6b160943dee59f8dee4c1d21b66ce7d4abcea045bcf7de7af1e6eddd68: {\"version\": 2, \"format\": \"walker-rudy.progress.v2\", \"levels\": {\"level_9\": {\"best_seconds\": 3.5}}, \"settings\": {\"music\": 0.5}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-newer/progress.json is from a newer version (2.0); it will not be written this session
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] load_progress (res://systems/save/progress.gd:166)
+         [1] use_save (res://tests/save_game_test.gd:80)
+         [2] _ready (res://tests/test_menu_end_card.gd:232)
+         [3] wait (res://tests/scorpion_rule_test.gd:518)
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-newer/progress.json; Progress.load_progress() -> NEWER
+FIXTURE: Main on Level 1, in play (title_shown true)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+COUNTED: 28 ticks in play
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-failed, emptied (make: error 0); HOME is /Users/eric
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-failed/progress.json, 96 bytes, sha256 1e4f4bdedeea9f3912b3b804dcea2385dc1d02e8a22851904957f7ad58886684: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}}}
+FIXTURE: a folder at /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-failed/progress.json.tmp (make: error 0), so the write fails
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-failed/progress.json; Progress.load_progress() -> LOADED
+FIXTURE: Main on Level 1, in play (title_shown true)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+WARNING: Progress: not saved, cannot open /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-failed/progress.json.tmp: error 12
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _save_failed (res://systems/save/progress.gd:236)
+         [1] _write (res://systems/save/progress.gd:223)
+         [2] record (res://systems/save/progress.gd:211)
+         [3] _on_portal_reached (res://app/main.gd:332)
+         [4] _on_body_entered (res://content/level_1/portal.gd:32)
+COUNTED: 28 ticks in play
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-unwritable, emptied (make: error 0); HOME is /Users/eric
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-unwritable/no_such_folder/progress.json; Progress.load_progress() -> MISSING
+FIXTURE: Main on Level 1, in play (title_shown true)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+WARNING: Progress: not saved, cannot open /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-end-card-unwritable/no_such_folder/progress.json.tmp: error 7
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _save_failed (res://systems/save/progress.gd:236)
+         [1] _write (res://systems/save/progress.gd:223)
+         [2] record (res://systems/save/progress.gd:211)
+         [3] _on_portal_reached (res://app/main.gd:332)
+         [4] _on_body_entered (res://content/level_1/portal.gd:32)
+COUNTED: 28 ticks in play
+PASS  EC6.1 with no save path, the card's time line is the time alone  (no path, 27 ticks: ["Level complete", "Time 0.45 s", "Press Enter to go on"])
+PASS  EC6.2 with a newer file, the time line is the time alone, and the file is unchanged  (newer, 28 ticks: ["Level complete", "Time 0.47 s", "Press Enter to go on"], sha256 3bd12c6b160943dee59f8dee4c1d21b66ce7d4abcea045bcf7de7af1e6eddd68 -> 3bd12c6b160943dee59f8dee4c1d21b66ce7d4abcea045bcf7de7af1e6eddd68)
+PASS  EC6.3 a failed write over an older best shows the time and the older best, no New best, and S7's line last  (failed over a best, 28 ticks: ["Level complete", "Time 0.47 s · Best 12.65 s", "Press Enter to go on", "Progress could not be saved."], sha256 1e4f4bdedeea9f3912b3b804dcea2385dc1d02e8a22851904957f7ad58886684 -> 1e4f4bdedeea9f3912b3b804dcea2385dc1d02e8a22851904957f7ad58886684)
+PASS  EC6.4 a failed write with no best shows the time alone, and S7's line last  (failed with no best, 28 ticks: ["Level complete", "Time 0.47 s", "Press Enter to go on", "Progress could not be saved."])
+RESULT PASS: 9 checks, 0 failed, 1488 frames
+WARNING: 5 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

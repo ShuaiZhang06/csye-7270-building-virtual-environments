@@ -1,0 +1,19 @@
+Pillow 10.4.0, FreeType 2.13.2, zlib 1.3.1 (Python's runtime zlib 1.2.13)
+manifest game/content/level_5/art/placeholders.json (level level_5): 16 assets
+name                         kind   shape         texture  d  status          sha256
+ENV-PASS-SKY                 ENV    backdrop  1920 x 1080  1  replaced        9d3e4091bdf4f62e44171b399b7e4c9ee52ddcf6844f86047eacf41275d521d0
+ENV-FORTRESS-SKY             ENV    backdrop  1920 x 1080  1  replaced        972996fc1e7f44364afc599200dedabca10e36711240932b9fcfa7c7d53ae706
+ENV-SNOW-GROUND-TILE         ENV    tile        448 x 676  2  replaced        95936f3bcbcf85b03c2120f99416731eac176cc5639f43b0fc0a32c6c0394e3b
+ENV-FORTRESS-GROUND-TILE     ENV    tile        448 x 676  2  replaced        81e5a8e9c552f185c5d5d142f65a2eb79043a0a767df411902672cb7c8b97cd6
+ENV-WALL-TILE                ENV    tile       448 x 1600  2  replaced        1193759392fc6ae0e95cb4064e70a234936d93cf6bc3c684036f17c4e6c292de
+ENV-SNOW-ROCK                ENV    rect        272 x 260  2  replaced        dfee11e8fed3586972bb6d23d4961f7f55227b85d0af170e67525f1e7c6d07df
+ENV-SNOW-LOG                 ENV    rect        432 x 180  2  replaced        cc0665f5ec85c3eebffc15eca579c8ea282b4a7d77dce3b0db6843862cafc400
+ENV-AVALANCHE                ENV    rect      1920 x 1080  1  replaced        5818779a277e77624ef54fdeba1ef32e86cbb18beb29b6c627807319b940dde9
+ENEMY-GUARD-WALK-A           ENEMY  capsule     358 x 282  2  replaced        d4688fe1714b8be62c5be7fe28674a3636f5f39208a2a84978d1626bb9d49584
+ENEMY-GUARD-WALK-B           ENEMY  capsule     358 x 282  2  replaced        d8d2aed67d0c43adf662dfdfe37aa20c5b9503b1c0f6ea24897ba5e81f3cd66d
+ENEMY-GUARD-TURN             ENEMY  capsule     358 x 282  2  replaced        e7aae725c7abb4fc1d4fafd981167dfc717c18efc7a27d75ae65a90685ea926a
+ENEMY-GUARD-SQUASH           ENEMY  capsule     358 x 282  2  replaced        5632da5812842927fb27938ff7d28ea743e3d14fdfd8a07d301459463564be51
+PROP-CLANK                   PROP   ellipse       96 x 96  2  replaced        e80c762554a1412d65adead535657719b2a2b58a65cd17115d153278f6ba4609
+ENV-BANNER                   ENV    rect        160 x 400  2  replaced        cf46be3fca14b94852864dc19807107de15532db79d48a00c1a8d9fc6ddc6dea
+ENV-TORCH                    ENV    rect         64 x 200  2  replaced        f6939dd73bb377f69a6370892dd79a5d2a70efae696e70a4499e84a745b32090
+ENV-FAR-GATE                 ENV    rect       800 x 1056  2  replaced        03909d7fd8d0d3fae7c0edc7597213a89aa2272aad9f6f0905146221ca75d45b

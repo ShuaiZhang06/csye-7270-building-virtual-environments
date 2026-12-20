@@ -1,0 +1,23 @@
+Pillow 10.4.0, FreeType 2.13.2, zlib 1.3.1 (Python's runtime zlib 1.2.13)
+level level_6: 19 rows in /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/assignment-10/game/content/level_6/art
+name                             texture  status          sha256
+ENV-AMBERVALE-SKY            1920 x 1080  stand-in        8828cf15321401372bcdf35acb289f7289582e454f59950a6d62146399bc6cb0
+ENV-EARTH-GROUND-TILE          448 x 676  stand-in        e3365a933e6a325249fcfd1b10dc5a3a18ea355a1dc9c08f85c686a1e25956f1
+ENV-CRATER-GROUND-TILE         448 x 676  stand-in        c82ade040f1512b1dc77486b367a78d7ecdc626a5bba2f809a6dd19113c27fd9
+ENV-DIG-LEDGE                  384 x 128  stand-in        afb324c668a2e0eda122d896b358ec2820a42b19974dcd45686c33b29551d453
+ENV-DIG-LEDGE-CRACKED          384 x 128  stand-in        65730c51a95f91283ddd11f854298b37ab1d6d9b922f74e16344a029b7cc8747
+ENV-ARENA-PLATFORM             544 x 128  stand-in        d128282939c76527a37718b77828ea82786576b3d95d5f117eb7408d70625b94
+ENV-CRYSTAL-GATE              192 x 1720  stand-in        302f488290144af5f671adde3b05a651c6cc1fbc8f09331a58a1e783062a6cd9
+ENV-CRYSTAL-SPIKES            1280 x 240  stand-in        406fc77dfeeeb37893e5352b8ac9e411d7c125cde35dd5f3c8af217323f65905
+ENEMY-VOSS-HOVER               320 x 440  stand-in        dff4803e087c1a8d8a23392ae5f6f67869fc01fbde0a44f93dde75a743076536
+ENEMY-VOSS-CAST                320 x 440  stand-in        baf51aa50e89b9182036ac501912cbbb96a3fa62934a0a3aed640738b773ce00
+ENEMY-VOSS-LAND                320 x 440  stand-in        1a373beb4212f069fd02ff709ab79ea9873e16a34ff0ded144fef5c3970678e2
+ENEMY-VOSS-HURT                320 x 440  stand-in        b1c415ac6cdfaa61827aa876032293e660028893c3308e28b04683f9aa55b647
+ENEMY-VOSS-DEFEAT              320 x 440  stand-in        daae02cff50d22fe3df633c18b9a096c8bf57dcb598bb8dc498e03b41d3ba8bb
+PROP-AMBER-BOLT                  64 x 64  stand-in        6c87a27cdc85ea5fb46a807a973260aec5b26cc65acb8f8010142fdfee461cb8
+PROP-AMBER-SHARD                96 x 176  stand-in        cdfc032843d2a48b07923381c1c729c39bab4501a1df1147b40c6a8bf511e06c
+PROP-AMBER-BEAM                 432 x 88  stand-in        26e2eb109cfcb7bf46b45ebba4c923b50e4bb46d3d3c45191f1c12f15018ad34
+PROP-VOSS-WARD                 320 x 440  stand-in        018ce89a868710e6a0fcbce94f96f4bf45d95eef916c3ee7b1268f9eff985a68
+ENV-DIGGERS                    960 x 300  stand-in        cf0073359c0755f038ae51182f345aa272fb9c38256610fc660ada70de9a37c4
+ENV-AMBER-HEART                480 x 360  stand-in        e3b24214f638b11930b6296bf490c4d679c6606f169e9ef89f34c2247b734ea9
+counts: 19 stand-in

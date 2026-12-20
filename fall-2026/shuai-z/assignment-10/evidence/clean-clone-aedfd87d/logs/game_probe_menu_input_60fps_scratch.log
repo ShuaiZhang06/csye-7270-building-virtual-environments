@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+P0 ui_accept: Enter (keycode 4194309, physical 0), Kp Enter (keycode 4194310, physical 0), Space (keycode 32, physical 0)
+P0 ui_select: InputEventJoypadButton, Space (keycode 32, physical 0)
+P0 ui_up: Up (keycode 4194320, physical 0), InputEventJoypadButton, InputEventJoypadMotion
+P0 ui_down: Down (keycode 4194322, physical 0), InputEventJoypadButton, InputEventJoypadMotion
+P0 ui_left: Left (keycode 4194319, physical 0), InputEventJoypadButton, InputEventJoypadMotion
+P0 ui_right: Right (keycode 4194321, physical 0), InputEventJoypadButton, InputEventJoypadMotion
+P0 ui_cancel: Escape (keycode 4194305, physical 0)
+P0 ui_focus_next: Tab (keycode 4194306, physical 0)
+PASS  P1 F4: a focused Button receives neither ui_accept nor restart sent with Input.action_press  (presses 0 -> 0, focus Plain/A)
+PASS  P2 (physical_keycode only) Enter and Space carrying physical_keycode only activate no Button; Down and Up move no focus  (presses 0 -> 0 after Enter, 0 after Space; focus Plain/A after Down, Plain/A after Up)
+PASS  P2 (keycode and physical_keycode) Enter and Space sent as key events each activate the focused Button once; Down and Up move the focus  (presses 0 -> 1 after Enter, 2 after Space; focus Plain/B after Down, Plain/A after Up)
+PASS  P3 a Button acts on the release of ui_accept: nothing while Enter is held for 4 frames, one press on the frame its release is read  (action_mode 1; presses while held 0; press seen 1 frame(s) after the release was sent)
+PASS  P5 Control has accessibility_name on 4.7.2: set and read back  ("accessibility_name" in Button: true; read back New journey)
+PASS  P6 on a vertical stack of equal-width Buttons, Right and Left leave the focus where it is  (focus after Right Plain/B, after Left Plain/B; sizes (400.0, 60.0), (400.0, 60.0), (400.0, 60.0))
+PASS  P7 hiding a focused Button's container leaves nothing focused  (focus Plain/A before, (none) after the hide)
+PASS  P4 paused: a pausable Button gets no Enter; ALWAYS and WHEN_PAUSED Buttons take focus from grab_focus.call_deferred() and one press each  (pausable: focus Pausable/P, presses 0; ALWAYS: focus Always/Q, presses 1; WHEN_PAUSED: focus WhenPaused/W, presses 1)
+RESULT PASS: 8 checks, 0 failed

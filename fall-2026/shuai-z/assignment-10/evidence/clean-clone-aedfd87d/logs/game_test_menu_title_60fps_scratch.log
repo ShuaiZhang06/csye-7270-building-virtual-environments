@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-none, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-none/progress.json; Progress.load_progress() -> MISSING
+FIXTURE: Main started with the title over Level 1 (level_path "", title_shown false)
+PASS  TM1 the game opens on the title over Level 1 with Rudy WAITING, and New journey has the focus from Main's first frame  (state TITLE, level res://content/level_1/level_1.tscn, Rudy WAITING; frames 0: ready true, focus New journey, 1: ready true, focus New journey, 2: ready true, focus New journey, 3: ready true, focus New journey)
+PASS  TM2 with no save file the title shows New journey and Quit, not Continue, under the name, the level and the controls line; every button's accessibility_name is its text  (buttons ["New journey", "Quit"]; lines ["Walker Rudy", "Level 1 · Harvest Fields", "←/→ or A/D move · Space jump · J slash · K block · Esc pause · ↑/↓ and Enter choose"]; mismatched names [])
+INPUT: Down
+INPUT: Down
+INPUT: Up
+INPUT: Up
+PASS  TM3 ↓ and ↑ move the focus and stop at either end; Rudy stays WAITING on the title  (focus after ↓ Quit, ↓ Quit, ↑ New journey, ↑ New journey; state TITLE, Rudy WAITING)
+INPUT: Space on New journey
+PASS  TM4 Space on New journey starts Level 1 on the same screen, in play, and Rudy does not jump  (state PLAYING, Rudy PLAY, same Main true, level res://content/level_1/level_1.tscn; y moved at most 0.00 px over 30 ticks; jump sounds +0; focus (none))
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-level-1, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-level-1/progress.json, 96 bytes, sha256 1e4f4bdedeea9f3912b3b804dcea2385dc1d02e8a22851904957f7ad58886684: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}}}
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-level-1/progress.json; Progress.load_progress() -> LOADED
+PASS  TM5 with Level 1 completed, Continue shows between New journey and Quit, and New journey has the focus  (buttons ["New journey", "Continue", "Quit"]; focus New journey)
+INPUT: Down
+INPUT: Enter on Continue
+PASS  TM6 Continue runs Level 2, the first level with no best time, in play with no title: 3 hearts, no gear  (level res://content/level_2/level_2.tscn (level_path "res://content/level_2/level_2.tscn"), state PLAYING, Rudy PLAY, title showing false, hearts 3, gear NONE; every grey goblin and beetle alive at its start, the health pack in place)
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-all, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-all/progress.json, 313 bytes, sha256 005f5cedf6a049646a9125e198e6710e0f352ba5ce87ce811ccacea2251a486e: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_1\": {\"best_seconds\": 12.65}, \"level_2\": {\"best_seconds\": 12.65}, \"giant_wood\": {\"best_seconds\": 12.65}, \"dunes\": {\"best_seconds\": 12.65}, \"level_4\": {\"best_seconds\": 12.65}, \"level_5\": {\"best_seconds\": 12.65}, \"level_6\": {\"best_seconds\": 12.65}}}
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-all/progress.json; Progress.load_progress() -> LOADED
+INPUT: Down
+INPUT: Enter on Continue
+PASS  TM7 Continue runs the last level, Level 6, since every level has a best time, in play with no title: 3 hearts, no gear  (level res://content/level_6/level_6.tscn (level_path "res://content/level_6/level_6.tscn"), state PLAYING, Rudy PLAY, title showing false, hearts 3, gear NONE; Voss asleep at home, the arena whole and open, nothing amber shown, the circle hidden and locked, the bar hidden, every guard alive and marching at its start, both swords and the health pack in place; Rudy at (300.0, 840.0))
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-giant-wood, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-giant-wood/progress.json, 99 bytes, sha256 a7dd7d06ed5dcae5f12df1eeb86f7584c70ffb4155ba6efec5ae0ef297195abd: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"giant_wood\": {\"best_seconds\": 12.65}}}
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-giant-wood/progress.json; Progress.load_progress() -> LOADED
+INPUT: Down
+INPUT: Enter on Continue
+PASS  TM8 Continue runs Level 1, the first level with no best time, in play with no title: 3 hearts, no gear  (level res://content/level_1/level_1.tscn (level_path ""), state PLAYING, Rudy PLAY, title showing false, hearts 3, gear NONE; (no scorpions on Level 1))
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-unknown, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-unknown/progress.json, 96 bytes, sha256 2d1e1bd52e571a73c860cd24217a1eca8a55872c743714d2a96c2a440ac66579: {\"version\": 1, \"format\": \"walker-rudy.progress\", \"levels\": {\"level_9\": {\"best_seconds\": 12.65}}}
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/menu-title-unknown/progress.json; Progress.load_progress() -> LOADED
+PASS  TM9 a save whose only level is not in the level list hides Continue  (Progress has level_9 true; buttons ["New journey", "Quit"])
+RESULT PASS: 9 checks, 0 failed, 123 frames
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

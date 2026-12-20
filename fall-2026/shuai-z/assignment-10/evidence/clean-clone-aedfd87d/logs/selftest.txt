@@ -1,0 +1,38 @@
+Pillow 10.4.0, FreeType 2.13.2, zlib 1.3.1 (Python's runtime zlib 1.2.13)
+PASS  the guard refuses an output folder inside assignment-10/ (tools/): manifest: output folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/assignment-10/tools is inside assignment-10/ but not a level's art folder
+self-test folder (outside assignment-10/): /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/placeholder-selftest
+game/ listed before: 882 files, by SHA-256
+Pillow 10.4.0, FreeType 2.13.2, zlib 1.3.1 (Python's runtime zlib 1.2.13)
+manifest /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/placeholder-selftest/sample/placeholders.json (level level_1): 6 assets
+name                         kind   shape         texture  d  status          sha256
+CHAR-SAMPLE-HERO             CHAR   capsule     410 x 386  2  written         440a8c91d7c0bf04bfda2ca31688a090a7dcac611f39645bccb3dc4d87299ff0
+ENEMY-SAMPLE-BEETLE          ENEMY  ellipse     358 x 282  2  written         2c5f9f99813591a4a6093b0dcda88d7a2c81cab8afec60cd0d5032b885f1dc12
+PROP-SAMPLE-STAND            PROP   rect        184 x 186  2  written         d7972a4e2ead1589374ca9f4e80ba80e0dbc74c58478d7c06585a890b1e482e0
+ENV-SAMPLE-SPIKES            ENV    triangle    236 x 152  2  written         f6d9b57e145d23d55d2703573e8408b99c94fd7db7513965ca13fa0d53333d62
+ENV-SAMPLE-GROUND-TILE       ENV    tile        448 x 676  2  written         54eb8cf985efbf129d49d367cf9de19df9a4b4beca5c824b2ce700113c5cab66
+ENV-SAMPLE-SKY               ENV    backdrop  1920 x 1080  1  written         99e6684202aa55f58164707a5a6317f98c28715268594524e86b1800c39ce661
+PASS  the sample manifest writes all 6 placeholders, each checked after writing
+PASS  two renders in memory of every sample asset are byte for byte the same
+PASS  a second run on the same manifest finds every file unchanged, with the same SHA-256
+PASS  a second folder from the same manifest gets the same SHA-256 for all 6 files
+PASS  damaged manifest: a lowercase name: rejected at row 0, nothing written (row 0 (CHAR-sample-hero): name 'CHAR-sample-hero' does not match ^(ENV|PROP|ENEMY|CHAR)-[A-Z0-9]+(-[A-Z0-9]+)*$)
+PASS  damaged manifest: ENEMY- with kind PROP: rejected at row 1, nothing written (row 1 (ENEMY-SAMPLE-BEETLE): kind 'PROP' does not match the name's prefix 'ENEMY')
+PASS  damaged manifest: a duplicate name: rejected at row 2, nothing written (row 2 (CHAR-SAMPLE-HERO): name CHAR-SAMPLE-HERO appears twice in the manifest)
+PASS  damaged manifest: a game_size that gives a fractional size at density 2: rejected at row 2, nothing written (row 2 (PROP-SAMPLE-STAND): game_size [92.25, 93] x density 2 = 184.5, not a whole number of px)
+PASS  damaged manifest: an origin outside the canvas: rejected at row 3, nothing written (row 3 (ENV-SAMPLE-SPIKES): origin [236, 10] lies outside the canvas 236 x 152)
+PASS  damaged manifest: an unknown shape: rejected at row 0, nothing written (row 0 (CHAR-SAMPLE-HERO): shape 'star' is not one of ['rect', 'ellipse', 'triangle', 'capsule', 'tile', 'backdrop'])
+PASS  damaged manifest: a tile whose width breaks the stripe period: rejected at row 4, nothing written (row 4 (ENV-SAMPLE-GROUND-TILE): tile width 440 px is not a multiple of the stripe period 32 px, so its stripes would show a seam)
+PASS  damaged manifest: a missing key: rejected at row 5, nothing written (row 5 (ENV-SAMPLE-SKY): missing keys ['density'], unknown keys [])
+PASS  damaged manifest: a level not in the list: rejected at manifest, nothing written (manifest: level 'level_9' is not in game/app/levels.gd's list ['level_1', 'level_2', 'giant_wood', 'level_4', 'level_5', 'level_6'])
+PASS  damaged manifest: a name that already exists under game/content/: rejected at row 3, nothing written (row 3 (ENV-PORTAL): name ENV-PORTAL already exists under game/content/ outside this manifest's folder)
+PASS  damaged output: one pixel changed: the placeholder check names PROP-SAMPLE-STAND.png (its bytes differ from the placeholder's render (1 of 34224 pixels differ)); --check says replaced, expected replaced
+PASS  damaged output: an added tEXt chunk: the placeholder check names PROP-SAMPLE-STAND.png (has chunks ['tEXt']; only IHDR, IDAT and IEND are allowed; its bytes differ from the placeholder's render); --check says replaced, expected replaced
+PASS  damaged output: saved as RGB: the placeholder check names PROP-SAMPLE-STAND.png (is RGB, not RGBA; its bytes differ from the placeholder's render); --check says FAIL, expected FAIL
+PASS  damaged output: one pixel short: the placeholder check names PROP-SAMPLE-STAND.png (is 183 x 186, not 184 x 186; its bytes differ from the placeholder's render); --check says FAIL, expected FAIL
+PASS  damaged output: a JPEG named .png: the placeholder check names PROP-SAMPLE-STAND.png (is not a PNG (starts with b'\xff\xd8\xff\xe0\x00\x10JF'); is JPEG, not PNG; is RGB, not RGBA); --check says FAIL, expected FAIL
+PASS  damaged output: a missing file: the placeholder check names PROP-SAMPLE-STAND.png (does not exist); --check says FAIL, expected FAIL
+PASS  a real image of the right size and mode: --check says replaced
+PASS  a rerun of the generator reports 'replaced, kept' and leaves it as it was (sha256 40cb2cc1dd58f940ecc02bd5ca23c25b4b849953f5f4b4f98f9df034404815b6)
+PASS  game/ listed after: 882 files; changed, added or removed: []
+sample SHA-256 (first folder): CHAR-SAMPLE-HERO 440a8c91d7c0bf04bfda2ca31688a090a7dcac611f39645bccb3dc4d87299ff0, ENEMY-SAMPLE-BEETLE 2c5f9f99813591a4a6093b0dcda88d7a2c81cab8afec60cd0d5032b885f1dc12, PROP-SAMPLE-STAND d7972a4e2ead1589374ca9f4e80ba80e0dbc74c58478d7c06585a890b1e482e0, ENV-SAMPLE-SPIKES f6d9b57e145d23d55d2703573e8408b99c94fd7db7513965ca13fa0d53333d62, ENV-SAMPLE-GROUND-TILE 54eb8cf985efbf129d49d367cf9de19df9a4b4beca5c824b2ce700113c5cab66, ENV-SAMPLE-SKY 99e6684202aa55f58164707a5a6317f98c28715268594524e86b1800c39ce661
+self-test: PASS

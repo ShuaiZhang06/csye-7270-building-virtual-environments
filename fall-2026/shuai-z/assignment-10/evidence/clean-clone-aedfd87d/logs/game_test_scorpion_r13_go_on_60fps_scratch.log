@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  R13.1 D and the right arrow on the title change no level  (same Main true, state TITLE, level res://content/level_1/level_1.tscn)
+PASS  R13.2 D in play, tapped and held, changes no level  (same Main true, state PLAYING, level res://content/level_1/level_1.tscn, Rudy at x 724.7)
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+PASS  R13.3 Level 1's end card shows its lines under decision F  (lines ["Level complete", "Time 2.55 s", "Press Enter to go on"]; expected ["Level complete", "Time 2.55 s", "Press Enter to go on"])
+PASS  R13.4 Enter on Level 1's card goes on to Level 2, arriving as go_on does  (level res://content/level_2/level_2.tscn, state PLAYING, title false, Rudy PLAY at (300.0, 840.0), hearts 3, gear NONE; every grey goblin and beetle alive at its start, the health pack in place)
+FIXTURE: Main.level_path set back to "" and the scene reloaded, as a new start of the game would
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's circle; D stays held into the card
+PASS  R13.5 D held from play into the card does not go on  (same Main true, end card true, 30 frames after it showed with D still held)
+PASS  R13.6 the right arrow on Level 1's card starts Level 2 in play, 3 hearts, no gear  (level res://content/level_2/level_2.tscn, state PLAYING, title false, Rudy PLAY at (300.0, 840.0), hearts 3, gear NONE)
+FIXTURE: Rudy placed at (8700.0, 840.0), 300 px left of Level 2's teleport circle
+PASS  R13.9 Level 3, reached from Level 2's card, has its four scorpions, every one BURIED at its place  (ScorpionA BURIED at 8960, ScorpionB BURIED at 10560, ScorpionC BURIED at 10860, ScorpionD BURIED at 11510)
+FIXTURE: Rudy placed at (12160.0, 840.0), 300 px left of Level 3's teleport circle
+PASS  R13.7 Level 3's card has no go_on line, and the right arrow and D do nothing there  (lines ["Level complete", "Time 0.55 s", "Press Enter to go on"] (expected ["Level complete", "Time 0.55 s", "Press Enter to go on"]), same Main true, end card true)
+FIXTURE: Main.level_path set back to "" and the scene reloaded, as a new start of the game would
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+PASS  R13.8 D on Level 1's card starts Level 2 in play, 3 hearts, no gear  (level res://content/level_2/level_2.tscn, state PLAYING, title false, Rudy PLAY at (300.0, 840.0), hearts 3, gear NONE)
+RESULT PASS: 9 checks, 0 failed, 1150 frames
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

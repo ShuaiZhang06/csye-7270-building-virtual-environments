@@ -1,0 +1,2 @@
+same    SFX-HEAL.wav  820 ms, mono, 48000 Hz, 16-bit, peak -1.00 dBFS, loudest 100 ms -13.9 dBFS RMS, from generated/raw/SFX-HEAL-03.wav 60-880 ms, sha256 d21cef4b7e8d394c803138d06eecef6a924b525157d81f27713734b7c78e7006
+check: PASS

@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INPUT: K held 30 ticks standing, then D with it for 40
+PASS  BL1 with no gear, K raises nothing and he runs at full speed  (ticks blocking or in the block pose 0 of 70; fastest 560.00 px/s; gear NONE)
+FIXTURE: Rudy placed at (2400.0, 840.0), 100 px left of the sword pickup, with no gear
+INPUT: K and D held into the pickup
+PASS  BL2 walking into the pickup with K held, the shield is up on the tick the sword is his, and he slows to half speed  (sword on tick 8, shield up on tick 8; vx then [466.67, 373.33, 280.00, 280.00, 280.00, 280.00])
+INPUT: K held 30 ticks, released; then C held 10, released
+PASS  BL3 K or C held raises the shield on the tick it is read and holds it, still; its release lowers it on its tick  (K: up on tick 0 true, down on its release's tick true; C: up true, down true; up, still and in place while held true)
+INPUT: K held, then D held 40 ticks; K released for 10; K again for 10
+PASS  BL4 blocking he walks at exactly 280 px/s, reached and left at the run's 93.3 px/s a tick  (vx [93.33, 186.67, 280.00, 280.00] ... [280.00, 280.00]; block pose every tick true; 560 again 3 ticks after K's release, 280 3 ticks after K again)
+INPUT: K held; A for one frame; then A held 30 ticks
+PASS  BL5 one tick of A turns him with the shield up and no step; A held, he walks left at 280 px/s with it up  (turned with the shield up true; no step in 10 ticks true; walking left: up every tick true, fastest -280.00 px/s)
+INPUT: K held; J for one frame; 20 ticks later K up and J down on the same frame
+PASS  BL6 J with the shield up starts no swing; K's release with J on one tick swings on that tick  (swing while up false, up throughout true, slash sounds while up +0; release + J: slashing true, up false, slash sounds +1)
+INPUT: K and J down on the same frame
+PASS  BL7 K and J read on one tick: the shield wins and no swing starts  (up and not slashing on that tick true; a swing in 20 ticks false; slash sounds +0)
+INPUT: J for one frame; K held from swing tick 1
+PASS  BL8 K held from swing tick 1: no block until the swing is over, up on tick 18  (slashing on ticks 0-16; first up on swing tick 18)
+INPUT: K held; Space for one frame
+PASS  BL9 a jump lowers the shield; it stays down in the air with K held and is up again on the tick after he lands  (takeoff: down, vy -1500, rise pose true; ticks up in the air 0; landed on tick 41, up on tick 42)
+INPUT: Space for one frame; K held from 5 ticks into the jump
+PASS  BL10 K pressed in the air raises nothing until he lands; it is up on the tick after  (ticks up in the air 0; landed on tick 37, up on tick 38)
+INPUT: A for one frame, so he faces left
+FIXTURE: Rudy placed at (1920.0, 840.0), 20 px right of goblin A's turning point, facing left toward it, with the sword
+INPUT: K held until goblin A walks into him, and on
+PASS  BL11 blocking, facing goblin A as it walks into him: the touch is not blocked, and takes the sword  (hurt within 600 ticks true (goblin A at x 1881.7, Rudy at x 1924.3); shield up until the touch true; gear NONE, hearts 3, hurt sounds +1)
+PASS  BL12 with K still held through the hurt and after, the shield never rises again: it went with the sword  (ticks up 0; pose CHAR-IDLE)
+RESULT PASS: 12 checks, 0 failed, 792 frames
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

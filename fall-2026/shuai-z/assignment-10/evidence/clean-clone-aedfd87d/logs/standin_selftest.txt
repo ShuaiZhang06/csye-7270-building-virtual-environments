@@ -1,0 +1,23 @@
+Pillow 10.4.0, FreeType 2.13.2, zlib 1.3.1 (Python's runtime zlib 1.2.13)
+game/ listed before: 882 files, by SHA-256
+PASS  the guard refuses an output folder inside assignment-10/ (tools/), writing nothing: output folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/assignment-10/tools is inside assignment-10/ but not a level's art folder
+self-test folder (outside assignment-10/): /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/stand-in-selftest
+PASS  two renders in memory of all 11 Level 2 drawings are byte for byte the same (11 of 11), each RGBA at its row's size
+PASS  over 11 grey placeholders: every row written, each file the drawing's bytes
+PASS  --check then says stand-in for every row ({'stand-in'})
+PASS  stand_ins.json records all 11 rows by SHA-256
+PASS  a rerun finds every stand-in unchanged and leaves the folder byte for byte the same
+PASS  with stand_ins.json lost, a rerun finds every file is its drawing byte for byte, writes no PNG, and records all 11 again
+PASS  an older stand-in in the record (ENV-CRUMBLE-LEDGE) is redrawn; the other 10 unchanged
+PASS  a different RGBA PNG of the right size, standing for my image (ENEMY-BEETLE-WALK-A), survives a rerun as 'replaced, kept', byte for byte
+PASS  --check says 'replaced' for it and stand-in for the rest; the record no longer lists it
+PASS  a module missing a row's function: refused, nothing written: no drawing function for PROP-HEALTH-PACK (needs draw_prop_health_pack)
+PASS  a module with a function for no manifest row: refused, nothing written: drawing functions for no manifest row: draw_env_not_in_manifest
+PASS  a drawing of the wrong size: refused, nothing written: PROP-HEALTH-PACK: the drawing is 92 x 93, not 184 x 186
+PASS  a drawing in RGB: refused, nothing written: PROP-HEALTH-PACK: the drawing is RGB, not RGBA
+PASS  a row with no file (no placeholder yet): refused, nothing written: ENV-ASHEN-SKY.png does not exist: run make_placeholders.py first
+PASS  a damaged record: refused, nothing written: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/stand-in-selftest/damaged/stand_ins.json: not a walker-rudy.stand-ins version 1 record for level_2
+PASS  a row whose file is no PNG: refused, nothing written: ENEMY-BEETLE-WALK-A.png cannot be read as an image: Truncated File Read
+PASS  game/ listed after: 882 files; changed, added or removed: []
+drawing SHA-256: ENV-ASHEN-SKY 71e9b26acec3ecbda1777ec9dccdc0ce9c8eed3a0af4f6c7bb0c67ab762e2570, ENV-ASH-GROUND-TILE aacfa1143cd5f60819eb6a8255f0676d0ebffec8c98d13964bc684152de0fe2d, ENV-CRUMBLE-LEDGE 7d5a1711d4a1e10d81b39a8ed6cc2a5d437dc7c218e172213c3319c8ff9caaac, ENV-CRUMBLE-LEDGE-CRACKED 0e813ea904c8d67cab119ea25daf4b518d0632e3df42126dd89902e5556ecec7, ENEMY-GOBLIN-GREY-WALK-A 3d58601ac84cb40fc91280eedf18c1bcf0f809a9777718f5c0ab02d64565b439, ENEMY-GOBLIN-GREY-WALK-B fe80841236bff415d60b455d85d6d6b8be640fc143c57971fc7c1918c564868c, ENEMY-GOBLIN-GREY-SQUASH d0da3e64db024a880f65500190ed86f2b197a15a42769f0ba3938d04755fa395, ENEMY-BEETLE-WALK-A f31acf23f7391c170e5c22e1065cf0ad605630d228143f0da12478f40a9d6e76, ENEMY-BEETLE-WALK-B bbb7b8012816b1dd5bbfa7cddb1679195435eac2f71e5db9249a149cc8bccd27, ENEMY-BEETLE-DEFEAT 411276bc41d5a75273167f096577ae8db7b102764bb228ea74254959a5da64c3, PROP-HEALTH-PACK fb13091de8052474bce6902fb7a833aa6b62a4b016deb816a9e938e34344b539
+self-test: PASS

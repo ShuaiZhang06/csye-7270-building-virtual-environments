@@ -1,0 +1,72 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: Rudy placed at (1700.0, 840.0), 400 px right of scorpion A (1300), out of its 250 px reach, 300 px left of the sword (2000)
+INPUT: A held until Rudy is at x <= 1350 or is hit; no input after that
+INPUT: A released at tick 47, Rudy at x 1350.0
+HIT: a-no-gear #1 at tick 51, - ticks after the previous hit, cost heart, hearts 2, gear NONE, Rudy HURT at x 1335.6; A CHASING at x 1304.3 facing 1, on his left
+HIT: a-no-gear #2 at tick 123, 72 ticks after the previous hit, cost heart, hearts 1, gear NONE, Rudy HURT at x 1395.1; A CHASING at x 1390.8 facing 1, on his left
+HIT: a-no-gear #3 at tick 195, 72 ticks after the previous hit, cost heart, hearts 0, gear NONE, Rudy DEFEATED at x 1450.3; A CHASING at x 1450.3 facing 1, on his same x
+CASE: a-no-gear: 3 hits, ended DEFEATED; A first CHASING at tick 51; ticks between hits [72, 72]; at the end Rudy DEFEATED at x 1450.3, hearts 0, gear NONE; A CHASING at x 1450.3
+FIXTURE: Rudy placed at (1900.0, 840.0), left of the sword (2000), 600 px right of scorpion A (1300), out of its reach
+INPUT: D held until Rudy has the sword
+INPUT: A held until Rudy is at x <= 1350 or is hit; no input after that
+INPUT: A released at tick 75, Rudy at x 1349.3
+HIT: a-sword #1 at tick 79, - ticks after the previous hit, cost gear, hearts 3, gear NONE, Rudy HURT at x 1334.9; A CHASING at x 1304.3 facing 1, on his left
+HIT: a-sword #2 at tick 151, 72 ticks after the previous hit, cost heart, hearts 2, gear NONE, Rudy HURT at x 1394.5; A CHASING at x 1390.2 facing 1, on his left
+HIT: a-sword #3 at tick 223, 72 ticks after the previous hit, cost heart, hearts 1, gear NONE, Rudy HURT at x 1454.0; A CHASING at x 1449.7 facing 1, on his left
+HIT: a-sword #4 at tick 295, 72 ticks after the previous hit, cost heart, hearts 0, gear NONE, Rudy DEFEATED at x 1509.2; A CHASING at x 1509.2 facing 1, on his same x
+CASE: a-sword: 4 hits, ended DEFEATED; A first CHASING at tick 79; ticks between hits [72, 72, 72]; at the end Rudy DEFEATED at x 1509.2, hearts 0, gear NONE; A CHASING at x 1509.2
+FIXTURE: Rudy placed at (3860.0, 840.0), 10 px right of scorpion D (3850), 240 px left of the gap (4100); no input
+CASE: ledge start 3860: D first CHASING at tick 25; first hit tick 25, Rudy x 3864.3, D x 3854.3, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 3979.0
+FIXTURE: Rudy placed at (3870.0, 840.0), 20 px right of scorpion D (3850), 230 px left of the gap (4100); no input
+CASE: ledge start 3870: D first CHASING at tick 25; first hit tick 25, Rudy x 3874.3, D x 3854.3, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 3989.0
+FIXTURE: Rudy placed at (3880.0, 840.0), 30 px right of scorpion D (3850), 220 px left of the gap (4100); no input
+CASE: ledge start 3880: D first CHASING at tick 25; first hit tick 25, Rudy x 3884.3, D x 3854.3, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 3999.0
+FIXTURE: Rudy placed at (3890.0, 840.0), 40 px right of scorpion D (3850), 210 px left of the gap (4100); no input
+CASE: ledge start 3890: D first CHASING at tick 25; first hit tick 25, Rudy x 3894.3, D x 3854.3, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4009.0
+FIXTURE: Rudy placed at (3900.0, 840.0), 50 px right of scorpion D (3850), 200 px left of the gap (4100); no input
+CASE: ledge start 3900: D first CHASING at tick 25; first hit tick 25, Rudy x 3904.3, D x 3854.3, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4019.0
+FIXTURE: Rudy placed at (3910.0, 840.0), 60 px right of scorpion D (3850), 190 px left of the gap (4100); no input
+CASE: ledge start 3910: D first CHASING at tick 25; first hit tick 26, Rudy x 3914.3, D x 3858.7, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4029.0
+FIXTURE: Rudy placed at (3920.0, 840.0), 70 px right of scorpion D (3850), 180 px left of the gap (4100); no input
+CASE: ledge start 3920: D first CHASING at tick 25; first hit tick 29, Rudy x 3924.3, D x 3871.7, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4039.0
+FIXTURE: Rudy placed at (3930.0, 840.0), 80 px right of scorpion D (3850), 170 px left of the gap (4100); no input
+CASE: ledge start 3930: D first CHASING at tick 25; first hit tick 31, Rudy x 3934.3, D x 3880.3, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4049.0
+FIXTURE: Rudy placed at (3940.0, 840.0), 90 px right of scorpion D (3850), 160 px left of the gap (4100); no input
+CASE: ledge start 3940: D first CHASING at tick 25; first hit tick 33, Rudy x 3944.3, D x 3889.0, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4059.0
+FIXTURE: Rudy placed at (3950.0, 840.0), 100 px right of scorpion D (3850), 150 px left of the gap (4100); no input
+CASE: ledge start 3950: D first CHASING at tick 25; first hit tick 36, Rudy x 3954.3, D x 3902.0, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4060.9
+FIXTURE: Rudy placed at (3960.0, 840.0), 110 px right of scorpion D (3850), 140 px left of the gap (4100); no input
+CASE: ledge start 3960: D first CHASING at tick 25; first hit tick 38, Rudy x 3964.3, D x 3910.7, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4062.3
+FIXTURE: Rudy placed at (3970.0, 840.0), 120 px right of scorpion D (3850), 130 px left of the gap (4100); no input
+CASE: ledge start 3970: D first CHASING at tick 25; first hit tick 40, Rudy x 3974.3, D x 3919.3, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4063.8
+FIXTURE: Rudy placed at (3980.0, 840.0), 130 px right of scorpion D (3850), 120 px left of the gap (4100); no input
+CASE: ledge start 3980: D first CHASING at tick 25; first hit tick 43, Rudy x 3984.3, D x 3932.3, D on his left; hits 3; fell into the gap: no; hearts 3 -> 0; ended DEFEATED; D CHASING at x 4060.9
+FIXTURE: Rudy placed at (3990.0, 840.0), 140 px right of scorpion D (3850), 110 px left of the gap (4100); no input
+CASE: ledge start 3990: D first CHASING at tick 25; first hit tick 45, Rudy x 3994.3, D x 3941.0, D on his left; hits 2; fell into the gap: yes, at tick 157, after hit 2, Rudy x 4122.4 y 1377.9; hearts 3 -> 0; ended FALLEN; D CHASING at x 4062.4
+FIXTURE: Rudy placed at (4000.0, 840.0), 150 px right of scorpion D (3850), 100 px left of the gap (4100); no input
+CASE: ledge start 4000: D first CHASING at tick 25; first hit tick 47, Rudy x 4004.3, D x 3949.7, D on his left; hits 2; fell into the gap: yes, at tick 156, after hit 2, Rudy x 4142.5 y 1381.3; hearts 3 -> 0; ended FALLEN; D CHASING at x 4063.8
+FIXTURE: Rudy placed at (4010.0, 840.0), 160 px right of scorpion D (3850), 90 px left of the gap (4100); no input
+CASE: ledge start 4010: D first CHASING at tick 25; first hit tick 50, Rudy x 4014.3, D x 3962.7, D on his left; hits 2; fell into the gap: yes, at tick 153, after hit 2, Rudy x 4167.5 y 1377.7; hearts 3 -> 0; ended FALLEN; D CHASING at x 4062.3
+FIXTURE: Rudy placed at (4020.0, 840.0), 170 px right of scorpion D (3850), 80 px left of the gap (4100); no input
+CASE: ledge start 4020: D first CHASING at tick 25; first hit tick 52, Rudy x 4024.3, D x 3971.3, D on his left; hits 2; fell into the gap: yes, at tick 155, after hit 2, Rudy x 4177.5 y 1377.7; hearts 3 -> 0; ended FALLEN; D CHASING at x 4062.3
+FIXTURE: Rudy placed at (4030.0, 840.0), 180 px right of scorpion D (3850), 70 px left of the gap (4100); no input
+CASE: ledge start 4030: D first CHASING at tick 25; first hit tick 54, Rudy x 4034.3, D x 3980.0, D on his left; hits 2; fell into the gap: yes, at tick 157, after hit 2, Rudy x 4187.5 y 1377.7; hearts 3 -> 0; ended FALLEN; D CHASING at x 4062.3
+FIXTURE: Rudy placed at (4040.0, 840.0), 190 px right of scorpion D (3850), 60 px left of the gap (4100); no input
+CASE: ledge start 4040: D first CHASING at tick 25; first hit tick 56, Rudy x 4044.3, D x 3988.7, D on his left; hits 2; fell into the gap: yes, at tick 159, after hit 2, Rudy x 4197.5 y 1377.7; hearts 3 -> 0; ended FALLEN; D CHASING at x 4062.3
+FIXTURE: Rudy placed at (4050.0, 840.0), 200 px right of scorpion D (3850), 50 px left of the gap (4100); no input
+CASE: ledge start 4050: D first CHASING at tick 25; first hit tick 59, Rudy x 4054.3, D x 4001.7, D on his left; hits 1; fell into the gap: yes, at tick 96, after hit 1, Rudy x 4132.9 y 1373.0; hearts 3 -> 1; ended FALLEN; D CHASING at x 4062.3
+FIXTURE: Rudy placed at (4060.0, 840.0), 210 px right of scorpion D (3850), 40 px left of the gap (4100); no input
+CASE: ledge start 4060: D first CHASING at tick 25; first hit tick 61, Rudy x 4064.3, D x 4010.3, D on his left; hits 1; fell into the gap: yes, at tick 98, after hit 1, Rudy x 4142.7 y 1381.8; hearts 3 -> 1; ended FALLEN; D CHASING at x 4062.3
+FIXTURE: Rudy placed at (4070.0, 840.0), 220 px right of scorpion D (3850), 30 px left of the gap (4100); no input
+CASE: ledge start 4070: D first CHASING at tick 25; first hit tick 63, Rudy x 4074.3, D x 4019.0, D on his left; hits 1; fell into the gap: yes, at tick 94, after hit 1, Rudy x 4168.0 y 1377.7; hearts 3 -> 1; ended FALLEN; D CHASING at x 4062.3
+FIXTURE: Rudy placed at (4080.0, 840.0), 230 px right of scorpion D (3850), 20 px left of the gap (4100); no input
+CASE: ledge start 4080: D first CHASING at tick 25; first hit tick 66, Rudy x 4084.3, D x 4032.0, D on his left; hits 1; fell into the gap: yes, at tick 97, after hit 1, Rudy x 4178.0 y 1377.7; hearts 3 -> 1; ended FALLEN; D CHASING at x 4062.3
+FIXTURE: Rudy placed at (4090.0, 840.0), 240 px right of scorpion D (3850), 10 px left of the gap (4100); no input
+CASE: ledge start 4090: D first CHASING at tick 25; first hit tick 68, Rudy x 4094.3, D x 4040.7, D on his left; hits 1; fell into the gap: yes, at tick 99, after hit 1, Rudy x 4188.0 y 1377.7; hearts 3 -> 1; ended FALLEN; D CHASING at x 4062.3
+AUDIT END: setup ok, 33 HIT/CASE lines, 6804 frames
+AUDIT DIGEST sha1 3793a39b6d0533e388e9a8d72abb973856f16193
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

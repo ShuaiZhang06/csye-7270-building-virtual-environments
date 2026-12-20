@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-unwritable, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-unwritable/no_such_folder/progress.json; Progress.load_progress() -> MISSING
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+WARNING: Progress: not saved, cannot open /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-unwritable/no_such_folder/progress.json.tmp: error 7
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _save_failed (res://systems/save/progress.gd:236)
+         [1] _write (res://systems/save/progress.gd:223)
+         [2] record (res://systems/save/progress.gd:211)
+         [3] _on_portal_reached (res://app/main.gd:332)
+         [4] _on_body_entered (res://content/level_1/portal.gd:32)
+PASS  GU1 when the save fails, the end card's last line is S7's, nothing is written and progress stays empty  (card ["Level complete", "Time 0.45 s", "Press Enter to go on", "Progress could not be saved."]; folder made false; level_1 completed false)
+INPUT: Enter on the card
+PASS  GU2 S8: the game stays playable: Enter on the card goes on to Level 2, in play  (state PLAYING, Rudy PLAY, hearts 3, level res://content/level_2/level_2.tscn)
+RESULT PASS: 2 checks, 0 failed, 176 frames
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

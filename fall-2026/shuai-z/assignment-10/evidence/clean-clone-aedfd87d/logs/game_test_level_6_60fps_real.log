@@ -1,0 +1,116 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: a fresh Main on Level 6, in play at its start (Main.level_path res://content/level_6/level_6.tscn): part 1: the arena stand, then the fight to its end
+NOTE: on arrival, Voss asleep at home, the arena whole and open, nothing amber shown, the circle hidden and locked, the bar hidden, every guard alive and marching at its start, both swords and the health pack in place
+FIXTURE: Rudy placed at (5840.0, 840.0), in the arena stand, without gear
+FIXTURE: Rudy placed at (4706.667, 840.0), overlapping GuardC, to lose the sword
+FIXTURE: Rudy placed at (5840.0, 840.0), in the empty arena stand, without gear, standing
+FIXTURE: Rudy placed at (5700.0, 840.0), left of the stand, with the sword, while the stand fills again
+INPUT: D held through the stand to x 5880
+PASS  AS1 the arena stand: taken, back exactly 180 ticks later, then gives the sword to a Rudy without gear standing in it; passed with the sword, it stays  (took the sword true; lost it to GuardC true; back 180 ticks after it was taken; the sword again 1 tick(s) later true (taken again true); filled again true, then passed with the sword: taken false, visible true, gear SWORD)
+INPUT: D held until Voss wakes
+FIXTURE: Rudy placed at (5200.0, 840.0), behind the gate until he comes down to kneel
+FIXTURE: Rudy placed at (6480.0, 960.0), in the crater, 80 px left of where he kneels, as he starts down
+INPUT: J, Voss LAND, health 24
+INPUT: J, Voss LAND, health 22
+INPUT: J, Voss LAND, health 20
+INPUT: J, Voss LAND, health 18
+FIXTURE: Rudy placed at (5200.0, 840.0), behind the gate until he comes down again
+FIXTURE: Rudy placed at (6480.0, 960.0), in the crater, 80 px left of where he kneels, as he starts down
+INPUT: J, Voss LAND, health 16
+INPUT: J, Voss LAND, health 14
+INPUT: J, Voss LAND, health 12
+INPUT: J, Voss LAND, health 10
+FIXTURE: Rudy placed at (5200.0, 840.0), behind the gate until he comes down again
+FIXTURE: Rudy placed at (6480.0, 960.0), in the crater, 80 px left of where he kneels, as he starts down
+INPUT: J, Voss LAND, health 8
+INPUT: J, Voss LAND, health 6
+INPUT: J, Voss LAND, health 4
+INPUT: J, Voss LAND, health 2
+PASS  BB1 the bar: while he is awake and alive, its lit pips equal his health / 2 on every tick, through every cut  (1946 frames from the wake to his death, 12 changes of health; lit pips = health / 2 on every one)
+INPUT: D held into the circle
+PASS  VS14 the end: the swing to 0 makes him DEFEATED with nothing amber shown; 90 ticks later he is dead and hidden, and on that tick the circle shows and the bar hides; Rudy walks into the circle: COMPLETE  (DEFEATED at health 0, bolts [false, false, false], shards [false, false, false], beam false; dead 90 ticks later (dead true, visible false); circle shown true (the frame before false), unlocked true; bar shown false; Main COMPLETE)
+FIXTURE: a fresh Main on Level 6, in play at its start (Main.level_path res://content/level_6/level_6.tscn): part 2: Voss through his three phases
+NOTE: on arrival, Voss asleep at home, the arena whole and open, nothing amber shown, the circle hidden and locked, the bar hidden, every guard alive and marching at its start, both swords and the health pack in place
+FIXTURE: Rudy placed at (5720.0, 840.0), over the waystone, left of the wake line, to light it for the falls of VS12 and VS15
+FIXTURE: Rudy placed at (5850.0, 840.0), past the gate, 70 px left of the wake line (he takes the arena stand's sword there)
+PASS  VS1 asleep: with Rudy at the start for 300 ticks, then past the gate for 120, Voss HOVER at home, not awake, health 24; the gate open; the bar hidden; no bolt shown  (430 frames; all as expected; waystone lit true, checkpoint waystone, gear SWORD)
+INPUT: D held until Voss wakes
+PASS  VS2 the wake: awake within 1 tick of Rudy's x reaching 5920; the gate closed; the bar shows 12 lit pips; he flies toward (7120, 320) at 12 px a tick  (x reached 5920 on frame 9, awake on frame 10; gate closed true (shape disabled false); bar shown true, 12 lit; 47 steps [12.0, 12.0, 12.0, 12.0, 12.0], then at (7120.0, 320.0))
+INPUT: K held, facing right, through phase 1's first cycle
+PASS  VS3 phase 1's rhythm: each TELEGRAPH 36 ticks with the CAST frame throughout; VOLLEY every 150 ticks; after the third, LAND at (6560, 960) for exactly 120 ticks; then HOVER  (tells [36, 36, 36] (CAST throughout true); volleys at [106, 256, 406], gaps [150, 150]; LAND runs [[591, 120]]; then HOVER)
+PASS  VS5 blocked: Rudy with the sword, on the floor, holding K toward Voss: the bolt that reaches him bursts; hearts 3, gear SWORD, no hurt sound  (3 of 3 middle bolts burst at his shield (last seen 41, 41, 41 px from his chest); hurt sounds +0; hearts 3, gear SWORD)
+FIXTURE: Rudy placed at (7120.0, 400.0), overlapping Voss as he hovers at his side point (7120, 320), feet 80 px below his
+HIT: frame 3573, Voss HOVER tick 73 ph1 hp24 at (7120, 320), awake true; bar true 12; gate true; Rudy (7114, 394) HURT hearts 3 gear NONE
+HIT: frame 3676, Voss HOVER tick 34 ph1 hp24 at (7120, 320), awake true; bar true 12; gate true; Rudy (6979, 693) HURT hearts 2 gear NONE
+PASS  VS4 a volley: three bolts at his hand on VOLLEY's first tick, the middle aimed at Rudy's chest (within 0.5 degrees), the others 14 degrees either side, 8 px a tick; Rudy without gear, standing still, is hit by the middle one  (at his hand true; middle off by 0.000 degrees; the others at 14.000 and -14.000; steps 8.000, 8.000, 8.000; Rudy standing still true (gear NONE); hit 44 frames later, the middle bolt hidden on that frame true; hearts 3 -> 2, hurt sounds +1)
+FIXTURE: Rudy placed at (5840.0, 840.0), in the arena stand, without gear, for the cuts of VS6 and VS8
+FIXTURE: Rudy placed at (5200.0, 840.0), behind the gate, where nothing of Voss's reaches, until he comes down to kneel
+NOTE: a swing starts 1 frame(s) after J is sent
+FIXTURE: Rudy placed at (6480.0, 960.0), in the crater, 80 px left of where he kneels, as he starts down
+INPUT: J with Voss 12 ticks from kneeling
+INPUT: J, Voss LAND, health 24
+INPUT: J, Voss LAND, health 22
+PASS  VS6 the cut: a swing on his way down is refused (health 24, the Ward shown exactly 18 ticks); in LAND one swing takes exactly 2 over several live ticks, the next 2 more  (swing sent 12 ticks before he knelt; ward runs [[8, 18]] (on frame 8, Voss HOVER, landing true); health stayed 24 true; in LAND (from frame 11): first swing health [24, 22] over 9 live ticks in LAND, second [22, 20])
+INPUT: J, Voss LAND, health 20
+INPUT: J, Voss LAND, health 18
+INPUT: J, Voss HURT, health 16
+PASS  VS8 the first threshold: the swing to 16 makes him HURT for exactly 30 ticks; a swing during it leaves 16; then phase 2, its first tell for SHARDS  (swings [20, 18], [18, 16]; HURT runs [[20, 30]] from the cut's frame (20); a swing in HURT, 9 live ticks, health [16, 16]; then phase 2, tell for SHARDS, health 16)
+INPUT: K held, facing right, on the middle spot
+HIT: frame 4395, Voss SHARDS tick 25 ph2 hp16 at (7120, 320), awake true; bar true 8; gate true; Rudy (6477, 953) HURT hearts 2 gear NONE
+FIXTURE: Rudy placed at (5840.0, 840.0), in the arena stand, without gear, for VS10's spikes
+FIXTURE: Rudy placed at (5200.0, 840.0), behind the gate for phase 2's first volley
+FIXTURE: Rudy placed at (6400.0, 960.0), in the crater, clear of where he kneels, before the spikes' tell
+INPUT: K held, facing right, in the crater
+HIT: frame 4671, Voss SPIKES tick 1 ph2 hp16 at (7120, 320), awake true; bar true 8; gate true; Rudy (6397, 953) HURT hearts 2 gear NONE
+FIXTURE: Rudy placed at (5200.0, 840.0), behind the gate for phase 2's second volley
+FIXTURE: Rudy placed at (5840.0, 840.0), in the arena stand, without gear, for phase 2's cuts
+FIXTURE: Rudy placed at (6480.0, 960.0), in the crater, 80 px left of where he kneels, as he starts down
+INPUT: J, Voss LAND, health 16
+INPUT: J, Voss LAND, health 14
+FIXTURE: Rudy placed at (6560.0, 760.0), 200 px above where he kneels (his head at 780), falling onto him with no input
+PASS  VS7 his touch: Rudy overlapping him while he hovers is hit; falling onto him while he kneels does nothing  (hurt sounds +1, hearts 3 -> 3, gear SWORD -> NONE; falling onto him while he kneels: stomp +0, hurt +0, hearts 2 -> 2, gear SWORD -> SWORD, health 12 -> 12, landed at y 960.0, 34 ticks of LAND left)
+FIXTURE: Rudy placed at (6480.0, 960.0), back in the crater, clear of him, before he rises
+PASS  VS11 phase 2's rhythm: SHARDS, VOLLEY, SPIKES, VOLLEY, each tell 150 ticks after the last; then LAND for exactly 90 ticks (two cuts in it)  (tells ["SHARDS", "VOLLEY", "SPIKES", "VOLLEY"] at [0, 150, 300, 450]; LAND runs [90]; cuts [16, 14], [14, 12])
+FIXTURE: Rudy placed at (6560.0, 960.0), 80 px right of the middle spot (6480.0) and 140 px left of the right one (6700.0)
+PASS  VS9 shards: three spots at Rudy's x and 220 px either side, glowing 48 ticks before the drop; on the middle spot holding K he is hit (gear lost); 80 px off every spot he is not  (spots [6261.5556640625, 6481.5556640625, 6701.5556640625] around x 6481.6 (ok true); glow runs [[0, 48]]; on the middle spot holding K (blocking false): hurt +1, gear SWORD -> NONE, hearts 2 -> 2; then, in the next cycle, at x 6560.0 with spots [6260.0, 6480.0, 6700.0]: hurt +0, gear SWORD -> SWORD, hearts 2 -> 2)
+INPUT: K held, facing right, through the volley
+FIXTURE: Rudy placed at (6240.0, 690.0), 10 px above the middle of PlatformA, before the spikes' tell
+INPUT: K held, facing right, on PlatformA
+PASS  VS10 spikes: the crater glows exactly 48 ticks, then they rise; in the crater holding K he is hit; on PlatformA he is not  (glow runs [[98, 48]], rising on frame 146; in the crater holding K (blocking true): hurt +1, gear NONE, hearts 2 -> 2; on PlatformA (y 699.9) while they rose to 110.0 px and sank: hurt +0, gear SWORD -> SWORD, hearts 2 -> 2)
+FIXTURE: Rudy placed at (6480.0, 960.0), in the crater, 80 px left of where he kneels, as he starts down
+INPUT: J, Voss LAND, health 12
+INPUT: J, Voss LAND, health 10
+FIXTURE: Rudy placed at (7200.0, 800.0), 40 px above FloorR's walk line, after it crumbled
+FIXTURE: Rudy placed at (6480.0, 900.0), 60 px above the crater's floor, before he fell further
+FIXTURE: Rudy placed at (6240.0, 640.0), 60 px above PlatformA
+FIXTURE: Rudy placed at (6480.0, 960.0), in the crater, to stand for the beam
+PASS  VS12 the second threshold: the swing to 8 makes him HURT 30 ticks; then phase 3, its tell for BEAM; both outer floors shake 36 ticks and lose their collision (a Rudy on FloorR falls); the crater and the platforms still hold him  (swings [12, 10], [10, 8]; HURT [30]; phase 3, tell for BEAM; FloorL shook [[0, 36]], FloorR [36], FloorL FALLEN on frame 36 after HURT ended; shapes disabled true; placed on FloorR he fell to y 897.8 (true); crater held true, PlatformA held true)
+INPUT: K held, facing right, for the first beam
+INPUT: Space held 20 frames, the bar's near end 132.4 px from him
+HIT: frame 6701, Voss BEAM tick 23 ph3 hp8 at (7120, 896), awake true; bar true 4; gate true; Rudy (6477, 953) HURT hearts 2 gear NONE
+PASS  VS13 the beam: at Rudy's feet - 100 on its tell's first tick, 18 px a tick; blocked, it bursts with nothing lost and no push; jumped at 150 px, it misses; standing still, he is hit  (beam_y 860.0, his feet 960.0 (aiming true); bar steps [-18.0, -18.0, -18.0, -18.0]; blocking: hurt +0, gear SWORD -> SWORD, hearts 2 -> 2, x 6481.6 -> 6481.6, the bar last 124 px from him; a jump with the bar's near end 132.4 px away: hurt +0, gear SWORD -> SWORD; standing: hurt +1, gear SWORD -> NONE)
+FIXTURE: Rudy placed at (6700.0, 960.0), in the crater, right of where he kneels, to walk off its right edge
+INPUT: D held off the crater's right edge
+HIT: frame 6795, Voss LAND tick 46 ph3 hp8 at (6560, 960), awake true; bar true 4; gate true; Rudy (7086, 1371) FALLEN hearts 1 gear NONE
+PASS  VS15 a fall carries on: off the crater's edge, a heart lost; up at (5840, 840); his health and phase kept, awake, nothing amber shown, a new cycle; both floors still crumbled, the gate closed  (hearts 2 -> 1; up at (5840.0, 840.0); Voss health 8 -> 8, phase 3, awake true; on the frame Rudy was back (35 after the fall, Rudy at (5840.0, 840.0)), Voss HOVER tick 1 at (6572.0, 320.0), then at (6584.0, 320.0); then bolts [false, false, false], shards [false, false, false], beam false; floors FALLEN, FALLEN; gate closed true)
+INPUT: D held off the entrance ledge into the left pit
+HIT: frame 6908, Voss HOVER tick 78 ph3 hp8 at (7120, 320), awake true; bar true 4; gate true; Rudy (6151, 1373) FALLEN hearts 0 gear SWORD
+PASS  VS16 the last heart starts over: back at (300, 840), the waystone dark, and Level 6 as it arrives  (35 frames after the fall he was at (300.0, 840.0); hearts 3; waystone dark true, checkpoint start; a frame later: Voss asleep at home, the arena whole and open, nothing amber shown, the circle hidden and locked, the bar hidden, every guard alive and marching at its start, both swords and the health pack in place)
+PASS  CM2 back at the opening: on the first tick he is at (300, 840), the view's left edge is 0  (view's left edge 0.00 as drawn on that frame (read at its start, during Main's reset, 4410.60))
+FIXTURE: a fresh Main on Level 6, in play at its start (Main.level_path res://content/level_6/level_6.tscn): part 3: the dig ledge and the pack on the mound
+NOTE: on arrival, Voss asleep at home, the arena whole and open, nothing amber shown, the circle hidden and locked, the bar hidden, every guard alive and marching at its start, both swords and the health pack in place
+FIXTURE: Rudy placed at (2296.0, 780.0), 60 px above the middle of DigLedgeA, with no input
+PASS  DL1 a dig ledge: TOUCHED, CRACKED 36 ticks later, FALLEN 24 after that; its art ENV-DIG-LEDGE, then -CRACKED, under res://content/level_6/art/  (TOUCHED on frame 9, CRACKED on 45, FALLEN on 69; textures seen ["ENV-DIG-LEDGE.png", "ENV-DIG-LEDGE-CRACKED.png"]; each as its state)
+HIT: frame 7040, Voss HOVER tick 98 ph1 hp24 at (6560, 320), awake false; bar false 0; gate false; Rudy (2296, 1373) FALLEN hearts 2 gear NONE
+FIXTURE: Rudy placed at (3940.0, 720.0), on the mound, 80 px left of the pack
+INPUT: D held into the pack
+FIXTURE: Rudy placed at (2490.0, 700.0), over the dig's gap, with no input
+HIT: frame 7153, Voss HOVER tick 78 ph1 hp24 at (6560, 320), awake false; bar false 0; gate false; Rudy (2513, 1372) FALLEN hearts 2 gear NONE
+PASS  LP1 the pack on the mound: at 2 hearts it gives one back and is taken; after a death it is back at (4020, 720)  (hearts 2, taken true, hearts then 3; after a fall: taken false, visible true, at (4020.0, 720.0), under Enemies)
+FIXTURE: a fresh Main on Level 6, in play at its start (Main.level_path res://content/level_6/level_6.tscn): part 4: the camera
+NOTE: on arrival, Voss asleep at home, the arena whole and open, nothing amber shown, the circle hidden and locked, the bar hidden, every guard alive and marching at its start, both swords and the health pack in place
+FIXTURE: Rudy placed at (5000.0, 840.0), on the Middle ground, 600 px left of the gate (GuardC at x 4704)
+INPUT: D held to x 6000, then K and D to x 6150, then K
+PASS  CM1 the camera: below x 5600 it follows him; within 60 ticks of x 5600 the view's left edge is 5600 +- 2 and stays so for 600 ticks in the arena  (following ok; left edge 5598.10 60 ticks after he reached x 5600, within 2 px of 5600 from 60 ticks after; then 0 of 600 frames off; Rudy between x 6087 and 6157; hurt sounds there +0)
+RESULT PASS: 22 checks, 0 failed, 8029 frames

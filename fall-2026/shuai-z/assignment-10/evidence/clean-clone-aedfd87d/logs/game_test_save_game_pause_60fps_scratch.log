@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-pause-a, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-pause-b, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-pause-a/progress.json; Progress.load_progress() -> MISSING
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+COUNTED: run A, no pause: 57 ticks; file best 0.95
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-pause-b/progress.json; Progress.load_progress() -> MISSING
+INPUT: Esc after 12 counted ticks
+INPUT: Esc after 120 paused frames
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+COUNTED: run B, with the pause: 57 ticks; file best 0.95
+PASS  PA1 run B stayed paused for 120 frames, and no tick of play ran meanwhile  (120 paused frames; counted ticks 13 before, 13 after)
+PASS  PA2 the same route with and without a 120-frame pause writes the same best_seconds  (A 0.95 (57 ticks), B 0.95 (57 ticks))
+RESULT PASS: 2 checks, 0 failed, 239 frames
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

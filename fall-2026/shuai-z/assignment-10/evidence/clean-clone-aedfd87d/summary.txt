@@ -1,0 +1,147 @@
+clone HEAD aedfd87d9817a3d3cac9e664ab82b2d7e727a691
+godot --version: 4.7.2.stable.official.ed1daf0bf
+files tracked in assignment-10: 758; .godot tracked: 0; export_credentials tracked: 0; largest: 2012163 game/content/giant_wood/art/ENV-GIANT-WOOD-SKY.png
+git status before import:
+import game exit 0  ERROR-lines 0
+import teach/solution exit 0  ERROR-lines 0
+import teach/starter exit 0  ERROR-lines 0
+git status after import:
+real     game           test_real_folder_before.tscn           60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+real     game           test_user_dir_probe.gd                 60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+scratch  game           test_user_dir_probe.gd                 60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+scratch  game           test_rudy_clips.tscn                   60       exit 0  PASS-lines 52  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 51 checks, 0 failed
+scratch  game           test_rudy_states.tscn                  60       exit 0  PASS-lines 100  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 99 checks, 0 failed, 6933 ticks
+scratch  game           test_rudy_edges.tscn                   60       exit 0  PASS-lines 109  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 108 checks, 0 failed, 6517 ticks, 60 fps
+scratch  game           test_rudy_edges.tscn                   30       exit 0  PASS-lines 67  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 66 checks, 0 failed, 642 ticks, 30 fps
+scratch  game           test_rudy_pin.tscn                     60       exit 0  PASS-lines 21  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 20 checks, 0 failed, 953 ticks
+scratch  game           checks.tscn                            60       exit 0  PASS-lines 141  FAIL-lines 0  ERROR:-lines 1  all checks passed
+scratch  game           invulnerable_tint_checks.tscn          30       exit 0  PASS-lines 15  FAIL-lines 0  ERROR:-lines 1  all checks passed
+scratch  game           invulnerable_tint_checks.tscn          60       exit 0  PASS-lines 15  FAIL-lines 0  ERROR:-lines 1  all checks passed
+scratch  game           invulnerable_tint_checks.tscn          144      exit 0  PASS-lines 15  FAIL-lines 0  ERROR:-lines 1  all checks passed
+scratch  game           test_slash_sparks_config.gd            60       exit 0  PASS-lines 109  FAIL-lines 0  ERROR:-lines 0  
+scratch  game           test_slash_sparks_state.tscn           60       exit 0  PASS-lines 14  FAIL-lines 0  ERROR:-lines 1  all checks passed
+scratch  game           test_run_dust_config.gd                60       exit 0  PASS-lines 62  FAIL-lines 0  ERROR:-lines 0  
+scratch  game           test_run_dust_config.gd                realtime exit 0  PASS-lines 62  FAIL-lines 0  ERROR:-lines 0  
+scratch  game           test_run_dust_state.tscn               60       exit 0  PASS-lines 14  FAIL-lines 0  ERROR:-lines 1  all checks passed
+scratch  game           test_input_map_pin.gd                  60       exit 0  PASS-lines 5  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 4 checks, 0 failed
+scratch  game           test_level_flow_pin.tscn               60       exit 0  PASS-lines 6  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 5 checks, 0 failed, 496 frames
+scratch  game           test_scorpion_r01_buried.tscn          60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 3 checks, 0 failed, 125 frames
+scratch  game           test_scorpion_r02_wake.tscn            60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 3 checks, 0 failed, 89 frames
+scratch  game           test_scorpion_r03_emerge.tscn          60       exit 0  PASS-lines 5  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 4 checks, 0 failed, 110 frames
+scratch  game           test_scorpion_r04_chase.tscn           60       exit 0  PASS-lines 8  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 7 checks, 0 failed, 808 frames
+scratch  game           test_scorpion_r05_ledge.tscn           60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 2 checks, 0 failed, 136 frames
+scratch  game           test_scorpion_r06_hysteresis.tscn      60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 2 checks, 0 failed, 395 frames
+scratch  game           test_scorpion_r07_give_up.tscn         60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 3 checks, 0 failed, 777 frames
+scratch  game           test_scorpion_r08_burrow.tscn          60       exit 0  PASS-lines 5  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 4 checks, 0 failed, 518 frames
+scratch  game           test_scorpion_r09_defeated.tscn        60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 3 checks, 0 failed, 412 frames
+scratch  game           test_scorpion_r10_reset.tscn           60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 2 checks, 0 failed, 652 frames
+scratch  game           test_scorpion_r11_pause.tscn           60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 3 checks, 0 failed, 241 frames
+scratch  game           test_scorpion_r12_debug.tscn           60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 3 checks, 0 failed, 1822 frames
+scratch  game           test_scorpion_r13_go_on.tscn           60       exit 0  PASS-lines 10  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 9 checks, 0 failed, 1150 frames
+scratch  game           test_scorpion_r14_flow.tscn            60       exit 0  PASS-lines 7  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 6 checks, 0 failed, 842 frames
+scratch  game           test_scorpion_r15_territory.tscn       60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 3 checks, 0 failed, 396 frames
+scratch  game           audit_scorpion_after_hit.tscn          60       exit 0  PASS-lines 0  FAIL-lines 0  ERROR:-lines 1  AUDIT DIGEST sha1 3793a39b6d0533e388e9a8d72abb973856f16193
+scratch  game           cost_effects.gd                        60       exit 0  PASS-lines 0  FAIL-lines 0  ERROR:-lines 1  
+scratch  game           cost_scorpions.gd                      60       exit 0  PASS-lines 1  FAIL-lines 0  ERROR:-lines 0  PASS  budget: 0.0042 ms per scorpion per frame (at most 0.0048) <= 0.0
+scratch  teach/solution test_e1_emerge.tscn                    60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+scratch  teach/starter  test_e1_emerge.tscn                    60       exit 1  PASS-lines 1  FAIL-lines 3  ERROR:-lines 0  RESULT FAIL: 3 checks, 2 failed
+scratch  teach/solution test_e2_give_up.tscn                   60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+scratch  teach/starter  test_e2_give_up.tscn                   60       exit 1  PASS-lines 2  FAIL-lines 2  ERROR:-lines 0  RESULT FAIL: 3 checks, 1 failed
+scratch  teach/solution test_e3_ledge.tscn                     60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+scratch  teach/starter  test_e3_ledge.tscn                     60       exit 1  PASS-lines 1  FAIL-lines 3  ERROR:-lines 0  RESULT FAIL: 3 checks, 2 failed
+real     game           test_levels_list.tscn                  60       exit 0  PASS-lines 6  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 5 checks, 0 failed
+real     game           test_save_read.tscn                    60       exit 0  PASS-lines 21  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 20 checks, 0 failed
+real     game           test_save_newer.tscn                   60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+real     game           test_save_write.tscn                   60       exit 0  PASS-lines 7  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 6 checks, 0 failed
+real     game           test_save_unwritable.tscn              60       exit 0  PASS-lines 4  FAIL-lines 3  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+real     game           test_save_round_trip_write.tscn        60       exit 0  PASS-lines 2  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 1 checks, 0 failed
+real     game           test_save_round_trip_read.tscn         60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 2 checks, 0 failed
+real     game           test_save_game_best.tscn               60       exit 0  PASS-lines 5  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 4 checks, 0 failed, 386 frames
+real     game           test_save_game_pause.tscn              60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 2 checks, 0 failed, 239 frames
+real     game           test_save_game_title.tscn              60       exit 0  PASS-lines 6  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 5 checks, 0 failed, 216 frames
+real     game           test_save_game_unwritable.tscn         60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 2 checks, 0 failed, 176 frames
+real     game           probe_menu_input.tscn                  60       exit 0  PASS-lines 9  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 8 checks, 0 failed
+real     game           test_menu_title.tscn                   60       exit 0  PASS-lines 10  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 9 checks, 0 failed, 123 frames
+real     game           test_menu_pause.tscn                   60       exit 0  PASS-lines 8  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 7 checks, 0 failed, 203 frames
+real     game           test_menu_end_card.tscn                60       exit 0  PASS-lines 10  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 9 checks, 0 failed, 1488 frames
+scratch  game           test_levels_list.tscn                  60       exit 0  PASS-lines 6  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 5 checks, 0 failed
+scratch  game           test_save_read.tscn                    60       exit 0  PASS-lines 21  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 20 checks, 0 failed
+scratch  game           test_save_newer.tscn                   60       exit 0  PASS-lines 4  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+scratch  game           test_save_write.tscn                   60       exit 0  PASS-lines 7  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 6 checks, 0 failed
+scratch  game           test_save_unwritable.tscn              60       exit 0  PASS-lines 4  FAIL-lines 3  ERROR:-lines 0  RESULT PASS: 3 checks, 0 failed
+scratch  game           test_save_round_trip_write.tscn        60       exit 0  PASS-lines 2  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 1 checks, 0 failed
+scratch  game           test_save_round_trip_read.tscn         60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 2 checks, 0 failed
+scratch  game           test_save_game_best.tscn               60       exit 0  PASS-lines 5  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 4 checks, 0 failed, 386 frames
+scratch  game           test_save_game_pause.tscn              60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 2 checks, 0 failed, 239 frames
+scratch  game           test_save_game_title.tscn              60       exit 0  PASS-lines 6  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 5 checks, 0 failed, 216 frames
+scratch  game           test_save_game_unwritable.tscn         60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 2 checks, 0 failed, 176 frames
+scratch  game           probe_menu_input.tscn                  60       exit 0  PASS-lines 9  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 8 checks, 0 failed
+scratch  game           test_menu_title.tscn                   60       exit 0  PASS-lines 10  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 9 checks, 0 failed, 123 frames
+scratch  game           test_menu_pause.tscn                   60       exit 0  PASS-lines 8  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 7 checks, 0 failed, 203 frames
+scratch  game           test_menu_end_card.tscn                60       exit 0  PASS-lines 10  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 9 checks, 0 failed, 1488 frames
+scratch  game           test_level_2.tscn                      60       exit 0  PASS-lines 18  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 17 checks, 0 failed, 1479 frames
+real     game           test_level_2.tscn                      60       exit 0  PASS-lines 18  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 17 checks, 0 failed, 1479 frames
+scratch  game           test_giant_wood.tscn                   60       exit 0  PASS-lines 23  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 22 checks, 0 failed, 3882 frames
+real     game           test_giant_wood.tscn                   60       exit 0  PASS-lines 23  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 22 checks, 0 failed, 3882 frames
+scratch  game           test_level_4.tscn                      60       exit 0  PASS-lines 26  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 25 checks, 0 failed, 4532 frames
+real     game           test_level_4.tscn                      60       exit 0  PASS-lines 26  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 25 checks, 0 failed, 4532 frames
+scratch  game           test_level_5.tscn                      60       exit 0  PASS-lines 19  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 18 checks, 0 failed, 4226 frames
+real     game           test_level_5.tscn                      60       exit 0  PASS-lines 19  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 18 checks, 0 failed, 4226 frames
+scratch  game           test_level_6.tscn                      60       exit 0  PASS-lines 23  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 22 checks, 0 failed, 8029 frames
+real     game           test_level_6.tscn                      60       exit 0  PASS-lines 23  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 22 checks, 0 failed, 8029 frames
+scratch  game           test_pause_controls.tscn               60       exit 0  PASS-lines 6  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 5 checks, 0 failed, 17 frames
+real     game           test_pause_controls.tscn               60       exit 0  PASS-lines 6  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 5 checks, 0 failed, 17 frames
+scratch  game           test_rudy_block.tscn                   60       exit 0  PASS-lines 13  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 12 checks, 0 failed, 792 frames
+real     game           test_rudy_block.tscn                   60       exit 0  PASS-lines 13  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 12 checks, 0 failed, 792 frames
+scratch  game           test_level_walk.tscn                   60       exit 0  PASS-lines 32  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 31 checks, 0 failed, 9802 frames
+scratch  game           test_level_walk.tscn                   60       exit 0  PASS-lines 32  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 31 checks, 0 failed, 9802 frames
+real     game           test_level_walk.tscn                   60       exit 0  PASS-lines 32  FAIL-lines 0  ERROR:-lines 1  RESULT PASS: 31 checks, 0 failed, 9802 frames
+6a self-test exit 0 : self-test: PASS
+stand-in self-test exit 0 : self-test: PASS
+stand-in --check exit 0 : 12 stand-in rows
+placeholder --check exit 0
+stand-in --check giant_wood exit 0 : 16 stand-in rows
+placeholder --check giant_wood exit 0
+stand-in --check level_4 exit 0 : 21 stand-in rows
+placeholder --check level_4 exit 0
+stand-in --check level_5 exit 0 : 17 stand-in rows
+placeholder --check level_5 exit 0
+stand-in --check level_6 exit 0 : 20 stand-in rows
+placeholder --check level_6 exit 0
+prepare_sfx --check exit 0 : check: PASS
+COUNTED: level_1: 734 ticks in play
+COUNTED: level_2: 931 ticks in play
+COUNTED: giant_wood: 1329 ticks in play
+COUNTED: level_4: 1206 ticks in play
+COUNTED: level_5: 1214 ticks in play
+COUNTED: level_6: 3511 ticks in play
+COUNTED: level_1: 734 ticks in play
+COUNTED: level_2: 931 ticks in play
+COUNTED: giant_wood: 1329 ticks in play
+COUNTED: level_4: 1206 ticks in play
+COUNTED: level_5: 1214 ticks in play
+COUNTED: level_6: 3511 ticks in play
+COUNTED: level_1: 734 ticks in play
+COUNTED: level_2: 931 ticks in play
+COUNTED: giant_wood: 1329 ticks in play
+COUNTED: level_4: 1206 ticks in play
+COUNTED: level_5: 1214 ticks in play
+COUNTED: level_6: 3511 ticks in play
+main scene --quit-after 120 exit 0 ; ERROR lines 1; SCRIPT ERROR 0
+export-pack exit 0 ; zip 22475847 bytes
+pack entries 447; tests/ 0; previews/ 0; .wav-derived sample 7; export_credentials 0
+export-release exit 1 ; index.html none; build/web: 
+cost_scorpions run 2: PASS  budget: -0.0023 ms per scorpion per frame (at most 0.0064) <= 0.05 ms, at 8 scorpions CHASING, view off 
+cost_scorpions run 3: PASS  budget: 0.0045 ms per scorpion per frame (at most 0.0047) <= 0.05 ms, at 8 scorpions CHASING, view off 
+scratch  game           test_save_guard.tscn                   60       exit 0  PASS-lines 5  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 4 checks, 0 failed
+scratch  game           test_no_progress_anywhere.tscn         60       exit 0  PASS-lines 3  FAIL-lines 0  ERROR:-lines 0  RESULT PASS: 2 checks, 0 failed
+real     game           test_real_folder_after.tscn            60       exit 1  PASS-lines 2  FAIL-lines 2  ERROR:-lines 0  RESULT FAIL: 3 checks, 1 failed
+real folder (shell): CHANGED
+git status after gate:
+?? logs/
+?? ../scratch-home/
+forbidden-line files listed above (none if empty)
+git status after everything:
+?? logs/
+?? ../scratch-home/
+DONE

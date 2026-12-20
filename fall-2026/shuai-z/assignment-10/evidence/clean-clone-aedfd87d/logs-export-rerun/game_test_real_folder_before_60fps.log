@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  RF0 this run sees the real user:// folder  (HOME /Users/eric, user data /Users/eric/Library/Application Support/Godot/app_userdata/Walker Rudy)
+LISTING before: /Users/eric/Library/Application Support/Godot/app_userdata/Walker Rudy, 1 files (logs/ and shader_cache/ left out)
+  progress.json  168 99dac8451bc736a55e8b20406f55f4ef12eb9dc6f1d3dbbaf36f2bb7db389402
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/real-folder/listing.json, 88 bytes, sha256 4c9bf9ef3d425ddf66f8a954889fa9b3ec43d039e6b10dcc44ee5ece069bf99c: {\"progress.json\":\"168 99dac8451bc736a55e8b20406f55f4ef12eb9dc6f1d3dbbaf36f2bb7db389402\"}
+PASS  RF1 the real folder has no progress.json.tmp; a progress.json there is the player's own, listed by size and SHA-256 and never read  (keys ["progress.json"]; progress.json 168 99dac8451bc736a55e8b20406f55f4ef12eb9dc6f1d3dbbaf36f2bb7db389402)
+PASS  RF2 the listing is stored  (/private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/real-folder/listing.json)
+RESULT PASS: 3 checks, 0 failed

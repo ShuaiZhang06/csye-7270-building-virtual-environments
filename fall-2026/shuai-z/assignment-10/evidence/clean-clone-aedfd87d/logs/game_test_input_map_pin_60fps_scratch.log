@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INPUT MAP (non-ui_ actions, as read):
+  move_left: A, Left
+  move_right: D, Right
+  jump: Space, W, Up
+  toggle_debug: F1
+  restart: Enter, Kp Enter
+  slash: J, X
+  pause: Escape
+  mute_music: M
+  mute_sfx: N
+  toggle_ai_debug: F3
+  go_on: D, Right
+  block: K, C
+PASS  P1 the nine actions keep their keys  (9 actions compared)
+PASS  P2 exactly the nine earlier actions and toggle_ai_debug, go_on and block exist, with their keys  (12 actions)
+PASS  P3 F3 belongs to toggle_ai_debug only  (on F3: toggle_ai_debug)
+PASS  P4 D and the right arrow belong to move_right and go_on only  (on D: go_on, move_right; on Right: go_on, move_right)
+RESULT PASS: 4 checks, 0 failed

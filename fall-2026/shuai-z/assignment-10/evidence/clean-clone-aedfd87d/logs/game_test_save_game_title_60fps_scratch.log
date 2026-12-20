@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-corrupt, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-corrupt/progress.json, 25 bytes, sha256 ba5e997a82cd3921ec95159c084f94c5815d4dd1f9b80db26eb0a8e28b8eaba6: {\"version\": 1, \"format\": 
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-corrupt/progress.json could not be read (not JSON: Expected value, got 'EOF' at line 0); it will be replaced on the next save
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _corrupt (res://systems/save/progress.gd:246)
+         [1] load_progress (res://systems/save/progress.gd:153)
+         [2] use_save (res://tests/save_game_test.gd:80)
+         [3] _ready (res://tests/test_save_game_title.gd:17)
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-corrupt/progress.json; Progress.load_progress() -> CORRUPT
+PASS  TT1 a corrupt save shows S5's line on the title  (loaded CORRUPT; title lines ["Walker Rudy", "Level 1 · Harvest Fields", "←/→ or A/D move · Space jump · J slash · K block · Esc pause · ↑/↓ and Enter choose", "Saved progress could not be read. It will be replaced when you next finish a level."])
+INPUT: Enter on the title
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+COUNTED: 26 ticks in play (0 while the title showed); file: {\n\t\"version\": 1,\n\t\"format\": \"walker-rudy.progress\",\n\t\"levels\": {\n\t\t\"level_1\": {\n\t\t\t\"best_seconds\": 0.43333333333333335\n\t\t}\n\t}\n}
+PASS  TT2 after Enter, a real completion replaces the corrupt file, timed from play, not from the title  (title ticks 0; file best 0.43333333333333, ticks / 60 = 0.43333333333333)
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-newer, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-newer/progress.json, 125 bytes, sha256 3bd12c6b160943dee59f8dee4c1d21b66ce7d4abcea045bcf7de7af1e6eddd68: {\"version\": 2, \"format\": \"walker-rudy.progress.v2\", \"levels\": {\"level_9\": {\"best_seconds\": 3.5}}, \"settings\": {\"music\": 0.5}}
+WARNING: Progress: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-newer/progress.json is from a newer version (2.0); it will not be written this session
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] load_progress (res://systems/save/progress.gd:166)
+         [1] use_save (res://tests/save_game_test.gd:80)
+         [2] _ready (res://tests/test_save_game_title.gd:44)
+         [3] to_circle (res://tests/save_game_test.gd:116)
+         [4] hold_until (res://tests/scorpion_rule_test.gd:457)
+         [5] until (res://tests/scorpion_rule_test.gd:524)
+         [6] wait (res://tests/scorpion_rule_test.gd:518)
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-newer/progress.json; Progress.load_progress() -> NEWER
+PASS  TT3 a newer save shows S6's line on the title  (loaded NEWER; title lines ["Walker Rudy", "Level 1 · Harvest Fields", "←/→ or A/D move · Space jump · J slash · K block · Esc pause · ↑/↓ and Enter choose", "Saved progress is from a newer version. This session will not be saved."])
+INPUT: Enter on the title
+FIXTURE: Rudy placed at (6900.0, 840.0), 300 px left of Level 1's teleport circle
+PASS  TT4 F2: a real completion leaves the newer file byte for byte, and the card has no save line  (sha256 3bd12c6b160943dee59f8dee4c1d21b66ce7d4abcea045bcf7de7af1e6eddd68 -> 3bd12c6b160943dee59f8dee4c1d21b66ce7d4abcea045bcf7de7af1e6eddd68; card ["Level complete", "Time 0.43 s", "Press Enter to go on"])
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-missing, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/game-missing/progress.json; Progress.load_progress() -> MISSING
+PASS  TT5 with no save file, the title has no warning line  (title lines ["Walker Rudy", "Level 1 · Harvest Fields", "←/→ or A/D move · Space jump · J slash · K block · Esc pause · ↑/↓ and Enter choose"])
+RESULT PASS: 5 checks, 0 failed, 216 frames
+WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

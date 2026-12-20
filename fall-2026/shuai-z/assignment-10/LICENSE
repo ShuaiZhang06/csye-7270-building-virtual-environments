@@ -1,0 +1,48 @@
+walker-rudy, Assignment 10 — licence
+
+What this licence covers: my own contributions in this folder. That is the
+code, scenes, tests, tools and scripts, the code-drawn stand-in art and the
+tools that draw it, and the documents. They were written by me or, at my
+request and under my direction, by Claude Code (SOURCES.md says which).
+
+What it does not cover: the generated art, sound and music that came from
+outside services. Each stays under the terms of the service that made it,
+listed in SOURCES.md and in ../assignment-2/SOURCES.md:
+  - images from the Gemini app (Google's Generative AI Additional Terms);
+  - SFX-JUMP from Adobe Firefly (Adobe's terms; Content Credentials kept);
+  - SFX-STOMP, SFX-HURT, SFX-PORTAL, SFX-SLASH, SFX-PICKUP and SFX-HEAL from
+    ElevenLabs on the free plan: non-commercial use only, and anything
+    published with them must have "elevenlabs.io" or "11.ai" in its title;
+  - MUS-LOOP-01 from Suno on the free plan: personal, non-commercial use
+    only, and Suno keeps the rights in it.
+Nobody may take a licence to those files from this one.
+
+teach/ has its own LICENSE (MIT, the same notice), from Assignment 9.
+
+The game was started from an empty repository on 2026-09-30, with no starter
+code or art (../assignment-2/SOURCES.md), so no upstream licence applies to
+it. Godot itself is MIT; its export templates are not included.
+
+----------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Shuai Zhang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

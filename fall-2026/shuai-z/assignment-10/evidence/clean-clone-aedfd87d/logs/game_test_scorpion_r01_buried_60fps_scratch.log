@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: the stretch opens with Main's title up; in the game the title shows only over Level 1
+FIXTURE: Rudy placed at (1300.0, 840.0), on scorpion A's spot, while the title shows
+PASS  R1.1 with Rudy on its spot while the title shows, A stays BURIED and nothing hurts anyone  (BURIED on 120 of 120 ticks, title true, Rudy WAITING 0.0 px away, hearts 3 -> 3, hurt +0, stomp +0, W and J pressed)
+PASS  R1.2 while BURIED, its ripple shows and its body is hidden  (ripple shown on 120, body hidden on 120 of 120 ticks)
+PASS  R1.3 once play starts, A wakes on the first tick it sees Rudy in play, 0 px away  (Rudy in play from sample 2 after Enter; A then EMERGING)
+NOTE: a stomp or a cut on a BURIED scorpion cannot happen in play, since Rudy within 250 px wakes it first. R3 (EMERGING) and R9 (DEFEATED) check that it is untouchable while it shows; step 5 adds the cut.
+RESULT PASS: 3 checks, 0 failed, 125 frames
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  LV1 the list is level_1, level_2, giant_wood, level_4, level_5, then level_6  (["level_1", "level_2", "giant_wood", "level_4", "level_5", "level_6"])
+PASS  LV2 each id has its scene path; dunes, no longer in the list, has none  (level_1 res://content/level_1/level_1.tscn, giant_wood res://content/giant_wood/giant_wood.tscn, dunes "", level_9 "")
+PASS  LV3 "" and Level 1's path are level_1; Giant Wood's path is giant_wood; dunes.tscn, the stage, and main.tscn are no level  ("" -> level_1, level_1.tscn -> level_1, giant_wood.tscn -> giant_wood, dunes.tscn -> "", main.tscn -> "")
+PASS  LV4 after "" and after Level 1 comes Level 2; after Level 2, Giant Wood; after Giant Wood, Level 4; after Level 4, Level 5; after Level 5, Level 6; after Level 6, nothing; after dunes.tscn, nothing  ("" -> res://content/level_2/level_2.tscn, level_1.tscn -> res://content/level_2/level_2.tscn, level_2.tscn -> res://content/giant_wood/giant_wood.tscn, giant_wood.tscn -> res://content/level_4/level_4.tscn, level_4.tscn -> res://content/level_5/level_5.tscn, level_5.tscn -> res://content/level_6/level_6.tscn, level_6.tscn -> "", dunes.tscn -> "")
+PASS  LV5 every level's scene loads and has the nodes Main reads  (missing [])
+RESULT PASS: 5 checks, 0 failed

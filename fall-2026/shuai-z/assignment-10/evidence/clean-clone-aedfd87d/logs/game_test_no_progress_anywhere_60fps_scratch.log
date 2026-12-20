@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: searched /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/Library (user data /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/Library/Application Support/Godot/app_userdata/Walker Rudy); 11 files
+  Application Support/Godot/app_userdata/Sand Scorpion (solution)/logs/godot.log
+  Application Support/Godot/app_userdata/Sand Scorpion (solution)/logs/godot2026-12-20T02.08.47.log
+  Application Support/Godot/app_userdata/Sand Scorpion (solution)/logs/godot2026-12-20T02.08.48.log
+  Application Support/Godot/app_userdata/Sand Scorpion (starter)/logs/godot.log
+  Application Support/Godot/app_userdata/Sand Scorpion (starter)/logs/godot2026-12-20T02.08.48.log
+  Application Support/Godot/app_userdata/Walker Rudy/home_probe.txt
+  Application Support/Godot/app_userdata/Walker Rudy/logs/godot.log
+  Application Support/Godot/app_userdata/Walker Rudy/logs/godot2026-12-20T02.11.14.log
+  Application Support/Godot/app_userdata/Walker Rudy/logs/godot2026-12-20T02.11.15.log
+  Application Support/Godot/app_userdata/Walker Rudy/logs/godot2026-12-20T02.11.16.log
+  Application Support/Godot/app_userdata/Walker Rudy/logs/godot2026-12-20T02.11.17.log
+PASS  NP1 the scratch HOME's user:// tree exists, under scratch-home  (/private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/Library/Application Support/Godot/app_userdata/Walker Rudy)
+PASS  NP2 no progress.json or progress.json.tmp anywhere in it  (found [])
+RESULT PASS: 2 checks, 0 failed

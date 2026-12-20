@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INPUT: F3
+INPUT: F3
+INPUT: Esc, then F3, F3 while paused, then Esc
+PASS  R12.1 the four views start hidden; each F3 shows or hides all four, in play and while paused  (views shown: 0 at start, 4 after F3, 0 after F3 again, 4 after F3 while paused, 0 after F3 again; paused true)
+FIXTURE: Rudy placed at (4000.0, 840.0), between scorpion D and the gap, 150 px from D
+TRACE: view off, 900 ticks, phase 4 at the end, sha1 a0d5c72c7416588a350b2b1f7cbbd95f13e5006a; last: 900 rudy 4448.027 839.933 PLAY 2 | ScorpionA BURIED 1000.000 -1 | ScorpionB BURIED 2900.000 1 | ScorpionC BURIED 3200.000 1 | ScorpionD CHASING 4062.329 1
+FIXTURE: Rudy placed at (4000.0, 840.0), between scorpion D and the gap, 150 px from D
+TRACE: view on, 900 ticks, phase 4 at the end, sha1 a0d5c72c7416588a350b2b1f7cbbd95f13e5006a; last: 900 rudy 4448.027 839.933 PLAY 2 | ScorpionA BURIED 1000.000 -1 | ScorpionB BURIED 2900.000 1 | ScorpionC BURIED 3200.000 1 | ScorpionD CHASING 4062.329 1
+PASS  R12.2 with the view on, every tick is the same as with it off: Rudy, and each scorpion's state, x and facing  (900 ticks off, 900 on, no tick differs; states seen ["BURIED", "EMERGING", "CHASING", "BURROWING"])
+PASS  R12.3 with the view on, each view's first line names its scorpion's state on every tick  (3600 scorpion-ticks read, every label right)
+RESULT PASS: 3 checks, 0 failed, 1822 frames
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: test folder /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/pause-controls, emptied (make: error 0); HOME is /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FIXTURE: save path /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home/save-tests/pause-controls/progress.json; Progress.load_progress() -> MISSING
+FIXTURE: Main started with the title over Level 1 (level_path "", title_shown false)
+INPUT: Enter on New journey
+PASS  PC1 on the title, and in play before Esc, Hud/Paused/Controls exists, is a Label, and is hidden  (title: Label, visible in tree false; in play (state PLAYING): Label, visible in tree false)
+INPUT: Esc
+PASS  PC2 Esc in play pauses; the Label shows K3's two rows exactly, takes no focus, and Resume keeps the focus  (paused true; Label, visible in tree true; text "←/→ or A/D move · Space, W or ↑ jump · J or X slash · hold K or C block · Esc pause · ↑/↓ and Enter choose\nM music on/off · N sound effects on/off · F1 debug line · F3 scorpion debug view · F9 vsync on/off"; focus_mode 0; focus Resume)
+PASS  PC3 each row is at most 1840 px wide with the Label's own font, size and outline; the Label lies inside the view and clear of the pause menu  (font Open Sans SemiBold, size 28, outline 10; rows 1414.0, 1302.0 px (each with the outline added); Label rect [P: (0.0, 930.0), S: (1920.0, 100.0)]; Menu rect [P: (750.0, 494.0), S: (420.0, 292.0)]; view [P: (0.0, 0.0), S: (1920.0, 1080.0)]; inside true)
+PASS  PC4 every key bound to the project's actions, and F9, is named on the line  (21 keys; named move_left A, move_left ←, move_right D, move_right →, jump Space, jump W, jump ↑, toggle_debug F1, restart Enter, restart Enter, slash J, slash X, pause Esc, mute_music M, mute_sfx N, toggle_ai_debug F3, go_on D, go_on →, block K, block C, (code) vsync_debug.gd F9; unnamed []; missing [])
+INPUT: Esc
+PASS  PC5 Esc again resumes, and the Label is hidden  (paused false; Label, visible in tree false)
+RESULT PASS: 5 checks, 0 failed, 17 frames
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

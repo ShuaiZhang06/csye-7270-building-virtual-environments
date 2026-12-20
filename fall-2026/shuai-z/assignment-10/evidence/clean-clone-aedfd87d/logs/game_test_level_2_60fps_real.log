@@ -1,0 +1,53 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: Main on Level 2, in play at its start (Main.level_path res://content/level_2/level_2.tscn, title_shown true)
+PASS  BT3 BeetleD crawls 1 px a tick, turns at 7160 and 7488 and never passes them, so it stays on NarrowA  (700 frames: x from 7160.000 to 7488.000, back at 7160 after 7488 true, steps not 1 px [])
+PASS  CL1 a ledge nobody touches stays SOLID  (LedgeA's states over 700 frames: ["SOLID"])
+FIXTURE: Rudy placed at (1496.658, 572.0), 150 px above GreyGoblinA's head, 30 px ahead of it, falling with no input
+PASS  GG1 Rudy falling onto a grey goblin defeats it with one stomp sound, keeps 3 hearts and rises  (dead true, stomp sounds +1, hearts 3, velocity.y -400.0 two ticks later)
+PASS  GG4 a grey goblin shows its own frames: GREY-WALK-A and -WALK-B while it walks, GREY-SQUASH once defeated  (walking ["res://content/level_2/art/ENEMY-GOBLIN-GREY-WALK-A.png", "res://content/level_2/art/ENEMY-GOBLIN-GREY-WALK-B.png"]; defeated res://content/level_2/art/ENEMY-GOBLIN-GREY-SQUASH.png)
+FIXTURE: a fresh Main on Level 2, in play at its start
+FIXTURE: Rudy placed at (2005.0, 840.0), on the ground 100 px ahead of GreyGoblinB, which walks right, with no input
+PASS  GG2 a grey goblin walking into Rudy from the side costs a heart, and is not defeated  (hearts 2, hurt sounds +1, dead false, stomp sounds +0)
+FIXTURE: a fresh Main on Level 2, in play at its start
+FIXTURE: Rudy placed at (2818.0, 634.0), 150 px above BeetleA's back, 15 px ahead of it, with no gear, falling with no input
+PASS  BT1 Rudy falling onto a beetle is hit: a heart, HURT, one hurt sound, no stomp sound; the beetle is not defeated  (hearts 2, HURT, hurt sounds +1, stomp sounds +0, dead false)
+FIXTURE: a fresh Main on Level 2, in play at its start
+FIXTURE: Rudy placed at (3400.0, 840.0), 100 px left of the sword pickup
+FIXTURE: Rudy placed at (1859.999, 840.0), 70 px left of GreyGoblinB, facing right, with the sword
+INPUT: J
+PASS  GG3 with the sword, one cut defeats a grey goblin  (dead true, hearts 3, gear SWORD)
+FIXTURE: Rudy placed at (3831.0, 840.0), 90 px left of BeetleB, facing right, with the sword
+INPUT: J
+PASS  BT2 with the sword, one cut defeats a beetle, which then shows ENEMY-BEETLE-DEFEAT  (dead true, texture res://content/level_2/art/ENEMY-BEETLE-DEFEAT.png, hearts 3)
+FIXTURE: a fresh Main on Level 2, in play at its start
+FIXTURE: Rudy placed at (4976.0, 800.0), 40 px above the middle of LedgeA, with no input
+LEDGE: landed frame 8; TOUCHED 9, CRACKED 45, FALLEN 69, SOLID 249; Rudy off the floor 70, 10 px below 73
+PASS  CL2 Rudy lands on LedgeA; TOUCHED within 1 tick of it, CRACKED 36 ticks later, FALLEN 24 after that  (landed 8, TOUCHED 9, CRACKED 45 (+36), FALLEN 69 (+24))
+PASS  CL3 when it falls, Rudy standing on it falls too  (FALLEN 69; off the floor 70, 10 px below its walk line 73)
+FIXTURE: Rudy placed at (4976.0, 800.0), 40 px above the middle of LedgeA again, with no input
+PASS  CL4 LedgeA is SOLID again 180 ticks after it fell, and holds Rudy at its walk line  (SOLID 249 (+180 after FALLEN); then Rudy on the floor true at y 839.9)
+FIXTURE: a fresh Main on Level 2, in play at its start
+FIXTURE: Rudy placed at (7396.0, 600.0), in the health pack's circle, above LedgeD, with 3 hearts
+PASS  HP1 at 3 hearts, touching the health pack changes nothing  (hearts 3, taken false, visible true, pickup sounds +0, heal sounds +0)
+FIXTURE: a fresh Main on Level 2, in play at its start
+FIXTURE: Rudy placed at (4800.0, 700.0), over the pit between the west ground and LedgeA, with no input
+FIXTURE: Rudy placed at (7396.0, 600.0), in the health pack's circle, above LedgeD, with 2 hearts
+PASS  HP2 at 2 hearts, touching the health pack gives one back, and it is taken, with one heal sound  (hearts 2 -> 3, taken true, visible false, heal sounds +1, pickup sounds +0)
+FIXTURE: Rudy placed at (4800.0, 700.0), over the pit between the west ground and LedgeA, with no input
+PASS  HP3 after a death, the health pack is back  (taken false, visible true, at (7396.0, 620.0))
+FIXTURE: a fresh Main on Level 2, in play at its start
+FIXTURE: Rudy placed at (7396.0, 600.0), in the health pack's circle, above LedgeD, with 3 hearts
+PASS  HP4 at 3 hearts, a touch shakes the flask and shows "Hearts full" for exactly 60 ticks, once, and nothing is taken  (shown after 2 tick(s), text "Hearts full", visible 60 ticks, under the flask for 60 of them; Art x widest 4.91 px, at tick 18 0.00; hearts 3, taken false, visible true, pickup sounds +0, heal sounds +0)
+FIXTURE: Rudy placed at (6600.0, 840.0), away from the health pack, with 3 hearts
+FIXTURE: Rudy placed at (7396.0, 600.0), in the health pack's circle again, with 3 hearts
+PASS  HP6 leaving and coming back at full hearts shows the line again  (hearts 3; line hidden before true; shown again after 2 tick(s))
+FIXTURE: a fresh Main on Level 2, in play at its start
+FIXTURE: Rudy placed at (4800.0, 700.0), over the pit between the west ground and LedgeA, with no input
+FIXTURE: Rudy placed at (7396.0, 600.0), in the health pack's circle, above LedgeD, with 2 hearts
+PASS  HP5 at 2 hearts, the touch that takes the health pack never shows the line  (hearts 2 -> 3, taken true, line visible on 0 tick(s))
+RESULT PASS: 17 checks, 0 failed, 1479 frames
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

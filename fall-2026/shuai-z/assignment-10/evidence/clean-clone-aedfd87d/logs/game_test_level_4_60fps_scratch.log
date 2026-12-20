@@ -1,0 +1,122 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+INPUT: D held until he has the sword or reaches x 600
+PASS  SW1 with no input at the start he has no sword; walking right he takes it before x 600  (after 30 ticks at x 300: gear NONE, taken false; D held: gear SWORD at x 454, taken true, pickup sounds +1)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (3500.0, 840.0), on deck A, 200 px left of the waystone, with no gear
+INPUT: D held to x 3790, past the waystone (x 3700), which lights it; he gets up by it after the fall
+FIXTURE: Rudy placed at (6650.0, 600.0), over the water between the ships, clear of both ropes, with no input
+INPUT: D held until he has the sword or reaches x 4050
+FIXTURE: Rudy placed at (6650.0, 600.0), over the water between the ships, clear of both ropes, with no input
+PASS  SW2 after a fall past the waystone he gets up without gear by the second stand and takes its sword; after another fall it is back  (stand untouched on the first pass true; up at x 3820, gear NONE, stand taken false, visible true; D held: sword true at x 3909, pickup sounds +1; after the second fall: taken false, visible true, at (3950.0, 840.0))
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (3800.0, 840.0), 1100 px left of Archer B, on deck A, with no input
+PASS  AR1 with Rudy more than 900 px from Archer B, it stays IDLE and its arrow stays hidden  (300 frames, Rudy 1100 px away: states ["IDLE"], arrow shown false)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (2100.0, 840.0), on the wharf 100 px right of the warehouse, below and right of Archer A, with no input
+PASS  AR2 DRAWING lasts exactly 36 ticks, then SHOOTING with the arrow shown at the bow (1930, 488); a draw every 120 ticks  (draws start at frames [68, 188, 308, 428] (gaps [120, 120, 120]), last [36, 36, 36, 36] ticks, then SHOOTING true; arrow on SHOOTING's first tick ["true at (1930.00, 488.00)", "true at (1930.00, 488.00)", "true at (1930.00, 488.00)", "true at (1930.00, 488.00)"], expected (1930, 488))
+PASS  AR5 Archer A's arrows burst on the warehouse roof, none passing its edge (x 2000)  (4 flights: line meets y 560 at x 1972.5, 8 ticks seen, max x 1962.0, max y 542.3, last (1962.0, 542.3), hidden on time true; line meets y 560 at x 1972.5, 8 ticks seen, max x 1962.0, max y 542.3, last (1962.0, 542.3), hidden on time true; line meets y 560 at x 1972.5, 8 ticks seen, max x 1962.0, max y 542.3, last (1962.0, 542.3), hidden on time true; line meets y 560 at x 1972.5, 8 ticks seen, max x 1962.0, max y 542.3, last (1962.0, 542.3), hidden on time true; Rudy hearts 3, hurt sounds +0)
+PASS  AR9 its texture is -IDLE in IDLE, -DRAW on every tick of DRAWING, -SHOOT in SHOOTING  (4 draws watched; mismatches [])
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (4300.0, 840.0), on deck A, 600 px left of Archer B, with no input
+FIXTURE: Rudy placed at (4500.0, 840.0), 200 px right, during Archer B's draw (ticks_in_state 19), with no input
+PASS  AR3 aimed at release: its line passes Rudy's chest where he was then, 9 px a tick, through yard A, and on reaching him he loses a heart  (launched at (4870.00, 488.00); its line passes 0.000 px from (4500, 776); bad steps []; crosses y 560 at x 4777.5; seen below yard A true; hidden on tick 48 after launch, hearts then 2; hurt sounds +1)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (4300.0, 840.0), on deck A, 600 px left of Archer B
+INPUT: A held from the release tick on
+PASS  AR4 running dodges an arrow: it flies on through yard A and ratline A and bursts on the deck  (its line crosses y 560 at x 4727.5 and y 700 at x 4450.4; seen past the ratline true; hidden 85 ticks after launch at y 833.0; Rudy at x 3595, hearts 3, hurt sounds +0)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (500.0, 840.0), on the sword pickup
+INPUT: D for one frame, so he faces right
+FIXTURE: Rudy placed at (4300.0, 840.0), on deck A, 600 px left of Archer B, facing right, with the sword and no input
+INPUT: J, with the arrow 88.0 px ahead of his centre
+PASS  AR6 a swing through an arrow does not cut it: it reaches Rudy and takes the sword  (arrow hidden on frame 5 after the press, sword lost on frame 5; gear NONE, hearts 3, hurt sounds +1)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (500.0, 840.0), on the sword pickup
+INPUT: D for one frame, so he faces right
+FIXTURE: Rudy placed at (4300.0, 840.0), on deck A, 600 px left of Archer B, facing right, with the sword
+INPUT: K held from before the arrow leaves
+PASS  AR14 blocking, facing Archer B: its arrow, coming down toward him, bursts at him, and he keeps the sword and every heart  (arrow along (-0.893, 0.451); shield up throughout true; hidden on tick 67 after launch at (4331.8, 759.9), by him true; still up true, gear SWORD, hearts 3, hurt sounds +0)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (500.0, 840.0), on the sword pickup
+INPUT: D for one frame, so he faces right
+INPUT: A for one frame, so he faces left, away from Archer B
+FIXTURE: Rudy placed at (4300.0, 840.0), on deck A, 600 px left of Archer B, facing left, with the sword
+INPUT: K held from before the arrow leaves
+PASS  AR15 blocking with his back to Archer B: its arrow reaches him and takes the sword  (arrow along (-0.893, 0.451); shield up until the hit true; hidden on tick 67 after launch, by him true; gear NONE, hearts 3, hurt sounds +1)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (4910.0, 292.0), 150 px above Archer B's top, 10 px right of its centre, falling with no input
+PASS  AR7 Rudy falling onto Archer B defeats it with one stomp sound, keeps 3 hearts and rises  (dead on frame 14, rising on frame 14; stomp sounds +1; hearts 3)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (500.0, 840.0), on the sword pickup
+INPUT: D for one frame, so he faces right
+FIXTURE: Rudy placed at (4830.0, 550.0), 10 px above yard A, 70 px left of Archer B, facing right, with the sword
+INPUT: J
+PASS  AR8 one cut defeats Archer B, which then shows ENEMY-ARCHER-SQUASH  (dead true, texture res://content/level_4/art/ENEMY-ARCHER-SQUASH.png)
+FIXTURE: Rudy placed at (6650.0, 600.0), over the water between the ships, clear of both ropes, with no input
+PASS  AR10 after a death, Archer B is back: alive, visible, IDLE, at (4900, 560), its arrow hidden  (dead false, visible true, IDLE, at (4900.0, 560.0), arrow shown false)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (835.0013, 572.0), 150 px above pirate goblin A's top, 30 px ahead of it, falling with no input
+PASS  PG1 a pirate goblin walks with its own two frames and shows its own squashed frame once defeated  (60 frames walking: textures ["res://content/level_4/art/ENEMY-GOBLIN-PIRATE-WALK-A.png", "res://content/level_4/art/ENEMY-GOBLIN-PIRATE-WALK-B.png"]; then dead true, texture res://content/level_4/art/ENEMY-GOBLIN-PIRATE-SQUASH.png)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (7410.0, 452.0), 150 px above Archer C's top, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (6100.0, 840.0), on deck A, out of Archer D's range, while it settles
+FIXTURE: Rudy placed at (8610.0, 112.0), 150 px above Archer E's top, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (8240.0, 840.0), on deck B just right of Archer D's bow, 88 degrees below its level, with no input
+PASS  AR13 Rudy below the aim: Archer D, awake and facing him, never draws  (300 frames with Rudy at (8240.0, 840.0): states ["IDLE"], arrow shown false, faced him throughout true)
+FIXTURE: Rudy placed at (8420.0, 380.0), on yard B2, 42 degrees above Archer D's bow's level, with no input
+FIXTURE: Rudy placed at (8580.0, 840.0), on deck B, 40 degrees below Archer D's bow's level, with no input
+PASS  AR11 Rudy above the aim: Archer D, awake and facing him, never draws; inside it, it draws at once  (300 frames with Rudy at (8420.0, 380.0): states ["IDLE"], arrow shown false, faced him throughout true; then at (8580.0, 840.0): DRAWING on frame 0)
+FIXTURE: Rudy placed at (8420.0, 380.0), on yard B2, 42 degrees above Archer D's bow's level, on its draw's tick 12
+PASS  AR12 Rudy gone above the aim during the draw: the arrow leaves along its upper edge, 15 degrees above level, and flies straight  (launched at (8230.0, 488.0), -15.000 degrees from level; off its line at most 0.0001 px; 9 px a tick true; Rudy at (8420.0, 380.0), hearts 3, hurt sounds +0)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy without the sword
+FIXTURE: Rudy placed at (7965.0, 698.0), on ratline B, without the sword, with no input
+INPUT: D and SPACE pressed together; SPACE released after 3 frames, D after 24; then no key
+PASS  AR16 Archer D can be stomped: a running jump from ratline B, without the sword, comes down on it  (from (7965.0, 699.9896): Archer D dead on frame 31 after the press; then stomp sounds +1, hearts 3, gear NONE, Rudy at (8189.007, 438.377))
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (9600.0, 830.0), 10 px above the middle of the circle, every archer alive, with no input
+PASS  GC1 locked, the circle ignores Rudy, shows 3 archers left for 60 ticks, and is dim  (120 frames: Main PLAYING throughout true, locked throughout true; hint shown on frame 1 reading 3 archers left, hidden on frame 61; Art modulate (0.45, 0.45, 0.5, 1.0))
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (7410.0, 452.0), 150 px above Archer C's top, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (500.0, 840.0), on the sword pickup
+INPUT: D for one frame, so he faces right
+FIXTURE: Rudy placed at (8130.0, 550.0), 10 px above yard B1, 70 px left of Archer D, facing right, with the sword
+INPUT: J
+FIXTURE: Rudy placed at (9600.0, 830.0), 10 px above the middle of the circle, Archers C and D defeated
+FIXTURE: Rudy placed at (8610.0, 112.0), 150 px above Archer E's top, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (6650.0, 600.0), over the water between the ships, clear of both ropes, with no input
+FIXTURE: Rudy placed at (9600.0, 830.0), 10 px above the middle of the circle, after the fall
+PASS  GC3 after a fall the guards are back and the circle is locked and dim again  (guards alive and visible true; locked true, Art modulate (0.45, 0.45, 0.5, 1.0); a touch: hint 3 archers left, Main PLAYING throughout true)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start
+FIXTURE: Rudy placed at (7410.0, 452.0), 150 px above Archer C's top, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (500.0, 840.0), on the sword pickup
+INPUT: D for one frame, so he faces right
+FIXTURE: Rudy placed at (8130.0, 550.0), 10 px above yard B1, 70 px left of Archer D, facing right, with the sword
+INPUT: J
+FIXTURE: Rudy placed at (8610.0, 112.0), 150 px above Archer E's top, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (9600.0, 830.0), 10 px above the middle of the circle, every guard defeated
+PASS  GC2 with two guards down the circle says 1 archer left and stays shut; the last one down lights it, and then it ends the level  (C, D down, on the circle 30 frames: PLAYING and locked true, hint 1 archer left; E down: unlocked after 0 frames, Art white true, Ring shown true; on a fresh Main with all three down: unlocked true, COMPLETE on frame 1 after the placement)
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn); the goal line's age is counted in physics ticks from Main's ready
+PASS  OB1 Level 4 says its goal from its first tick: fully shown through tick 240, fading after, hidden exactly 270 ticks after it appeared  (first seen at age 1 reading "Defeat the 3 archers on the pirate ship to light the teleport circle"; alpha 1 through 240; alpha falling after 240; hidden at age 270)
+FIXTURE: Rudy placed at (6100.0, 840.0), on deck A, every guard alive
+FIXTURE: Rudy placed at (7600.0, 840.0), on deck B, right of the cargo, every guard alive
+PASS  OB2 boarding the pirates' ship with every guard alive: "3 archers left on this ship" within 2 ticks, hidden exactly 210 ticks after it appeared  (shown on frame 1 after the placement, reading "3 archers left on this ship"; hidden 210 frames after it appeared)
+FIXTURE: Rudy placed at (7410.0, 452.0), 150 px above Archer C's top, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (6100.0, 840.0), on deck A, Archer C defeated
+FIXTURE: Rudy placed at (7600.0, 840.0), on deck B, right of the cargo, Archer C defeated
+FIXTURE: a fresh Main on Level 4, in play at its start (Main.level_path res://content/level_4/level_4.tscn): Rudy at its start, for OB3 with every guard down
+FIXTURE: Rudy placed at (7410.0, 452.0), 150 px above Archer C's top, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (500.0, 840.0), on the sword pickup
+INPUT: D for one frame, so he faces right
+FIXTURE: Rudy placed at (8130.0, 550.0), 10 px above yard B1, 70 px left of Archer D, facing right, with the sword
+INPUT: J
+FIXTURE: Rudy placed at (8610.0, 112.0), 150 px above Archer E's top, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (6100.0, 840.0), on deck A, every guard defeated
+FIXTURE: Rudy placed at (7600.0, 840.0), on deck B, right of the cargo, every guard defeated
+PASS  OB3 the count: with Archer C down a boarding reads "2 archers left on this ship"; with all three down a boarding shows nothing for 60 ticks  (with C down: shown on frame 1, "2 archers left on this ship"; with all three down: shown in 60 frames false)
+RESULT PASS: 25 checks, 0 failed, 4532 frames
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

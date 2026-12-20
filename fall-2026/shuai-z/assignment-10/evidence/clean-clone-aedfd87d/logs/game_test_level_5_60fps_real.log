@@ -1,0 +1,66 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+PASS  AV1 with Rudy at the start and no input, the wall stays WAITING and hidden, its front at x 60  (300 frames, Rudy at x 300: states ["WAITING"], shown false, fronts [60.0])
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+INPUT: D held from the start until x 1240
+PASS  AV2 the wall is RUNNING and shown within 1 tick of his x reaching 900; at full speed its front stays 840 px behind him  (x reached 900 on frame 66, RUNNING and shown on frame 67; over 37 frames at 560 px/s, |x - front - 840| at most 11.33 px)
+PASS  AV3 standing still after the trigger, the front moves exactly 8 px on every tick  (Rudy standing at x 1270.7; 30 steps [8.0, 8.0, 8.0, 8.0, 8.0, 8.0]...; front now 687.3)
+PASS  AV4 caught with the sword: off the floor within 1 tick of the front passing him, FALLEN within 40, one heart lost; up at the start without gear; the wall waiting again  (sword before true; front passed on frame 72, off the floor on 73, FALLEN on 103; hearts 3 -> 2, hurt sounds +1; up at (300.0, 560.0), gear NONE, Main PLAYING; wall WAITING, shown false, front 60.0)
+FIXTURE: Rudy placed at (1000.0, 460.0), 100 px above the summit at x 1000, which the snow had taken
+PASS  AV5 the pass is mended: every block has cut 0, and the summit at x 1000 holds him again  (cuts Summit 0, RockA 0, Slope1 0, LogA 0, Slope2 0, RockB 0; landed true at (1000.0, 559.9167))
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+INPUT: D held from the start until the wall runs
+FIXTURE: Rudy placed at (6400.0, 840.0), on the foot of the pass, 400 px past the wall's end, with the wall running
+PASS  AV6 the front reaches x 6000 and settles there: two shudders (at most 18 px, back at 0 on tick 24), a fade over ticks 25-72, hidden and SPENT on tick 96, then SPENT and hidden for 120 ticks; hearts stay 3  (SETTLING 55 frames after the placement, front 6000.0 (before it: ["RUNNING"]); largest swing 18.00 px; hidden on tick 96, SPENT; shudder ok; fade ok; steady ok; then 120 frames: states ["SPENT"], fronts [6000.0], shown false; hearts 3)
+PASS  AV8 the cut while it settles: slope 2's cut is 2100 on every SETTLING tick, and every block's cut is 0 on the tick the wall is hidden  (slope 2 at 2100 on every SETTLING tick; on the tick it was hidden (tick 96): Summit 0, RockA 0, Slope1 0, LogA 0, Slope2 0, RockB 0)
+FIXTURE: Rudy placed at (7292.694, 292.0), 150 px above GuardA's helmet, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (8227.387, 572.0), 150 px above GuardB's helmet, 10 px right of its centre, falling with no input
+FIXTURE: Rudy placed at (6200.0, 840.0), on the foot, 100 px left of the waystone, the snow settled
+INPUT: D held to x 6400, over the waystone
+INPUT: A held to x 5600, onto the settled pass
+FIXTURE: Rudy placed at (3750.0, 600.0), over the second gap (3600-3900), with no input
+INPUT: D held for 300 frames, into the fortress
+PASS  AV7 after the waystone, onto the settled pass, on the floor at y 840 down to x 5600; then a fall into the second gap: one heart, up at x 6420; the wall waits while he walks the fortress  (checkpoint waystone; walked left to x 5598 (5600 reached true), on the floor every tick true; hearts 3 -> 2; up at (6420.0, 840.0); wall waiting and hidden true; 300 frames of D: states ["WAITING"], Rudy at x 6800)
+PASS  SH9 after a death, GuardA and GuardB, stomped before it, are back: alive, visible, MARCHING, facing right, at their starts  (defeated by the stomps before the death: GuardA true, GuardB true; GuardA visible true, MARCHING, facing 1, Clank false, at (7061.333, 560.0); GuardB visible true, MARCHING, facing 1, Clank false, at (7701.333, 840.0); alive again on frame 37 of 78 after he fell)
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+PASS  SH1 GuardB marches exactly 4/3 px a tick between x 7700 and 8500, turning at 8500  (900 frames: wrong steps []; x from 7705.33 to 8501.32; turned at x 8501.32; states ["MARCHING"])
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+FIXTURE: Rudy placed at (8650.0, 840.0), on courtyard 1, right of GuardB's beat, in front of it as it marches right, with no gear
+INPUT: A held; Space when GuardB is 200 px away; A let go 30 frames after Space
+PASS  SH2 jumped over, it is TURNING the tick after he crosses it, stands still, and faces him on its 48th tick, then moves toward him  (crossed on frame 17, TURNING on 18, MARCHING again on 66 (48 ticks); x unchanged true (8225.38); faced him true, moved toward him next true; hearts 3 throughout true)
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+FIXTURE: Rudy placed at (6650.0, 840.0), on the sword stand at the outer wall
+INPUT: D for one frame, so he faces right
+FIXTURE: Rudy placed at (8290.0, 840.0), on courtyard 1 inside GuardB's beat, in front of it as it marches right, with the sword
+INPUT: A for one frame, so he faces GuardB
+INPUT: J, with GuardB 73.9 px away
+PASS  SH3 a cut from its front is refused: it stays alive, sparks on its shield for 18 ticks, he keeps the sword  (J at 73.9 px; dead false; Clank shown 2 frames after J, hidden 18 frames after it appeared; gear SWORD, hearts 3, stomp sounds +0)
+PASS  SH4 its shield does not stop its touch: walking into him it knocks the sword off  (gear NONE, hearts 3, hurt sounds +1, guard dead false)
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+FIXTURE: Rudy placed at (6650.0, 840.0), on the sword stand at the outer wall
+INPUT: D for one frame, so he faces right
+FIXTURE: Rudy placed at (7600.024, 840.0), on courtyard 1, 300 px behind GuardB as it marches away, with the sword
+INPUT: D held until GuardB is 70 px ahead, then J
+PASS  SH5 a cut from behind defeats it; it never turned, since he never passed it  (reached 70 px true; dead true; ever TURNING false; texture res://content/level_5/art/ENEMY-GUARD-SQUASH.png)
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+FIXTURE: Rudy placed at (6650.0, 840.0), on the sword stand at the outer wall
+INPUT: D for one frame, so he faces right
+FIXTURE: Rudy placed at (8650.0, 840.0), on courtyard 1, right of GuardB's beat, in front of it as it marches right, with the sword
+INPUT: A held; Space at 180 px; once 70 px past it, A let go and D for one frame; on landing, D until within 85 px, then J
+PASS  SH6 over it and back by input: it is dead while still TURNING, before its 48th tick  (crossed on frame 15, landed on 40, dead on 47; on the frame before: TURNING, 30 ticks in it; hearts 3, gear SWORD)
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+FIXTURE: Rudy placed at (7714.0, 572.0), 150 px above GuardB's helmet, 10 px right of its centre, falling with no input
+PASS  SH7 a stomp on the helmet defeats it, and he bounces  (dead true, stomp sounds +1, hearts 3, rising within 2 frames true)
+PASS  SH8 its frames: -WALK-A and -WALK-B while it marches, -TURN on every tick of TURNING, -SQUASH once defeated  (marching (SH1): seen ["res://content/level_5/art/ENEMY-GUARD-WALK-A.png", "res://content/level_5/art/ENEMY-GUARD-WALK-B.png"], others []; turning (SH2): watched true, mismatches []; defeated (SH7): res://content/level_5/art/ENEMY-GUARD-SQUASH.png)
+FIXTURE: a fresh Main on Level 5, in play at its start (Main.level_path res://content/level_5/level_5.tscn): Rudy at its start
+FIXTURE: Rudy placed at (1925.0, 600.0), over the first gap (1800-2050), with no input
+FIXTURE: Rudy placed at (9640.0, 380.0), on the tower, 60 px left of the health pack, at 2 hearts
+INPUT: D held until the pack is taken
+FIXTURE: Rudy placed at (1925.0, 600.0), over the first gap (1800-2050), with no input
+PASS  FP1 at 2 hearts the pack on the tower gives one back; after a death it is back on the tower  (hearts 2, taken true, hearts then 3; after a fall: taken false, visible true, at (9700.0, 380.0))
+RESULT PASS: 18 checks, 0 failed, 4226 frames
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

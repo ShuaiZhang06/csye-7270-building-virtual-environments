@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HOME: /Users/eric
+OS.get_user_data_dir(): /Users/eric/Library/Application Support/Godot/app_userdata/Walker Rudy
+globalize_path("user://"): /Users/eric/Library/Application Support/Godot/app_userdata/Walker Rudy/
+scratch-home: /private/tmp/claude-501/s/888745002329/scratchpad/rehearsal/clone/fall-2026/shuai-z/scratch-home
+FORM: real HOME; this run writes nothing
+PASS  H1 user data is $HOME + the app_userdata path for Walker Rudy  (expected /Users/eric/Library/Application Support/Godot/app_userdata/Walker Rudy)
+PASS  H2 user:// globalizes to the same folder  (/Users/eric/Library/Application Support/Godot/app_userdata/Walker Rudy/)
+PASS  H3 user data is not under scratch-home  (/Users/eric/Library/Application Support/Godot/app_userdata/Walker Rudy)
+RESULT PASS: 3 checks, 0 failed
