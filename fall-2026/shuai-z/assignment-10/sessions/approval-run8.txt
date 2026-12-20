@@ -1,0 +1,28 @@
+Approved. My words: "批准，开放编辑" ("approved, open editing").
+
+Build Run 8 exactly as your plan says, in its order: the tool and the
+game file, the first import and its checks, the wiring and the second
+import, the short check of checks.tscn and test_level_2 (exactly the
+six-sounds check and HP2 failing, as in the probe), then the re-pins,
+.gitignore, one import, the final rerun and HANDOFF.md.
+
+On the one place you differ from R22.6's list: I accept it. The four
+lines in HP4's body that take a heal baseline and pass it to
+_pack_kept() are within Revision 22's "HP4, through _pack_kept()".
+Say so in HANDOFF.md, with the old and new wording.
+
+Also:
+- Write tools/prepare_sfx.py word for word from the copy, and run it
+  from this folder; the game file must have R22.1's SHA-256,
+  d21cef4b7e8d394c803138d06eecef6a924b525157d81f27713734b7c78e7006.
+  If it does not, stop.
+- If the short check before the re-pins fails anything else, or fails
+  them otherwise, stop and tell me.
+- Add the -uall listing of generated/ and git check-ignore -v, as you
+  proposed. Do not change design/, generated/, CHANGE-BRIEF.md or
+  CLAUDE.md. R22.5 is answered in the log; leave it.
+- In HANDOFF.md, record the effects cost as measured, and say if B is
+  not told apart from its control again.
+
+You now have Edit and Write, and python3 -I tools/prepare_sfx.py.
+Writing under ~/.claude is still denied. Do not commit.

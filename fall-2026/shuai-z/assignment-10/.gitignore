@@ -2,10 +2,13 @@
 .godot/
 # Export output (brief section 4): the pack and the release attempt write here
 build/
-# The game's six sound effects are game assets, not rendered media; the root
+# The game's seven sound effects are game assets, not rendered media; the root
 # .gitignore's *.wav rule would leave them out of the commit, and the game
 # names them (A2 force-added them)
 !game/systems/audio/sfx/*.wav
+# The ElevenLabs takes for SFX-HEAL are source material, committed as
+# Assignment 2 committed its takes (CHANGE-BRIEF.md Revision 22, Q6)
+!generated/raw/*.wav
 # The agent sessions' raw streams hold local paths and session IDs; the
 # prompts, the answers and redacted copies or excerpts of the streams
 # (sessions/transcripts/, made by tools/redact_transcripts.py) are committed instead

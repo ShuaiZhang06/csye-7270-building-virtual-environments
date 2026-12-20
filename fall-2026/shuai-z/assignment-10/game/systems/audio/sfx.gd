@@ -4,7 +4,8 @@ extends Node
 ## changed the game state. Nothing reads a sound back, so a missing or muted
 ## sound changes nothing.
 ##
-## Each of the six sounds (CHANGE-BRIEF.md revision, six sounds) has its own
+## Each of the seven sounds (Assignment 2's six, and Revision 22's heal for the
+## health pack) has its own
 ## player on the SFX bus, with room for POLYPHONY at once, so two goblins
 ## stomped on the same tick play two stomps and a new sound never cuts off the
 ## last one. The players pause with the game. play() also counts plays per ID;
@@ -17,6 +18,7 @@ const STREAMS: Dictionary[StringName, AudioStream] = {
 	&"portal": preload("res://systems/audio/sfx/SFX-PORTAL.wav"),
 	&"slash": preload("res://systems/audio/sfx/SFX-SLASH.wav"),
 	&"pickup": preload("res://systems/audio/sfx/SFX-PICKUP.wav"),
+	&"heal": preload("res://systems/audio/sfx/SFX-HEAL.wav"),
 }
 ## dB added to each sound, for the mix; set by ear in the playtest. Every file
 ## peaks at −1 dBFS, and their loudest 100 ms are within 4.3 dB of each other.
@@ -27,6 +29,7 @@ const TRIM: Dictionary[StringName, float] = {
 	&"portal": 0.0,
 	&"slash": 0.0,
 	&"pickup": 0.0,
+	&"heal": 0.0,
 }
 const BUS := &"SFX"
 const POLYPHONY := 4

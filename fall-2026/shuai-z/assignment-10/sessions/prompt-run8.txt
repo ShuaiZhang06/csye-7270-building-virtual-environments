@@ -1,0 +1,146 @@
+Read CLAUDE.md first, then README.md, GDD.md, CHANGE-BRIEF.md,
+HANDOFF.md if it exists, project.godot, and every script and test this
+task touches. Run every test HANDOFF.md lists through
+./scripts/run-test.sh; if any fails, stop and report.
+
+Task: Run 8, the heal sound, as CHANGE-BRIEF.md Revision 22 says
+(committed in a2faec7b).
+Propose the smallest plan: the files and nodes to add or change, what
+must not change, and the checks that will prove it, reading only the
+observable state my test contract names.
+Do not edit yet. After I approve, implement only that task, run every
+listed test through ./scripts/run-test.sh (60 for frame-counted tests,
+realtime for audio and networking), paste the real output, and update
+HANDOFF.md. A run is clean only if every test exits 0 and its log has
+no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines;
+list any other "ERROR:" line and say what it means. Use Godot 4.7.2
+API; if you are unsure something exists, say so instead of guessing.
+Do not open a Godot window. Do not commit.
+
+Additions for this project:
+
+Why this exists
+- On 2026-12-20 I decided that only one new sound is made, for
+  drinking the health pack. I generated four takes in ElevenLabs from
+  the main line of Claude's prompt and chose the third. Revision 22
+  records the take, the game file made from it, a probe, decisions
+  Q1-Q6, the re-pins (R22.4) and mutations q1-q5. Where your plan and
+  Revision 22 differ, Revision 22 holds; say where you would differ
+  and why, and I decide.
+
+Where things are, and how to run
+- This folder stands in for the repository root. The Godot project is
+  game/, so project.godot is game/project.godot, the import is
+  "godot --headless --path game --import", and the tests are in
+  game/tests/. My test contract is CHANGE-BRIEF.md section 2.
+  README.md and GDD.md do not exist in this folder yet; skip them.
+- The four takes are already in generated/raw/SFX-HEAL-01.wav to -04.wav
+  (untracked; ignored by the root .gitignore's *.wav until Q6's line).
+  The prompt is design/generation-prompts.md and the log is
+  generated/logs/2026-12-20-elevenlabs-SFX-HEAL.md. Read them; never
+  change them or the takes.
+- Call the wrapper as ./scripts/run-test.sh, with the leading "./".
+  Run the tests as HANDOFF.md and CLAUDE.md ("this assignment's
+  tests") say: the real-folder pair first and last in the plain form,
+  everything else under the scratch HOME,
+  HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home ./scripts/run-test.sh <test> 60
+  and the plain-form tests and teaching checks as HANDOFF.md says. The
+  two exports are not part of this run.
+- The real save folder holds a progress.json that I made by playing.
+  It is mine: never read it, and never write to it.
+- You cannot copy, rename or delete files from the shell, and the
+  wrapper overwrites a test's log each time it runs. Pipes, $?,
+  $pipestatus, loops, setopt and two commands joined with && are
+  refused; the form
+  "> /dev/null 2>&1 && echo exit 0 || echo NONZERO EXIT" works.
+- Writing anywhere under ~/.claude is denied.
+- Turn budget: earlier runs stopped at the 60-turn limit. Run
+  independent tests as parallel tool calls, read counts with Grep, and
+  write HANDOFF.md as soon as the final rerun's results are read.
+
+The probe copy (R22.1)
+- The main session already ran R22.1's probe in a copy of this folder
+  at 62ac8878, outside the repository:
+    /private/tmp/claude-501/s/888745002329/scratchpad/r22probe/fall-2026/shuai-z/assignment-10
+  with its own scratch HOME
+    /private/tmp/claude-501/s/888745002329/scratchpad/r22probe/fall-2026/shuai-z/scratch-home
+  It differs from this folder's game/ and tools/ only in:
+  tools/prepare_sfx.py (new; Q1's tool), game/systems/audio/sfx/
+  SFX-HEAL.wav and its .import (new), game/systems/audio/sfx.gd (heal
+  in both tables), and game/content/level_2/health_pack.gd (plays
+  heal). It has no re-pin and no comment change. Read those four
+  files there, and diff them against this folder's.
+- Before you plan, confirm the probe in the copy, through the copy's
+  own wrapper and scratch HOME:
+    python3 -I /private/tmp/claude-501/s/888745002329/scratchpad/r22probe/fall-2026/shuai-z/assignment-10/tools/prepare_sfx.py --check
+    HOME=<the copy's scratch HOME> <the copy's scripts/run-test.sh> checks.tscn 60
+    HOME=<the copy's scratch HOME> <the copy's scripts/run-test.sh> test_level_2.tscn 60
+  R22.1 expects: the tool's check PASS with the SHA-256 R22.1 gives;
+  checks.tscn 140 PASS and 1 FAIL (the six-sounds check); test_level_2
+  16 PASS and 1 FAIL (HP2). Report the real results. If they differ,
+  stop after the report: propose no plan, and I decide. You need not
+  rerun the copy's other suites.
+
+What the plan must decide and say
+- The order inside the run (R22.6): the tool and the game file first,
+  then an import, so that SFX-HEAL.wav has its .import before any
+  script names it; then sfx.gd and health_pack.gd and a second import;
+  then the re-pins; then the final rerun. Say what you check after the
+  first import (that SFX-HEAL.wav.import exists and its settings match
+  SFX-PICKUP.wav.import below the uid and paths).
+- The tool: tools/prepare_sfx.py as the copy has it (read it, then
+  write it in this folder), and the game file it writes, which must
+  have R22.1's SHA-256. Its --check must pass.
+- Each edit by file and line: sfx.gd (STREAMS, TRIM and its doc
+  comment, Q2 and Q5); health_pack.gd (:71 and :7, Q3 and Q5);
+  checks.gd (:38, and the check at :1201-1202, R22.4); test_level_2.gd
+  (HP1 at :270, HP2 at :285, _pack_kept() at :387-388, and its
+  header); this folder's .gitignore (Q6's !generated/raw/*.wav line,
+  with a comment, and "six sound effects" to seven).
+- For each re-pinned check, its old and new wording, with the expected
+  values written from Revision 22, never read from the code.
+- For each of q1-q5 (R22.4), which I run at my gate in a copy, which
+  check fails and on what value. If one would not fail its check, say
+  so and propose a fix to the check, not to the mutation.
+- What must not change, below.
+
+At the end
+- Import once, then git status --short. Commit nothing; list every new
+  or changed file. The only ones are tools/prepare_sfx.py,
+  game/systems/audio/sfx/SFX-HEAL.wav and .import, sfx.gd,
+  health_pack.gd, checks.gd, test_level_2.gd, .gitignore and
+  HANDOFF.md. With Q6's line, git status should also show
+  generated/raw/ as untracked: say what it shows.
+- Rerun everything HANDOFF.md lists, in the same bracket and forms,
+  including the audit, both cost scripts, the two tool self-tests, the
+  five --check commands, python3 -I tools/prepare_sfx.py --check, and
+  the teaching checks
+  (GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_e1_emerge.tscn 60
+  and likewise test_e2_give_up and test_e3_ledge, and the same three
+  with GODOT_PROJECT=teach/starter).
+- Every game test must exit 0 with no forbidden line, with the counts
+  HANDOFF.md gives: checks 141, test_level_2 17, every other suite
+  unchanged, the walk test 31 with the same COUNTED lines.
+  teach/solution passes 3/3 on each exercise; teach/starter fails on
+  assertions, 2, 1 and 2, as designed. If anything else fails, stop
+  and tell me.
+- Write HANDOFF.md for Run 8: what changed, the exact commands with
+  their real results, each re-pin's old and new wording, what the next
+  run may rely on, and what is unverified (at least: how the sound
+  reads in play and its level in the mix, which is mine to judge by
+  ear, and whether a browser plays it before a key press). Keep every
+  earlier section the next run still needs. Add a short "Stale in
+  CLAUDE.md" list for the main session.
+
+What must not change
+- Everything CHANGE-BRIEF.md section 8 lists; the scorpion and the
+  audit; the save module (S1-S10); the menus, the HUD and the pause
+  line; every level and every other scene; Rudy; Main; the sword
+  pickup, which keeps pickup (Q4); Music; Assignment 2's six .wav files
+  and their .import files; the input map; game/export_presets.cfg; the
+  shared tools; every other test and assertion; scripts/run-test.sh,
+  game/shaders/ and teach/.
+- design/, generated/ (the takes and the log), CHANGE-BRIEF.md and
+  CLAUDE.md.
+
+Write your answer in English.

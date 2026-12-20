@@ -4,7 +4,7 @@ extends Area2D
 ## CHANGE-BRIEF.md Revision 6, R6.2, and Revision 8, R8.1). On Rudy's touch,
 ## while he can be touched, it gives him one heart back through Rudy.heal() if
 ## he has fewer than his full hearts: then it is taken and hidden, with one
-## pickup sound. At full hearts it is not taken and gives nothing, and it stays
+## heal sound (SFX-HEAL; Revision 22). At full hearts it is not taken and gives nothing, and it stays
 ## for later; but a new touch shakes the flask and shows FullHint, "Hearts
 ## full", so the player can tell "not now" from "broken" (Revision 8).
 ## It asks the physics space each tick whether its circle touches him, as the
@@ -68,7 +68,7 @@ func _physics_process(_delta: float) -> void:
 				taken = true
 				visible = false
 				_stop_feedback()
-				Sfx.play(&"pickup")
+				Sfx.play(&"heal")
 				return
 		elif not _touching:
 			_start_feedback()

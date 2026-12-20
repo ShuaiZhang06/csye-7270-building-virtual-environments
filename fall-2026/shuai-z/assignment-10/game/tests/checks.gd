@@ -35,7 +35,8 @@ extends Node
 ## Step 2d: the title over the opening: the game opens on it with Rudy idle,
 ## out of control, and the hearts hidden; Enter fades it out and the hearts in,
 ## and play starts on the same screen; it shows once per run.
-## Step 3: the audio. The buses; each of the six sounds plays its own file on
+## Step 3: the audio. The buses; each of the seven sounds (Assignment 2's six
+## and Revision 22's heal) plays its own file on
 ## the SFX bus, and every sound the scripts play has a file (a fall now plays
 ## "hurt", and the waystone lights without a sound, so the checks above count
 ## its lights instead); each jump sound plays on the takeoff tick. The music:
@@ -53,6 +54,10 @@ extends Node
 ## moves on: the checks read what the players were told to do, not what is
 ## heard, and the sounds still registered with the audio server are reported
 ## as leaked at exit.
+## CHANGE-BRIEF.md Revision 22 (Run 8, 2026-12-20) re-pinned one check (R22.4):
+## "Sfx.play starts each of the six sounds …", Sfx.STREAMS.size() == 6, became
+## "… each of the seven sounds …", == 7, since the health pack's heal sound
+## (SFX-HEAL) joined the table. The rest of that check is unchanged.
 
 const MAIN := preload("res://app/main.tscn")
 const LEVEL_2_SCENE := "res://content/level_2/level_2.tscn" ## Level 2, The Ashen Reach, where Level 1's card leads (D4; re-pinned from the dunes by CHANGE-BRIEF.md Revision 6, R6.5)
@@ -1189,7 +1194,7 @@ func _run_3() -> void:
 		and AudioServer.get_bus_send(sfx_bus) == &"Master",
 		"Music at %.0f dB, SFX at %.0f dB" % [AudioServer.get_bus_volume_db(music_bus), AudioServer.get_bus_volume_db(sfx_bus)])
 
-	# The six sounds, each from a stop.
+	# The seven sounds, each from a stop.
 	var wrong: PackedStringArray = []
 	for id: StringName in Sfx.STREAMS:
 		var player := Sfx.player(id)
@@ -1198,8 +1203,8 @@ func _run_3() -> void:
 		if player.stream.resource_path.get_file() != "SFX-%s.wav" % String(id).to_upper() or player.bus != Sfx.BUS or not player.playing:
 			wrong.append(id)
 	Sfx.reset_counts()
-	_check("Sfx.play starts each of the six sounds from its own file, on the SFX bus",
-		Sfx.STREAMS.size() == 6 and wrong.is_empty(), ", ".join(wrong))
+	_check("Sfx.play starts each of the seven sounds from its own file, on the SFX bus",
+		Sfx.STREAMS.size() == 7 and wrong.is_empty(), "%d sounds; wrong: %s" % [Sfx.STREAMS.size(), ", ".join(wrong)])
 	var asked := _sounds_played_in(["res://app", "res://content", "res://ui"])
 	var no_file := asked.filter(func(id: StringName) -> bool: return not Sfx.STREAMS.has(id))
 	var never := Sfx.STREAMS.keys().filter(func(id: StringName) -> bool: return not asked.has(id))

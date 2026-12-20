@@ -28,20 +28,26 @@ extends "res://tests/scorpion_rule_test.gd"
 ##     ticks, and 10 px below its walk line within 10.
 ## CL4 SOLID exactly 180 ticks after FALLEN, and solid again: Rudy placed above
 ##     it lands on it, at its walk line.
-## HP1 At 3 hearts, touching the pack changes nothing.
+## HP1 At 3 hearts, touching the pack changes nothing: no pickup or heal sound.
 ## HP2 At 2 hearts (after a fall), touching it gives one back: hearts 3, taken,
-##     hidden, one pickup sound.
+##     hidden, one heal sound and no pickup sound (Revision 22).
 ## HP3 After a death, it is back: not taken, visible.
 ## HP4 At 3 hearts, Rudy placed in the pack's circle, standing on LedgeD:
 ##     FullHint shows within 2 ticks, reading "Hearts full", and stays exactly
 ##     60 ticks although he is still in the circle for nearly all of them; Art's
 ##     x leaves 0, never passes 6 px either way, and is back at 0 18 ticks after
-##     the line appeared; hearts 3, not taken, visible, no pickup sound.
+##     the line appeared; hearts 3, not taken, visible, no pickup or heal
+##     sound.
 ## HP5 At 2 hearts (after a fall), the touch that takes the pack never shows the
 ##     line, from the placement to 10 ticks after it is taken; hearts 3, taken.
 ## HP6 At 3 hearts, after HP4's line is gone, Rudy placed away for 5 ticks and
 ##     then in the circle again: the line shows again within 2 ticks.
 ## HP4-HP6 are Revision 8's (R8.3).
+## Revision 22 (Run 8, 2026-12-20; R22.4): the pack plays the heal sound
+## (SFX-HEAL), not the pickup sound. HP2 is re-pinned from "one more pickup
+## sound" to "one more heal sound and no more pickup sounds". HP1 and HP4
+## (through _pack_kept()) still check no pickup sound at full hearts, and now
+## also no heal sound, so they test the pack's own sound again.
 ##
 ## Rules it keeps (R6.4): it drives Rudy only with key events carrying both
 ## codes (the base's key()), and every placement of Rudy is a printed FIXTURE.
@@ -265,11 +271,12 @@ func _ready() -> void:
 	print("FIXTURE: a fresh Main on Level 2, in play at its start")
 	var pack := health_pack()
 	var pickups := sfx(&"pickup")
+	var heals := sfx(&"heal")
 	place(PACK_TOUCH, "in the health pack's circle, above LedgeD, with 3 hearts")
 	await wait(10)
-	check("HP1", rudy().hearts == 3 and not pack.taken and pack.visible and sfx(&"pickup") == pickups,
+	check("HP1", rudy().hearts == 3 and not pack.taken and pack.visible and sfx(&"pickup") == pickups and sfx(&"heal") == heals,
 			"at 3 hearts, touching the health pack changes nothing",
-			"hearts %d, taken %s, visible %s, pickup sounds +%d" % [rudy().hearts, pack.taken, pack.visible, sfx(&"pickup") - pickups],
+			"hearts %d, taken %s, visible %s, pickup sounds +%d, heal sounds +%d" % [rudy().hearts, pack.taken, pack.visible, sfx(&"pickup") - pickups, sfx(&"heal") - heals],
 			"R6.2, S-02: nothing at full health")
 
 	# --- HP2, HP3: after a fall, then after a death ---
@@ -279,13 +286,15 @@ func _ready() -> void:
 	if not await _fall_once():
 		return
 	pickups = sfx(&"pickup")
+	heals = sfx(&"heal")
 	var before := rudy().hearts
 	place(PACK_TOUCH, "in the health pack's circle, above LedgeD, with %d hearts" % before)
 	await until(func() -> bool: return pack.taken, 10)
-	check("HP2", before == 2 and rudy().hearts == 3 and pack.taken and not pack.visible and sfx(&"pickup") == pickups + 1,
-			"at 2 hearts, touching the health pack gives one back, and it is taken",
-			"hearts %d -> %d, taken %s, visible %s, pickup sounds +%d" % [before, rudy().hearts, pack.taken, pack.visible, sfx(&"pickup") - pickups],
-			"R6.2, S-02: one heart")
+	check("HP2", before == 2 and rudy().hearts == 3 and pack.taken and not pack.visible
+				and sfx(&"heal") == heals + 1 and sfx(&"pickup") == pickups,
+			"at 2 hearts, touching the health pack gives one back, and it is taken, with one heal sound",
+			"hearts %d -> %d, taken %s, visible %s, heal sounds +%d, pickup sounds +%d" % [before, rudy().hearts, pack.taken, pack.visible, sfx(&"heal") - heals, sfx(&"pickup") - pickups],
+			"R6.2, S-02: one heart; R22.4: the heal sound, not the pickup sound")
 	if not await _fall_once():
 		return
 	check("HP3", not pack.taken and pack.visible,
@@ -300,19 +309,20 @@ func _ready() -> void:
 	var hint := pack.get_node("FullHint") as Label
 	var art := pack.get_node("Art") as Sprite2D
 	pickups = sfx(&"pickup")
+	heals = sfx(&"heal")
 	place(PACK_TOUCH, "in the health pack's circle, above LedgeD, with 3 hearts")
 	var shown_at := await _hint_within(hint, 2)
 	var xs: Array[float] = [art.position.x]
 	var shown_ticks := 1 if shown_at > 0 else 0
 	var under := 1 if _under_pack() else 0
-	var kept := true # hearts 3, not taken, visible, no pickup sound, on every tick
+	var kept := true # hearts 3, not taken, visible, no pickup or heal sound, on every tick
 	var text := hint.text
 	if shown_at > 0:
 		while shown_ticks <= HINT_TICKS * 3:
 			await wait(1)
 			if xs.size() <= SHAKE_TICKS:
 				xs.append(art.position.x)
-			kept = kept and _pack_kept(pack, pickups)
+			kept = kept and _pack_kept(pack, pickups, heals)
 			if not hint.visible:
 				break
 			shown_ticks += 1
@@ -326,13 +336,13 @@ func _ready() -> void:
 		widest = maxf(widest, absf(x))
 	var moved := widest > 0.5
 	var settled := xs.size() > SHAKE_TICKS and absf(xs[SHAKE_TICKS]) < EPS
-	kept = kept and _pack_kept(pack, pickups)
+	kept = kept and _pack_kept(pack, pickups, heals)
 	check("HP4", shown_at > 0 and text == HINT_TEXT and shown_ticks == HINT_TICKS and under >= NEARLY_ALL
 			and moved and widest <= SHAKE_PX + EPS and settled and kept,
 			"at 3 hearts, a touch shakes the flask and shows \"Hearts full\" for exactly 60 ticks, once, and nothing is taken",
-			"shown after %d tick(s), text \"%s\", visible %d ticks, under the flask for %d of them; Art x widest %.2f px, at tick %d %.2f; hearts %d, taken %s, visible %s, pickup sounds +%d"
+			"shown after %d tick(s), text \"%s\", visible %d ticks, under the flask for %d of them; Art x widest %.2f px, at tick %d %.2f; hearts %d, taken %s, visible %s, pickup sounds +%d, heal sounds +%d"
 				% [shown_at, text, shown_ticks, under, widest, SHAKE_TICKS, xs[SHAKE_TICKS] if xs.size() > SHAKE_TICKS else NAN,
-				rudy().hearts, pack.taken, pack.visible, sfx(&"pickup") - pickups],
+				rudy().hearts, pack.taken, pack.visible, sfx(&"pickup") - pickups, sfx(&"heal") - heals],
 			"R8.1: once per touch, 60 ticks, a shake of at most 6 px for 18 ticks; S-02: nothing at full health")
 	place(AWAY, "away from the health pack, with %d hearts" % rudy().hearts)
 	await wait(5)
@@ -384,8 +394,8 @@ func _under_pack() -> bool:
 	return rudy().global_position.distance_to(PACK_TOUCH) <= UNDER_PACK
 
 
-func _pack_kept(pack: HealthPack, pickups: int) -> bool:
-	return rudy().hearts == 3 and not pack.taken and pack.visible and sfx(&"pickup") == pickups
+func _pack_kept(pack: HealthPack, pickups: int, heals: int) -> bool:
+	return rudy().hearts == 3 and not pack.taken and pack.visible and sfx(&"pickup") == pickups and sfx(&"heal") == heals
 
 
 # --- Level 2's nodes ---
