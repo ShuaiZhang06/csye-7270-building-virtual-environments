@@ -1,6 +1,6 @@
 # HANDOFF — Level 5, The border mountains (brief Revisions 16, 17 and 18)
 
-Claude Code (Claude Opus 5.5) wrote this at the end of the Level 5 session, on 2026-12-19, and updated it the same day after Revisions 17 and 18. The session ran in the worktree `level-5-05cecb`, on branch `claude/level-5-05cecb`, from `9461db11` (`CLAUDE.md` and `HANDOFF.md` after the three merges). The shield session's handoff, which this one replaces, is in git: `git show 9461db11:fall-2026/shuai-z/assignment-10/HANDOFF.md`. The sections a later level session needs are carried forward below, with what this session learned added: "How a level session uses the contract", "For the sound work" and "What is unverified".
+Claude Code (Claude Opus 5.5) wrote this at the end of the Level 5 session, on 2026-12-19, and updated it the same day after Revisions 17 and 18. The session ran in the worktree `level-5-05cecb`, on branch `claude/level-5-05cecb`, from `9461db11` (`CLAUDE.md` and `HANDOFF.md` after the three merges). The shield session's handoff, which this one replaces, is in git: `git show 9461db11:fall-2026/shuai-z/assignment-10/HANDOFF.md`. The sections a later level session needs are carried forward below, with what this session learned added: "How a level session uses the contract", "For the sound work" and "What is unverified". After the merge, on 2026-12-19, Claude Code in the main session corrected "Committed and merged", added its check of `ec81f74f` on a clean copy and the main checkout's play command, and noted on the list for `CLAUDE.md` that it was done.
 
 **The task.** Revision 10 opened Levels 4–6 one at a time (L1). Level 4 is merged, so the main session started this one for Level 5, id `level_5`. As every level session does, it reran the handoff's tests, probed on throwaway copies, and drafted a dated revision before editing anything. The author accepted Revision 16 on 2026-12-19 as drafted, with Claude's recommendation for each of K1–K6 ("接受，开始做", "accept, start").
 
@@ -12,7 +12,7 @@ The session prototyped both on a copy, made mock frames, and drafted Revision 17
 
 **Revision 18.** The author then played Level 4 and found its last two archers hard: Archer D could only be cut, never stomped, because yard B2 lay over it and every jump from yard B1 landed on B2. They asked for the upper level to be moved so that D can be stomped without the sword. The session probed it on copies and drafted Revision 18. The author accepted it on 2026-12-19 as drafted, with Claude's recommendation for V1 and V2 ("接受，开始做"): Archer D moves from x 8380 to x 8200, and the walk test's LW3 compares the saved time with `is_equal_approx`.
 
-**Nothing is committed.** Commits are the author's. Nothing was merged, pushed or tagged, and no git command that writes was run.
+**Committed and merged.** The author committed this work on this branch as `ec81f74f` on 2026-12-19 ("提交吧", "commit it"), after playing Levels 4 and 5. The main session then checked `ec81f74f` on a clean copy ("The main session's check", below), and on the author's word ("合并", "merge") fast-forwarded `shuai-z/assignment-10` from `9461db11` to it. Nothing was pushed or tagged. (This paragraph said "Nothing is committed" until the main session corrected it after the merge.) The session itself ran no git command that writes.
 
 **Where it stands:**
 - **Level 5 is built** as R16.2 says. Its pieces:
@@ -456,6 +456,12 @@ What to look at:
 - **The tower:** the health pack, and the far gate behind the circle.
 - **The stand-ins at game scale,** above all the wall, the guards' frames and the two skies.
 
+**In the main checkout, after the merge** (added by the main session), the same command uses that checkout's own folder, which does not exist yet and so holds no save:
+```bash
+mkdir -p ../play-home
+HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/play-home godot --path game
+```
+
 ## How a level session uses the contract
 
 This is the earlier handoffs' section, still true, with what this session learned added. A level session adds only:
@@ -572,6 +578,34 @@ Not probed; its session's probe decides. With `level_6` appended after `level_5`
   - Voss's health shown on screen would be the HUD's;
   - credits after Level 6 would be Main's and the HUD's. Without them, Enter on Level 6's card returns to the title, as D4 says.
 
+## The main session's check, 2026-12-19
+
+Claude Code wrote this section in the main session, after the author asked it to look at this session's hand-over ("第5关做完了，你看一下共享笔记", "Level 5 is done, look at the shared notes"). The check came before the merge, and the merge waited for the author's word. Its scripts and logs are outside the repository and are not committed. The mutations are this session's (`logs/` in its worktree); the main session did not rerun them.
+
+**Scope.** Every file `ec81f74f` changes falls under the revision that names it:
+- `CHANGE-BRIEF.md` only gains Revisions 16–18 at its end; no earlier line changes;
+- `game/shaders/`, `teach/`, `scripts/`, Rudy's files, `game/animations/`, Main, `game/ui/`, the save module, the scorpion's files, `dunes.tscn`, `project.godot`, `export_presets.cfg`, both tools, and Level 4's `archer.gd`, `arrow.gd` and `gated_portal.gd` are unchanged;
+- outside Level 5's footprint, the changes are X20–X27: `test_level_5` (X20); LV1, LV4, TM7 and the `LEVEL_5_*` helpers (X21); Level 4's `Objective` and `objective_banner.gd` (X22); OB1–OB3 (X23); Archer D's one line in `level_4.tscn` (X24); the fixtures that follow it and AR16 (X25); Level 4's route (X26); LW3's comparison (X27);
+- no check is removed from any test, and no expected value is weakened: the re-pins change the list, TM7's fixture and expected level, and the places that follow Archer D.
+
+**A clean copy.** `git archive ec81f74f` of this folder was unpacked into a scratch folder, so no uncommitted file from any worktree could help it, and put in a throwaway git repository to show what an import adds:
+
+| Check | Result |
+|---|---|
+| Import of `game`, `teach/solution`, `teach/starter` | exit 0 each, no `ERROR`; `git status --short` shows nothing outside `logs/` and `../scratch-home/`, before and after every suite |
+| The walk test, twice under the copy's scratch `HOME` and once plain | `RESULT PASS: 26 checks, 0 failed, 6147 frames` each; `COUNTED:` 734, 931, 1329, 1206, 1214 each time |
+| `test_level_5`, scratch and plain | `RESULT PASS: 18 checks, 0 failed, 4226 frames` each |
+| `test_level_4`, scratch and plain | `RESULT PASS: 25 checks, 0 failed, 4532 frames` each |
+| `test_level_2`, `test_giant_wood`, `test_rudy_block`, scratch and plain | 17 PASS in 1479 frames, 22 in 3882, 12 in 792, each |
+| Every other suite in `CLAUDE.md`'s list, in the bracket | the counts of "Every test, with its result" above: clips 51, states 99, edges 108 and 66, pin 20, checks 141, input map 4, R13 9 PASS in 1150 frames, R14 6 in 842, the end card 9 in 1488, the title 9 in 123; the audit's digest `3793a39b…` |
+| The teaching projects | solution 3 of 3 on each exercise; starter fails 2, 1 and 2, on assertions |
+| `make_placeholders.py --self-test`; `draw_stand_ins.py --self-test`; `draw_stand_ins.py --check` on `level_2`, `giant_wood`, `level_4` and `level_5`; `make_placeholders.py --check` on all four manifests | all exit 0; `counts: 11`, `15`, `20` and `16 stand-in` |
+| Forbidden lines | none. The `ERROR:` lines are only "resources still in use at exit" (53) and WR6's `level_9` line (2) |
+| Costs | scorpions 0.0044 ms (at most 0.0046) against 0.05; effect A +0.0062 ms, ranges apart; effect B +0.0023 ms, ranges overlap. Neither script loads Level 5 |
+| The author's real save | unchanged at both ends, `99dac845…389402` |
+
+**The merge** came after this check, on the author's word, as a fast-forward. An import in the main checkout afterwards exited 0 with no `ERROR` and added no file.
+
 ## What the next run may rely on
 
 - **Level 5,** as "Level 5 as built" says, last in the list. `Avalanche`, `PassGround` and `ShieldGuard` are its classes. Each keeps its state read-only to everything else.
@@ -584,7 +618,7 @@ Not probed; its session's probe decides. With `level_6` appended after `level_5`
 - **The walk test:** 26 PASS, with Level 1 734, Level 2 931, Giant Wood 1329, Level 4 1206 and Level 5 1214 on both runs. LW3 compares the saved best with `is_equal_approx` (X27).
 - **Every documented test passes** in its bracket (the final rerun), and the author's real save was unchanged at both ends.
 
-**Stale in `CLAUDE.md`, for the main session to fix** (a level session does not edit it):
+**Stale in `CLAUDE.md`, for the main session to fix** (a level session does not edit it). The main session updated `CLAUDE.md` for this list after its check and the merge (its history line says so):
 - **"Every run":** "its lists of what Levels 2–4 and Revisions 14 and 15 learned" gains Level 5.
 - **The level list,** wherever it is named: five ids, `level_1`, `level_2`, `giant_wood`, `level_4`, `level_5`.
 - **"Level 4, The port and the crossing":** "It is the last level in the list … its own card returns to the title" is no longer true. Its card now leads to Level 5, and Continue reaches Level 4 only when it is the first level with no best time.
