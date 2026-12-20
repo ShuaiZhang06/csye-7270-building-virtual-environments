@@ -126,7 +126,7 @@ Feelings cannot be checked by a headless test. Every goal is **human decision pe
 | S-06 | **Level flow** | six levels played in order | the title; Main's states TITLE → PLAYING ⇄ DYING → COMPLETE; the level list (`game/app/levels.gd`) | tested (LW0–LW5, LV1–LV5, `test_menu_end_card`). **Changed from v2:** no credits; Enter on Level 6's card returns to the title |
 | S-07 | **Saving** | Continue picks up where the player stopped; a best time to beat | for each level, whether it was completed and its best time, in `user://progress.json`, version 1 | tested (the save tests below); **changed from v2:** no villagers, maximum hearts or mute settings saved |
 | S-08 | **Sound feedback** | every event the player must notice is heard, and also seen | `Sfx.play(id)`, seven sounds; the music's dips | tested (`checks.tscn`; section 11) |
-| S-09 | **The sand scorpion's state machine** (new in v3: Assignment 9's technique, finished) | P2: an enemy that hides, shows a tell, chases and gives up | five states, BURIED, EMERGING, CHASING, BURROWING, DEFEATED; it wakes within 250 px and loses Rudy beyond 450 px; a 300 px territory; `state` read-only | tested (R1–R15, 57 assertions, each run three times in Run 1); audited (below); **human decision pending:** playing against it (below) |
+| S-09 | **The sand scorpion's state machine** (new in v3: Assignment 9's technique, finished) | P2: an enemy that hides, shows a tell, chases and gives up | five states, BURIED, EMERGING, CHASING, BURROWING, DEFEATED; it wakes within 250 px and loses Rudy beyond 450 px; a 300 px territory; `state` read-only | tested (R1–R15, 57 assertions, each run three times in Run 1); audited (below); my play against it recorded (below), and the audit's knock into the gap judged fair (Q-10) |
 
 **S-04, the enemies.** After any death, every enemy is back where it started, the defeated ones too (`checks.tscn`, MU10, AR10, SH9, DS2, VS16). Each has a read-only state that tests read instead of its internals.
 
@@ -158,7 +158,9 @@ Feelings cannot be checked by a headless test. Every goal is **human decision pe
 | the real save folder untouched by tests, on macOS | tested (RF1–RF4, GD1–GD4, NP1–NP2, `test_user_dir_probe`) |
 | quit, relaunch, confirm | implemented; checked by me after Run 3b (`logs/human-check-run3/`, not committed) |
 
-**S-09, the audit.** `game/tests/audit_scorpion_after_hit.tscn` (Run 1, `19eab4c1`) measured what Assignment 9's rules never specified: what happens after a scorpion's hit. On the dunes' stage, a Rudy who does not move is hit every 72 ticks until he is down. From starts 10–50 px from the gap, scorpion D's first hit knocks him into it, and from 60–110 px its second: a hit and a fall. From 120–240 px back, the starts it tried, he never fell. It asserts nothing; **whether that is unfair is human decision pending**, as is the assignment's play check against the scorpion (the edge of its 250 px reach, between 250 and 450 px, coming back while it burrows). Since Revision 14 the same four scorpions also play in Level 3's desert half, 7660 px to the right (DS1).
+**S-09, the audit.** `game/tests/audit_scorpion_after_hit.tscn` (Run 1, `19eab4c1`) measured what Assignment 9's rules never specified: what happens after a scorpion's hit. On the dunes' stage, a Rudy who does not move is hit every 72 ticks until he is down. From starts 10–50 px from the gap, scorpion D's first hit knocks him into it, and from 60–110 px its second: a hit and a fall. From 120–240 px back, the starts it tried, he never fell. It asserts nothing. **I judged it fair, and it does not change** (Q-10, 2026-12-20: "我觉得公平，就不用改了", "I think it is fair, so it does not need changing").
+
+**S-09, my play against it** (2026-12-20, on the final game source, `../play-home-final`). I ran in and out of the 250 px and 450 px circles with F3's view on. In my words: "超出蓝圈，它就过了一段时间，这个蝎子就缩回地下了。在黄圈外蓝圈里的话，这个蝎子就不会缩到地下去的，判定是合理的" ("past the blue circle, after a while it went back under the ground; outside the yellow circle but inside the blue one, it did not; the rule is reasonable"). Stepping across the 250 px edge: "它是在我跨过黄圈的时候会醒过来，然后上面的波纹，我觉得算是一个看得懂的预警" ("it wakes as I cross the yellow circle, and the ripple is a warning I can read"). Coming back while it burrows: "它钻的时候，我跑回来的话，它就又不钻了" ("when it was burrowing and I ran back, it stopped"). By the rules, burrowing itself lasts a fixed 0.4 s, so what I saw is either the give-up time reset by my return (R7) or the scorpion waking again once buried (R2); which was not recorded. Since Revision 14 the same four scorpions also play in Level 3's desert half, 7660 px to the right (DS1).
 
 ## 6. Progression
 
@@ -306,7 +308,7 @@ Every generated image is labelled as generated here and in `SOURCES.md`.
 | SFX-PICKUP | gear taken | the sword form | tested |
 | SFX-SLASH | a slash | the swing | tested |
 | SFX-PORTAL | the circle reached | the rising light | tested |
-| **SFX-HEAL** (new in v3) | a health pack heals | the pack is taken, a heart comes back | tested (HP2, HP1, HP4, `checks.tscn` seven sounds, `prepare_sfx.py --check`); **human decision pending:** its licence terms (below) |
+| **SFX-HEAL** (new in v3) | a health pack heals | the pack is taken, a heart comes back | tested (HP2, HP1, HP4, `checks.tscn` seven sounds, `prepare_sfx.py --check`); heard right in my full session (2026-12-20) |
 
 Every other sound in v2's table (the checkpoint, block, bolt, spore, arrow, beetle, crumble, sand, rope, avalanche, clank, villager and golden heart, Voss's four, and the menu) is **not made**: on 2026-12-20 I decided only SFX-HEAL is made. They are in section 13. Each keeps its visual twin, which is built.
 
@@ -321,7 +323,7 @@ Every other sound in v2's table (the checkpoint, block, bolt, spore, arrow, beet
 | MUS-LOOP | generated, Assignment 2 | Suno, v6 mini, free plan | personal, non-commercial use; Suno keeps the rights |
 | SFX-JUMP | generated, Assignment 2 | Adobe Firefly | Adobe General Terms and Generative AI User Guidelines |
 | SFX-STOMP, -HURT, -PORTAL, -SLASH, -PICKUP | generated, Assignment 2 | ElevenLabs sound effects, free plan | non-commercial use; anything published with them must have "elevenlabs.io" or "11.ai" in its title |
-| SFX-HEAL | generated by me on 2026-12-20, four takes; take 3 chosen; trimmed by `tools/prepare_sfx.py` (`generated/logs/2026-12-20-elevenlabs-SFX-HEAL.md`) | ElevenLabs sound effects, model V3 | **human decision pending:** the plan used was not recorded, and ElevenLabs' terms depend on it. Until I confirm it, `SOURCES.md` names it as unresolved, and no film that uses it is published |
+| SFX-HEAL | generated by me on 2026-12-20, four takes; take 3 chosen; trimmed by `tools/prepare_sfx.py` (`generated/logs/2026-12-20-elevenlabs-SFX-HEAL.md`) | ElevenLabs sound effects, model V3, free plan (my answer, 2026-12-20) | as the other ElevenLabs sounds: non-commercial use; anything published with it must have "elevenlabs.io" or "11.ai" in its title. The terms are as recorded in Assignment 2, not checked again |
 
 ## 12. Feature list
 
@@ -337,7 +339,7 @@ v2 tagged each feature must, should or could for the final project. Features tha
 | F-06 | A title menu: New journey, Continue, a controls line, and Quit | must | PX-01 | tested; Quit implemented | `test_menu_title` (9), `probe_menu_input` (8); Quit checked by me |
 | F-07 | A pause menu: Resume, Restart level, Title, Quit, and a line naming every key | must | PX-03 | tested | `test_menu_pause` (7), PC1–PC5 |
 | F-08 | Saving, under rules written before the code, tested to survive a restart | must | PX-03 | tested | S-07 above; `d8074a21`, `24a210e6` |
-| F-09 | One enemy driven by my Assignment 9 technique, with its tests | must | PX-02 | tested; human decision pending | R1–R15 three times each, the audit; my play against it is not yet recorded |
+| F-09 | One enemy driven by my Assignment 9 technique, with its tests | must | PX-02 | tested; checked in my play | R1–R15 three times each, the audit; my play against it (S-09, 2026-12-20): the wake, the chase and the give-up judged reasonable, the ripple readable, and the knock into the gap fair (Q-10) |
 | F-10 | The Web export | must | — | implemented, as source-ready | `game/export_presets.cfg` (Web, tests and previews excluded, threads off); the `--export-pack` listing and the release attempt's missing-template error (Run 5, `15a6d3b8`). The browser build is in section 13 |
 | F-11 | A test report a stranger can rerun from a clean clone of the final tag | must | — | proposed | `TEST-REPORT.md` and the clean clone of `a10` are not written yet |
 | F-14 | Level 4: archers, the docks, two ships | should | — | tested | `test_level_4` (25), LW `level_4`; `c90413de`. **Changed:** footholds, not climbing; rope swings, not a plank |
@@ -431,8 +433,8 @@ Everything below is **proposed**: designed in v1 or v2, not in the game at `2938
 | Q-07 | Can Rudy block in the air, or while climbing? | **answered by Revision 15:** ground only (BL9, BL10); there is no climbing |
 | Q-08 | Which art references to name? | open; none named |
 | Q-09 | Where does Continue start? | **answered by the brief, M3:** the first level with no best time, or the last level when every level has one (TM6, TM7) |
-| Q-10 | Is the scorpion's knock into the gap fair (S-09, the audit)? | human decision pending |
-| Q-11 | Under which ElevenLabs plan was SFX-HEAL made, and what do its terms allow? | human decision pending |
+| Q-10 | Is the scorpion's knock into the gap fair (S-09, the audit)? | **answered 2026-12-20:** fair, no change (my play) |
+| Q-11 | Under which ElevenLabs plan was SFX-HEAL made, and what do its terms allow? | **answered 2026-12-20:** the free plan, with the other ElevenLabs sounds' terms (section 11) |
 
 ## Changes from v2
 

@@ -3,7 +3,8 @@
 One prompt in ElevenLabs' sound effects, four takes, for the one new sound of this assignment: Rudy drinking a health pack (`design/generation-prompts.md`, "Sound effects"). I generated it and chose the take; Claude Code (Claude Opus 5.5) copied the files into this folder, measured them and wrote this log at my request.
 
 - **Tool and model:** ElevenLabs' sound effects. In my words: "还是用的 11 Labs，模型现在是 V3 了" ("still ElevenLabs; the model is now V3"). The files carry no model name, only an encoder tag in a `LIST`/`INFO` chunk (`ISFT` Lavf59.27.100), as in Assignment 2
-- **Plan, seed and other settings:** not recorded. All four takes are exactly 1.000 s, which fits the 1.0 s duration setting the prompt file asks for
+- **Plan:** the free plan. In my words, on 2026-12-20: "11 Labs 我用的是免费的套餐，我没有充钱" ("on ElevenLabs I used the free plan; I paid nothing"). Its terms are as recorded for Assignment 2's ElevenLabs sounds (`../assignment-2/FRICTIONAL.md:747`), not checked again for this take: I keep the rights for non-commercial use only, and anything I publish with the sound must have "elevenlabs.io" or "11.ai" in its title
+- **Seed and other settings:** not recorded. All four takes are exactly 1.000 s, which fits the 1.0 s duration setting the prompt file asks for
 - **Time:** the downloads' names carry the Unix time 1797745899350 and 1797745899351 ms, 2026-12-20 05:51:39 UTC (00:51 on 2026-12-20 in my time zone); the files were saved at 00:52
 - **Output:** WAV, 48 kHz, 16-bit stereo, 192,078 bytes each
 - **Prompt:** the shared block and SFX-HEAL's line from `design/generation-prompts.md`. I used the main line, with the cork pop and the glug, not the fallback (my answer on 2026-12-20: "我用的是主提示词", "I used the main prompt"; Revision 22, R22.5)
