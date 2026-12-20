@@ -1,0 +1,154 @@
+Read CLAUDE.md first, then README.md, GDD.md, CHANGE-BRIEF.md,
+HANDOFF.md if it exists, project.godot, and every script and test this
+task touches. Run every test HANDOFF.md lists through
+./scripts/run-test.sh; if any fails, stop and report.
+
+Task: Run 7, the controls line on the pause screen, as
+CHANGE-BRIEF.md Revision 21 says (committed in 21b293db).
+Propose the smallest plan: the files and nodes to add or change, what
+must not change, and the checks that will prove it, reading only the
+observable state my test contract names.
+Do not edit yet. After I approve, implement only that task, run every
+listed test through ./scripts/run-test.sh (60 for frame-counted tests,
+realtime for audio and networking), paste the real output, and update
+HANDOFF.md. A run is clean only if every test exits 0 and its log has
+no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines;
+list any other "ERROR:" line and say what it means. Use Godot 4.7.2
+API; if you are unsure something exists, say so instead of guessing.
+Do not open a Godot window. Do not commit.
+
+Additions for this project:
+
+Why this exists
+- On 2026-12-19 I asked for a controls guide, shown when the game
+  starts and viewable while paused. On 2026-12-20, with all six levels
+  merged, I narrowed it: the guide at the start is the title's
+  controls line as it is, and the pause screen shows one line of text
+  like it, naming every key the game uses, the mute keys (M, N) and
+  the debug keys (F1, F3, F9) included. Nothing more complex: no new
+  button, no separate screen. Revision 21 records this, with its
+  decisions K1-K5, the new test's checks PC1-PC5, and mutations k1-k6.
+  Where your plan and Revision 21 differ, Revision 21 holds; say where
+  you would differ and why, and I decide.
+
+Where things are, and how to run
+- This folder stands in for the repository root. The Godot project is
+  game/, so project.godot is game/project.godot, the import is
+  "godot --headless --path game --import", and the tests are in
+  game/tests/. My test contract is CHANGE-BRIEF.md section 2, with
+  R21.3's additions. README.md and GDD.md do not exist in this folder
+  yet; skip them.
+- Call the wrapper as ./scripts/run-test.sh, with the leading "./".
+  Run the tests as HANDOFF.md and CLAUDE.md ("this assignment's
+  tests") say: the real-folder pair first and last in the plain form,
+  everything else under the scratch HOME,
+  HOME=/Users/eric/csye7270/course-fork/fall-2026/shuai-z/scratch-home ./scripts/run-test.sh <test> 60
+  and the plain-form tests and teaching checks as HANDOFF.md says. The
+  two exports are not part of this run.
+- The real save folder holds a progress.json that I made by playing.
+  It is mine: never read it, and never write to it.
+- You cannot copy, rename or delete files from the shell, and the
+  wrapper overwrites a test's log each time it runs. Pipes, $?,
+  $pipestatus, loops, setopt and two commands joined with && are
+  refused; the form
+  "> /dev/null 2>&1 && echo exit 0 || echo NONZERO EXIT" works.
+- Writing anywhere under ~/.claude is denied.
+- Turn budget: earlier runs stopped at the 60-turn limit. Run
+  independent tests as parallel tool calls, read counts with Grep, and
+  write HANDOFF.md as soon as the final rerun's results are read.
+
+First, before you plan: the probe (R21.5)
+- I made a copy of this folder at 21b293db, outside the repository:
+    /private/tmp/claude-501/s/888745002329/scratchpad/run7probe/fall-2026/shuai-z/assignment-10
+  Its scratch HOME is
+    /private/tmp/claude-501/s/888745002329/scratchpad/run7probe/fall-2026/shuai-z/scratch-home
+  The copy differs from 21b293db only in game/ui/hud.tscn: one Label,
+  Paused/Controls, with K2's place and style and K3's two rows, added
+  just before the Fade node. Read that node first and tell me if it
+  does not match K2 and K3.
+- Import the copy once:
+    godot --headless --path /private/tmp/claude-501/s/888745002329/scratchpad/run7probe/fall-2026/shuai-z/assignment-10/game --import
+- Then run every game suite HANDOFF.md lists on the copy, through the
+  copy's own wrapper, so its logs go to the copy's logs/ folder:
+    HOME=/private/tmp/claude-501/s/888745002329/scratchpad/run7probe/fall-2026/shuai-z/scratch-home /private/tmp/claude-501/s/888745002329/scratchpad/run7probe/fall-2026/shuai-z/assignment-10/scripts/run-test.sh <test> 60 [timeout]
+  Skip the real-folder pair (test_real_folder_before and _after) and
+  the plain-form runs: on the copy everything runs under the copy's
+  scratch HOME. The teaching projects did not change; skip them there.
+- Report each suite's count on the copy beside HANDOFF.md's, and any
+  line that failed. Revision 21 expects every count to be unchanged
+  (R21.1, "What reads it"). If any count changes, or any suite fails,
+  stop after the report: propose no plan, and I decide.
+- While the copy is open, measure what PC3 will rely on, with a
+  throwaway reading of the copy's Label if you can do it within the
+  tools you have, or by reasoning from the scene if you cannot (say
+  which): whether a headless run lays out the Label's rect without
+  drawing, and that rect; each row's width with the Label's own font,
+  size and outline.
+
+What the plan must decide and say
+- The node: exactly what goes into game/ui/hud.tscn, and that
+  hud.gd does not change (K5). If you find hud.gd must change, say why
+  and stop: that needs my decision first (R21.5).
+- The test, game/tests/test_pause_controls.tscn and .gd, extending
+  menu_test.gd, with PC1-PC5 as R21.4 gives them:
+  - how it reaches play from the title and pauses, with key events
+    that carry both keycode and physical_keycode (Revision 3), and
+    that it never sends Enter or Space while Quit has the focus;
+  - PC2's expected text, written in the test from Revision 21 (K3),
+    never read from hud.tscn;
+  - PC3: how each row's width is measured (the Label's
+    get_theme_font, get_theme_font_size, and outline_size from
+    get_theme_constant), the 1840 px limit, and how the rects are read
+    (the Label's and Paused/Lines/Menu's global rects, after the
+    layout has run; say how many frames you wait and why);
+  - PC4: the name table, keyed by key code, for every key bound to
+    the input map's twelve actions (game/project.godot:32-101, which
+    bind physical_keycode), plus F9 by its keycode, as R21.1 lists
+    them; keypad Enter is named "Enter". Say how it reads the bindings
+    (InputMap.action_get_events) and what it prints for a key it
+    cannot name;
+  - that it reaches no teleport circle and so saves nothing, and runs
+    plain and under the scratch HOME, inside the bracket;
+  - its count: 5 PASS.
+- For each of k1-k6 (R21.4), which I run at my gate in a copy, which
+  check fails and on what value. If one would not fail its check, say
+  so and propose a fix to the check, not to the mutation.
+- What must not change, below.
+
+At the end
+- Import once, then git status --short. Commit nothing; list every new
+  file, including the .uid the import makes. The only changed or new
+  files are game/ui/hud.tscn, the new test's .gd, .tscn and .uid, and
+  HANDOFF.md.
+- Rerun everything HANDOFF.md lists, in the same bracket and forms,
+  including the audit, both cost scripts, the two tool self-tests, the
+  five --check commands and the teaching checks
+  (GODOT_PROJECT=teach/solution ./scripts/run-test.sh test_e1_emerge.tscn 60
+  and likewise test_e2_give_up and test_e3_ledge, and the same three
+  with GODOT_PROJECT=teach/starter), plus test_pause_controls.tscn
+  plain and under the scratch HOME.
+- Every game test must exit 0 with no forbidden line, with the counts
+  HANDOFF.md gives; test_menu_pause stays at 7 and test_menu_title at
+  9. teach/solution passes 3/3 on each exercise; teach/starter fails
+  on assertions, 2, 1 and 2, as designed. If anything else fails, stop
+  and tell me.
+- Write HANDOFF.md for Run 7: what changed, the exact commands with
+  their real results, the new test in the list of tests with its
+  count, what the next run may rely on, and what is unverified (at
+  least: how the two rows read over the dimmed game at 1280 x 720,
+  which is mine to judge in play, and whether a browser takes F1, F3
+  or F9). Keep every earlier section that the next run still needs,
+  as the level sessions did. Add a short "Stale in CLAUDE.md" list for
+  the main session.
+
+What must not change
+- Everything CHANGE-BRIEF.md section 8 lists; the scorpion and the
+  audit; the save module's rules (S1-S10); the menus' buttons and
+  focus; the end card; every level; the shared tools; every existing
+  test and assertion, menu_test.gd included; game/export_presets.cfg.
+- game/ui/hud.gd, game/app/main.gd, the input map, the title's
+  controls line (K1; TM2 pins it), scripts/run-test.sh, game/shaders/
+  and teach/.
+- CHANGE-BRIEF.md and CLAUDE.md.
+
+Write your answer in English.

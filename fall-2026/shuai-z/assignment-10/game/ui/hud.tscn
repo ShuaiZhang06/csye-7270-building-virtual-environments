@@ -198,6 +198,25 @@ accessibility_name = "Quit"
 theme_override_font_sizes/font_size = 34
 text = "Quit"
 
+[node name="Controls" type="Label" parent="Paused"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.16078432, 0.05882353, 0.050980393, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 28
+text = "←/→ or A/D move · Space, W or ↑ jump · J or X slash · hold K or C block · Esc pause · ↑/↓ and Enter choose
+M music on/off · N sound effects on/off · F1 debug line · F3 scorpion debug view · F9 vsync on/off"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Fade" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0

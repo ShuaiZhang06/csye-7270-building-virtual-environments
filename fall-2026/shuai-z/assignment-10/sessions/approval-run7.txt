@@ -1,0 +1,21 @@
+Approved. My words: "批准，开放编辑" ("approved, open editing").
+
+Build Run 7 exactly as your plan says, which follows CHANGE-BRIEF.md Revision 21 (committed in 21b293db). This resumed run has the Edit and Write tools; git stays read-only, and nothing is committed.
+
+What I accept from your plan, with these notes:
+- The node: add Paused/Controls to game/ui/hud.tscn exactly as the probe copy had it (K2, K3), before Fade. hud.gd does not change.
+- The test: game/tests/test_pause_controls.gd and .tscn, extending menu_test.gd, PC1-PC5 as your plan words them. Expected values come from R21.2 and R21.4, never from hud.tscn: CONTROLS_ROWS is written in the test from K3's two rows.
+- PC3: print what you measured, so my gate reads real numbers, not the reasoned ones: each row's width, the outline size, the font size, the Label's rect and the Menu's rect. Keep the limit at 1840 px, as R21.4 says.
+- PC4: I accept your reading, every action except the built-in ui_* ones, plus F9. It is stronger than R21.4's "the input map's twelve actions", and P2 already pins twelve. Say this difference in HANDOFF.md, next to PC4.
+- Change nothing else: not hud.gd, main.gd, the input map, menu_test.gd, any other test or helper, CHANGE-BRIEF.md or CLAUDE.md.
+
+At the end:
+1. Import once (godot --headless --path game --import), then git status --short. The only changes may be game/ui/hud.tscn (modified), game/tests/test_pause_controls.gd, .tscn and .gd.uid (new), and HANDOFF.md.
+2. Rerun everything HANDOFF.md lists, in the same bracket and forms as before: test_real_folder_before first; every suite plain and under the scratch HOME; the audit, both cost scripts, both self-tests and the five --check commands; the teaching checks on the solution and the starter; test_no_progress_anywhere and test_save_guard under the scratch HOME; test_real_folder_after last. Run test_pause_controls inside the bracket in both forms, under the scratch HOME and plain. Every suite must keep HANDOFF.md's count, and test_pause_controls must give RESULT PASS: 5 checks.
+3. Rewrite HANDOFF.md for Run 7: the files changed, the exact commands and their real results, the measured PC3 numbers, what the next run may rely on, what is unverified (at least: how the two rows read on the dimmed screen at 1280 x 720, which only my play can judge, and whether a browser takes F1, F3 or F9 first, which cannot be checked without templates), and a list "Stale in CLAUDE.md".
+
+I run mutations k1-k6 myself at my gate, in a copy outside the repository; do not run them.
+
+Budget: the limit is 60 turns. Run independent tests as parallel tool calls, read counts with Grep, and write HANDOFF.md as soon as the final rerun's results are read.
+
+Then stop. Do not commit.
