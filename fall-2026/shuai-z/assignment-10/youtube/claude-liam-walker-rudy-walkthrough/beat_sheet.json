@@ -1,0 +1,1644 @@
+{
+  "metadata": {
+    "title": "Walker Rudy, finished: six levels, a scorpion, and a save that survives",
+    "slug": "claude-liam-walker-rudy-walkthrough",
+    "topic": "WALKER-RUDY · THE FINISHED GAME IN GODOT 4.7",
+    "register": "Walkthrough",
+    "audience": "Claude",
+    "brand": "claude-liam",
+    "persona": "Liam (in for Bear)",
+    "voice": "am_onyx",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "greeting": "Merhaba, Liam",
+    "folderLabel": "@NikBearBrown",
+    "in_for_bear": true,
+    "aspect_ratio": "16:9",
+    "fps": 30,
+    "skill": "godot-waikthrough (walker modifier)",
+    "student": "shuai-z",
+    "game": {
+      "name": "walker-rudy (assignment-10: game/)",
+      "revision": "ea2b9a472fc8415af07ef19235b596256b78c875",
+      "short_revision": "ea2b9a47",
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "folders": [
+        "assignment-10/game"
+      ]
+    },
+    "build": {
+      "at": "2026-12-20T19:15:26",
+      "cut": "master",
+      "filled": 24,
+      "of": 24,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "cold open — the Walker ask",
+      "components": [],
+      "role_note": "walker modifier B00. Reconstructed prompt, said out loud; not a transcript.",
+      "narration_text": "Merhaba, this is Liam, in for Bear. That prompt is an illustrative reconstruction, not something anyone typed. What is real is underneath it: walker-rudy, shuai-z's 2D game, finished. Six levels from a title menu, Assignment nine's sand scorpion in real play, and a save that survives a restart. Every gameplay shot after this is the engine itself, driven by scripted keys; the diagrams and cards are labelled.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Merhaba, Liam",
+            "topic": "WALKER-RUDY · THE FINISHED GAME IN GODOT 4.7",
+            "segment": "Walker Rudy, finished: six levels, a scorpion, and a save that survives",
+            "command": "Please use Walker to convert my game design document about Walker Rudy — a boy with a sword who crosses six lands, from the Harvest Fields to Ambervale, to face Aldric Voss — into a finished, playable Godot game: six levels in order from a title menu, with a pause menu and an end card that goes on; Assignment 9's sand scorpion state machine in Level 3's desert; each level's completion and best time saved under rules written before the code; and a Web export preset.",
+            "runningText": "reconstructed prompt — illustrative, not a transcript…",
+            "output": [
+              "walker-rudy · assignment-10 in shuai-z's course fork, at ea2b9a47 · Godot 4.7.2 · GL Compatibility · one 2D game.",
+              "Built: six levels in order; title and pause menus, the end-card chain; the save; a Web preset (source-ready, no build).",
+              "Code, tests and stand-in art: Claude Code · decisions, play checks, approvals: shuai-z · film: Claude, at shuai-z's request."
+            ],
+            "folderLabel": "@NikBearBrown",
+            "modelLabel": "Opus 5.5",
+            "effortLabel": "High",
+            "durationSeconds": 22.2
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-20T23:27:08.359786+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "open",
+      "audio_file": "mix/beat-B00.wav",
+      "actual_duration_s": 22.2,
+      "render_duration_s": 22.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF — what was actually built",
+      "components": [],
+      "lead_silence_s": 0.8,
+      "role_note": "EXECUTIVE-SUMMARY LAW. The correction is the slice's limit: levels two to six are stand-in art.",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "BrutalistHesitantWriter types the overview token by token; mid-beat frames are mostly cream by design."
+      },
+      "narration_text": "Walker Rudy, finished. Six levels, played in order, from Harvest Fields to Aldric Voss. A sand scorpion that decides by its own state. A save that survives a restart. And one limit, said up front: from level two on, each level's own art is stand-ins drawn in code, and the Web export is source-ready, not built.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Six levels,\na scorpion,\na save that survives,\nfinal art.",
+            "triggerWords": "final art",
+            "replacementWords": "stand-in art",
+            "seed": "walker-rudy-walkthrough-bluf-2026-12-20",
+            "face": "serif",
+            "fontSize": 120,
+            "lineSpacing": 1.4,
+            "align": "center",
+            "charMs": 24,
+            "jitter": 6,
+            "mistakeRate": 3,
+            "hesitateWithin": 1,
+            "hesitateBetween": 4,
+            "banner": "",
+            "durationSeconds": 18.0333
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-20T23:28:47.719687+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "open",
+      "audio_file": "mix/beat-B01.wav",
+      "actual_duration_s": 18.033333,
+      "render_duration_s": 18.033333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G01",
+      "act": "launch 1 — the title, New journey, Level 1",
+      "components": [
+        "menus",
+        "level-1",
+        "earlier-layers"
+      ],
+      "narration_text": "Launched fresh, with no save. The title has New journey and Quit, and the focus is already on New journey: down, up, Enter. Level one, Harvest Fields, in Assignment two's art. He jumps the goblins and the spikes, takes the sword, and reaches the circle: twelve point two three seconds, a new best.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G01.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 0,
+              "to": 1192,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 596,
+          "held_final_frames": 0,
+          "total_frames": 596,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 0
+        },
+        "observation": "launch-1 frames 0–1191 (a fresh HOME, no save): the title over Level 1 with New journey and Quit, New journey focused; ↓ on frame 75 (Quit, 76), ↑ on 126 (127), Enter on 162; play from 164; Level 1 crossed with jumps only, the sword taken on frame 398; the circle on 898; the card on 1039: \"Time 12.23 s · Best 12.23 s · New best\"; Enter on 1191."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G01.wav",
+      "actual_duration_s": 19.866667,
+      "render_duration_s": 19.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G02",
+      "act": "Level 2, The Ashen Reach",
+      "components": [
+        "levels",
+        "stand-ins",
+        "earlier-layers"
+      ],
+      "narration_text": "Enter goes on, to level two, the Ashen Reach. From here on, each level's own art is stand-ins drawn in code; Rudy and the props keep Assignment two's, and the chip on screen says so. Grey goblins, crumbling ledges, and beetles you can't stomp: one cut each, with the sparks from Assignment six.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G02.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 1192,
+              "to": 2418,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 613,
+          "held_final_frames": 0,
+          "total_frames": 613,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 612
+        },
+        "observation": "launch-1 frames 1192–2417: Enter on Level 1's card goes on (frame 1193); Level 2's grey goblins, beetles and crumbling ledges; the sword on 1539; J on 1935 and 2006; the circle on 2124; the card on 2265, \"Time 15.52 s\"; Enter on 2417."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G02.wav",
+      "actual_duration_s": 20.433333,
+      "render_duration_s": 20.433333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G03",
+      "act": "Level 3, Giant Wood",
+      "components": [
+        "levels",
+        "stand-ins",
+        "earlier-layers"
+      ],
+      "narration_text": "Level three, Giant Wood: spore mushrooms, vine planks, quicksand. The earlier layers run throughout: Assignment five's outline shader, Assignment six's run dust, Assignment seven's animation clips.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G03.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 2418,
+              "to": 3310,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 446,
+          "held_final_frames": 0,
+          "total_frames": 446,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 446
+        },
+        "observation": "launch-1 frames 2418–3309: Giant Wood's forest: the mushrooms, the vine planks, the waystone, the quicksand, by the walk test's route; the sword on 2636."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G03.wav",
+      "actual_duration_s": 14.866667,
+      "render_duration_s": 14.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G04",
+      "act": "the scorpion: wake, chase, the territory's edge, give up",
+      "components": [
+        "scorpion",
+        "debug-view"
+      ],
+      "narration_text": "Then the desert, and the AI element. F3 shows the scorpion's debug view. Inside two hundred and fifty pixels it wakes, emerges and chases. Rudy runs back past its territory; it stops at the edge, and gives up.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G04.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 3310,
+              "to": 3700,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "launch-1",
+              "from": 3440,
+              "to": 3510,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 2× · A wakes, EMERGING for 24 ticks, then CHASING",
+              "crop": [
+                1200,
+                860,
+                1920,
+                1080
+              ]
+            },
+            {
+              "capture": "launch-1",
+              "from": 3592,
+              "to": 3668,
+              "speed": 0.5,
+              "label": "REPLAY ½× · ENLARGED 2× · out of range 1.27 s (76 ticks): BURROWING, then BURIED at its edge",
+              "crop": [
+                1520,
+                860,
+                1920,
+                1080
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 411,
+          "held_final_frames": 0,
+          "total_frames": 411,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 411
+        },
+        "observation": "launch-1 frames 3310–3699: the desert; F3 on frame 3337 (the debug view); D held; A wakes on frame 3453 with Rudy 246.8 px away, CHASING on 3477; A held from 3485, Rudy runs back past A's territory; A stops at its edge, x 8660; its out count reaches 76 ticks on frame 3628: BURROWING, BURIED on 3652. Replays enlarged 2×: frames 3440–3509 at ¼×, 3592–3667 at ½×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G04.wav",
+      "actual_duration_s": 13.7,
+      "render_duration_s": 13.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G04.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G05",
+      "act": "the scorpion: a touch, and the stomp",
+      "components": [
+        "scorpion",
+        "failure",
+        "earlier-layers"
+      ],
+      "narration_text": "Again, and this time it touches him: the sword goes first, and he flashes while he can't be hurt. He jumps over it, then straight up, and lands on top.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G05.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 3700,
+              "to": 3970,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "launch-1",
+              "from": 3764,
+              "to": 3820,
+              "speed": 0.25,
+              "label": "REPLAY ¼× · ENLARGED 1.5× · a touch: the sword knocked away, the hit flash",
+              "crop": [
+                800,
+                600,
+                2560,
+                1440
+              ]
+            },
+            {
+              "capture": "launch-1",
+              "from": 3840,
+              "to": 3900,
+              "speed": 0.5,
+              "label": "REPLAY ½× · ENLARGED 1.5× · a jump straight up, and the stomp",
+              "crop": [
+                800,
+                600,
+                2560,
+                1440
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 307,
+          "held_final_frames": 0,
+          "total_frames": 307,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 307
+        },
+        "observation": "launch-1 frames 3700–3969: D held; A wakes again (3731) and chases (3755); the touch on frame 3776: HURT, the sword knocked away, hearts still 3; play again on 3797; Rudy jumps A into its territory, stops, jumps straight up on 3846, and comes down on A: DEFEATED on 3888; F3 off on 3938. Replays enlarged 1.5×: frames 3764–3819 at ¼×, 3840–3899 at ½×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G05.wav",
+      "actual_duration_s": 10.233333,
+      "render_duration_s": 10.233333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "S01",
+      "act": "the scorpion's eleven seconds, from the log",
+      "narration_text": "Here are those eleven seconds, from the run log. The scorpion is a finite state machine: buried, emerging, chasing, burrowing, defeated, and in play one function decides every change, sixty times a second. It wakes inside two hundred and fifty pixels, but gives up only beyond four hundred and fifty, after a seeded time: seventy-six ticks, here. Between the two lines it keeps chasing, but never past its territory, three hundred pixels either side of its start. Its code is unchanged since Assignment nine; what's new is the game around it.",
+      "components": [
+        "scorpion"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/scorpion-log.png",
+        "still_plan": {
+          "image": "stills/scorpion-log.png"
+        },
+        "observation": "A diagram drawn by the film's script from capture/launch-1-run.log: scorpion A's distance to Rudy and its state on every frame from 3310 to 3969, with the 250 px and 450 px lines and the driver's keys. Labelled DIAGRAM · RECORDED LOG."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "A recorded file or a diagram fills much of this card; the whole-frame ink average measures it, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-S01.wav",
+      "actual_duration_s": 31.466667,
+      "render_duration_s": 31.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G06",
+      "act": "the desert, three more scorpions, the circle",
+      "components": [
+        "scorpion",
+        "levels"
+      ],
+      "narration_text": "Three more wake as he passes, and he jumps each one, then the gap. Thirty-two seconds for level three.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G06.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 3970,
+              "to": 4634,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 332,
+          "held_final_frames": 0,
+          "total_frames": 332,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 332
+        },
+        "observation": "launch-1 frames 3970–4633: the route again from quicksand C; scorpions B, C and D wake (frames 4118, 4160, 4220) and chase; Rudy jumps each and the gap; the circle on 4339; the card on 4480, \"Time 32.00 s\"; Enter on 4632."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G06.wav",
+      "actual_duration_s": 11.066667,
+      "render_duration_s": 11.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G07",
+      "act": "Level 4, The port and the crossing",
+      "components": [
+        "levels",
+        "stand-ins"
+      ],
+      "narration_text": "Level four, the port and the crossing. The goal line says what lights the circle: three archers on the pirate ship. Each archer draws for six tenths of a second, then shoots where Rudy is. Two rope swings over open water, then the pirates' deck, and once the third archer falls, the circle lights.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G07.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 4634,
+              "to": 6134,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 750,
+          "held_final_frames": 0,
+          "total_frames": 750,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 750
+        },
+        "observation": "launch-1 frames 4634–6133: Level 4's goal line; the sword on 4658; archers, rope swings and two ships; the circle on 5839; the card on 5980, \"Time 20.10 s\"; Enter on 6132."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G07.wav",
+      "actual_duration_s": 25.0,
+      "render_duration_s": 25.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G08",
+      "act": "Level 5, The border mountains",
+      "components": [
+        "levels",
+        "stand-ins"
+      ],
+      "narration_text": "Level five, the border mountains. Once he starts down the pass, a snow wall follows, never more than eight hundred and forty pixels behind him, and where it passes there's no ground. It settles at the bottom. Then the fortress, where shield guards turn to face him once he gets behind them.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G08.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 6134,
+              "to": 7642,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 754,
+          "held_final_frames": 0,
+          "total_frames": 754,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 754
+        },
+        "observation": "launch-1 frames 6134–7641: the sword on 6158; the snow wall runs down the pass behind Rudy and settles; shield guards; the circle on 7348; the card on 7489, \"Time 20.23 s\"; Enter on 7641."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G08.wav",
+      "actual_duration_s": 25.133333,
+      "render_duration_s": 25.133333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G09",
+      "act": "Level 6: the approach, and Voss's first phase",
+      "components": [
+        "voss",
+        "stand-ins",
+        "earlier-layers"
+      ],
+      "narration_text": "Level six, Ambervale. A short approach, then the arena shuts behind him: Aldric Voss, twenty-four health. Every attack glows first. Three volleys, then he kneels, and only then does a cut land: two health each. Four cuts land.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G09.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 7642,
+              "to": 8984,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 671,
+          "held_final_frames": 0,
+          "total_frames": 671,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 671
+        },
+        "observation": "launch-1 frames 7642–8983: Level 6's approach; the sword on 7667; the arena; Voss wakes, three volleys, LAND on 8845; cuts on 8900, 8918, 8936 and 8954 (24 → 16, HURT); phase 2 from 8984."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G09.wav",
+      "actual_duration_s": 22.366667,
+      "render_duration_s": 22.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G09.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G10",
+      "act": "Voss's second phase",
+      "components": [
+        "voss"
+      ],
+      "narration_text": "Phase two: shards fall where the ground glowed, and crystal spikes rise from the crater. One thing to know about this fight: these keys aren't decided live. They're a bot's recorded tick counts, the walk test's own route, replayed exactly at sixty ticks a second. It wins because it was recorded to.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G10.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 8984,
+              "to": 10716,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 866,
+          "held_final_frames": 0,
+          "total_frames": 866,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 866
+        },
+        "observation": "launch-1 frames 8984–10715: phase 2: shards, volleys and crystal spikes, twice; LAND on 9749 and 10604; cuts to 12 on 9831 and to 8 on 10686 (HURT); phase 3 from 10716."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G10.wav",
+      "actual_duration_s": 28.866667,
+      "render_duration_s": 28.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G10.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G11",
+      "act": "Voss's last phase, the last card, back to the title",
+      "components": [
+        "voss",
+        "completion"
+      ],
+      "narration_text": "The last phase: the beam, at head height. He kneels once more, and four cuts finish him. The last card says return to the title, and Enter does.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G11.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-1",
+              "from": 10716,
+              "to": 11574,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 429,
+          "held_final_frames": 0,
+          "total_frames": 429,
+          "captures": [
+            "launch-1"
+          ],
+          "stand_in_chip_frames": 366
+        },
+        "observation": "launch-1 frames 10716–11573: phase 3: the beam; LAND on 10989; cuts to 0, DEFEATED on 11046; the circle on 11153; the card on 11294: \"Time 58.52 s · Best 58.52 s · New best\" and \"Press Enter to return to the title\"; Enter, the title on 11448."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G11.wav",
+      "actual_duration_s": 14.3,
+      "render_duration_s": 14.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G11.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G12",
+      "act": "launch 2 — the same save: Continue on the title",
+      "components": [
+        "persistence",
+        "menus"
+      ],
+      "narration_text": "Closed, and launched again with the same save folder. Now the title has Continue: levels are saved as done.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G12.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-2",
+              "from": 0,
+              "to": 230,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "launch-2",
+              "from": 60,
+              "to": 176,
+              "speed": 0.5,
+              "label": "REPLAY ½× · ENLARGED 1.5× · the focus moves to Continue and back",
+              "crop": [
+                640,
+                330,
+                2560,
+                1440
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 231,
+          "held_final_frames": 0,
+          "total_frames": 231,
+          "captures": [
+            "launch-2"
+          ],
+          "stand_in_chip_frames": 0
+        },
+        "observation": "launch-2 frames 0–229, a new process with the same HOME: the title now has New journey, Continue and Quit; ↓ on frame 75 focuses Continue (76), ↑ on 126 New journey (127), Enter on 162; play from 164. Replay enlarged 1.5×: frames 60–175 at ½×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G12.wav",
+      "actual_duration_s": 7.7,
+      "render_duration_s": 7.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G12.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G13",
+      "act": "the pause menu and its line of keys",
+      "components": [
+        "menus"
+      ],
+      "narration_text": "Escape pauses. Resume has the focus, and two rows across the bottom name every key the game reads.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G13.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-2",
+              "from": 230,
+              "to": 390,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "launch-2",
+              "from": 240,
+              "to": 380,
+              "speed": 0.5,
+              "label": "REPLAY ½× · the pause screen and its line of keys"
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "top",
+          "action_frames": 220,
+          "held_final_frames": 0,
+          "total_frames": 220,
+          "captures": [
+            "launch-2"
+          ],
+          "stand_in_chip_frames": 0
+        },
+        "observation": "launch-2 frames 230–389: Esc on frame 231; paused from 233, Resume focused, the controls line across the bottom; Esc again on 382, play from 384. Replay: frames 240–379 at ½×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.0806,
+              0.6169,
+              0.1185
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G13.wav",
+      "actual_duration_s": 7.333333,
+      "render_duration_s": 7.333333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G13.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G14",
+      "act": "a failure, and the recovery",
+      "components": [
+        "failure",
+        "persistence"
+      ],
+      "narration_text": "A failure, on purpose: he runs into the second gap. A heart lost, the fade, and he's back at the waystone he lit, without the sword.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G14.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-2",
+              "from": 390,
+              "to": 1200,
+              "speed": 1.0,
+              "label": ""
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 405,
+          "held_final_frames": 0,
+          "total_frames": 405,
+          "captures": [
+            "launch-2"
+          ],
+          "stand_in_chip_frames": 0
+        },
+        "observation": "launch-2 frames 390–1199: Rudy runs, takes the sword (591), passes the waystone, and runs into the second gap: DYING on frame 1038, hearts 3 → 2; RESPAWNING on 1074, the sword gone; play again on 1115 at x 4120, by the lit waystone."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G14.wav",
+      "actual_duration_s": 13.5,
+      "render_duration_s": 13.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G14.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "G15",
+      "act": "Level 1's card, with the best from the first launch",
+      "components": [
+        "persistence",
+        "completion"
+      ],
+      "narration_text": "To the circle. Nineteen point four eight seconds this time, and the best is still twelve point two three, loaded from the file the first launch wrote. Slower, so nothing is saved.",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "gameplay",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/G15.mp4",
+        "capture_plan": {
+          "segments": [
+            {
+              "capture": "launch-2",
+              "from": 1200,
+              "to": 1838,
+              "speed": 1.0,
+              "label": ""
+            },
+            {
+              "capture": "launch-2",
+              "from": 1700,
+              "to": 1790,
+              "speed": 1.0,
+              "label": "REPLAY · ENLARGED 2× · the card's time line",
+              "crop": [
+                960,
+                120,
+                1920,
+                1080
+              ]
+            }
+          ],
+          "chips": [
+            "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+          ],
+          "stand_in_chip": "LEVELS 2–6: STAND-IN ART DRAWN IN CODE · NOT THE FINAL IMAGES",
+          "stand_in_levels": [
+            "giant_wood",
+            "level_2",
+            "level_4",
+            "level_5",
+            "level_6"
+          ],
+          "chips_at": "bottom",
+          "action_frames": 364,
+          "held_final_frames": 0,
+          "total_frames": 364,
+          "captures": [
+            "launch-2"
+          ],
+          "stand_in_chip_frames": 0
+        },
+        "observation": "launch-2 frames 1200–1837: the circle on 1484; the card on 1625: \"Time 19.48 s · Best 12.23 s\", no New best. Replay enlarged: frames 1700–1789 at 1×."
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+        "contrast_regions": [
+          {
+            "label": "scripted-input chip",
+            "box": [
+              0.0542,
+              0.9,
+              0.6169,
+              0.938
+            ]
+          }
+        ],
+        "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the scripted-input chip is on every frame and is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-G15.wav",
+      "actual_duration_s": 12.133333,
+      "render_duration_s": 12.133333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G15.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "S02",
+      "act": "the save file between the two launches",
+      "narration_text": "The file itself. Version one, six levels, each with its best time, written as each circle was reached in the first launch, before the second one began. It lives in the capture copy's own home folder. shuai-z's real save was only hashed, never looked at, and its hash is the same before and after the recording.",
+      "components": [
+        "persistence"
+      ],
+      "shot": {
+        "type": "VIDEO",
+        "lane": "evidence",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "stills/save-file.png",
+        "still_plan": {
+          "image": "stills/save-file.png"
+        },
+        "observation": "The capture copy's own progress.json (its HOME under the scratchpad, never the player's real save), printed whole with its size, SHA-256 and time; the two launches' start times from the take logs; the real save's SHA-256 before and after."
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "card title",
+            "box": [
+              0.052,
+              0.05,
+              0.62,
+              0.098
+            ]
+          }
+        ],
+        "contrast_reason": "A recorded file or a diagram fills much of this card; the whole-frame ink average measures it, not text. The title is measured locally."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "play",
+      "audio_file": "mix/beat-S02.wav",
+      "actual_duration_s": 18.0,
+      "render_duration_s": 18.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "BVD1",
+      "act": "verdict — what the takes show, and what they don't prove",
+      "components": [],
+      "lead_silence_s": 0.4,
+      "narration_text": "Verdict. Observed in these two takes, with scripted keys: the title and pause menus by keyboard; in the first, all six levels in order without losing a heart; the scorpion's states with its debug view, a touch and a fall with their recoveries; and a best time loaded back after a restart. Claude saw no defect in the logs, or in the frames it checked. What they don't prove: that it's fun or fair. That rests on shuai-z's own play, one full session on December twentieth, in which no level had an obvious bug. And no Web build exists: the export is source-ready only.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "card",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Walker Rudy, finished: six levels, a scorpion, and a save that survives",
+            "artifactHeading": "What the takes show, and what they don't prove",
+            "artifactLines": [
+              "Observed (scripted input, two launches): menus by keyboard, New journey focused from the second frame; Levels 1–6 in order in the first launch, no heart lost; the scorpion's wake, chase, territory edge, give-up, touch and stomp, with F3; the pause line; a fall and the respawn at the lit waystone; Level 1's best loaded back after a relaunch.",
+              "Defects Claude saw in the takes (the logs, and frames at the film's moments): none. frozen.py and compare.py check the recording, not the game.",
+              "Not proved by a scripted run: fun, fairness, readability. shuai-z's play: one full session on 2026-12-20, \"no level had an obvious bug\"; the scorpion's wake and give-up judged fair (TEST-REPORT, human checks).",
+              "Not built: a Web build (source-ready only: no templates); final images for Levels 2–6 (stand-ins drawn in code); the staff, climbing and villagers (dropped)."
+            ],
+            "durationSeconds": 31.6667
+          },
+          "rendered": {
+            "out": "media/BVD1.mp4",
+            "at": "2026-12-20T23:31:18.411083+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BVD1.wav",
+      "actual_duration_s": 31.666667,
+      "render_duration_s": 31.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BVD1.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "BVD2",
+      "act": "verdict — what this film leaves out, and why",
+      "components": [],
+      "narration_text": "Left out of this film, though they're in the game: the shield block, the health pack's heal, the mute keys, F1 and F9, and the pause menu's Restart level, Title and Quit. Tests cover the block, the heal, the mute keys and the pause menu; shuai-z's play covers the block, the heal, F9, Restart level and Title; Quit only by hand. F1 is only checked to start hidden. Left out of the game: Assignment three's Blender props. They were made for a 3D world map that the pitch cut, and the game is 2D. And the film is muted, because the game's sounds come with free-plan terms.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "card",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Walker Rudy, finished: six levels, a scorpion, and a save that survives",
+            "artifactHeading": "What this film leaves out, and why",
+            "artifactLines": [
+              "In the game, not shown here: the shield block (K/C; BL1–BL12), the health pack's heal (HP1–HP6), M/N mute (checks.gd), F1 (only checked to start hidden), F9 (shuai-z's play only), and the pause menu's Restart level and Title (TP5–TP7, and shuai-z's play) and Quit (by shuai-z's hand only).",
+              "Not in the game: Assignment 3's Blender props (the waystone, the portal, the spikes in 3D). They were for the world map the Assignment 8 pitch cut, and the game is 2D (README; brief D5).",
+              "Muted: six of the game's seven sounds are ElevenLabs free-plan takes (the jump is Adobe Firefly's) and its music a Suno free-plan track, so the film plays none of them (README, Generated assets). Only Liam's narration.",
+              "The scorpion's code is Assignment 9's, unchanged; Levels 2–6 were each built in a session of their own."
+            ],
+            "durationSeconds": 31.1333
+          },
+          "rendered": {
+            "out": "media/BVD2.mp4",
+            "at": "2026-12-20T23:33:54.683638+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BVD2.wav",
+      "actual_duration_s": 31.133333,
+      "render_duration_s": 31.133333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BVD2.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "BVD3",
+      "act": "verdict — who made what, revision",
+      "components": [],
+      "narration_text": "Who made what. shuai-z made the decisions: the brief's six, which levels were built first, the block, one new sound. They played every level as it was built, judged the scorpion fair, and approved every commit. Claude Code wrote this assignment's code, tests and stand-in art, and made this film. The revision shown is e a two b nine a four seven; the game's code is unchanged since five d a five eight one four five.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "card",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Walker Rudy, finished: six levels, a scorpion, and a save that survives",
+            "artifactHeading": "Who made what · revision",
+            "artifactLines": [
+              "shuai-z: D1–D6 and every later decision (levels 2–3 first, then 4–6; the block; one new sound); played each level as built and the full game; judged the scorpion fair; approved every commit (SOURCES, What I did).",
+              "Claude Code (Opus 5.5): the brief's drafts, this assignment's code and tests, the 81 stand-in images drawn in code, the documents' drafts; this film (scripted captures on an isolated copy; narration: Liam, Kokoro am_onyx).",
+              "Earlier layers: Assignment 2's generated art and sound (Gemini, Firefly, ElevenLabs), Suno music; the shaders, effects and animation of Assignments 5–7.",
+              "Shown: walker-rudy assignment-10 at ea2b9a47; game/, teach/ and scripts/ unchanged since 5da58145. Godot 4.7.2, GL Compatibility, macOS 15.1, Apple M3."
+            ],
+            "durationSeconds": 21.2
+          },
+          "rendered": {
+            "out": "media/BVD3.mp4",
+            "at": "2026-12-20T23:35:42.892517+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BVD3.wav",
+      "actual_duration_s": 21.2,
+      "render_duration_s": 21.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BVD3.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "BHTF",
+      "act": "your turn",
+      "components": [],
+      "narration_text": "Your turn. Here's the prompt; read it with me. Don't change the game. On a Mac, run it with HOME set to a new, empty folder, finish level one, quit, and note the save file's hash. Then, before you finish level one again, slower, predict: does the file change, and what will the card's time line say? Check your answer against rule S7 in the brief, and its Revision 2, decision F. Make your prediction first. Liam, in for Bear.",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "WALKER-RUDY · THE FINISHED GAME IN GODOT 4.7",
+            "segment": "Walker Rudy, finished: six levels, a scorpion, and a save that survives",
+            "command": "Read README.md, CHANGE-BRIEF.md section 3 (the save rules) and its Revision 2, decision F (the end card's lines). Don't change the game. On macOS, help me run it with HOME set to a new empty folder, finish Level 1, quit, and print progress.json's SHA-256. Then, before I finish Level 1 again, slower, ask me to predict whether the file changes and what the end card's time line will say. Then check my prediction against S7 and decision F.",
+            "runningText": "paste this into your own Claude session…",
+            "folderLabel": "@NikBearBrown",
+            "modelLabel": "Opus 5.5",
+            "effortLabel": "High",
+            "durationSeconds": 20.5333
+          },
+          "rendered": {
+            "out": "media/BHTF.mp4",
+            "at": "2026-12-20T23:37:19.297146+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BHTF.wav",
+      "actual_duration_s": 20.533333,
+      "render_duration_s": 20.533333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BHTF.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-20T19:15:26"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "outro",
+      "components": [],
+      "kind": "outro_voice",
+      "role_note": "OUTRO-LOCK: exact title, @NikBearBrown, slug-seeded mascot, no subline; spoken, never scored; 1.0 s tail.",
+      "narration_text": "Walker Rudy, finished: six levels, a scorpion, and a save that survives. At Nik Bear Brown.",
+      "tail_s": 1.0,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Walker Rudy, finished: six levels, a scorpion, and a save that survives",
+            "slug": "claude-liam-walker-rudy-walkthrough",
+            "durationSeconds": 6.8333
+          },
+          "rendered": {
+            "out": "media/BOUT.mp4",
+            "at": "2026-12-20T23:37:51.821502+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "segment": "close",
+      "audio_file": "mix/beat-BOUT.wav",
+      "actual_duration_s": 6.833333,
+      "render_duration_s": 6.833333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BOUT.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-20T19:15:26"
+      }
+    }
+  ]
+}

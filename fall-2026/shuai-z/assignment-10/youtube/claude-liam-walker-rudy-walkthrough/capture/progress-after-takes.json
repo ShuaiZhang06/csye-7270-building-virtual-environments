@@ -1,0 +1,24 @@
+{
+	"version": 1,
+	"format": "walker-rudy.progress",
+	"levels": {
+		"level_1": {
+			"best_seconds": 12.233333333333333
+		},
+		"level_2": {
+			"best_seconds": 15.516666666666667
+		},
+		"giant_wood": {
+			"best_seconds": 32.0
+		},
+		"level_4": {
+			"best_seconds": 20.1
+		},
+		"level_5": {
+			"best_seconds": 20.233333333333334
+		},
+		"level_6": {
+			"best_seconds": 58.516666666666666
+		}
+	}
+}
