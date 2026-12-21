@@ -1,0 +1,568 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.3 - Compatibility - Using Device: Apple - Apple M3
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+focus 0: application focus in
+focus 0: application focus out
+film driver: take gdd-01, movie true
+scene 0: Main, level level_1
+tick 0 frame 0: main - -> TITLE
+tick 0 frame 0: mode - -> WAITING (Rudy at x 300.0, y 840.0)
+tick 0 frame 0: hearts - -> 3 (Rudy at x 300.0, y 840.0)
+tick 0 frame 0: gear - -> 0
+tick 0 frame 0: paused - -> false
+tick 0 frame 0: level - -> level_1
+tick 0 frame 0: ui - -> title
+step 0: a fresh launch, with no saved progress
+draw 0 true
+frame 0 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 1 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+focus 2: application focus in
+title 2: buttons New journey, Quit; focus New journey
+frame 2 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 3 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 4 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 5 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 6 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 7 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 8 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+2026-12-20 16:54:23.536 Godot[78058:80350062] +[IMKClient subclass]: chose IMKClient_Modern
+2026-12-20 16:54:23.536 Godot[78058:80350062] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+frame 9 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 10 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 11 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 12 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 13 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 14 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 15 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 16 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 17 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 18 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 19 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 20 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 21 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 22 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 23 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 24 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 25 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 26 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 27 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 28 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 29 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 30 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 31 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 32 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 33 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 34 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 35 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 36 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 37 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 38 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 39 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 40 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 41 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 42 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 43 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 44 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 45 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 46 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 47 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 48 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 49 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 50 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 51 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 52 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 53 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 54 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 55 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 56 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 57 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 58 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 59 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 60 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 61 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 62 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 63 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 64 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 65 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 66 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 67 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 68 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 69 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 70 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 71 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 72 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 73 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 74 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 75 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 76 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 77 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 78 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 79 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 80 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 81 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 82 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 83 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 84 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 85 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 86 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 87 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 88 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 89 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 90 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 91 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 92 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 93 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 94 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 95 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 96 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 97 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 98 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 99 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 100 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 101 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 102 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 103 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 104 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 105 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 106 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 107 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 108 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 109 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 110 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 111 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 112 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 113 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 114 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 115 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 116 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 117 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 118 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 119 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 120 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 121 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 122 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 123 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 124 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 125 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 126 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 127 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 128 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 129 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 130 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 131 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 132 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 133 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 134 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 135 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 136 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 137 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 138 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 139 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 140 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 141 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 142 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 143 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 144 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 145 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 146 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 147 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 148 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 149 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 150 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 151 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+step 152: Enter on New journey
+key 152: Enter down
+frame 152 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+key 153: Enter up
+frame 153 level_1 TITLE rudy x 300.0 y 840.0 WAITING hearts 3 gear 0 face 1 floor true paused false view false ui title
+tick 154 frame 154: main TITLE -> PLAYING
+tick 154 frame 154: mode WAITING -> PLAY (Rudy at x 300.0, y 840.0)
+step 154: level_1 in play: Rudy at x 300.0, hearts 3
+frame 154 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 155 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 156 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 157 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 158 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 159 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 160 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 161 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 162 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 163 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 164 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 165 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 166 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 167 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 168 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 169 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 170 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 171 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 172 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 173 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+step 174: route level_1, steps 0 to 21 of 21 (game/tests/level_routes/level_1.json)
+key 174: D down
+frame 174 level_1 PLAYING rudy x 300.0 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+frame 175 level_1 PLAYING rudy x 301.6 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui title
+tick 176 frame 176: ui title -> play
+frame 176 level_1 PLAYING rudy x 304.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 177 level_1 PLAYING rudy x 309.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 178 level_1 PLAYING rudy x 315.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 179 level_1 PLAYING rudy x 323.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 180 level_1 PLAYING rudy x 332.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 181 level_1 PLAYING rudy x 342.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 182 level_1 PLAYING rudy x 351.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 183 level_1 PLAYING rudy x 360.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 184 level_1 PLAYING rudy x 370.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 185 level_1 PLAYING rudy x 379.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 186 level_1 PLAYING rudy x 388.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 187 level_1 PLAYING rudy x 398.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 188 level_1 PLAYING rudy x 407.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 189 level_1 PLAYING rudy x 416.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 190 level_1 PLAYING rudy x 426.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 191 level_1 PLAYING rudy x 435.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 192 level_1 PLAYING rudy x 444.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 193 level_1 PLAYING rudy x 454.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 194 level_1 PLAYING rudy x 463.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 195 level_1 PLAYING rudy x 472.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 196 level_1 PLAYING rudy x 482.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 197 level_1 PLAYING rudy x 491.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 198 level_1 PLAYING rudy x 500.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 199 level_1 PLAYING rudy x 510.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 200 level_1 PLAYING rudy x 519.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 201 level_1 PLAYING rudy x 528.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 202 level_1 PLAYING rudy x 538.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 203 level_1 PLAYING rudy x 547.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 204 level_1 PLAYING rudy x 556.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 205 level_1 PLAYING rudy x 566.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 206 level_1 PLAYING rudy x 575.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 207 level_1 PLAYING rudy x 584.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 208 level_1 PLAYING rudy x 594.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 209 level_1 PLAYING rudy x 603.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 210 level_1 PLAYING rudy x 612.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 211 level_1 PLAYING rudy x 622.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 212 level_1 PLAYING rudy x 631.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 213 level_1 PLAYING rudy x 640.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 214 level_1 PLAYING rudy x 650.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 215 level_1 PLAYING rudy x 659.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 216 level_1 PLAYING rudy x 668.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 217 level_1 PLAYING rudy x 678.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 218 level_1 PLAYING rudy x 687.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 219 level_1 PLAYING rudy x 696.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 220 level_1 PLAYING rudy x 706.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 221 level_1 PLAYING rudy x 715.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 222 level_1 PLAYING rudy x 724.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 223 level_1 PLAYING rudy x 734.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 224 level_1 PLAYING rudy x 743.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 225 level_1 PLAYING rudy x 752.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 226 level_1 PLAYING rudy x 762.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 227 level_1 PLAYING rudy x 771.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 228 level_1 PLAYING rudy x 780.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 229 level_1 PLAYING rudy x 790.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 230 level_1 PLAYING rudy x 799.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 231 level_1 PLAYING rudy x 808.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 232 level_1 PLAYING rudy x 818.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 233 level_1 PLAYING rudy x 827.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 234 level_1 PLAYING rudy x 836.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 235 level_1 PLAYING rudy x 846.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 236 level_1 PLAYING rudy x 855.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 237 level_1 PLAYING rudy x 864.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 238 level_1 PLAYING rudy x 874.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 239 level_1 PLAYING rudy x 883.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 240 level_1 PLAYING rudy x 892.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 241 level_1 PLAYING rudy x 902.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+route level_1 step 0 done after 68 frames: frame 242, Rudy x 911.3 y 839.9, hearts 3
+key 242: Space down
+frame 242 level_1 PLAYING rudy x 911.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 243 level_1 PLAYING rudy x 920.7 y 814.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 244 level_1 PLAYING rudy x 930.0 y 791.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+route level_1 step 1 done after 3 frames: frame 245, Rudy x 939.3 y 768.3, hearts 3
+key 245: Space up
+frame 245 level_1 PLAYING rudy x 939.3 y 768.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 246 level_1 PLAYING rudy x 948.7 y 746.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 247 level_1 PLAYING rudy x 958.0 y 726.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 248 level_1 PLAYING rudy x 967.3 y 706.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 249 level_1 PLAYING rudy x 976.7 y 688.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 250 level_1 PLAYING rudy x 986.0 y 671.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 251 level_1 PLAYING rudy x 995.3 y 654.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 252 level_1 PLAYING rudy x 1004.7 y 639.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 253 level_1 PLAYING rudy x 1014.0 y 626.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 254 level_1 PLAYING rudy x 1023.3 y 613.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 255 level_1 PLAYING rudy x 1032.7 y 601.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 256 level_1 PLAYING rudy x 1042.0 y 591.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 257 level_1 PLAYING rudy x 1051.3 y 581.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 258 level_1 PLAYING rudy x 1060.7 y 573.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 259 level_1 PLAYING rudy x 1070.0 y 566.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 260 level_1 PLAYING rudy x 1079.3 y 559.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 261 level_1 PLAYING rudy x 1088.7 y 554.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 262 level_1 PLAYING rudy x 1098.0 y 551.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 263 level_1 PLAYING rudy x 1107.3 y 548.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 264 level_1 PLAYING rudy x 1116.7 y 546.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 265 level_1 PLAYING rudy x 1126.0 y 546.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 266 level_1 PLAYING rudy x 1135.3 y 546.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 267 level_1 PLAYING rudy x 1144.7 y 548.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 268 level_1 PLAYING rudy x 1154.0 y 553.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 269 level_1 PLAYING rudy x 1163.3 y 558.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 270 level_1 PLAYING rudy x 1172.7 y 566.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 271 level_1 PLAYING rudy x 1182.0 y 576.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 272 level_1 PLAYING rudy x 1191.3 y 587.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 273 level_1 PLAYING rudy x 1200.7 y 600.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 274 level_1 PLAYING rudy x 1210.0 y 615.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 275 level_1 PLAYING rudy x 1219.3 y 631.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 276 level_1 PLAYING rudy x 1228.7 y 649.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 277 level_1 PLAYING rudy x 1238.0 y 670.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 278 level_1 PLAYING rudy x 1247.3 y 691.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 279 level_1 PLAYING rudy x 1256.7 y 715.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 280 level_1 PLAYING rudy x 1266.0 y 741.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 281 level_1 PLAYING rudy x 1275.3 y 768.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 282 level_1 PLAYING rudy x 1284.7 y 797.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 283 level_1 PLAYING rudy x 1294.0 y 828.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+route level_1 step 2 done after 39 frames: frame 284, Rudy x 1303.3 y 839.9, hearts 3
+frame 284 level_1 PLAYING rudy x 1303.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 285 level_1 PLAYING rudy x 1312.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 286 level_1 PLAYING rudy x 1322.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 287 level_1 PLAYING rudy x 1331.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 288 level_1 PLAYING rudy x 1340.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 289 level_1 PLAYING rudy x 1350.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 290 level_1 PLAYING rudy x 1359.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 291 level_1 PLAYING rudy x 1368.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 292 level_1 PLAYING rudy x 1378.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 293 level_1 PLAYING rudy x 1387.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 294 level_1 PLAYING rudy x 1396.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 295 level_1 PLAYING rudy x 1406.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 296 level_1 PLAYING rudy x 1415.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 297 level_1 PLAYING rudy x 1424.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 298 level_1 PLAYING rudy x 1434.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 299 level_1 PLAYING rudy x 1443.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 300 level_1 PLAYING rudy x 1452.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 301 level_1 PLAYING rudy x 1462.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 302 level_1 PLAYING rudy x 1471.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 303 level_1 PLAYING rudy x 1480.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 304 level_1 PLAYING rudy x 1490.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 305 level_1 PLAYING rudy x 1499.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 306 level_1 PLAYING rudy x 1508.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 307 level_1 PLAYING rudy x 1518.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 308 level_1 PLAYING rudy x 1527.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 309 level_1 PLAYING rudy x 1536.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 310 level_1 PLAYING rudy x 1546.0 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 311 level_1 PLAYING rudy x 1555.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+route level_1 step 3 done after 28 frames: frame 312, Rudy x 1564.7 y 839.9, hearts 3
+key 312: Space down
+frame 312 level_1 PLAYING rudy x 1564.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 313 level_1 PLAYING rudy x 1574.0 y 814.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 314 level_1 PLAYING rudy x 1583.3 y 791.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+route level_1 step 4 done after 3 frames: frame 315, Rudy x 1592.7 y 768.3, hearts 3
+key 315: Space up
+frame 315 level_1 PLAYING rudy x 1592.7 y 768.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 316 level_1 PLAYING rudy x 1602.0 y 746.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 317 level_1 PLAYING rudy x 1611.3 y 726.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 318 level_1 PLAYING rudy x 1620.7 y 706.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 319 level_1 PLAYING rudy x 1630.0 y 688.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 320 level_1 PLAYING rudy x 1639.3 y 671.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 321 level_1 PLAYING rudy x 1648.7 y 654.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 322 level_1 PLAYING rudy x 1658.0 y 639.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 323 level_1 PLAYING rudy x 1667.3 y 626.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 324 level_1 PLAYING rudy x 1676.7 y 613.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 325 level_1 PLAYING rudy x 1686.0 y 601.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 326 level_1 PLAYING rudy x 1695.3 y 591.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 327 level_1 PLAYING rudy x 1704.7 y 581.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 328 level_1 PLAYING rudy x 1714.0 y 573.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 329 level_1 PLAYING rudy x 1723.3 y 566.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 330 level_1 PLAYING rudy x 1732.7 y 559.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 331 level_1 PLAYING rudy x 1742.0 y 554.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 332 level_1 PLAYING rudy x 1751.3 y 551.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 333 level_1 PLAYING rudy x 1760.7 y 548.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 334 level_1 PLAYING rudy x 1770.0 y 546.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 335 level_1 PLAYING rudy x 1779.3 y 546.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 336 level_1 PLAYING rudy x 1788.7 y 546.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 337 level_1 PLAYING rudy x 1798.0 y 548.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 338 level_1 PLAYING rudy x 1807.3 y 553.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 339 level_1 PLAYING rudy x 1816.7 y 558.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 340 level_1 PLAYING rudy x 1826.0 y 566.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 341 level_1 PLAYING rudy x 1835.3 y 576.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 342 level_1 PLAYING rudy x 1844.7 y 587.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 343 level_1 PLAYING rudy x 1854.0 y 600.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 344 level_1 PLAYING rudy x 1863.3 y 615.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 345 level_1 PLAYING rudy x 1872.7 y 631.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 346 level_1 PLAYING rudy x 1882.0 y 649.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 347 level_1 PLAYING rudy x 1891.3 y 670.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 348 level_1 PLAYING rudy x 1900.7 y 691.9 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 349 level_1 PLAYING rudy x 1910.0 y 715.6 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 350 level_1 PLAYING rudy x 1919.3 y 741.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 351 level_1 PLAYING rudy x 1928.7 y 768.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 352 level_1 PLAYING rudy x 1938.0 y 797.3 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 353 level_1 PLAYING rudy x 1947.3 y 828.0 PLAY hearts 3 gear 0 face 1 floor false paused false view false ui play
+route level_1 step 5 done after 39 frames: frame 354, Rudy x 1956.6 y 839.9, hearts 3
+frame 354 level_1 PLAYING rudy x 1956.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 355 level_1 PLAYING rudy x 1965.9 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 356 level_1 PLAYING rudy x 1975.3 y 840.0 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 357 level_1 PLAYING rudy x 1984.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 358 level_1 PLAYING rudy x 1993.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 359 level_1 PLAYING rudy x 2003.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 360 level_1 PLAYING rudy x 2012.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 361 level_1 PLAYING rudy x 2021.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 362 level_1 PLAYING rudy x 2031.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 363 level_1 PLAYING rudy x 2040.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 364 level_1 PLAYING rudy x 2049.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 365 level_1 PLAYING rudy x 2059.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 366 level_1 PLAYING rudy x 2068.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 367 level_1 PLAYING rudy x 2077.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 368 level_1 PLAYING rudy x 2087.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 369 level_1 PLAYING rudy x 2096.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 370 level_1 PLAYING rudy x 2105.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 371 level_1 PLAYING rudy x 2115.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 372 level_1 PLAYING rudy x 2124.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 373 level_1 PLAYING rudy x 2133.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 374 level_1 PLAYING rudy x 2143.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 375 level_1 PLAYING rudy x 2152.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 376 level_1 PLAYING rudy x 2161.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 377 level_1 PLAYING rudy x 2171.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 378 level_1 PLAYING rudy x 2180.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 379 level_1 PLAYING rudy x 2189.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 380 level_1 PLAYING rudy x 2199.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 381 level_1 PLAYING rudy x 2208.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 382 level_1 PLAYING rudy x 2217.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 383 level_1 PLAYING rudy x 2227.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 384 level_1 PLAYING rudy x 2236.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 385 level_1 PLAYING rudy x 2245.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 386 level_1 PLAYING rudy x 2255.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 387 level_1 PLAYING rudy x 2264.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 388 level_1 PLAYING rudy x 2273.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 389 level_1 PLAYING rudy x 2283.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 390 level_1 PLAYING rudy x 2292.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 391 level_1 PLAYING rudy x 2301.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 392 level_1 PLAYING rudy x 2311.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 393 level_1 PLAYING rudy x 2320.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 394 level_1 PLAYING rudy x 2329.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 395 level_1 PLAYING rudy x 2339.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 396 level_1 PLAYING rudy x 2348.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 397 level_1 PLAYING rudy x 2357.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 398 level_1 PLAYING rudy x 2367.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 399 level_1 PLAYING rudy x 2376.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 400 level_1 PLAYING rudy x 2385.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 401 level_1 PLAYING rudy x 2395.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 402 level_1 PLAYING rudy x 2404.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 403 level_1 PLAYING rudy x 2413.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 404 level_1 PLAYING rudy x 2423.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 405 level_1 PLAYING rudy x 2432.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 406 level_1 PLAYING rudy x 2441.9 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 407 level_1 PLAYING rudy x 2451.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+tick 408 frame 408: gear 0 -> 1
+frame 408 level_1 PLAYING rudy x 2460.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 409 level_1 PLAYING rudy x 2469.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 410 level_1 PLAYING rudy x 2479.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 411 level_1 PLAYING rudy x 2488.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 412 level_1 PLAYING rudy x 2497.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 413 level_1 PLAYING rudy x 2507.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 414 level_1 PLAYING rudy x 2516.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 415 level_1 PLAYING rudy x 2525.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 416 level_1 PLAYING rudy x 2535.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 417 level_1 PLAYING rudy x 2544.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 418 level_1 PLAYING rudy x 2553.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 419 level_1 PLAYING rudy x 2563.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 420 level_1 PLAYING rudy x 2572.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 421 level_1 PLAYING rudy x 2581.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 422 level_1 PLAYING rudy x 2591.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 423 level_1 PLAYING rudy x 2600.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 424 level_1 PLAYING rudy x 2609.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 425 level_1 PLAYING rudy x 2619.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 426 level_1 PLAYING rudy x 2628.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 427 level_1 PLAYING rudy x 2637.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 428 level_1 PLAYING rudy x 2647.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 429 level_1 PLAYING rudy x 2656.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 430 level_1 PLAYING rudy x 2665.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 431 level_1 PLAYING rudy x 2675.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 432 level_1 PLAYING rudy x 2684.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 433 level_1 PLAYING rudy x 2693.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 434 level_1 PLAYING rudy x 2703.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 435 level_1 PLAYING rudy x 2712.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 436 level_1 PLAYING rudy x 2721.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 437 level_1 PLAYING rudy x 2731.3 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 438 level_1 PLAYING rudy x 2740.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 439 level_1 PLAYING rudy x 2749.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 440 level_1 PLAYING rudy x 2759.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 441 level_1 PLAYING rudy x 2768.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 442 level_1 PLAYING rudy x 2777.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 443 level_1 PLAYING rudy x 2787.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 444 level_1 PLAYING rudy x 2796.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 445 level_1 PLAYING rudy x 2805.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 446 level_1 PLAYING rudy x 2815.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 447 level_1 PLAYING rudy x 2824.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 448 level_1 PLAYING rudy x 2833.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 449 level_1 PLAYING rudy x 2843.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 450 level_1 PLAYING rudy x 2852.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 451 level_1 PLAYING rudy x 2861.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 452 level_1 PLAYING rudy x 2871.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 453 level_1 PLAYING rudy x 2880.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 454 level_1 PLAYING rudy x 2889.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 455 level_1 PLAYING rudy x 2899.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 456 level_1 PLAYING rudy x 2908.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 457 level_1 PLAYING rudy x 2917.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 458 level_1 PLAYING rudy x 2927.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 459 level_1 PLAYING rudy x 2936.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 460 level_1 PLAYING rudy x 2945.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 461 level_1 PLAYING rudy x 2955.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 462 level_1 PLAYING rudy x 2964.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 463 level_1 PLAYING rudy x 2973.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 464 level_1 PLAYING rudy x 2983.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 465 level_1 PLAYING rudy x 2992.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 466 level_1 PLAYING rudy x 3001.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 467 level_1 PLAYING rudy x 3011.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 468 level_1 PLAYING rudy x 3020.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 469 level_1 PLAYING rudy x 3029.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 470 level_1 PLAYING rudy x 3039.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 471 level_1 PLAYING rudy x 3048.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 472 level_1 PLAYING rudy x 3057.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 473 level_1 PLAYING rudy x 3067.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 474 level_1 PLAYING rudy x 3076.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 475 level_1 PLAYING rudy x 3085.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 476 level_1 PLAYING rudy x 3095.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 477 level_1 PLAYING rudy x 3104.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 478 level_1 PLAYING rudy x 3113.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 479 level_1 PLAYING rudy x 3123.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 480 level_1 PLAYING rudy x 3132.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 481 level_1 PLAYING rudy x 3141.9 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 482 level_1 PLAYING rudy x 3151.2 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+frame 483 level_1 PLAYING rudy x 3160.6 y 839.9 PLAY hearts 3 gear 1 face 1 floor true paused false view false ui play
+tick 484 frame 484: mode PLAY -> HURT (Rudy at x 3156.3, y 833.3)
+tick 484 frame 484: gear 1 -> 0
+frame 484 level_1 PLAYING rudy x 3156.3 y 833.3 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 485 level_1 PLAYING rudy x 3152.0 y 827.7 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 486 level_1 PLAYING rudy x 3147.7 y 823.3 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 487 level_1 PLAYING rudy x 3143.5 y 819.9 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 488 level_1 PLAYING rudy x 3139.2 y 817.7 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 489 level_1 PLAYING rudy x 3134.9 y 816.6 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 490 level_1 PLAYING rudy x 3130.6 y 816.6 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 491 level_1 PLAYING rudy x 3126.4 y 817.7 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 492 level_1 PLAYING rudy x 3122.1 y 820.6 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 493 level_1 PLAYING rudy x 3117.8 y 825.3 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 494 level_1 PLAYING rudy x 3113.5 y 831.7 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 495 level_1 PLAYING rudy x 3109.2 y 839.9 HURT hearts 3 gear 0 face 1 floor false paused false view false ui play
+frame 496 level_1 PLAYING rudy x 3105.0 y 839.9 HURT hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 497 level_1 PLAYING rudy x 3102.2 y 839.9 HURT hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 498 level_1 PLAYING rudy x 3101.1 y 839.9 HURT hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 499 level_1 PLAYING rudy x 3101.1 y 839.9 HURT hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 500 level_1 PLAYING rudy x 3101.1 y 839.9 HURT hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 501 level_1 PLAYING rudy x 3101.1 y 839.9 HURT hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 502 level_1 PLAYING rudy x 3101.1 y 839.9 HURT hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 503 level_1 PLAYING rudy x 3101.1 y 839.9 HURT hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 504 level_1 PLAYING rudy x 3101.1 y 839.9 HURT hearts 3 gear 0 face 1 floor true paused false view false ui play
+tick 505 frame 505: mode HURT -> PLAY (Rudy at x 3101.1, y 839.9)
+frame 505 level_1 PLAYING rudy x 3101.1 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 506 level_1 PLAYING rudy x 3102.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 507 level_1 PLAYING rudy x 3105.7 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 508 level_1 PLAYING rudy x 3110.4 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+frame 509 level_1 PLAYING rudy x 3116.6 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+focus 510: application focus out
+step: KEY D RELEASED OUTSIDE THE DRIVER at frame 510: this take is void
+frame 510 level_1 PLAYING rudy x 3121.3 y 839.9 PLAY hearts 3 gear 0 face 1 floor true paused false view false ui play
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/s/757822850093/scratchpad/film2/gdd-01/take.avi
+511 frames at 60 FPS (movie length: 00:00:08:31), recorded in 00:00:32 (25% of real-time speed).
+CPU render time: 0.41 seconds (average: 0.80 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 22.38 seconds (average: 43.80 ms/frame)
+--------------------------------------------------------------------------------

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Version | **v3**, 2026-12-20; I read the draft and accepted it as written ("接受并提交", "accept and commit") |
+| Version | **v3**, 2026-12-20; I read the draft and accepted it as written ("接受并提交", "accept and commit"). Corrected the same day, after Film 2's fact-check, in five places: PX-07, S-04, F-11 (now tested), the scope warning and the frame-budget row |
 | Author | Shuai Zhang |
 | Based on | v2, my Assignment 8 GDD (`../assignment-8/pitch/GDD.md`, tag `a8`), which was based on v1, my Assignment 4 GDD (Canvas only) |
 | Describes | the game source at commit `293869eb` on branch `shuai-z/assignment-10` |
@@ -80,7 +80,7 @@ Feelings cannot be checked by a headless test. Every goal is **human decision pe
 | PX-04 | that the choice mattered | they pick the sword or the staff | P1 | **moved to section 13** with the staff. What is left of it, going back for the sword, is part of PX-03 and PX-06 |
 | PX-05 | that the world is big and worth crossing | a new region opens | P4 | human decision pending. Levels 2–6 have stand-in art drawn in code (section 10) |
 | PX-06 | rewarded for a risk | a detour pays off with a health pack | P1, P3 | human decision pending. The packs are on detours in Levels 2, 3, 5 and 6; no test walks to Level 3's or Level 5's by input |
-| PX-07 | that they learned the fight | they beat Voss after reading his phases | P2 | human decision pending. I beat him once (2026-12-20); how was not recorded |
+| PX-07 | that they learned the fight | they beat Voss after reading his phases | P2 | human decision pending. I beat him in both of my full runs on 2026-12-20 (Level 6 in 184.03 s, then 69.75 s); how was not recorded |
 
 ## 4. Core mechanics
 
@@ -128,7 +128,7 @@ Feelings cannot be checked by a headless test. Every goal is **human decision pe
 | S-08 | **Sound feedback** | every event the player must notice is heard, and also seen | `Sfx.play(id)`, seven sounds; the music's dips | tested (`checks.tscn`; section 11) |
 | S-09 | **The sand scorpion's state machine** (new in v3: Assignment 9's technique, finished) | P2: an enemy that hides, shows a tell, chases and gives up | five states, BURIED, EMERGING, CHASING, BURROWING, DEFEATED; it wakes within 250 px and loses Rudy beyond 450 px; a 300 px territory; `state` read-only | tested (R1–R15, 57 assertions, each run three times in Run 1); audited (below); my play against it recorded (below), and the audit's knock into the gap judged fair (Q-10) |
 
-**S-04, the enemies.** After any death, every enemy is back where it started, the defeated ones too (`checks.tscn`, MU10, AR10, SH9, DS2, VS16). Each has a read-only state that tests read instead of its internals.
+**S-04, the enemies.** After any death, every enemy is back where it started, the defeated ones too (`checks.tscn`, MU10, AR10, SH9, DS2, VS16). Most have a read-only `state` that tests read instead of their internals; Level 1's goblin, the grey and pirate goblins and the beetle have only `dead`, which tests read the same way.
 
 | Enemy | Level | Behaviour | Its tell | Stomp | Sword | Block its attack? | Status |
 |---|---|---|---|---|---|---|---|
@@ -341,7 +341,7 @@ v2 tagged each feature must, should or could for the final project. Features tha
 | F-08 | Saving, under rules written before the code, tested to survive a restart | must | PX-03 | tested | S-07 above; `d8074a21`, `24a210e6` |
 | F-09 | One enemy driven by my Assignment 9 technique, with its tests | must | PX-02 | tested; checked in my play | R1–R15 three times each, the audit; my play against it (S-09, 2026-12-20): the wake, the chase and the give-up judged reasonable, the ripple readable, and the knock into the gap fair (Q-10) |
 | F-10 | The Web export | must | — | implemented, as source-ready | `game/export_presets.cfg` (Web, tests and previews excluded, threads off); the `--export-pack` listing and the release attempt's missing-template error (Run 5, `15a6d3b8`). The browser build is in section 13 |
-| F-11 | A test report a stranger can rerun from a clean clone of the final tag | must | — | proposed | `TEST-REPORT.md` and the clean clone of `a10` are not written yet |
+| F-11 | A test report a stranger can rerun from a clean clone of the final tag | must | — | tested | `TEST-REPORT.md` (`ef6fbf88`); its clean-clone rehearsal at `aedfd87d` reran every documented check and passed after one fix (`evidence/clean-clone-aedfd87d/`). The clean clone of `a10` itself runs after the tag |
 | F-14 | Level 4: archers, the docks, two ships | should | — | tested | `test_level_4` (25), LW `level_4`; `c90413de`. **Changed:** footholds, not climbing; rope swings, not a plank |
 | F-15 | Level 5: the chase and the fortress's shield guards | should | PX-02, PX-05 | tested | `test_level_5` (18), LW `level_5`; `ec81f74f`. **Changed:** a snow wall in the level, not a scrolling screen |
 | F-16 | Level 6: the approach and Voss in three phases | should | PX-07 | tested | `test_level_6` (22), LW `level_6`; `3b95fb82` |
@@ -351,7 +351,7 @@ v2 tagged each feature must, should or could for the final project. Features tha
 | F-22 | Level 4's circle that waits for its archers | — | — | tested | GC1–GC3 |
 | F-23 | The pause screen's controls line (Revision 21, my request) | — | PX-01 | tested; human decision pending | PC1–PC5; I looked at it in play and found no problem; readability at 1280×720 is mine to judge |
 
-**Zelda's scope warning.** v2 had 11 musts of 19 features (58%), over the tool's 40% line, and left the choice to the reviewer. Of the 11, ten are in the game and one, F-11, is the test report still to write.
+**Zelda's scope warning.** v2 had 11 musts of 19 features (58%), over the tool's 40% line, and left the choice to the reviewer. All 11 are delivered: ten in the game, and F-11 as `TEST-REPORT.md` and its rehearsal.
 
 ## 13. Out of scope
 
@@ -387,7 +387,7 @@ Everything below is **proposed**: designed in v1 or v2, not in the game at `2938
 | Export | one preset, `Web`, in `game/export_presets.cfg`: tests and development previews excluded; thread support off; no credentials. Source-ready | implemented (Run 5, `15a6d3b8`) |
 | Display | a 1920×1080 viewport stretched to the window; the window opens at 1280×720 | implemented |
 | Input | keyboard only; twelve actions in the input map, plus F9 in code; the menus use Godot's `ui_*` actions | tested (P1–P4, PC4) |
-| Frame budget | measured headless only: the scorpion costs about 0.0044 ms a frame against a 0.05 ms budget; Assignment 6's effects about +0.005 ms (A) and +0.0015 ms (B), which the last runs could not tell apart from no effect. No browser frame time | tested (`cost_scorpions.gd`, `cost_effects.gd`); `PERFORMANCE.md` will compare them with `a6` and `a9` |
+| Frame budget | measured headless only: the scorpion costs about 0.0044 ms a frame against a 0.05 ms budget; Assignment 6's effects about +0.005 ms (A) and +0.0015 ms (B), which the last runs could not tell apart from no effect. No browser frame time | tested (`cost_scorpions.gd`, `cost_effects.gd`); `PERFORMANCE.md` compares them with `a6` and `a9` |
 
 **Structure** (`game/`, at `293869eb`), organised by feature:
 

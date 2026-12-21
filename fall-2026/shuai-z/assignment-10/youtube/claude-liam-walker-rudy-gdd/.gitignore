@@ -1,0 +1,15 @@
+# Rendered and intermediate media: rebuilt by tools/ and the toolkit (BUILD-PROMPT.md). MP4, WAV and MP3 are also ignored repo-wide.
+clips_work/
+clips/
+media/
+mix/
+mp3/*.mp3
+exports/
+build-state.json
+_qc/frames/
+_qc/preflight/
+_qc/review/
+capture/*.mp4
+capture/*.avi
+# Build logs
+_*.log

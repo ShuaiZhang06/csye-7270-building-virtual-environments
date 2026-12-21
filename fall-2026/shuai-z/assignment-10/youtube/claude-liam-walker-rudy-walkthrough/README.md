@@ -11,7 +11,7 @@ Claude Code (Claude Opus 5.5) built the film on 2026-12-20, from the work and re
 
 **Source shown:** `fall-2026/shuai-z/assignment-10/` at `ea2b9a47` (`ea2b9a472fc8415af07ef19235b596256b78c875`). `game/`, `teach/` and `scripts/` are unchanged since `5da58145`, so the film shows the submitted game. Adding this folder changes no game file.
 
-**Master:** `exports/landscape/claude-liam-walker-rudy-walkthrough.mp4`, not in git (MP4s and files over 25 MB stay out). 447.8 s (7 min 28 s), 13,434 frames; 3840 × 2160, H.264 High, 30 fps, yuv420p; AAC-LC, 48 kHz, stereo, narration only; 354,628,543 bytes. SHA-256 `367d0cae5f50f68a637095a1e8c04a159ad2b3715d958c4355ea6c0524262d74`, the same in the toolkit's receipt (`exports/landscape/claude-liam-walker-rudy-walkthrough.verified.json`, status `ready`). Segments: open 40.2 s, play 296.0 s, close 111.4 s. shuai-z watched it on 2026-12-20 and found no problem ([`_qc/FILM-REVIEW.md`](_qc/FILM-REVIEW.md)).
+**Master:** `exports/landscape/claude-liam-walker-rudy-walkthrough.mp4`, not in git (MP4s and files over 25 MB stay out). 447.8 s (7 min 28 s), 13,434 frames; 3840 × 2160, H.264 High, 30 fps, yuv420p; AAC-LC, 48 kHz, stereo, narration only; 354,628,543 bytes. SHA-256 `367d0cae5f50f68a637095a1e8c04a159ad2b3715d958c4355ea6c0524262d74`, the same in the toolkit's receipt (`exports/landscape/claude-liam-walker-rudy-walkthrough.verified.json`, status `ready`). Segments: open 40.2 s, play 296.0 s, close 111.4 s. shuai-z watched it on 2026-12-20 and found no problem ([`_qc/FILM-REVIEW.md`](_qc/FILM-REVIEW.md)). Course media storage: [Google Drive](https://drive.google.com/file/d/1I5oG1JXynxM2D78g7MxUd4f0u7AV8Iu5/view?usp=drive_link), uploaded by shuai-z.
 
 ## The assignment's film requirements, and where they are
 
@@ -29,7 +29,7 @@ Claude Code (Claude Opus 5.5) built the film on 2026-12-20, from the work and re
 | Reconstructed views and held frames labelled | B00's prompt: "reconstructed prompt — illustrative, not a transcript"; S01 "DIAGRAM · RECORDED LOG"; S02 "RECORDED FILE"; `REPLAY ¼×` or `½×` on every slowed replay, and `REPLAY` alone on G15's, which plays at normal speed; `ENLARGED …×` on every enlarged one; no held frame in the master |
 | Native 4K landscape rendering and the skill's checks | the takes are Movie Maker at 3840 × 2160 (`CAPTURE.md`); the master is 3840 × 2160; `./art godot-waikthrough --check`, Gate T and Gate V ([`_qc/FILM-REVIEW.md`](_qc/FILM-REVIEW.md)) |
 | Watch each final export | shuai-z watched the master on 2026-12-20: "看完了，没问题" ("I have watched it; no problem"), recorded in [`_qc/FILM-REVIEW.md`](_qc/FILM-REVIEW.md) |
-| MP3, MP4, export packages and files over 25 MB out of GitHub | `.gitignore` in this folder; the master and the takes are on shuai-z's Drive, not in git |
+| MP3, MP4, export packages and files over 25 MB out of GitHub | `.gitignore` in this folder; the master is on shuai-z's Google Drive (above); the takes stay on this machine. Neither is in git |
 
 **Partial by approval.** What is in the game but in no beat (the shield block, the health pack's heal, M/N, F1, F9, and the pause menu's Restart level, Title and Quit) is listed in `coverage.json` (`not_shown_in_play`) with its reason, and said in BVD2. shuai-z approved this plan on 2026-12-20 before anything was recorded.
 

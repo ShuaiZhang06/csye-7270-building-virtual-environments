@@ -143,7 +143,24 @@ What I tried, what I expected, what happened, how I checked it, what I did about
 - **What was done:** Claude removed only that empty file, which its own run had made; reran both exports under the scratch `HOME` inside a fresh bracket (RF passed); and changed the README's export commands to set `HOME`.
 - **Also:** one of four scorpion-cost runs had a 76.8 ms stall in its control and printed a negative cost and still "PASS". It is reported as not valid in PERFORMANCE.md, not dropped.
 - **Learned:** the bracket caught a write no one predicted, from a command no test runs.
-- **Human / AI:** all Claude's, at my request ("开始写文档"); I have not yet reviewed it.
+- **Human / AI:** all Claude's, at my request ("开始写文档"). I accepted it with the other documents ("接受并提交", `ef6fbf88`).
+
+---
+
+## 2026-12-20 — The two films, in two sub-sessions at once
+
+*Evidence: `youtube/claude-liam-walker-rudy-walkthrough/` (its records committed in `6b34d5f6`) and `youtube/claude-liam-walker-rudy-gdd/`, each with its `README.md`, `FACTCHECK.md` and `_qc/FILM-REVIEW.md`.*
+
+- **What I asked:** the game muted in both films ("影片静音"), and both made at once, each in a sub-session of its own ("能的话就同时开2个子对话，做2个影片", "if you can, open two sub-sessions at once and make the two films").
+- **What Claude did:** in each session, a plan I approved there; scripted Movie Maker takes of the real game on an isolated copy with its own `HOME`, with my save's SHA-256 checked before and after; the beat sheet, the narration, the render, the toolkit's checks, and a fact-check of every claim against the repository.
+- **What happened:**
+  - Film 1 rendered with only a version warning: Remotion 4.0.535 installed, 4.0.550 the latest. The toolkit was not upgraded, so `brutalist.art` stays as the course gave it.
+  - Film 2 grew from the 25 beats of its plan to 28, with a third take (`gdd-03`) for the scorpion's knock into the gap. Its fact-check led to 33 changes in the film before the final render.
+  - Film 2's final build stopped at Gate T, the type check: it read game art inside the GDD's figures as text. Two beats became cards. For the figure grid, its session offered an exemption in the toolkit or dropping figure 5 (Level 4); I chose the exemption, in that session. The line is only in my local `brutalist.art`; the patch is in the film's folder.
+  - Film 2's fact-check also found seven errors in documents already committed, which no test reads: F-11 and the frame-budget row in the GDD still called `TEST-REPORT.md` and `PERFORMANCE.md` future work; the GDD said every enemy has a read-only state, while the goblins and the beetle have only `dead`; it said I beat Voss once, while I beat him in both of my full runs; the TO line above ran Runs 7 and 8 before the level sessions; two files said I had judged the stand-ins good enough to ship, which the GDD keeps pending (R-01); and README's ledger item 12 claimed the clean clone of `a10`, which only the tag allows. The main session corrected them after the films, in the commit that adds this entry.
+- **Checked:** I watched both final exports to the end: "看完了，没问题" ("watched it, no problem"), in each film's session. I uploaded both to Google Drive.
+- **What it shows (Claude's note, not recorded from me):** a film's fact-check reads the documents as a stranger would, and it caught overclaims that had passed my review of them.
+- **Human / AI:** the films, their records and the corrections are Claude's; the muting, running them at once, the toolkit exemption, the approvals, the watching and the upload are mine.
 
 ---
 
@@ -171,15 +188,15 @@ The brief predicted 2 delivered, 5 changed, 5 dropped; it ended 3, 8, 1. Levels 
 
 - **PA, Plausibility Auditing.** Level 2's health pack (`87f8af90`, Revision 8). Its tests all passed and its rule matched the GDD: heal below 3 hearts, nothing at 3. In play at full hearts I touched it, nothing happened, and I reported a bug: "我喝不了，没有办法交互". The session's reproduction showed the rule was right and the experience wrong: a player cannot tell "not now" from "broken". The fix, a shake and "Hearts full", changes no rule. A second case: Archer D (Revision 18) passed every test, and only my play showed that its rule, "stomp or cut", could not be met where it stood.
 - **PF, Problem Formulation.** The save rules S1–S10 were committed in the brief (`799317c2`) before the first agent run, and the save module came after (`d8074a21`). They fix the path, the format and version field, the order of reading (version first), validation before any change, warn-and-play, and write-then-rename, and they say that a test never touches my real save, in code, in tests and by `HOME`. When my own play put a save in the real folder (Revision 4), the rule was restated, not dropped: the folder must not change.
-- **TO, Tool Orchestration.** Eight scoped `claude -p` runs in an order set before the first (brief section 9): the audit, saving in two parts, the menus in two parts, the re-pin, the export, the level contract in two parts, then the pause line and the sound. Each began from the last `HANDOFF.md` and its tests, proposed a plan I approved, and passed my gate (result event, diff, import, every test, read in full) before the next. Then one sub-session per level, one at a time (Revision 10, L1), each from the last merge, each probing first and writing its own revision; the main session checked each commit on a clean copy and merged on my word.
-- **IJ, Interpretive Judgment.** The audit measured that a scorpion knocks a Rudy standing near the gap into it (`19eab4c1`: starts 3990–4090). No check can say whether that is fair. On 2026-12-20, after playing against it, I judged it fair: "我觉得公平，就不用改了" (`aedfd87d`, GDD S-09). Also mine: that the stand-ins are good enough to ship, and that take 3 sounds most like drinking.
+- **TO, Tool Orchestration.** Eight scoped `claude -p` runs. Runs 1–6 came first, in an order set before the first (brief section 9): the audit, saving in two parts, the menus in two parts, the re-pin, the export, the level contract in two parts. Each began from the last `HANDOFF.md` and its tests, proposed a plan I approved, and passed my gate (result event, diff, import, every test, read in full) before the next. Then one sub-session per level, one at a time (Revision 10, L1), each from the last merge, each probing first and writing its own revision; the main session checked each commit on a clean copy and merged on my word. After Level 6, Runs 7 and 8, the pause line and the sound (Revisions 21 and 22), went through the same gate. Last, the two films, each in a sub-session of its own, at the same time.
+- **IJ, Interpretive Judgment.** The audit measured that a scorpion knocks a Rudy standing near the gap into it (`19eab4c1`: starts 3990–4090). No check can say whether that is fair. On 2026-12-20, after playing against it, I judged it fair: "我觉得公平，就不用改了" (`aedfd87d`, GDD S-09). Also mine: that take 3 sounds most like drinking.
 - **EI, Executive Integration.** Holding the semester's layers toward one game while scope moved: Levels 2 and 3 first, then 4–6 one at a time; the dunes folded into Level 3 to match the GDD (Revision 14); the shield brought back for ranged enemies (Revision 15); one sound and one pause line instead of a guide; every earlier layer kept and rerun at every gate. The ledger went from a predicted 2/5/5 to 3/8/1.
 
 ---
 
 ## Open questions and what is not done
 
-- The two films are not made. Their sound must be muted, or their titles carry "elevenlabs.io".
+- Film 2 rebuilds only with its toolkit patch (`youtube/claude-liam-walker-rudy-gdd/tools/`); the course's toolkit does not carry it.
 - Tag `a10`, the clean clone of the tag itself, `SUBMISSION.md` and the ZIP.
 - No one but me has played the final build.
 - No Web build; Web-only behaviour is unverified.

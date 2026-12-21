@@ -19,7 +19,7 @@ walker-rudy is the 2D side-scroller I have built since Assignment 2. Rudy, a boy
 | Machine | macOS 15.1, Apple M3. Not tested on any other system |
 | Branch and tag | `shuai-z/assignment-10`; the submission is tagged `a10` |
 | Repository layout | My repository is my fork of the course repository, with one folder per assignment; this folder stands in for the game repository's root, so the course's `godot/` is `game/` here. The tags are `a3` and `a5`–`a10`; Assignment 4 was submitted on Canvas only |
-| Films | Film 1, *godot-walkthrough*: not made yet. Film 2, *godot-gdd*: not made yet. Each will be linked here with its filename and SHA-256 |
+| Films | Film 1, *godot-walkthrough*, and Film 2, *godot-gdd*, each with its link, filename and SHA-256 in [The films](#the-films) |
 | Licence | [LICENSE](LICENSE): MIT for my own contributions. Generated art, sound and music stay under their services' terms (below) |
 
 ## Run it
@@ -212,7 +212,7 @@ My Assignment 8 pitch's "will exist" list (`../assignment-8/pitch/PROJECT-BRIEF.
 | 9 | Saving to `user://`, under rules written before the code: the levels completed, each level's best time and the villagers found, tested to survive a restart. | changed | completion and best time per level (S1–S10, written in `799317c2` before the save code in `d8074a21`); the round-trip test, and my quit-and-relaunch check. No villagers |
 | 10 | One enemy driven by my Assignment 9 game-AI technique, with its tests. | delivered | the sand scorpion in Level 3; R1–R15, run three times each; the audit; my play against it |
 | 11 | A Web build (`export_presets.cfg`, the package's SHA-256, played in a browser) with its frame time measured on a named machine and browser; or, if it fails, the exact blocker and a macOS build. | changed | the preset, the pack listing and the release attempt; the blocker is the missing templates, which I chose not to download. No macOS build either, since it needs templates too |
-| 12 | A test report a stranger can rerun from a clean clone of the final tag. | delivered | [TEST-REPORT.md](TEST-REPORT.md), and the clean clone of `a10` |
+| 12 | A test report a stranger can rerun from a clean clone of the final tag. | delivered | [TEST-REPORT.md](TEST-REPORT.md), and its clean-clone rehearsal at `aedfd87d`. The clean clone of the tag `a10` itself can only run after the tag exists; its result is in `SUBMISSION.md`, not in this commit |
 
 ## What is not in the game, and why
 
@@ -230,6 +230,22 @@ From `../assignment-2/SOURCES.md` and [SOURCES.md](SOURCES.md):
 - SFX-JUMP: Adobe Firefly.
 - SFX-STOMP, -HURT, -PORTAL, -SLASH, -PICKUP and -HEAL: ElevenLabs, **free plan: non-commercial use only, and anything published with these sounds must have "elevenlabs.io" or "11.ai" in its title.** So a film that plays the game's sound carries that in its title, or plays the game muted.
 - MUS-LOOP-01: Suno, free plan: personal, non-commercial use; Suno keeps the rights.
+
+## The films
+
+Both were made with the course's Brutalist workflow (`brutalist.art` at `ecb63431`) and its `walker` modifier, rendered natively in 4K landscape, and narrated by Liam (Kokoro `am_onyx`). The game is muted in both, my decision ("影片静音", "the films muted"): its sounds are ElevenLabs free-plan sounds (below), so a film that played them would need "elevenlabs.io" in its title. Both show the game source at `ea2b9a47`; `game/`, `teach/` and `scripts/` are unchanged from `5da58145` to the tag. Their gameplay is scripted input recorded by Claude Code on an isolated copy with its own `HOME`, and every gameplay frame says so: it is not a playtest. I watched both final exports to the end on 2026-12-20 and found no problem ("看完了，没问题", "watched it, no problem").
+
+| | Film 1, *godot-walkthrough* | Film 2, *godot-gdd* |
+|---|---|---|
+| What it shows | what the finished game does: two launches of the real game, Levels 1–6, the scorpion with its debug view, a fall, Voss, the save surviving a relaunch | why it is specified that way: GDD v3 section by section with the four labels, the pitch ledger, the scorpion, the save rules, the export's evidence, and the five capacities |
+| Title | Walker Rudy, finished: six levels, a scorpion, and a save that survives | Walker Rudy's GDD, Checked Against the Game. |
+| File | `claude-liam-walker-rudy-walkthrough.mp4` | `claude-liam-walker-rudy-gdd.mp4` |
+| SHA-256 | `367d0cae5f50f68a637095a1e8c04a159ad2b3715d958c4355ea6c0524262d74` | `21a17d678788512bb418b4bfc282f8aab860f6b39024b185a64bd62da30e1207` |
+| Length and format | 447.8 s (7 min 28 s); 3840 × 2160, 30 fps | 668.1 s (11 min 08 s); 3840 × 2160, 30 fps |
+| Link (Google Drive) | [claude-liam-walker-rudy-walkthrough.mp4](https://drive.google.com/file/d/1I5oG1JXynxM2D78g7MxUd4f0u7AV8Iu5/view?usp=drive_link) | [claude-liam-walker-rudy-gdd.mp4](https://drive.google.com/file/d/1c24K24DlGpUWAadmuQCemujbD1ZABnND/view?usp=drive_link) |
+| Records | [`youtube/claude-liam-walker-rudy-walkthrough/`](youtube/claude-liam-walker-rudy-walkthrough/): beat sheet, script and prompts, capture and coverage, fact-check, review | [`youtube/claude-liam-walker-rudy-gdd/`](youtube/claude-liam-walker-rudy-gdd/): beat sheet, script and prompts, capture, GDD coverage and evidence, fact-check, review |
+
+Film 2 needed one change to the toolkit: its figure grid of the GDD's screenshots tripped a type check meant for designed text, and on my word Claude exempted that figure slot from it, as the toolkit already does for three other checks. The line is only in my local `brutalist.art`; the patch is in Film 2's folder, and its README and [SOURCES.md](SOURCES.md) say why.
 
 ## Files
 
@@ -249,6 +265,7 @@ From `../assignment-2/SOURCES.md` and [SOURCES.md](SOURCES.md):
 | `tools/` | the placeholder, stand-in, sound and capture tools; none ships |
 | `sessions/` | every agent run's prompt, approval and answer |
 | `figures/` | the GDD's figures |
+| `youtube/` | both films' records, one folder each; the MP4s are not in git |
 | `evidence/clean-clone-aedfd87d/` | the clean-clone rehearsal's logs, pack listing and export output, as TEST-REPORT cites them |
 | `evidence/human-checks/` | the records of my human checks (the full session, the scorpion, quit and relaunch), as TEST-REPORT cites them |
 | `design/`, `generated/` | SFX-HEAL's prompt, takes and generation log |
@@ -260,4 +277,5 @@ From `../assignment-2/SOURCES.md` and [SOURCES.md](SOURCES.md):
 - **Tested on one machine:** macOS 15.1 on an Apple M3, Godot 4.7.2. The `HOME` backstop is verified on macOS only.
 - **A clean-clone pass shows the build reproduces here.** It does not show that the game is fun, that an export runs elsewhere, or that a screen reader can use it. Every button carries an accessible name; no screen reader was tried.
 - **The cost scripts** load Level 1 and the dunes' stage, not Levels 5 or 6.
+- **The films** show scripted input, not a playtest, with the game muted. Rebuilding Film 2 needs its toolkit patch (above).
 - More in [TEST-REPORT.md](TEST-REPORT.md), "Limitations".

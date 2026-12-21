@@ -1,0 +1,441 @@
+{
+ "schema_version": 1,
+ "document": {
+  "path": "../../GDD.md",
+  "sha256": "9d658dcc5f179597277cccde9d85a87f02ce7cc48018664be5cda4ea53731469",
+  "version": "v3",
+  "describes": "293869eb",
+  "film_shows": "ea2b9a4",
+  "game_unchanged_since": "5da58145",
+  "evidence_date": "2026-12-20"
+ },
+ "status_map": {
+  "tested": "observed",
+  "implemented": "implemented",
+  "proposed": "proposed",
+  "human decision pending": "pending",
+  "a beat that sets two or more apart": "comparison"
+ },
+ "sections": [
+  {
+   "heading": "0. Metadata",
+   "beat_ids": [
+    "G01"
+   ]
+  },
+  {
+   "heading": "Vision: the game in brief",
+   "beat_ids": [
+    "G02"
+   ]
+  },
+  {
+   "heading": "1. Design pillars",
+   "beat_ids": [
+    "G03"
+   ]
+  },
+  {
+   "heading": "2. Core gameplay loop",
+   "beat_ids": [
+    "G04"
+   ]
+  },
+  {
+   "heading": "3. Player experience goals",
+   "beat_ids": [
+    "G04",
+    "BHTF"
+   ]
+  },
+  {
+   "heading": "4. Core mechanics",
+   "beat_ids": [
+    "G05"
+   ]
+  },
+  {
+   "heading": "5. Systems",
+   "beat_ids": [
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12"
+   ]
+  },
+  {
+   "heading": "6. Progression",
+   "beat_ids": [
+    "G13"
+   ]
+  },
+  {
+   "heading": "7. World and environment",
+   "beat_ids": [
+    "G13"
+   ]
+  },
+  {
+   "heading": "8. Narrative",
+   "beat_ids": [
+    "G14"
+   ]
+  },
+  {
+   "heading": "9. Characters",
+   "beat_ids": [
+    "G14"
+   ]
+  },
+  {
+   "heading": "10. Art direction",
+   "beat_ids": [
+    "G15"
+   ]
+  },
+  {
+   "heading": "11. Sound and music",
+   "beat_ids": [
+    "G16"
+   ]
+  },
+  {
+   "heading": "12. Feature list",
+   "beat_ids": [
+    "G17"
+   ]
+  },
+  {
+   "heading": "13. Out of scope",
+   "beat_ids": [
+    "G17",
+    "G02"
+   ]
+  },
+  {
+   "heading": "14. Technical requirements",
+   "beat_ids": [
+    "G18"
+   ]
+  },
+  {
+   "heading": "15. Risks",
+   "beat_ids": [
+    "G19"
+   ]
+  },
+  {
+   "heading": "16. Open questions",
+   "beat_ids": [
+    "G19",
+    "G11"
+   ]
+  },
+  {
+   "heading": "Changes from v2",
+   "beat_ids": [
+    "L02"
+   ]
+  },
+  {
+   "heading": "Sources and who did what",
+   "beat_ids": [
+    "BVD3"
+   ]
+  }
+ ],
+ "excerpts": [
+  {
+   "beat_id": "G01",
+   "start_line": 20,
+   "end_line": 21,
+   "section": "0. Metadata",
+   "text": "| **tested** | It is in the game at `293869eb`, and a headless check pins its rule. The check is named. A pass shows only that the rule holds in the cases tested; it does not show the feature is fun or fair |\n| **implemented** | It is in the game, but no headless check pins this rule. It was seen in play, or only a scripted route crosses it |"
+  },
+  {
+   "beat_id": "G02",
+   "start_line": 44,
+   "end_line": 44,
+   "section": "Vision: the game in brief",
+   "text": "**In the tool's own sentence.** This game is a short story platformer for players of about 10 and up who like readable challenges, that delivers a journey home where a mistake stings but never ends the game, through running, jumping and stomping, with a sword and shield that a hit knocks away first."
+  },
+  {
+   "beat_id": "G03",
+   "start_line": 57,
+   "end_line": 57,
+   "section": "1. Design pillars",
+   "text": "| **P2 — Read every threat** | It is always obvious when an enemy is attacking, and from where | Every attack has a tell: the mushroom swells, the sand ripples over a scorpion, the archer draws, the guard turns slowly, the ground glows before Voss's shards land | tested for the tells' timings (MU2, MU9, AR2, AR9, SH2, SH8, VS3, VS9, VS10); **human decision pending:** whether they read in play, with the sound off |"
+  },
+  {
+   "beat_id": "G04",
+   "start_line": 73,
+   "end_line": 73,
+   "section": "3. Player experience goals",
+   "text": "Feelings cannot be checked by a headless test. Every goal is **human decision pending**: my playtest, with the sound on and with it off, decides it. What I have recorded so far is in the last column; none of it is a verdict on the goal."
+  },
+  {
+   "beat_id": "G05",
+   "start_line": 111,
+   "end_line": 111,
+   "section": "4. Core mechanics",
+   "text": "| M-09 | **Taking a hit** | Rudy is knocked back at (350, 400) px/s, loses control for 0.35 s, and is invulnerable for 1.2 s, flashing. With gear, the gear flies off and no heart is lost; without, one heart is lost | Only his body's capsule counts. Hits during the 1.2 s are ignored | tested (`checks.tscn`, `invulnerable_tint_checks`) |"
+  },
+  {
+   "beat_id": "G06",
+   "start_line": 125,
+   "end_line": 125,
+   "section": "5. Systems",
+   "text": "| S-05 | **The boss** | P2 | Voss's health 24; thresholds 16 and 8 | tested (VS1–VS16, BB1); **human decision pending:** whether the fight is fair and readable |"
+  },
+  {
+   "beat_id": "G07",
+   "start_line": 152,
+   "end_line": 152,
+   "section": "5. Systems",
+   "text": "**S-07, saving** (brief section 3, S1–S10, written before any code). Version is read before any other field, and a newer file is never overwritten; the whole file is validated before live state changes; any failure warns and the game stays playable; a write goes to a temporary file, then a rename. A test-mode run saves nothing unless a test sets a path."
+  },
+  {
+   "beat_id": "G09",
+   "start_line": 129,
+   "end_line": 129,
+   "section": "5. Systems",
+   "text": "| S-09 | **The sand scorpion's state machine** (new in v3: Assignment 9's technique, finished) | P2: an enemy that hides, shows a tell, chases and gives up | five states, BURIED, EMERGING, CHASING, BURROWING, DEFEATED; it wakes within 250 px and loses Rudy beyond 450 px; a 300 px territory; `state` read-only | tested (R1–R15, 57 assertions, each run three times in Run 1); audited (below); my play against it recorded (below), and the audit's knock into the gap judged fair (Q-10) |"
+  },
+  {
+   "beat_id": "G11",
+   "start_line": 436,
+   "end_line": 436,
+   "section": "16. Open questions",
+   "text": "| Q-10 | Is the scorpion's knock into the gap fair (S-09, the audit)? | **answered 2026-12-20:** fair, no change (my play) |"
+  },
+  {
+   "beat_id": "G13",
+   "start_line": 179,
+   "end_line": 179,
+   "section": "6. Progression",
+   "text": "- **Target lengths.** v2's 2–4 minutes per level were for finished levels; the scripted routes take 12–59 s. *human decision pending:* whether that is too short."
+  },
+  {
+   "beat_id": "G14",
+   "start_line": 236,
+   "end_line": 236,
+   "section": "9. Characters",
+   "text": "- **Rudy Hollin, the player character.** As v2: ten years old, from Ambervale; a chibi boy with light-brown hair, green eyes and a slate-grey robe; 160 px tall in play. Run, jump, stomp, the sword and shield, the slash and the block are built and tested. The staff and climbing are not (section 13)."
+  },
+  {
+   "beat_id": "G15",
+   "start_line": 268,
+   "end_line": 268,
+   "section": "10. Art direction",
+   "text": "**Readability.** v2 measured the WCAG contrast of Rudy's outline against each level's *planned* colours and promised to repeat it on each generated layer. No generated layer exists for Levels 2–6, and the check has **not** been run on the stand-ins. **Human decision pending:** run it on the stand-ins, or judge them by eye. No warning relies on hue alone: the tells are shapes and motions."
+  },
+  {
+   "beat_id": "G16",
+   "start_line": 301,
+   "end_line": 301,
+   "section": "11. Sound and music",
+   "text": "**Sound effects.** Every sound has a visual twin, so the game reads with the sound off."
+  },
+  {
+   "beat_id": "G17",
+   "start_line": 344,
+   "end_line": 344,
+   "section": "12. Feature list",
+   "text": "| F-11 | A test report a stranger can rerun from a clean clone of the final tag | must | — | proposed | `TEST-REPORT.md` and the clean clone of `a10` are not written yet |"
+  },
+  {
+   "beat_id": "G18",
+   "start_line": 387,
+   "end_line": 387,
+   "section": "14. Technical requirements",
+   "text": "| Export | one preset, `Web`, in `game/export_presets.cfg`: tests and development previews excluded; thread support off; no credentials. Source-ready | implemented (Run 5, `15a6d3b8`) |"
+  },
+  {
+   "beat_id": "G19",
+   "start_line": 421,
+   "end_line": 421,
+   "section": "15. Risks",
+   "text": "| R-03 | The Web export | The renderer needed no change. No templates were downloaded, so nothing has run in a browser; WebGL 2 particles, audio before a key press, and the F-keys in a browser are unverified | open; the state claimed is source-ready |"
+  }
+ ],
+ "evidence": [
+  {
+   "path": "capture/gdd-01-run.log",
+   "sha256": "09e267088ca5440b5250e7aa29c7692d4133b0fd1da2f715e85c83e011647178",
+   "bytes": 333281,
+   "method": "Godot 4.7.2 Movie Maker (--write-movie, --fixed-fps 60, 3840x2160) on an isolated copy of game/ at ea2b9a4 (unchanged since 5da58145) outside the repository, with its own HOME; input only key events from capture/film_driver.gd; frozen.py and compare.py passed (every frame, tick and key line equal to the headless dry run)",
+   "supports": "G08: the title without Continue on a fresh HOME; Level 1 by the walk test's route; the hit at tick 484 taking the sword (hearts stay 3); both end cards ('Time 13.07 s · Best 13.07 s · New best', 'Time 15.77 s · Best 15.77 s · New best')"
+  },
+  {
+   "path": "capture/gdd-02-run.log",
+   "sha256": "a7f2149210351fe4f90bca3e2eeb73c9c49a9cf9edb31220c80564c989c401fa",
+   "bytes": 639023,
+   "method": "Godot 4.7.2 Movie Maker (--write-movie, --fixed-fps 60, 3840x2160) on an isolated copy of game/ at ea2b9a4 (unchanged since 5da58145) outside the repository, with its own HOME; input only key events from capture/film_driver.gd; frozen.py and compare.py passed (every frame, tick and key line equal to the headless dry run)",
+   "supports": "G08: Continue on the relaunch and Level 3 at tick 196; G10: Scorpion A wakes at 241.7 px (1274), chases (1298), waits at its edge x 8660 (1367), burrows out 76/76 (1606), BURIED at 8660 (1630)"
+  },
+  {
+   "path": "capture/gdd-03-run.log",
+   "sha256": "9a430bd1727d3a368f78cc9f07b8981422c7fbab012df2f8a3966d95dd7921ea",
+   "bytes": 627674,
+   "method": "Godot 4.7.2 Movie Maker (--write-movie, --fixed-fps 60, 3840x2160) on an isolated copy of game/ at ea2b9a4 (unchanged since 5da58145) outside the repository, with its own HOME; input only key events from capture/film_driver.gd; frozen.py and compare.py passed (every frame, tick and key line equal to the headless dry run)",
+   "supports": "G11 marker and G12: Rudy lands at x 11714.2, 46 px from the gap, with the sword (1467); D's hit takes the sword (1488); the fall, hearts 3 → 2 (1519); back at the waystone x 5720 (1555)"
+  },
+  {
+   "path": "capture/gdd-01-dry.log",
+   "sha256": "c65eca4e411fdbf1fa070858a290ebf4786f8e33a7a4a45bca0b30d73b1b9352",
+   "bytes": 332524,
+   "method": "the same take run headless first (capture/takes.sh); compare.py requires the window run to match it line for line",
+   "supports": "the reference gdd-01-run.log was compared with"
+  },
+  {
+   "path": "capture/gdd-02-dry.log",
+   "sha256": "6c2999df6e75806f76b77b4f75044db650979c636f353e64a60aaa62239e5c4f",
+   "bytes": 638054,
+   "method": "the same take run headless first (capture/takes.sh); compare.py requires the window run to match it line for line",
+   "supports": "the reference gdd-02-run.log was compared with"
+  },
+  {
+   "path": "capture/gdd-03-dry.log",
+   "sha256": "0c3b8dc442282499fc9fc718b115796503fe5f7b03a34f0c8a6f9134979678db",
+   "bytes": 626608,
+   "method": "the same take run headless first (capture/takes.sh); compare.py requires the window run to match it line for line",
+   "supports": "the reference gdd-03-run.log was compared with"
+  },
+  {
+   "path": "capture/film_driver.gd",
+   "sha256": "cbf6a15cdff19281de17944059e707e063520196c663272b5e206ba69930eb57",
+   "bytes": 18107,
+   "method": "the capture's autoload, written by Claude Code; it sends key events only (both codes) and logs state",
+   "supports": "that the footage is scripted input, not a playtest, and what each take pressed and when"
+  },
+  {
+   "path": "capture/takes.sh",
+   "sha256": "497d61ee6fb6caf859e7109a1e234af6c43f1b7b1f91dc6b0c5cebb688f54abf",
+   "bytes": 3255,
+   "method": "the capture script: dry run, then up to three window attempts, the save restored before each",
+   "supports": "how the takes were recorded and voided; that the real save was never used"
+  },
+  {
+   "path": "capture/compare.py",
+   "sha256": "f80e7111f4fc1ace4d315a36fffda4973ecebb321ada3a38af7f4e13673869a6",
+   "bytes": 737,
+   "method": "line-by-line comparison of a window run's log with its dry run",
+   "supports": "that each window take matches its dry run"
+  },
+  {
+   "path": "capture/frozen.py",
+   "sha256": "02282a0b795c2eacbd087a0264b9c4cbb9d75870f78c99063136540fb1fffcd4",
+   "bytes": 2902,
+   "method": "checks every repeated image in take.avi against the log's drawn state",
+   "supports": "that no frame was dropped or frozen while the state changed"
+  },
+  {
+   "path": "capture/game-project.godot.diff",
+   "sha256": "e052605efb65f5ca29ddd4d9e1495734d8a67b9a757e269ffa31991c2a1f12a0",
+   "bytes": 791,
+   "method": "diff of the isolated copy's project.godot from game/project.godot",
+   "supports": "the only change to the copy: the film's autoload, a 3840x2160 window and Movie Maker settings"
+  },
+  {
+   "path": "stills/level-2.jpg",
+   "sha256": "637d8eed0499c832054fe395b2537cd182754a6cd7b3010b0d5db88e92935ced",
+   "bytes": 60653,
+   "method": "copied byte for byte from GDD.md figure 2 (figures/level-2.jpg)",
+   "supports": "G15's image"
+  },
+  {
+   "path": "stills/rudy.jpg",
+   "sha256": "08edb3bf7cc8a9feaef28a842049cbc1ef30c14eff8f31977d961a1c64ea3dce",
+   "bytes": 250851,
+   "method": "copied byte for byte from GDD.md figure 9 (figures/rudy.jpg)",
+   "supports": "G14's image"
+  },
+  {
+   "path": "stills/world-sheet.jpg",
+   "sha256": "688cb471c4f1cf8c6dc8a345e784371b246e8baf6c5da04cf6b4c4cc0882c529",
+   "bytes": 499638,
+   "method": "composed by tools/make_stills.py from GDD.md figures 2-8, unaltered but scaled",
+   "supports": "G13: six levels built, Levels 2-6 in stand-in art drawn by Claude's code"
+  },
+  {
+   "path": "stills/audit-chart.png",
+   "sha256": "edbd73c5672c06963bc246704dd06f52577aa60fc83139c5352872fdd7e84e70",
+   "bytes": 160029,
+   "method": "drawn by tools/make_stills.py from the audit's record (evidence/audit-run1-what-it-measured.md)",
+   "supports": "G11: from 10-50 px the first hit knocks Rudy into the gap, from 60-110 px the second, from 120-240 px never; Q-10's answer"
+  },
+  {
+   "path": "stills/export-evidence.png",
+   "sha256": "335c31000113264a9157f42b0070180fce72ed9b7646e17aa22782e464556321",
+   "bytes": 304030,
+   "method": "reconstructed view drawn by tools/make_stills.py from the files in evidence/ it names",
+   "supports": "G18: the Web preset, the pack export (exit 0, 447 entries, none under tests/ or previews/), the release export's error"
+  },
+  {
+   "path": "stills/ledger-1.png",
+   "sha256": "1d7ee04e0d49af6e66958155b52dfb9c0011ba3736a9cc9a3b63f6267c070fbd",
+   "bytes": 322707,
+   "method": "drawn by tools/make_stills.py from evidence/readme-pitch-ledger.md and CHANGE-BRIEF.md section 5",
+   "supports": "L01: pitch items 1-6, word for word, predicted and outcome"
+  },
+  {
+   "path": "stills/ledger-2.png",
+   "sha256": "d2ae071366eddbfaf3b029c44148860c089abdf4980d474abce19d75fb03d4fb",
+   "bytes": 304458,
+   "method": "the same",
+   "supports": "L02: pitch items 7-12; predicted 2/5/5, outcome 3/8/1"
+  },
+  {
+   "path": "evidence/audit-run1-what-it-measured.md",
+   "sha256": "c8092fdc189f44e0ac294276262c07ebe37f86b691b2cf3dfd42407eb9e8952f",
+   "bytes": 1330,
+   "method": "extracted by tools/make_stills.py from HANDOFF.md at 19eab4c1, TEST-REPORT.md and GDD.md, each phrase asserted",
+   "supports": "G11: what the audit measured, and that it asserts nothing"
+  },
+  {
+   "path": "evidence/readme-pitch-ledger.md",
+   "sha256": "badac62fbd58bfa75d2858ba9621408400bc963fa8932e74caf353fe7d4921b3",
+   "bytes": 3889,
+   "method": "README.md's section 'The pitch ledger', copied by tools/make_stills.py",
+   "supports": "L01, L02"
+  },
+  {
+   "path": "evidence/export_presets.cfg",
+   "sha256": "9233b9f77ae17d92b1b341a73c1fc8ed2f26f31cc30d463ca6d025422c13df67",
+   "bytes": 1204,
+   "method": "game/export_presets.cfg, copied",
+   "supports": "G18: one Web preset, tests/* and previews/* excluded, thread support off"
+  },
+  {
+   "path": "evidence/export_pack.log",
+   "sha256": "7d9094edfae9e634ac22f4007532344074c23ca55619e4aa7d6480125b3e33d5",
+   "bytes": 55377,
+   "method": "copied from evidence/clean-clone-aedfd87d/logs-export-rerun/ (the rehearsal clone at aedfd87d)",
+   "supports": "G18: the pack export exits 0"
+  },
+  {
+   "path": "evidence/pack_listing.txt",
+   "sha256": "55cf26b013cbfd851b730b824d1cf0c26afba97e47cad70a965c43c9ea33d9a9",
+   "bytes": 23231,
+   "method": "the same",
+   "supports": "G18: 447 entries, none under tests/ or previews/"
+  },
+  {
+   "path": "evidence/pack_sha.txt",
+   "sha256": "b83d2c980e91c7b9749d61a436e7fae69aae9152b91ec6b4580907a168783fe2",
+   "bytes": 86,
+   "method": "the same",
+   "supports": "G18: the pack's size and SHA-256"
+  },
+  {
+   "path": "evidence/export_release.log",
+   "sha256": "315f5c0ddd1e88f8b636354e5f051e31140f8c159347fb05ca0cb14fe29d42a1",
+   "bytes": 1423,
+   "method": "the same",
+   "supports": "G18: the release export exits 1 with no export template found"
+  }
+ ]
+}

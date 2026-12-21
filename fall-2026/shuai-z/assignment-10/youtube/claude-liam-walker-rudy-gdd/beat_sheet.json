@@ -1,0 +1,2263 @@
+{
+ "metadata": {
+  "title": "Walker Rudy's GDD, Checked Against the Game.",
+  "slug": "claude-liam-walker-rudy-gdd",
+  "topic": "WALKER-RUDY · GDD v3 IN GODOT 4.7",
+  "register": "Teardown",
+  "audience": "Claude",
+  "brand": "claude-liam",
+  "persona": "Liam (in for Bear)",
+  "voice": "am_onyx",
+  "engine": "kokoro",
+  "voice_kokoro": "am_onyx",
+  "palette": "claude",
+  "style_preset": "claude",
+  "ground": "#FAF9F5",
+  "greeting": "Kumusta, Liam",
+  "folderLabel": "@NikBearBrown",
+  "in_for_bear": true,
+  "pronounce": {
+   "Kumusta": "kuːmˈuːstə"
+  },
+  "aspect_ratio": "16:9",
+  "fps": 30,
+  "skill": "godot-gdd (walker modifier)",
+  "student": "shuai-z",
+  "audio": "narration only: no game audio, no music (shuai-z's decision, 2026-12-20: 影片静音)",
+  "gdd": {
+   "path": "assignment-10/GDD.md",
+   "version": "v3",
+   "sha256": "9d658dcc5f179597277cccde9d85a87f02ce7cc48018664be5cda4ea53731469",
+   "describes": "293869eb"
+  },
+  "game": {
+   "name": "walker-rudy (assignment-10: game/)",
+   "revision": "ea2b9a472fc8415af07ef19235b596256b78c875",
+   "short_revision": "ea2b9a4",
+   "game_unchanged_since": "5da58145",
+   "engine": "4.7.2.stable.official.ed1daf0bf",
+   "folders": [
+    "assignment-10/game"
+   ]
+  },
+  "build": {
+   "at": "2026-12-20T19:45:52",
+   "cut": "master",
+   "filled": 28,
+   "of": 28,
+   "slates": [],
+   "skin_warnings": []
+  }
+ },
+ "beats": [
+  {
+   "beat_id": "B00",
+   "act": "cold open — the Walker ask",
+   "components": [],
+   "role_note": "walker modifier B00. Reconstructed prompt, said out loud; not a transcript.",
+   "narration_text": "Kumusta, this is Liam, in for Bear. That prompt is a reconstruction, not something anyone typed. What is real is underneath it: walker-rudy, shuai-z's 2D platformer in Godot 4.7, now six levels long, and its design document, version three, which gives every feature one of four labels. This film reads that document against the game.",
+   "shot": {
+    "type": "REMOTION",
+    "lane": "bookend",
+    "remotion": {
+     "pattern": "ClaudeComposerAsk",
+     "props": {
+      "greeting": "Kumusta, Liam",
+      "topic": "WALKER-RUDY · GDD v3 IN GODOT 4.7",
+      "segment": "Walker Rudy's GDD, Checked Against the Game.",
+      "command": "Please use Walker to convert my game design document about Walker Rudy — a ten-year-old from Ambervale who walks home through six regions with a sword and shield, past a sand scorpion that hides, wakes and chases, to the archmage Aldric Voss — into a Godot 4.7 game, and label every feature tested, implemented, proposed or human decision pending.",
+      "runningText": "reconstructed prompt — illustrative, not a transcript…",
+      "output": [
+       "walker-rudy · shuai-z's course fork, assignment-10/ at ea2b9a4 · Godot 4.7.2 · GL Compatibility · Web preset, source-ready.",
+       "Built: six levels, the title and pause menus, saving, the scorpion's state machine, the shield block. GDD.md v3: four labels.",
+       "Claude Code: code, tests, proposals, the GDD draft · shuai-z: decisions, play, judgments, approval · film: Claude, at shuai-z's request."
+      ],
+      "folderLabel": "@NikBearBrown",
+      "modelLabel": "Opus 5.5",
+      "effortLabel": "High",
+      "durationSeconds": 19.1333
+     }
+    }
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "open",
+   "audio_file": "mix/beat-B00.wav",
+   "actual_duration_s": 19.133333,
+   "render_duration_s": 19.133333333333333,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/B00.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "B01",
+   "act": "BLUF — what the document claims",
+   "components": [],
+   "lead_silence_s": 0.8,
+   "role_note": "EXECUTIVE-SUMMARY LAW. The correction is the misconception: not every feature is tested; every feature has one of four labels.",
+   "narration_text": "The short version. The tempting claim is that every feature in the G D D is tested. It is not. Every feature has one of four labels: tested, implemented, proposed, or human decision pending. Keeping those four apart is the whole job, and the rest of this film is that job, section by section.",
+   "shot": {
+    "type": "REMOTION",
+    "lane": "bookend",
+    "remotion": {
+     "pattern": "BrutalistHesitantWriter",
+     "props": {
+      "text": "Every feature\nin the GDD\nis tested.",
+      "triggerWords": "is tested",
+      "replacementWords": "has one of four labels",
+      "seed": "walker-rudy-gdd-bluf-2026-12-20",
+      "face": "serif",
+      "fontSize": 120,
+      "lineSpacing": 1.4,
+      "align": "center",
+      "charMs": 24,
+      "jitter": 6,
+      "mistakeRate": 3,
+      "hesitateWithin": 1,
+      "hesitateBetween": 4,
+      "banner": "",
+      "durationSeconds": 17.6333
+     }
+    }
+   },
+   "qc": {
+    "sparse_by_design": true,
+    "sparse_reason": "BrutalistHesitantWriter types the overview token by token; mid-beat frames are mostly cream by design."
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "open",
+   "audio_file": "mix/beat-B01.wav",
+   "actual_duration_s": 17.633333,
+   "render_duration_s": 17.633333333333333,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/B01.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G01",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Section zero defines the labels before it uses them. Tested means a named headless check pins the rule, and the document states the limit itself: a pass shows the rule holds in the cases tried, not that the feature is fun or fair. Implemented means it is in the game, but nothing pins it. Proposed lives only on paper, and human decision pending is shuai-z's call. The document describes the game at one commit; this film shows a later one, and the game's folders did not change in between.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "Four labels, defined before anything is claimed",
+      "section": "§0 Metadata · the status labels",
+      "excerpt": "| **tested** | It is in the game at `293869eb`, and a headless check pins its rule. The check is named. A pass shows only that the rule holds in the cases tested; it does not show the feature is fun or fair |\n| **implemented** | It is in the game, but no headless check pins this rule. It was seen in play, or only a scripted route crosses it |",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 20–21, verbatim; game shown at ea2b9a4.",
+      "status": "COMPARISON · tested ≠ implemented ≠ proposed ≠ pending",
+      "visualLabel": "What each label promises, and what it does not (explanation)",
+      "layout": "cards",
+      "cards": [
+       {
+        "label": "tested",
+        "text": "In the game, and a named headless check pins the rule. A pass shows the rule holds in the cases tried, not that it is fun or fair."
+       },
+       {
+        "label": "implemented",
+        "text": "In the game; no check pins the rule. Seen in play, or crossed only by a scripted route."
+       },
+       {
+        "label": "proposed · human decision pending",
+        "text": "Proposed: only in the document, nearly all in section 13. Pending: feel, fairness, readability, licence or scope; shuai-z's to decide."
+       },
+       {
+        "label": "the revision",
+        "text": "GDD v3 describes 293869eb; this film shows ea2b9a4. game/, teach/ and scripts/ are unchanged since 5da5814: the same game."
+       }
+      ],
+      "durationSeconds": 28.7667,
+      "cues": [
+       {
+        "at": 3.05,
+        "card": 0
+       },
+       {
+        "at": 13.31,
+        "card": 1
+       },
+       {
+        "at": 16.66,
+        "card": 2
+       },
+       {
+        "at": 21.04,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Tested means",
+      0
+     ],
+     [
+      "Implemented means",
+      1
+     ],
+     [
+      "Proposed lives",
+      2
+     ],
+     [
+      "The document describes",
+      3
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 20,
+    "end_line": 21
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G01.wav",
+   "actual_duration_s": 28.766667,
+   "render_duration_s": 28.8,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G01.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G02",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "The vision is one sentence in the shape the G D D tool, Zelda, asks for: a short story platformer for players about ten and up, where a mistake stings but never ends the game. Most of the mechanics in that sentence are built and tested: the run, the jump, the stomp, and a hit that takes the sword before a heart. What it leaves out is said plainly: no staff, no villagers. Never ends is a tested rule: there is no game over. Stings is a feeling, and no check can sign that.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "The vision, in the tool's own sentence",
+      "section": "Vision: the game in brief",
+      "excerpt": "**In the tool's own sentence.** This game is a short story platformer for players of about 10 and up who like readable challenges, that delivers a journey home where a mistake stings but never ends the game, through running, jumping and stomping, with a sword and shield that a hit knocks away first.",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 44, verbatim; game shown at ea2b9a4.",
+      "status": "COMPARISON · the mechanics are tested; the promise is a feeling",
+      "visualLabel": "One sentence, split into what is built and what is felt (explanation)",
+      "layout": "cards",
+      "cards": [
+       {
+        "label": "Built, and tested",
+        "text": "Run, jump, stomp, sword and block; a hit takes the gear before a heart."
+       },
+       {
+        "label": "Not built, and said so",
+        "text": "No staff, no villagers, no story cards: section 13, proposed."
+       },
+       {
+        "label": "Never ends: tested",
+        "text": "No game over and no lives (M-11)."
+       },
+       {
+        "label": "Stings: a feeling",
+        "text": "Human decision pending: no check can sign it."
+       }
+      ],
+      "durationSeconds": 26.3,
+      "cues": [
+       {
+        "at": 9.57,
+        "card": 0
+       },
+       {
+        "at": 17.08,
+        "card": 1
+       },
+       {
+        "at": 20.35,
+        "card": 2
+       },
+       {
+        "at": 23.17,
+        "card": 3
+       }
+      ]
+     },
+     "rendered": {
+      "out": "media/G02.mp4",
+      "at": "2026-12-21T00:20:26.634295+00:00"
+     }
+    },
+    "cue_cards": [
+     [
+      "Most of the mechanics",
+      0
+     ],
+     [
+      "What it leaves out",
+      1
+     ],
+     [
+      "Never ends is",
+      2
+     ],
+     [
+      "Stings is a feeling",
+      3
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 44,
+    "end_line": 44
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G02.wav",
+   "actual_duration_s": 26.3,
+   "render_duration_s": 26.3,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G02.mp4",
+    "filled_by": "remotion:GodotDesignBoard",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G03",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Pillar two is the one this film leans on: read every threat. The document turns it into a rule: every attack has a tell. A mushroom swells, the sand ripples over a scorpion, an archer draws. Nine checks named in the row test the tells, their timing or their frames, and the scorpion's has rule tests of its own. Whether a player actually reads them, with the sound off, is still pending. A tell that lasts exactly half a second can still be missed.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "Pillar two: read every threat",
+      "section": "§1 Design pillars · P2",
+      "excerpt": "| **P2 — Read every threat** | It is always obvious when an enemy is attacking, and from where | Every attack has a tell: the mushroom swells, the sand ripples over a scorpion, the archer draws, the guard turns slowly, the ground glows before Voss's shards land | tested for the tells' timings (MU2, MU9, AR2, AR9, SH2, SH8, VS3, VS9, VS10); **human decision pending:** whether they read in play, with the sound off |",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 57, verbatim; game shown at ea2b9a4.",
+      "status": "TESTED (nine named checks) · HUMAN DECISION PENDING (whether they read)",
+      "visualLabel": "One pillar, split into a check and a judgment (explanation)",
+      "layout": "cards",
+      "cards": [
+       {
+        "label": "The rule",
+        "text": "Every attack has a tell: the swell, the ripple, the draw, the slow turn, the glow."
+       },
+       {
+        "label": "Tested",
+        "text": "Their timing or their frames: MU2, MU9, AR2, AR9, SH2, SH8, VS3, VS9, VS10."
+       },
+       {
+        "label": "Pending",
+        "text": "Whether players read them in play, with the sound off. No muted playtest is recorded."
+       }
+      ],
+      "durationSeconds": 22.5667,
+      "cues": [
+       {
+        "at": 4.73,
+        "card": 0
+       },
+       {
+        "at": 9.4,
+        "card": 1
+       },
+       {
+        "at": 15.36,
+        "card": 2
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "every attack has a tell",
+      0
+     ],
+     [
+      "Nine checks",
+      1
+     ],
+     [
+      "Whether a player",
+      2
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 57,
+    "end_line": 57
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G03.wav",
+   "actual_duration_s": 22.566667,
+   "render_duration_s": 22.6,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G03.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G04",
+   "act": "BODY",
+   "design_status": "pending",
+   "narration_text": "The core loop has three scales, from seconds to what brings a player back, and all three are pinned by tests, down to the walk test crossing all six levels. Section three says what that loop is for, and then says the honest thing: feelings cannot be checked by a headless test. Six goals are human decision pending; the seventh left with the staff. shuai-z has played every level and recorded no problem, but no verdict on any goal, and no muted playtest.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "Experience goals: none can be checked headless",
+      "section": "§2 Core gameplay loop · §3 Player experience goals",
+      "excerpt": "Feelings cannot be checked by a headless test. Every goal is **human decision pending**: my playtest, with the sound on and with it off, decides it. What I have recorded so far is in the last column; none of it is a verdict on the goal.",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 73, verbatim; game shown at ea2b9a4.",
+      "status": "HUMAN DECISION PENDING · six goals; PX-04 moved to section 13",
+      "visualLabel": "The loop is tested; what it is for is not (explanation)",
+      "layout": "cards",
+      "cards": [
+       {
+        "label": "The loop, tested",
+        "text": "All three scales: sections 4–5, the walk test (LW0–LW5) on all six levels, Continue and the saves."
+       },
+       {
+        "label": "The goals, pending",
+        "text": "Quick, warned in time, stung but ready, a world worth crossing, rewarded, the fight learned. PX-04 left with the staff."
+       },
+       {
+        "label": "What is recorded",
+        "text": "shuai-z played every level and recorded no problem, and no verdict on any goal. No muted playtest."
+       }
+      ],
+      "durationSeconds": 23.1667,
+      "cues": [
+       {
+        "at": 0.9,
+        "card": 0
+       },
+       {
+        "at": 11.49,
+        "card": 1
+       },
+       {
+        "at": 17.36,
+        "card": 2
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "three scales",
+      0
+     ],
+     [
+      "feelings cannot",
+      1
+     ],
+     [
+      "shuai-z has played",
+      2
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 73,
+    "end_line": 73
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G04.wav",
+   "actual_duration_s": 23.166667,
+   "render_duration_s": 23.2,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G04.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G05",
+   "act": "BODY",
+   "design_status": "observed",
+   "narration_text": "Section four is the mechanics, each with a rule, its edges and a status. M nine carries pillar three. A hit knocks Rudy back, takes control for point three five seconds, and makes him invulnerable for one point two seconds, flashing. With the sword, the sword flies off and no heart is lost. One script owns his hearts and gear, Rudy's own, and a hit reaches them only through take hit. Checks dot T S C N tests what a hit does, the pin test its point three five seconds, and the flash has its own check at three frame rates.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "M-09: a hit takes the gear before a heart",
+      "section": "§4 Core mechanics · M-09",
+      "excerpt": "| M-09 | **Taking a hit** | Rudy is knocked back at (350, 400) px/s, loses control for 0.35 s, and is invulnerable for 1.2 s, flashing. With gear, the gear flies off and no heart is lost; without, one heart is lost | Only his body's capsule counts. Hits during the 1.2 s are ignored | tested (`checks.tscn`, `invulnerable_tint_checks`) |",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 111, verbatim; game shown at ea2b9a4.",
+      "status": "TESTED · checks.tscn, test_rudy_pin, invulnerable_tint_checks",
+      "visualLabel": "Rule → gear first → owner → check (explanation)",
+      "layout": "flow",
+      "cards": [
+       {
+        "label": "Rule",
+        "text": "Knocked back at (350, 400) px/s; no control for 0.35 s; invulnerable for 1.2 s, flashing."
+       },
+       {
+        "label": "Gear first",
+        "text": "With the sword: it flies off, no heart lost. Without: one heart."
+       },
+       {
+        "label": "One owner",
+        "text": "rudy.gd writes hearts and gear; a hit reaches them only through take_hit()."
+       },
+       {
+        "label": "Checked",
+        "text": "checks.tscn: what a hit does; test_rudy_pin T9: 21 ticks of HURT; the flash: invulnerable_tint_checks at 30, 60, 144 fps."
+       }
+      ],
+      "durationSeconds": 30.9,
+      "cues": [
+       {
+        "at": 5.9,
+        "card": 0
+       },
+       {
+        "at": 13.54,
+        "card": 1
+       },
+       {
+        "at": 16.89,
+        "card": 2
+       },
+       {
+        "at": 23.84,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "A hit knocks",
+      0
+     ],
+     [
+      "With the sword",
+      1
+     ],
+     [
+      "One script owns",
+      2
+     ],
+     [
+      "what a hit does",
+      3
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 111,
+    "end_line": 111
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G05.wav",
+   "actual_duration_s": 30.9,
+   "render_duration_s": 30.9,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G05.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G06",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Section five is the systems. Most enemies have a read-only state that tests read instead of their insides; the goblins and the beetle are read by whether they are defeated. The boss is the clearest split in the document. Aldric Voss: twenty-four health, three phases, two damage a cut, and only while he kneels. Sixteen checks pin that. shuai-z has beaten him in play; how was not recorded. Whether the fight is fair and readable is still marked pending.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "S-05: the boss is tested; its fairness is not",
+      "section": "§5 Systems · S-04 enemies, S-05 the boss",
+      "excerpt": "| S-05 | **The boss** | P2 | Voss's health 24; thresholds 16 and 8 | tested (VS1–VS16, BB1); **human decision pending:** whether the fight is fair and readable |",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 125, verbatim; game shown at ea2b9a4.",
+      "status": "TESTED (VS1–VS16, BB1) · HUMAN DECISION PENDING (fair, readable)",
+      "visualLabel": "The boss, split into what is checked and what is judged (explanation)",
+      "layout": "cards",
+      "cards": [
+       {
+        "label": "A read-only state",
+        "text": "The mushroom, scorpion, archer, shield guard and Voss; the goblins and the beetle by whether they are defeated."
+       },
+       {
+        "label": "Built, and tested",
+        "text": "Voss: 24 health, three phases, 2 a cut, only while he kneels (VS1–VS16, BB1)."
+       },
+       {
+        "label": "In play",
+        "text": "Level 6 won in 184.03 s, then 69.75 s; how is not recorded."
+       },
+       {
+        "label": "Pending",
+        "text": "Whether the fight is fair and readable."
+       }
+      ],
+      "durationSeconds": 22.8,
+      "cues": [
+       {
+        "at": 1.42,
+        "card": 0
+       },
+       {
+        "at": 10.84,
+        "card": 1
+       },
+       {
+        "at": 16.53,
+        "card": 2
+       },
+       {
+        "at": 19.18,
+        "card": 3
+       }
+      ]
+     },
+     "rendered": {
+      "out": "media/G06.mp4",
+      "at": "2026-12-21T00:21:38.651251+00:00"
+     }
+    },
+    "cue_cards": [
+     [
+      "Most enemies",
+      0
+     ],
+     [
+      "Aldric Voss",
+      1
+     ],
+     [
+      "shuai-z has beaten",
+      2
+     ],
+     [
+      "Whether the fight",
+      3
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 125,
+    "end_line": 125
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G06.wav",
+   "actual_duration_s": 22.8,
+   "render_duration_s": 22.8,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G06.mp4",
+    "filled_by": "remotion:GodotDesignBoard",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G07",
+   "act": "BODY",
+   "design_status": "observed",
+   "narration_text": "Saving is where the document is strictest, and the order matters. The rules, S one to S ten, were committed in the brief before any save code existed. Read the version before any other field, so a newer file is never overwritten. Validate the whole file before anything changes. Write to a temporary file, then rename. And a test never touches the player's real save. Each rule has its own test; quitting and relaunching was checked by hand.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "S-07: the save rules came before the code",
+      "section": "§5 Systems · S-07 saving",
+      "excerpt": "**S-07, saving** (brief section 3, S1–S10, written before any code). Version is read before any other field, and a newer file is never overwritten; the whole file is validated before live state changes; any failure warns and the game stays playable; a write goes to a temporary file, then a rename. A test-mode run saves nothing unless a test sets a path.",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 152, verbatim; game shown at ea2b9a4.",
+      "status": "TESTED · the save suites · quit and relaunch checked by hand",
+      "visualLabel": "S1–S10 were committed in the brief (799317c2) before the save module (d8074a21)",
+      "layout": "cards",
+      "cards": [
+       {
+        "label": "Version first",
+        "text": "A newer file is never overwritten (test_save_newer)."
+       },
+       {
+        "label": "Validate, then change",
+        "text": "A bad file changes nothing; a warning, and the game stays playable (test_save_read, 20)."
+       },
+       {
+        "label": "Temporary file, then rename",
+        "text": "A failed write leaves the old file as it was (test_save_write, test_save_unwritable)."
+       },
+       {
+        "label": "Tests never save for real",
+        "text": "In code, by HOME, and the real folder listed before and after (RF1–RF4, GD1–GD4)."
+       }
+      ],
+      "durationSeconds": 21.8,
+      "cues": [
+       {
+        "at": 7.29,
+        "card": 0
+       },
+       {
+        "at": 11.1,
+        "card": 1
+       },
+       {
+        "at": 13.47,
+        "card": 2
+       },
+       {
+        "at": 15.59,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Read the version",
+      0
+     ],
+     [
+      "Validate the whole",
+      1
+     ],
+     [
+      "Write to a temporary",
+      2
+     ],
+     [
+      "a test never",
+      3
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 152,
+    "end_line": 152
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G07.wav",
+   "actual_duration_s": 21.8,
+   "render_duration_s": 21.8,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G07.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G08",
+   "act": "BODY",
+   "design_status": "observed",
+   "components": [
+    "gameplay"
+   ],
+   "narration_text": "A fresh home folder, scripted input: the title offers only New journey and Quit. Level one, by the walk test's route; a hit takes the sword, not a heart. At the circle, the card: time, best, new best. The save is written. Level two, the same. Then the game is closed and launched again on that folder. The title now offers Continue, which starts the first level with no best time: level three.",
+   "shot": {
+    "type": "VIDEO",
+    "lane": "gameplay",
+    "source": "own",
+    "treatment": "none",
+    "evidence_media": "media/G08.mp4",
+    "capture_plan": {
+     "segments": [
+      {
+       "capture": "gdd-01",
+       "tick_from": 0,
+       "tick_to": 152,
+       "from": 0,
+       "to": 76,
+       "speed": 1.0,
+       "label": "A FRESH HOME · THE TITLE: NEW JOURNEY, QUIT"
+      },
+      {
+       "capture": "gdd-01",
+       "tick_from": 152,
+       "tick_to": 520,
+       "from": 76,
+       "to": 260,
+       "speed": 1.0,
+       "label": "LEVEL 1 · THE WALK TEST'S OWN ROUTE"
+      },
+      {
+       "capture": "gdd-01",
+       "tick_from": 900,
+       "tick_to": 1200,
+       "from": 450,
+       "to": 600,
+       "speed": 1.0,
+       "label": "CUT · LEVEL 1'S CIRCLE AND CARD: THE SAVE IS WRITTEN (S7)"
+      },
+      {
+       "capture": "gdd-01",
+       "tick_from": 2380,
+       "tick_to": 2560,
+       "from": 1190,
+       "to": 1280,
+       "speed": 1.0,
+       "label": "CUT · LEVEL 2'S CARD",
+       "chips": [
+        "LEVELS 2–6: STAND-IN ART DRAWN BY CLAUDE'S CODE"
+       ]
+      },
+      {
+       "capture": "gdd-02",
+       "tick_from": 0,
+       "tick_to": 196,
+       "from": 0,
+       "to": 98,
+       "speed": 1.0,
+       "label": "CUT · RELAUNCHED ON THE SAME HOME: CONTINUE"
+      },
+      {
+       "capture": "gdd-02",
+       "tick_from": 196,
+       "tick_to": 300,
+       "from": 98,
+       "to": 150,
+       "speed": 1.0,
+       "label": "CONTINUE → LEVEL 3, THE FIRST LEVEL WITH NO BEST TIME",
+       "chips": [
+        "LEVELS 2–6: STAND-IN ART DRAWN BY CLAUDE'S CODE"
+       ]
+      }
+     ],
+     "chips": [
+      "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+     ],
+     "muted": true,
+     "action_frames": 650,
+     "held_final_frames": 0,
+     "total_frames": 650,
+     "captures": [
+      "gdd-01",
+      "gdd-02"
+     ]
+    },
+    "observation": "gdd-01, a fresh HOME: the title shows New journey and Quit only (tick 2); Enter at 152; Level 1 by the walk test's route; the hit at tick 484 takes the sword (gear 1 → 0, hearts stay 3); the circle at 938 and the card at 1079: 'Time 13.07 s · Best 13.07 s · New best'; Level 2's card at 2410: 'Time 15.77 s · Best 15.77 s · New best'. gdd-02, relaunched on that HOME: New journey, Continue, Quit; ↓ at 152, Enter on Continue at 193 → giant_wood at 196."
+   },
+   "qc": {
+    "full_bleed": true,
+    "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+    "contrast_regions": [
+     {
+      "label": "provenance chip",
+      "box": [
+       0.5844,
+       0.8671,
+       0.9458,
+       0.8954
+      ]
+     }
+    ],
+    "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G08.wav",
+   "actual_duration_s": 21.666667,
+   "render_duration_s": 21.7,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G08.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G09",
+   "act": "BODY",
+   "design_status": "observed",
+   "narration_text": "The Module fourteen choice, game A I, is S nine: the sand scorpion's state machine, carried over from assignment nine and finished here. Why a state machine? It is the smallest structure that names its decisions: five states, every transition in one function. It wakes inside two hundred and fifty pixels and gives up only beyond four hundred and fifty, so the band between cannot flicker. Its territory came from shuai-z's own playtest, where scorpions stacked up. Tests read its state and never set it.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "S-09: why a state machine",
+      "section": "§5 Systems · S-09, the Module 14 choice",
+      "excerpt": "| S-09 | **The sand scorpion's state machine** (new in v3: Assignment 9's technique, finished) | P2: an enemy that hides, shows a tell, chases and gives up | five states, BURIED, EMERGING, CHASING, BURROWING, DEFEATED; it wakes within 250 px and loses Rudy beyond 450 px; a 300 px territory; `state` read-only | tested (R1–R15, 57 assertions, each run three times in Run 1); audited (below); my play against it recorded (below), and the audit's knock into the gap judged fair (Q-10) |",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 129, verbatim; game shown at ea2b9a4.",
+      "status": "TESTED (R1–R15, 57 assertions) · AUDITED · PLAYED by shuai-z",
+      "visualLabel": "BURIED → EMERGING → CHASING → BURROWING, or DEFEATED: one read-only state",
+      "layout": "flow",
+      "cards": [
+       {
+        "label": "Why this technique",
+        "text": "The smallest structure that names its decisions"
+       },
+       {
+        "label": "Hysteresis",
+        "text": "Wakes within 250 px, loses Rudy beyond 450 px (R6)"
+       },
+       {
+        "label": "Territory",
+        "text": "300 px each side, after shuai-z's stacking playtest (R15)"
+       },
+       {
+        "label": "What tests read",
+        "text": "state, read-only; no test calls _decide() or sets it"
+       }
+      ],
+      "durationSeconds": 29.1667,
+      "cues": [
+       {
+        "at": 7.79,
+        "card": 0
+       },
+       {
+        "at": 14.79,
+        "card": 1
+       },
+       {
+        "at": 22.18,
+        "card": 2
+       },
+       {
+        "at": 26.5,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Why a state machine",
+      0
+     ],
+     [
+      "It wakes inside",
+      1
+     ],
+     [
+      "Its territory",
+      2
+     ],
+     [
+      "Tests read",
+      3
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 129,
+    "end_line": 129
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G09.wav",
+   "actual_duration_s": 29.166667,
+   "render_duration_s": 29.2,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G09.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G10",
+   "act": "BODY",
+   "design_status": "observed",
+   "components": [
+    "gameplay"
+   ],
+   "narration_text": "Here it is in play, F three's view on. Rudy walks in; inside two-fifty it wakes and chases. He backs off, and it stops at its territory's edge, still chasing. Past four-fifty it counts seventy-six ticks, then gives up. Again at half speed, every tick: the count runs out, and it burrows.",
+   "shot": {
+    "type": "VIDEO",
+    "lane": "gameplay",
+    "source": "own",
+    "treatment": "none",
+    "evidence_media": "media/G10.mp4",
+    "capture_plan": {
+     "segments": [
+      {
+       "capture": "gdd-02",
+       "tick_from": 1000,
+       "tick_to": 1720,
+       "from": 500,
+       "to": 860,
+       "speed": 1.0,
+       "label": "LEVEL 3, THE DESERT HALF · F3: THE SCORPIONS' DEBUG VIEW",
+       "chips": [
+        "LEVELS 2–6: STAND-IN ART DRAWN BY CLAUDE'S CODE"
+       ]
+      },
+      {
+       "capture": "gdd-02",
+       "tick_from": 1500,
+       "tick_to": 1640,
+       "from": 750,
+       "to": 820,
+       "speed": 0.5,
+       "label": "REPLAY ½× · OUT 76/76 TICKS: A BURROWS AT ITS EDGE",
+       "chips": [
+        "LEVELS 2–6: STAND-IN ART DRAWN BY CLAUDE'S CODE"
+       ]
+      }
+     ],
+     "chips": [
+      "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+     ],
+     "muted": true,
+     "action_frames": 500,
+     "held_final_frames": 5,
+     "total_frames": 505,
+     "captures": [
+      "gdd-02"
+     ]
+    },
+    "observation": "gdd-02 after Continue, from tick 1000: F3 at 1137 turns the debug view on. Scorpion A wakes at tick 1274 with Rudy 241.7 px away and chases from 1298; he backs off and A waits at its territory's edge, x 8660, still CHASING with him 358.0 px away (1367); he walks left from 1517 and lets go at 1533, 473.7 px away; A burrows at 1606, out 76/76, with him 506.3 px away, and is BURIED at 1630 at x 8660. Then a ½× replay of ticks 1500–1639, every tick."
+   },
+   "qc": {
+    "full_bleed": true,
+    "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+    "contrast_regions": [
+     {
+      "label": "provenance chip",
+      "box": [
+       0.5599,
+       0.8671,
+       0.9458,
+       0.8954
+      ]
+     }
+    ],
+    "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G10.wav",
+   "actual_duration_s": 16.833333,
+   "render_duration_s": 16.833333333333332,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G10.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G11",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Assignment nine's rules stop at the touch: a scorpion's touch costs a hit. What happens next was never specified, so run one audited it, measuring and asserting nothing. With Rudy standing between scorpion D and the gap, from fifty pixels or closer the first hit knocks him in; from sixty to a hundred and ten, the second. Further back, he never fell. Is that fair? No check can say. shuai-z played it and answered: I think it is fair, so it does not need changing.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "image_file": "stills/audit-chart.png",
+    "remotion": {
+     "pattern": "GodotDesignFigure",
+     "props": {
+      "title": "The audit, and the judgment no check can make",
+      "status": "MEASURED, ASSERTS NOTHING · JUDGED BY SHUAI-Z: FAIR",
+      "image": "",
+      "imageLabel": "",
+      "source": "Chart drawn by tools/make_stills.py from the audit's record (19eab4c1, Run 1's handoff); the quote is GDD.md line 161 (S-09); Q-10 is line 436, shown above.",
+      "cards": [
+       {
+        "label": "120–240 px",
+        "text": "never fell"
+       },
+       {
+        "label": "60–110 px",
+        "text": "in on the 2nd hit"
+       },
+       {
+        "label": "10–50 px",
+        "text": "in on the 1st hit"
+       },
+       {
+        "label": "Q-10, 2026-12-20",
+        "text": "fair, no change"
+       }
+      ],
+      "excerpt": "| Q-10 | Is the scorpion's knock into the gap fair (S-09, the audit)? | **answered 2026-12-20:** fair, no change (my play) |",
+      "durationSeconds": 22.8333,
+      "cues": [
+       {
+        "at": 10.61,
+        "card": 2
+       },
+       {
+        "at": 13.34,
+        "card": 1
+       },
+       {
+        "at": 15.5,
+        "card": 0
+       },
+       {
+        "at": 16.89,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Further back",
+      0
+     ],
+     [
+      "from sixty",
+      1
+     ],
+     [
+      "from fifty",
+      2
+     ],
+     [
+      "Is that fair",
+      3
+     ]
+    ],
+    "image_sha256": "edbd73c5672c06963bc246704dd06f52577aa60fc83139c5352872fdd7e84e70"
+   },
+   "gdd_excerpt": {
+    "start_line": 436,
+    "end_line": 436
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G11.wav",
+   "actual_duration_s": 22.833333,
+   "render_duration_s": 22.833333333333332,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G11.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G12",
+   "act": "BODY",
+   "design_status": "observed",
+   "components": [
+    "gameplay"
+   ],
+   "narration_text": "The same place in level three, with the sword. Rudy lands just short of the gap, slides to twenty-two pixels from it, and stands still. D's hit, the fall, the waystone. Again at quarter speed: the first hit takes the sword and knocks him in. One heart, for the fall.",
+   "shot": {
+    "type": "VIDEO",
+    "lane": "gameplay",
+    "source": "own",
+    "treatment": "none",
+    "evidence_media": "media/G12.mp4",
+    "capture_plan": {
+     "segments": [
+      {
+       "capture": "gdd-03",
+       "tick_from": 1120,
+       "tick_to": 1690,
+       "from": 560,
+       "to": 845,
+       "speed": 1.0,
+       "label": "LEVEL 3 · NO INPUT FROM THE LANDING ON",
+       "chips": [
+        "LEVELS 2–6: STAND-IN ART DRAWN BY CLAUDE'S CODE"
+       ]
+      },
+      {
+       "capture": "gdd-03",
+       "tick_from": 1456,
+       "tick_to": 1540,
+       "from": 728,
+       "to": 770,
+       "speed": 0.25,
+       "label": "REPLAY ¼× · 22 PX FROM THE GAP, WITH THE SWORD: D'S FIRST HIT",
+       "chips": [
+        "LEVELS 2–6: STAND-IN ART DRAWN BY CLAUDE'S CODE"
+       ]
+      }
+     ],
+     "chips": [
+      "SCRIPTED INPUT · CAPTURED BY CLAUDE AT SHUAI-Z'S REQUEST · NOT A HUMAN PLAYTEST"
+     ],
+     "muted": true,
+     "action_frames": 453,
+     "held_final_frames": 0,
+     "total_frames": 453,
+     "captures": [
+      "gdd-03"
+     ]
+    },
+    "observation": "gdd-03: the route through the desert half from tick 1120; D wakes at 1420; Rudy lands at x 11714.2 (tick 1467) with the sword, and the driver presses nothing more; he slides to x 11737.6, 22.4 px from the gap at 11760, and stands there from 1472. D's hit at 1488 takes the sword (hearts stay 3); he falls at 1519 (hearts 3 → 2) and gets up at the waystone, x 5720, at 1555; D is BURIED again at x 11510. Then a ¼× replay of ticks 1456–1539, each tick shown twice."
+   },
+   "qc": {
+    "full_bleed": true,
+    "full_bleed_reason": "Engine capture renders edge to edge at 3840x2160; the film's chips sit inside the title-safe inset. Only the edge-bleed check is waived.",
+    "contrast_regions": [
+     {
+      "label": "provenance chip",
+      "box": [
+       0.5596,
+       0.8671,
+       0.9458,
+       0.8954
+      ]
+     }
+    ],
+    "contrast_reason": "Engine capture: the whole-frame ink average measures the game's art, not text. The film's own essential text is its chips; the provenance chip is on every frame and is measured locally."
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G12.wav",
+   "actual_duration_s": 15.1,
+   "render_duration_s": 15.1,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G12.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G13",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Sections six and seven are the levels and the world: six regions, each bringing one or two new ideas. Levels two to six were built one after another, each in a session of its own. The walk test crosses every one from its opening to its circle with no death. Every new image in levels two to six is a stand-in drawn by Claude's code. And the scripted routes take twelve to fifty-nine seconds, against v two's two to four minutes. Too short? That is marked pending.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "image_file": "stills/world-sheet.jpg",
+    "remotion": {
+     "pattern": "GodotDesignFigure",
+     "props": {
+      "title": "Six levels built; their art is stand-ins",
+      "status": "TESTED · STAND-IN ART · PENDING (length)",
+      "image": "",
+      "imageLabel": "",
+      "source": "GDD.md figures 2–8 (in-engine captures at 293869eb, scripted placement), composed by tools/make_stills.py; GDD.md line 179, verbatim.",
+      "cards": [
+       {
+        "label": "Walk test",
+        "text": "LW0–LW5, all six levels"
+       },
+       {
+        "label": "Scripted routes",
+        "text": "12.2 to 58.5 s"
+       },
+       {
+        "label": "Levels 2–6 art",
+        "text": "81 stand-ins, drawn in code"
+       },
+       {
+        "label": "Pending",
+        "text": "too short? does the order teach?"
+       }
+      ],
+      "excerpt": "- **Target lengths.** v2's 2–4 minutes per level were for finished levels; the scripted routes take 12–59 s. *human decision pending:* whether that is too short.",
+      "durationSeconds": 22.6667,
+      "cues": [
+       {
+        "at": 8.62,
+        "card": 0
+       },
+       {
+        "at": 14.36,
+        "card": 2
+       },
+       {
+        "at": 16.32,
+        "card": 1
+       },
+       {
+        "at": 20.54,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "The walk test",
+      0
+     ],
+     [
+      "scripted routes take",
+      1
+     ],
+     [
+      "stand-in drawn",
+      2
+     ],
+     [
+      "Too short",
+      3
+     ]
+    ],
+    "image_sha256": "688cb471c4f1cf8c6dc8a345e784371b246e8baf6c5da04cf6b4c4cc0882c529"
+   },
+   "gdd_excerpt": {
+    "start_line": 179,
+    "end_line": 179
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G13.wav",
+   "actual_duration_s": 22.666667,
+   "render_duration_s": 22.7,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G13.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G14",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Sections eight and nine are the most candid in the document. In v two the story was told by fourteen story cards. None is in the game, so the story shows only in play: the castle on the horizon, the ash, the crossing, Voss's banners. Rudy is built, every move tested. The four villagers are not; a player meets none of them. Whether the story reads at all without the cards is marked pending.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "The story shows only in play",
+      "section": "§8 Narrative · §9 Characters",
+      "excerpt": "- **Rudy Hollin, the player character.** As v2: ten years old, from Ambervale; a chibi boy with light-brown hair, green eyes and a slate-grey robe; 160 px tall in play. Run, jump, stomp, the sword and shield, the slash and the block are built and tested. The staff and climbing are not (section 13).",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 236, verbatim; game shown at ea2b9a4.",
+      "status": "IMPLEMENTED · PROPOSED · PENDING: does the story read?",
+      "visualLabel": "Figure 9 · Rudy: reference and game frames; generated art (Assignment 2), from v2",
+      "layout": "image",
+      "cards": [
+       {
+        "label": "In the game",
+        "text": "Rudy and his moves, tested; Voss in stand-in art"
+       },
+       {
+        "label": "Proposed, or pending",
+        "text": "14 story cards, villagers: section 13. Reads without them?"
+       }
+      ],
+      "image": "",
+      "durationSeconds": 20.6,
+      "cues": [
+       {
+        "at": 11.98,
+        "card": 0
+       },
+       {
+        "at": 13.72,
+        "card": 1
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Rudy is built",
+      0
+     ],
+     [
+      "The four villagers",
+      1
+     ]
+    ],
+    "image_file": "stills/rudy.jpg",
+    "image_sha256": "08edb3bf7cc8a9feaef28a842049cbc1ef30c14eff8f31977d961a1c64ea3dce"
+   },
+   "gdd_excerpt": {
+    "start_line": 236,
+    "end_line": 236
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G14.wav",
+   "actual_duration_s": 20.6,
+   "render_duration_s": 20.6,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G14.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G15",
+   "act": "BODY",
+   "design_status": "pending",
+   "narration_text": "Section ten keeps generated art and stand-ins apart. Level one and Rudy are generated art from assignment two. Levels two to six are eighty-one stand-ins drawn by Claude's code, none of them model output. v two promised a contrast check on Rudy's outline against each generated layer. None exists for those levels, and the check has not been run on the stand-ins. Run it on them, or judge them by eye: that is pending. No warning relies on hue alone.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "Readability: the contrast check was not run",
+      "section": "§10 Art direction",
+      "excerpt": "**Readability.** v2 measured the WCAG contrast of Rudy's outline against each level's *planned* colours and promised to repeat it on each generated layer. No generated layer exists for Levels 2–6, and the check has **not** been run on the stand-ins. **Human decision pending:** run it on the stand-ins, or judge them by eye. No warning relies on hue alone: the tells are shapes and motions.",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 268, verbatim; game shown at ea2b9a4.",
+      "status": "IMPLEMENTED (81 stand-ins) · HUMAN DECISION PENDING (contrast)",
+      "visualLabel": "Figure 2 · Level 2, in-engine capture at 293869eb; stand-ins drawn in code",
+      "layout": "image",
+      "cards": [
+       {
+        "label": "Generated art (Assignment 2)",
+        "text": "Level 1, Rudy, the goblin, the hearts, the props"
+       },
+       {
+        "label": "Drawn in code",
+        "text": "81 stand-ins, Levels 2–6 (Claude); A9's polygon scorpion"
+       }
+      ],
+      "image": "",
+      "durationSeconds": 23.3333,
+      "cues": [
+       {
+        "at": 2.69,
+        "card": 0
+       },
+       {
+        "at": 6.74,
+        "card": 1
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Level one and Rudy",
+      0
+     ],
+     [
+      "eighty-one stand-ins",
+      1
+     ]
+    ],
+    "image_file": "stills/level-2.jpg",
+    "image_sha256": "637d8eed0499c832054fe395b2537cd182754a6cd7b3010b0d5db88e92935ced"
+   },
+   "gdd_excerpt": {
+    "start_line": 268,
+    "end_line": 268
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G15.wav",
+   "actual_duration_s": 23.333333,
+   "render_duration_s": 23.333333333333332,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G15.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G16",
+   "act": "BODY",
+   "design_status": "observed",
+   "narration_text": "Section eleven makes a promise that suits this film: every sound has a visual twin, so the game reads with the sound off. Seven sound effects are built and tested, the heal is the newest, and a check plays a route muted and gets the same game, tick for tick. This film is muted, by shuai-z's decision, so you have been seeing only the twins. But watching a muted film is not a muted playtest. That one is still owed.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "Every sound has a visual twin",
+      "section": "§11 Sound and music",
+      "excerpt": "**Sound effects.** Every sound has a visual twin, so the game reads with the sound off.",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 301, verbatim; game shown at ea2b9a4.",
+      "status": "TESTED (seven sounds) · THIS FILM IS MUTED, BY SHUAI-Z'S DECISION",
+      "visualLabel": "Sound decides nothing: Sfx.play(id) comes after the state change (explanation)",
+      "layout": "cards",
+      "cards": [
+       {
+        "label": "Seven sounds",
+        "text": "Assignment 2's six and SFX-HEAL (Revision 22); a route played muted runs tick for tick the same (checks.tscn)."
+       },
+       {
+        "label": "Their twins",
+        "text": "The rising pose, the squashed frame, the flash, the sword form, the swing, the rising light, the pack taken."
+       },
+       {
+        "label": "This film",
+        "text": "Muted: you see only the twins. Watching a muted film is not a muted playtest of PX-02."
+       }
+      ],
+      "durationSeconds": 21.3,
+      "cues": [
+       {
+        "at": 6.1,
+        "card": 0
+       },
+       {
+        "at": 15.95,
+        "card": 1
+       },
+       {
+        "at": 18.55,
+        "card": 2
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Seven sound effects",
+      0
+     ],
+     [
+      "seeing only the twins",
+      1
+     ],
+     [
+      "not a muted playtest",
+      2
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 301,
+    "end_line": 301
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G16.wav",
+   "actual_duration_s": 21.3,
+   "render_duration_s": 21.3,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G16.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G17",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Section twelve lists the features, and section thirteen holds everything not built, all of it proposed: the staff, climbing, the villagers, a Web build. Some rows have gone out of date. F eleven, the test report, is marked proposed; it was labelled before the report existed. A later commit wrote it, and a clean-clone rehearsal passed after one fix. The frame-budget row still promises a performance report that the same commit wrote. The clean clone of the final tag waits for the tag itself. The film reports these differences rather than quietly editing the document.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "F-11: a label that went out of date",
+      "section": "§12 Feature list · §13 Out of scope",
+      "excerpt": "| F-11 | A test report a stranger can rerun from a clean clone of the final tag | must | — | proposed | `TEST-REPORT.md` and the clean clone of `a10` are not written yet |",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 344, verbatim; game shown at ea2b9a4.",
+      "status": "COMPARISON · GDD v3 says proposed; a later commit wrote the report",
+      "visualLabel": "Reconciled here, not edited in the GDD (explanation)",
+      "layout": "cards",
+      "cards": [
+       {
+        "label": "The list",
+        "text": "Of v2's 11 musts, ten are in the game; everything not built moved to section 13, all proposed."
+       },
+       {
+        "label": "Out of date in v3",
+        "text": "F-11, proposed: “TEST-REPORT.md and the clean clone of a10 are not written yet” (lines 344, 354); line 390: “PERFORMANCE.md will compare”."
+       },
+       {
+        "label": "Since then",
+        "text": "ef6fbf88 wrote TEST-REPORT.md and PERFORMANCE.md; the clean-clone rehearsal at aedfd87d passed after one fix. The clean clone of a10 waits for the tag."
+       },
+       {
+        "label": "Not fixed here",
+        "text": "The film reports the difference to shuai-z; it does not edit the GDD."
+       }
+      ],
+      "durationSeconds": 31.7,
+      "cues": [
+       {
+        "at": 0.0,
+        "card": 0
+       },
+       {
+        "at": 10.16,
+        "card": 1
+       },
+       {
+        "at": 15.07,
+        "card": 2
+       },
+       {
+        "at": 28.94,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Section twelve",
+      0
+     ],
+     [
+      "F eleven",
+      1
+     ],
+     [
+      "A later commit",
+      2
+     ],
+     [
+      "rather than",
+      3
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 344,
+    "end_line": 344
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G17.wav",
+   "actual_duration_s": 31.7,
+   "render_duration_s": 31.7,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G17.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G18",
+   "act": "BODY",
+   "design_status": "implemented",
+   "narration_text": "Section fourteen is the export, and the claim is source-ready, not export-ready. The evidence: one committed Web preset, with the tests and previews excluded and thread support off. The pack export needs no templates, exits zero, and its listing of four hundred and forty-seven entries has nothing from tests or previews. The release export exits one: no export template found at the expected path. shuai-z chose not to download them, so nothing has run in a browser.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "image_file": "stills/export-evidence.png",
+    "remotion": {
+     "pattern": "GodotDesignFigure",
+     "props": {
+      "title": "Export: source-ready, with its evidence",
+      "status": "IMPLEMENTED · SOURCE-READY",
+      "image": "",
+      "imageLabel": "",
+      "source": "Reconstructed view of game/export_presets.cfg and evidence/clean-clone-aedfd87d/logs-export-rerun/ (tools/make_stills.py); GDD.md line 387, verbatim.",
+      "cards": [
+       {
+        "label": "Preset",
+        "text": "Web; tests, previews out"
+       },
+       {
+        "label": "Pack",
+        "text": "exit 0 · 447 entries"
+       },
+       {
+        "label": "Release",
+        "text": "exit 1 · no template"
+       },
+       {
+        "label": "Unverified",
+        "text": "anything in a browser"
+       }
+      ],
+      "excerpt": "| Export | one preset, `Web`, in `game/export_presets.cfg`: tests and development previews excluded; thread support off; no credentials. Source-ready | implemented (Run 5, `15a6d3b8`) |",
+      "durationSeconds": 27.1,
+      "cues": [
+       {
+        "at": 5.41,
+        "card": 0
+       },
+       {
+        "at": 10.36,
+        "card": 1
+       },
+       {
+        "at": 18.32,
+        "card": 2
+       },
+       {
+        "at": 24.93,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "one committed Web preset",
+      0
+     ],
+     [
+      "The pack export",
+      1
+     ],
+     [
+      "The release export",
+      2
+     ],
+     [
+      "nothing has run",
+      3
+     ]
+    ],
+    "image_sha256": "335c31000113264a9157f42b0070180fce72ed9b7646e17aa22782e464556321"
+   },
+   "gdd_excerpt": {
+    "start_line": 387,
+    "end_line": 387
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G18.wav",
+   "actual_duration_s": 27.1,
+   "render_duration_s": 27.1,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G18.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "G19",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Section fifteen keeps three risks. Art: the stand-ins meant play never waited for it, and whether to ship them is pending. Scope: all six levels were built, and the cut order was never used; the scope as a whole is still shuai-z's call. The Web export stays open. In section sixteen, two questions were answered by shuai-z on December twentieth: the audit's knock into the gap is fair, and the heal sound was made on ElevenLabs' free plan.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "remotion": {
+     "pattern": "GodotDesignBoard",
+     "props": {
+      "title": "Risks and open questions, as they stand",
+      "section": "§15 Risks · §16 Open questions",
+      "excerpt": "| R-03 | The Web export | The renderer needed no change. No templates were downloaded, so nothing has run in a browser; WebGL 2 particles, audio before a key press, and the F-keys in a browser are unverified | open; the state claimed is source-ready |",
+      "source": "Source: GDD.md v3 (sha256 9d658dcc5f17…), line 421, verbatim; game shown at ea2b9a4.",
+      "status": "R-01, R-02 (SCOPE) PENDING · R-03 OPEN · Q-10, Q-11 ANSWERED",
+      "visualLabel": "Each row's status, as GDD v3 records it",
+      "layout": "cards",
+      "cards": [
+       {
+        "label": "R-01, the art",
+        "text": "Stand-ins first, so play never waited for art. Ship them or replace them: pending."
+       },
+       {
+        "label": "R-02, the scope",
+        "text": "Six levels built, the cut order never used. The scope as a whole: pending."
+       },
+       {
+        "label": "R-03, the Web",
+        "text": "Open: nothing has run in a browser; the claim is source-ready."
+       },
+       {
+        "label": "Answered",
+        "text": "Q-10: the audit's knock is fair, no change. Q-11: SFX-HEAL on ElevenLabs' free plan."
+       }
+      ],
+      "durationSeconds": 22.7333,
+      "cues": [
+       {
+        "at": 1.77,
+        "card": 0
+       },
+       {
+        "at": 6.22,
+        "card": 1
+       },
+       {
+        "at": 11.99,
+        "card": 2
+       },
+       {
+        "at": 14.37,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Art:",
+      0
+     ],
+     [
+      "Scope:",
+      1
+     ],
+     [
+      "The Web export",
+      2
+     ],
+     [
+      "two questions",
+      3
+     ]
+    ]
+   },
+   "gdd_excerpt": {
+    "start_line": 421,
+    "end_line": 421
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "gdd",
+   "audio_file": "mix/beat-G19.wav",
+   "actual_duration_s": 22.733333,
+   "render_duration_s": 22.733333333333334,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/G19.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "L01",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Now the pitch ledger: the twelve things the assignment eight pitch said would exist, word for word. Before the first run, the brief predicted the outcome of each. Levels two and three, predicted changed, are changed. Levels four, five and six were predicted dropped; all three were built, one at a time, after two and three were done. Level six counts as delivered: every part the pitch named is in it. Rudy's new moves: only the block.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "image_file": "stills/ledger-1.png",
+    "remotion": {
+     "pattern": "GodotDesignFigure",
+     "props": {
+      "title": "The pitch ledger, items 1–6",
+      "status": "COMPARISON · PREDICTED BEFORE THE FIRST RUN vs OUTCOME",
+      "image": "",
+      "imageLabel": "README.md's ledger; the “will exist” text word for word from the Assignment 8 pitch",
+      "source": "README.md, “The pitch ledger” (copied to this film's evidence/readme-pitch-ledger.md); predictions: CHANGE-BRIEF.md section 5 (799317c2). Drawn by tools/make_stills.py.",
+      "cards": [
+       {
+        "label": "Levels 2, 3",
+        "text": "changed, as predicted"
+       },
+       {
+        "label": "Levels 4, 5",
+        "text": "dropped → changed"
+       },
+       {
+        "label": "Level 6",
+        "text": "dropped → delivered"
+       },
+       {
+        "label": "New moves",
+        "text": "dropped → changed (block)"
+       }
+      ],
+      "durationSeconds": 21.2667,
+      "cues": [
+       {
+        "at": 7.75,
+        "card": 0
+       },
+       {
+        "at": 10.32,
+        "card": 1
+       },
+       {
+        "at": 15.93,
+        "card": 2
+       },
+       {
+        "at": 19.17,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "Levels two and three",
+      0
+     ],
+     [
+      "Levels four, five and six",
+      1
+     ],
+     [
+      "Level six counts",
+      2
+     ],
+     [
+      "Rudy's new moves",
+      3
+     ]
+    ],
+    "image_sha256": "1d7ee04e0d49af6e66958155b52dfb9c0011ba3736a9cc9a3b63f6267c070fbd"
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "ledger",
+   "audio_file": "mix/beat-L01.wav",
+   "actual_duration_s": 21.266667,
+   "render_duration_s": 21.3,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/L01.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "L02",
+   "act": "BODY",
+   "design_status": "comparison",
+   "narration_text": "Items seven to twelve. The villagers were the first thing the pitch's own cut order removed: dropped. The menus, saving and the export changed, each with a reason in FRICTIONAL. The scorpion is delivered. Item twelve, the report a stranger can rerun, is claimed delivered; its final clean clone waits for the tag. Predicted: two delivered, five changed, five dropped. Outcome: three, eight, one. The G D D's last table, changes from v two, lists each change and who decided it.",
+   "components": [
+    "gdd"
+   ],
+   "shot": {
+    "type": "REMOTION",
+    "lane": "design",
+    "image_file": "stills/ledger-2.png",
+    "remotion": {
+     "pattern": "GodotDesignFigure",
+     "props": {
+      "title": "Items 7–12, and the changes from v2",
+      "status": "COMPARISON · 2/5/5 PREDICTED → 3/8/1",
+      "image": "",
+      "imageLabel": "README.md's ledger; the “will exist” text word for word from the Assignment 8 pitch",
+      "source": "README.md, “The pitch ledger”; GDD.md, “Changes from v2”. Drawn by tools/make_stills.py.",
+      "cards": [
+       {
+        "label": "Villagers",
+        "text": "dropped"
+       },
+       {
+        "label": "Menus, saving, export",
+        "text": "changed"
+       },
+       {
+        "label": "The scorpion",
+        "text": "delivered"
+       },
+       {
+        "label": "Item 12",
+        "text": "clean clone after the tag"
+       }
+      ],
+      "durationSeconds": 27.3,
+      "cues": [
+       {
+        "at": 1.29,
+        "card": 0
+       },
+       {
+        "at": 5.73,
+        "card": 1
+       },
+       {
+        "at": 10.0,
+        "card": 2
+       },
+       {
+        "at": 11.51,
+        "card": 3
+       }
+      ]
+     }
+    },
+    "cue_cards": [
+     [
+      "The villagers",
+      0
+     ],
+     [
+      "The menus",
+      1
+     ],
+     [
+      "The scorpion is",
+      2
+     ],
+     [
+      "Item twelve",
+      3
+     ]
+    ],
+    "image_sha256": "d2ae071366eddbfaf3b029c44148860c089abdf4980d474abce19d75fb03d4fb"
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "ledger",
+   "audio_file": "mix/beat-L02.wav",
+   "actual_duration_s": 27.3,
+   "render_duration_s": 27.3,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/L02.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "BVD1",
+   "act": "verdict — what the checks prove, and what they don't",
+   "components": [
+    "tests"
+   ],
+   "lead_silence_s": 0.4,
+   "narration_text": "Verdict. What the checks prove: on a clean-clone rehearsal of the same game, every suite exits zero at its count, after one fix to how the exports are run, and the walk test crosses all six levels with no death, three times, the same ticks each time. So every row labelled tested holds for the cases its named check tries. What they don't prove: that the game is fun, that the tells read with the sound off, that the stand-ins have enough contrast, that the boss is fair, or that it runs in a browser. One person has played it start to finish, and that person is shuai-z. The footage in this film is scripted, not a playtest.",
+   "shot": {
+    "type": "REMOTION",
+    "lane": "card",
+    "remotion": {
+     "pattern": "ClaudeVerdictArtifact",
+     "props": {
+      "artifactTitle": "Walker Rudy's GDD, Checked Against the Game.",
+      "artifactHeading": "What the checks prove, and what they don't",
+      "artifactLines": [
+       "Proved: on the clean-clone rehearsal at aedfd87d (game/ unchanged since 5da58145), every suite exits 0 at its count, no SCRIPT ERROR, after one fix: a failed release export had left a lock file that tripped RF3, so the exports now run under the scratch HOME. The walk test crosses all six levels with no death, three runs, the same COUNTED ticks.",
+       "So each row labelled tested holds in the cases its named check tries. The audit measures and asserts nothing.",
+       "Not proved: fun; that the tells read with the sound off (PX-02, no muted playtest); the stand-ins' contrast (not checked); that Voss is fair; anything in a browser (no templates, no build).",
+       "Played start to finish by one person, shuai-z (2026-12-20). This film's footage is scripted input on an isolated copy, not a playtest."
+      ],
+      "durationSeconds": 34.3
+     }
+    }
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "close",
+   "audio_file": "mix/beat-BVD1.wav",
+   "actual_duration_s": 34.3,
+   "render_duration_s": 34.3,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/BVD1.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "BVD2",
+   "act": "verdict — plausibility, problem formulation, tool orchestration",
+   "components": [],
+   "narration_text": "Three of the supervisory capacities, each with a moment. Plausibility auditing: in level two every health pack test passed, and the rule matched the G D D. In play, at full hearts, shuai-z touched it, nothing happened, and reported a bug: I can't drink it; there is no way to interact. The rule was right and the experience wrong, so revision eight added a shake and Hearts full. Problem formulation: the save rules were committed before the save code. Tool orchestration: eight scoped Claude runs, each from the last handoff, with shuai-z approving each plan and making each commit; the first six in the order the brief set, then one session per level, one at a time, then two more runs.",
+   "shot": {
+    "type": "REMOTION",
+    "lane": "card",
+    "remotion": {
+     "pattern": "ClaudeVerdictArtifact",
+     "props": {
+      "artifactTitle": "Walker Rudy's GDD, Checked Against the Game.",
+      "artifactHeading": "PA · PF · TO",
+      "artifactLines": [
+       "PA, Plausibility Auditing: Level 2's health pack passed every test; in play at full hearts shuai-z reported “我喝不了，没有办法交互” (“I can't drink it; there is no way to interact”). Revision 8: a shake and “Hearts full”, no rule changed (87f8af90).",
+       "PF, Problem Formulation: S1–S10, the save rules, committed in the brief (799317c2) before the save module (d8074a21).",
+       "TO, Tool Orchestration: eight scoped claude -p runs (19eab4c1 to 5da58145), each from HANDOFF.md, its plan approved and its commit made by shuai-z. Runs 1–6 in the order the brief set; then one session per level, one at a time (Revision 10, 495c6916), the main session checking each merge on a clean copy (the three of 19 December together, at a7994213, just after they were merged); Runs 7 and 8 after Level 6 (Revisions 21, 22).",
+       "All three as FRICTIONAL.md records them; shuai-z's words quoted from its committed records, with Claude's translation."
+      ],
+      "durationSeconds": 36.0333
+     }
+    }
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "close",
+   "audio_file": "mix/beat-BVD2.wav",
+   "actual_duration_s": 36.033333,
+   "render_duration_s": 36.03333333333333,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/BVD2.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "BVD3",
+   "act": "verdict — judgment, integration, who made what",
+   "components": [],
+   "narration_text": "Interpretive judgment: the audit measured the knock into the gap, and only a person could call it fair. shuai-z did, after playing it. Executive integration: the scope moved under one game, two levels first, then three more one at a time, the desert folded into level three, the shield brought back, one new sound, and every earlier layer rerun at every gate. Who made what: shuai-z made the decisions, chose among Claude's proposals, played, judged and approved, and generated the heal sound. Claude Code proposed most values and designs, drafted the brief's revisions and the G D D, wrote the code and tests, and made this film.",
+   "shot": {
+    "type": "REMOTION",
+    "lane": "card",
+    "remotion": {
+     "pattern": "ClaudeVerdictArtifact",
+     "props": {
+      "artifactTitle": "Walker Rudy's GDD, Checked Against the Game.",
+      "artifactHeading": "IJ · EI · who made what · revision",
+      "artifactLines": [
+       "IJ, Interpretive Judgment: the audit (19eab4c1) measured the knock into the gap; shuai-z, after playing it: “我觉得公平，就不用改了” (“I think it is fair, so it does not need changing”), aedfd87d.",
+       "EI, Executive Integration: Levels 2 and 3 first, then 4–6 one at a time; the desert into Level 3 (c9dee6b3); the shield back (a7994213); one new sound (5da58145); every layer rerun at every gate. Ledger 2/5/5 → 3/8/1.",
+       "shuai-z: decisions D1–D6, choices among Claude's options, every revision accepted; play, human checks, judgments; the heal sound's takes; the shaders (Assignment 5); commits. Claude Code (Opus 5.5): proposed values and designs, brief revisions, GDD v3 draft, code, tests, stand-ins; this film (scripted captures; Liam, Kokoro am_onyx; muted by shuai-z's decision).",
+       "Shown: walker-rudy assignment-10 at ea2b9a4; game/, teach/, scripts/ unchanged since 5da5814. GDD.md v3, sha256 9d658dcc5f17…. Godot 4.7.2, GL Compatibility."
+      ],
+      "durationSeconds": 33.9
+     }
+    }
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "close",
+   "audio_file": "mix/beat-BVD3.wav",
+   "actual_duration_s": 33.9,
+   "render_duration_s": 33.9,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/BVD3.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "BHTF",
+   "act": "your turn",
+   "components": [],
+   "narration_text": "Your turn. Here's the prompt; read it with me. Read section three's P X two, warned in time, and section eleven. Don't change the game. Help me rewrite P X two as a hypothesis I can test with the sound off: one tell, what a player should do, and within how long. Then tell me how to record a muted playtest that could prove it wrong, which existing check pins that tell's timing, and what that check cannot tell me. Liam, in for Bear.",
+   "shot": {
+    "type": "REMOTION",
+    "lane": "bookend",
+    "remotion": {
+     "pattern": "ClaudeComposerAsk",
+     "props": {
+      "greeting": "Your turn.",
+      "topic": "WALKER-RUDY · GDD v3 IN GODOT 4.7",
+      "segment": "Walker Rudy's GDD, Checked Against the Game.",
+      "command": "Read GDD.md section 3 (PX-02, “warned in time”) and section 11. Don't change the game. Help me rewrite PX-02 as a hypothesis I can test with the sound off: one tell, what a player should do, and within how many ticks. Then tell me how to record a muted playtest that could prove it wrong, which existing check pins that tell's timing, and what that check cannot tell me.",
+      "runningText": "paste this into your own Claude session…",
+      "folderLabel": "@NikBearBrown",
+      "modelLabel": "Opus 5.5",
+      "effortLabel": "High",
+      "durationSeconds": 21.4
+     }
+    }
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "close",
+   "audio_file": "mix/beat-BHTF.wav",
+   "actual_duration_s": 21.4,
+   "render_duration_s": 21.4,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/BHTF.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  },
+  {
+   "beat_id": "BOUT",
+   "act": "outro",
+   "components": [],
+   "kind": "outro_voice",
+   "role_note": "OUTRO-LOCK: exact title, @NikBearBrown, slug-seeded mascot, no subline; spoken, never scored; 1.0 s tail.",
+   "narration_text": "Walker Rudy's GDD, Checked Against the Game. At Nik Bear Brown.",
+   "tail_s": 1.0,
+   "shot": {
+    "type": "REMOTION",
+    "lane": "bookend",
+    "remotion": {
+     "pattern": "ClaudeTitleOutro",
+     "props": {
+      "title": "Walker Rudy's GDD, Checked Against the Game.",
+      "slug": "claude-liam-walker-rudy-gdd",
+      "durationSeconds": 5.6
+     }
+    }
+   },
+   "voice": "am_onyx",
+   "engine": "kokoro",
+   "segment": "close",
+   "audio_file": "mix/beat-BOUT.wav",
+   "actual_duration_s": 5.6,
+   "render_duration_s": 5.6,
+   "build": {
+    "status": "VIDEO",
+    "src": "media/BOUT.mp4",
+    "filled_by": "media",
+    "at": "2026-12-20T19:45:52"
+   }
+  }
+ ]
+}

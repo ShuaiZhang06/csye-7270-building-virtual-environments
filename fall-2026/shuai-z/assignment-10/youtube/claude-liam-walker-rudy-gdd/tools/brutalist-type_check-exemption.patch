@@ -1,0 +1,18 @@
+diff --git a/runtime/scripts/type_check.py b/runtime/scripts/type_check.py
+index c0309b7a..297d63c9 100644
+--- a/runtime/scripts/type_check.py
++++ b/runtime/scripts/type_check.py
+@@ -429,6 +429,13 @@ DARK_BACKGROUND_MARK_PATTERNS = {
+ # ~9-11× is below the 15× flat-bar filter → detected as a text blob → false overlap.
+ # These are design-correct layouts, not real readability bugs.
+ BBOX_OVERLAP_EXEMPT_PATTERNS = {
++    # GodotDesignFigure: a full-width figure slot holding a real Godot engine capture or a
++    # grid of them. Dark game art (a ship's hull around crates, a floor tile under a ledge)
++    # forms nested blobs that §8.6b reads as stacked labels. Image content, not designed
++    # typography — the same reason this pattern is exempt from §8.1, §8.3 and §8.3b above.
++    # Its title, status tag, cards and source line stay checked by every other rule.
++    # Added 2026-12-20 for claude-liam-walker-rudy-gdd G13 (GDD figures 2-8), on shuai-z's word.
++    "GodotDesignFigure", "GodotDesignFigure916",
+     # tldr-design-intent (prompting-ai): every LEARN scene is led by large REAL Higgsfield
+     # stills of stitched dolls (the film is about that image run). Their pixels trip the
+     # typography checks — burnt-orange fur reads as terracotta accent text, stitch dashes as
